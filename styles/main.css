@@ -10449,6 +10449,8 @@ body.mob-filter-open { overflow: hidden; }
   }
 
   .buildings-advantages__item {
+    display: flex;
+    flex-direction: column-reverse;
     flex: 0 0 auto;
     min-width: 340px;
     max-width: 100%;
