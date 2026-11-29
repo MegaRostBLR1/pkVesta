@@ -98,85 +98,62 @@
   </div>
 </section>
 
-<section class="home-contact-person" aria-labelledby="home-contact-person__title">
-  <div class="home-contact-person__panel">
-    <div class="home-contact-person__layout">
-      <div class="home-contact-person__photo"><img src="./static/images/home/denis-kulakov.png"
-                                                   alt="Денис Кулаков, заместитель генерального директора по развитию ПК Веста" width="900" height="940"
-                                                   loading="lazy"></div>
-      <div class="home-contact-person__details">
-        <header class="home-contact-person__person">
-          <h2 class="home-contact-person__name" id="home-contact-person__title">Кулаков Денис</h2>
-          <p class="home-contact-person__position">Заместитель генерального директора по развитию ПК Веста</p>
+<section class="contact-person" id="contact-person" aria-labelledby="contact-person__title">
+  <div class="contact-person__panel">
+    <div class="contact-person__layout">
+      <div class="contact-person__photo">
+        <img
+                src="./static/images/home/denis-kulakov.png"
+                alt="Денис Кулаков, заместитель генерального директора по развитию ПК Веста"
+                width="900"
+                height="940"
+                loading="lazy" />
+      </div>
+      <div class="contact-person__details">
+        <header class="contact-person__person">
+          <h2 class="contact-person__name" id="contact-person__title">Кулаков Денис</h2>
+          <p class="contact-person__position">Заместитель генерального директора по развитию ПК Веста</p>
         </header>
-        <div class="home-contact-person__contacts">
-          <div class="home-contact-person__contact-group">
-            <div class="home-contact-person__contact">
-              <h3 class="home-contact-person__label">Телефоны:</h3>
-              <div class="home-contact-person__phone-row"><a class="home-contact-person__value"
-                                                             href="tel:+79109434966">+7 (910) 943-49-66</a><span class="home-contact-person__note">(с 8:00 до 19:00
-                  по МСК)</span></div>
-              <div class="home-contact-person__phone-row"><a class="home-contact-person__value"
-                                                             href="tel:+79109434966">+7 (910) 943-49-66</a><span class="home-contact-person__note">(с 8:00 до 19:00
-                  по МСК)</span></div>
+        <div class="contact-person__contacts">
+          <div class="contact-person__contact-group">
+            <div class="contact-person__contact">
+              <h3 class="contact-person__label">Телефоны:</h3>
+              <div class="contact-person__phone-row">
+                <a class="contact-person__value" href="tel:+79109434966">+7 (910) 943-49-66</a>
+                <span class="contact-person__note">(с 8:00 до 19:00 по МСК)</span>
+              </div>
+              <div class="contact-person__phone-row">
+                <a class="contact-person__value" href="tel:+79109434966">+7 (910) 943-49-66</a>
+                <span class="contact-person__note">(с 8:00 до 19:00 по МСК)</span>
+              </div>
             </div>
-            <div class="home-contact-person__contact">
-              <h3 class="home-contact-person__label">E-mail:</h3><a class="home-contact-person__value"
-                                                                    href="mailto:denis@pkvesta.ru">denis@pkvesta.ru</a>
+            <div class="contact-person__contact">
+              <h3 class="contact-person__label">E-mail:</h3>
+              <a class="contact-person__value" href="mailto:denis@pkvesta.ru">denis@pkvesta.ru</a>
             </div>
           </div>
-          <div class="home-contact-person__contact-group">
-            <div class="home-contact-person__contact">
-              <h3 class="home-contact-person__label">Социальные сети:</h3>
-              <div class="home-contact-person__socials">
-                <a class="home-contact-person__social" href="#home-contact-person" aria-label="Социальная сеть 1"><svg
-                        width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <rect width="20" height="20" fill="url(#pattern0_5786_37662)" />
-                  <defs>
-                    <pattern id="pattern0_5786_37662" patternContentUnits="objectBoundingBox" width="1" height="1">
-                      <use xlink:href="#image0_5786_37662" transform="scale(0.0416667)" />
-                    </pattern>
-                    <image id="image0_5786_37662" width="24" height="24" preserveAspectRatio="none"
-                           xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAAGAAAAADiNXWtAAAE+0lEQVRIDY1VDUyUdRh/3ve9b7hDOOAQEJH4UM5SDInYaLA2l5U2sxyFWEGMWQ0llNWqKWytHJRJqEkFM7UxdcvmckxNChPUIFwDjg9BBY7jkKODO+77o//zn8fujoN6bve+///7/z0f7/P8nudl4D+kpv9EuN42kzlq1mxU6QdirC4bFx2kmEmUxPfEiWPa96fu7l7KBLPY4df9javbdR1lA8Z7rxjsxjAAN/BYHjDk53Q7yd8FAlbgihYrbqeFKo8cWvdRUyBbAR2Ud1VVXNW2HjA5LRI+wwOWYQPpEpducLgc5AqwNiTlanZkVklZcuGwN9jHgdvtZos79je2aNt28Um0VqcNGIYBCSf21gm4tjqtIOVLNXmxW56vUL57xwPyCa28q/LYtYkb1DgHHJSnlEDByu1gIcoY7VIi5IRgdMwt/2m8ubllsi3Rg+V5Ft/cPbWruu94iYgAHSTHh9Z9AFtjNtFjGV8KtYMNIOUFeeAB7wKWD1rrlOLY3ZOnO9wd2elMup1D5HX99dCvVA0XzE5LMGEJjbokcee8kUz5Bvhbr4LhuRFa6PmDAAs+cTJiUscuc4WM/Xq0uZOm6Hd1V4HaNBGFLMHcb4vd7KOKdXhz1Q7KHp+DRTZIjGva9n2XBi8JWVJY5qauMx+NoyBjCP18VNXmCagjKcIU/B/Btxg1aZLuc7oM9oexc9HjZu3jPIajHMeC3tL95WPnYHcN3JruWuDYB+S3cbic0DPdl8uqZydjrU6LmCVpQBGS6E89OE8YYZpXEbJCyqGleTQPpws+y0G/YTiZDROFypE1QOJHwdcbMj6Ayu4v6B4vB9eWQ0ZYGnFqfISaP1p0wZGMPLRMylhwuuwe4x50MKHjubFf4NPeWvooXBgG322shvTQJ8DgmKNOcGRgF8+RN8W0+gv2DQnWxVpcFq2A4y9opGCeBOqHTsNnqjqqGyoIgXri5EniRG+fhRm7AeKD4uBIWhXkRD5NHXs3I9ZgZXCcliuvKrW0ae+8bXaaJd4zByMUcAJom+oAcgbZEU+BmBPBpqhnAFkVKZJD9fpPIDN8A21IZNgNguUIC1HXThLzrCL7e5r4gpul59unOrdjF/sLRmWwz0HxY6/Dx6l7/I999of76wmdG0FEZhcpsrNCuWcNbbScyKx6Hql6IMFopPwg+HboDFT2fBkIMv8sWhxF2WYj02C1LOly/ootg9RBUULe5RRpwm0b1juAoBOcR433zsLergMwbdMvQJEBB5+rjlKak+K6t8VtrkIQDfvnh39IWzStH5qcZpl3HfytYI90z/RB88RvgMEgOcbNk3Dy/llivI4+s7qs8Fr81sOliUUNqE9rQMbAS7UDDRf8R4S/A8/eTuiJQxEdYo2woEgACzGeG5F1cWdGzcu5DONAPB1Ad/5Rvepy+/Yp7rG5MT3+ggMR/2gcz5E5dreDNOP6H9/PKHxL+cg46rFXpq+E9M72P4dFdhAQRoZ3MSekswL3+A325jiuXeSbjFzHJiP1Gd8R98Lupqzj+UpGafMOiKfSjbyoMU/KCcgWLgrrWyFZ3qIQRbXEiOWdMxZLYreht3DUpM4hsymGpILF98TBSCg9GyGS96RKk5oSxKvOvLfmDZ23Yc+aKfpzX14YTyaKDgpvLUt+x+eD7QGdGL8oMc5oYhmWUch4wYIxy6humThUszehWOvBLHb/F/pNCjQOgJnoAAAAAElFTkSuQmCC" />
-                  </defs>
-                </svg>
+          <div class="contact-person__contact-group">
+            <div class="contact-person__contact">
+              <h3 class="contact-person__label">Социальные сети:</h3>
+              <div class="contact-person__socials">
+                <a class="contact-person__social" href="#contact-person" aria-label="Социальная сеть 1">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><image width="20" height="20" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAAGAAAAADiNXWtAAAE+0lEQVRIDY1VDUyUdRh/3ve9b7hDOOAQEJH4UM5SDInYaLA2l5U2sxyFWEGMWQ0llNWqKWytHJRJqEkFM7UxdcvmckxNChPUIFwDjg9BBY7jkKODO+77o//zn8fujoN6bve+///7/z0f7/P8nudl4D+kpv9EuN42kzlq1mxU6QdirC4bFx2kmEmUxPfEiWPa96fu7l7KBLPY4df9javbdR1lA8Z7rxjsxjAAN/BYHjDk53Q7yd8FAlbgihYrbqeFKo8cWvdRUyBbAR2Ud1VVXNW2HjA5LRI+wwOWYQPpEpducLgc5AqwNiTlanZkVklZcuGwN9jHgdvtZos79je2aNt28Um0VqcNGIYBCSf21gm4tjqtIOVLNXmxW56vUL57xwPyCa28q/LYtYkb1DgHHJSnlEDByu1gIcoY7VIi5IRgdMwt/2m8ubllsi3Rg+V5Ft/cPbWruu94iYgAHSTHh9Z9AFtjNtFjGV8KtYMNIOUFeeAB7wKWD1rrlOLY3ZOnO9wd2elMup1D5HX99dCvVA0XzE5LMGEJjbokcee8kUz5Bvhbr4LhuRFa6PmDAAs+cTJiUscuc4WM/Xq0uZOm6Hd1V4HaNBGFLMHcb4vd7KOKdXhz1Q7KHp+DRTZIjGva9n2XBi8JWVJY5qauMx+NoyBjCP18VNXmCagjKcIU/B/Btxg1aZLuc7oM9oexc9HjZu3jPIajHMeC3tL95WPnYHcN3JruWuDYB+S3cbic0DPdl8uqZydjrU6LmCVpQBGS6E89OE8YYZpXEbJCyqGleTQPpws+y0G/YTiZDROFypE1QOJHwdcbMj6Ayu4v6B4vB9eWQ0ZYGnFqfISaP1p0wZGMPLRMylhwuuwe4x50MKHjubFf4NPeWvooXBgG322shvTQJ8DgmKNOcGRgF8+RN8W0+gv2DQnWxVpcFq2A4y9opGCeBOqHTsNnqjqqGyoIgXri5EniRG+fhRm7AeKD4uBIWhXkRD5NHXs3I9ZgZXCcliuvKrW0ae+8bXaaJd4zByMUcAJom+oAcgbZEU+BmBPBpqhnAFkVKZJD9fpPIDN8A21IZNgNguUIC1HXThLzrCL7e5r4gpul59unOrdjF/sLRmWwz0HxY6/Dx6l7/I999of76wmdG0FEZhcpsrNCuWcNbbScyKx6Hql6IMFopPwg+HboDFT2fBkIMv8sWhxF2WYj02C1LOly/ootg9RBUULe5RRpwm0b1juAoBOcR433zsLergMwbdMvQJEBB5+rjlKak+K6t8VtrkIQDfvnh39IWzStH5qcZpl3HfytYI90z/RB88RvgMEgOcbNk3Dy/llivI4+s7qs8Fr81sOliUUNqE9rQMbAS7UDDRf8R4S/A8/eTuiJQxEdYo2woEgACzGeG5F1cWdGzcu5DONAPB1Ad/5Rvepy+/Yp7rG5MT3+ggMR/2gcz5E5dreDNOP6H9/PKHxL+cg46rFXpq+E9M72P4dFdhAQRoZ3MSekswL3+A325jiuXeSbjFzHJiP1Gd8R98Lupqzj+UpGafMOiKfSjbyoMU/KCcgWLgrrWyFZ3qIQRbXEiOWdMxZLYreht3DUpM4hsymGpILF98TBSCg9GyGS96RKk5oSxKvOvLfmDZ23Yc+aKfpzX14YTyaKDgpvLUt+x+eD7QGdGL8oMc5oYhmWUch4wYIxy6humThUszehWOvBLHb/F/pNCjQOgJnoAAAAAElFTkSuQmCC" /></svg>
                 </a>
-                <a class="home-contact-person__social" href="#home-contact-person" aria-label="Социальная сеть 2"><svg
-                        width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <rect width="20" height="20" fill="url(#pattern0_5786_37665)" />
-                  <defs>
-                    <pattern id="pattern0_5786_37665" patternContentUnits="objectBoundingBox" width="1" height="1">
-                      <use xlink:href="#image0_5786_37665" transform="scale(0.0416667)" />
-                    </pattern>
-                    <image id="image0_5786_37665" width="24" height="24" preserveAspectRatio="none"
-                           xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAAGAAAAADiNXWtAAAE00lEQVRIDY1VTWhcVRQ+9773JjPJ/GSapDSapGkmMdpCFtEiuEkrQluVCkkWdROiIFJx5cYf6KYKurErN0KhRhfFQCN0IQiKtG6ktkI10Win0TLWtjrTSSaTmXnz3rvP79z3Jo6ZqL3w5v6d+53vfOfcO4L+oz06f2MvmfKoT/6EIMr4RJ1sjvEqxteF8C8qg85/c3T30r/BwLa1jc2vjFqGcUL6/pQQIoqv1ShcgSObpDinhDx5+Zn7f9pq2HJy/Gx2VhjiFHimGVgbcB86afRbgTAvCpte+frZgQ+a92TzZPCrW68K1zujlJ/2fUVKfxDI90kppXse87dNS0vLPzN8If9a895mBJlPb83Ei6U5TTlkzPwD4mEEsA7WgmM6wjCyTVBFVI62zy493T3Ha9oyM58djtXqV4QUSUYMQILtAIQtW9e1BTvQe9wFjiX563Z7bPzbwzuzWiLLdd5E2EnF4WspII9iKUKZeIx1lmlzHWPbU1Sue2S7HuQM7LWcPiWk47ylCYx+dHVUeuJ7EtLS/plNyGg71h6XDRyaUtBwqo0OD8SpO2rSqe/ukoN1QwZpBYbjRawx03fkJHhZJFQAzAmEA5+dhGOcozq0BWHqaTfpiV1xOjKYpPHuKHVjvlSokYtNTj1HyQQRiSVsd8pUwj0gFOuLbf+fwJotfmKmpLHuGB0aSNHB/gTtTlhUqtTJhTSuZ9Biwab1uksdlgEUlipQQZE3YfquyoByyBodWFcAymz6E210oD9JTw6mtINExKBSzaXs7RJFIyalE1GWmX4s1hAdlzEzZ3BwDaIfMpG0Tlx5XTkcgcTu42B5ZE+aHuuNU2+HRVAGCfXpRmGD8ms16umMaXAmU4d+P8MBKkcXAGMFaFriTpMrRUcAyh62EghzemQHpEhRuyWpBuBS1aE7xQ2q2i719yQo2RFBVRFZhqQCIvq1VCMDKIylweGYc8i4JsprFUy6ODHMvgwtX/r8OvVBnv27EjQ9lKIOz9MSDvVi3Gbp8LlY2gxBufU65SuOriqlJOQJwMMCWTXhaQWxZQLJ4B9OmE0OUizmK1TeqNHLD3VRKhmlrniEHJcB2F+g9fLdKlUdjzg/qEbkkNfDCIRckUKpL4GHhkV4abw5JkCSuBnLazaVALCYy9PVXBF1LiiKquJ9bkzi7zeLEw03LBFfSuFdkK5hfgI7R1uHP8FtVIjEp1zZppsbDlUcRce/+IVe+CxLf0ASdsSVtlyobOrPt5ydaXDfd1zpLWge/acvnRW2OsbVurW5ODSOO7CGm3Zt3SEHSX9gR4zePbiH+uK4yed+oKoLMkiKPs65BIhnWR9nZ/Yd02s9p5eGY9XSFWQZj91WF0GJgjBF+AcAXLJxaL6zPUI3y3UdDZTXe3wcsa1X07GHf5vee43nunUtZGc6bufnGvP/6/n54AKPoFQ54dzYCY9KPYnZPydHNVbwMmGxMDn84Uam63WJhN5L42A40cELy7rDo+NSuS/1RgOccTYd8KRwaOQdz5TPYVjk+b22sChW4eP5O0+NvN18Dhxa233vX37QUN4JlPMUyret1aJ5Rdi+SQueb5z8/cVHlpt3eLytg4bRwHuX9pFURzGfwDcEhTuDa4YIcUFR7hfxP3I+d3z/YuPM1v4v45dd6VGwiK8AAAAASUVORK5CYII=" />
-                  </defs>
-                </svg>
+                <a class="contact-person__social" href="#contact-person" aria-label="Социальная сеть 2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><image width="20" height="20" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAAGAAAAADiNXWtAAAE00lEQVRIDY1VTWhcVRQ+9773JjPJ/GSapDSapGkmMdpCFtEiuEkrQluVCkkWdROiIFJx5cYf6KYKurErN0KhRhfFQCN0IQiKtG6ktkI10Win0TLWtjrTSSaTmXnz3rvP79z3Jo6ZqL3w5v6d+53vfOfcO4L+oz06f2MvmfKoT/6EIMr4RJ1sjvEqxteF8C8qg85/c3T30r/BwLa1jc2vjFqGcUL6/pQQIoqv1ShcgSObpDinhDx5+Zn7f9pq2HJy/Gx2VhjiFHimGVgbcB86afRbgTAvCpte+frZgQ+a92TzZPCrW68K1zujlJ/2fUVKfxDI90kppXse87dNS0vLPzN8If9a895mBJlPb83Ei6U5TTlkzPwD4mEEsA7WgmM6wjCyTVBFVI62zy493T3Ha9oyM58djtXqV4QUSUYMQILtAIQtW9e1BTvQe9wFjiX563Z7bPzbwzuzWiLLdd5E2EnF4WspII9iKUKZeIx1lmlzHWPbU1Sue2S7HuQM7LWcPiWk47ylCYx+dHVUeuJ7EtLS/plNyGg71h6XDRyaUtBwqo0OD8SpO2rSqe/ukoN1QwZpBYbjRawx03fkJHhZJFQAzAmEA5+dhGOcozq0BWHqaTfpiV1xOjKYpPHuKHVjvlSokYtNTj1HyQQRiSVsd8pUwj0gFOuLbf+fwJotfmKmpLHuGB0aSNHB/gTtTlhUqtTJhTSuZ9Biwab1uksdlgEUlipQQZE3YfquyoByyBodWFcAymz6E210oD9JTw6mtINExKBSzaXs7RJFIyalE1GWmX4s1hAdlzEzZ3BwDaIfMpG0Tlx5XTkcgcTu42B5ZE+aHuuNU2+HRVAGCfXpRmGD8ms16umMaXAmU4d+P8MBKkcXAGMFaFriTpMrRUcAyh62EghzemQHpEhRuyWpBuBS1aE7xQ2q2i719yQo2RFBVRFZhqQCIvq1VCMDKIylweGYc8i4JsprFUy6ODHMvgwtX/r8OvVBnv27EjQ9lKIOz9MSDvVi3Gbp8LlY2gxBufU65SuOriqlJOQJwMMCWTXhaQWxZQLJ4B9OmE0OUizmK1TeqNHLD3VRKhmlrniEHJcB2F+g9fLdKlUdjzg/qEbkkNfDCIRckUKpL4GHhkV4abw5JkCSuBnLazaVALCYy9PVXBF1LiiKquJ9bkzi7zeLEw03LBFfSuFdkK5hfgI7R1uHP8FtVIjEp1zZppsbDlUcRce/+IVe+CxLf0ASdsSVtlyobOrPt5ydaXDfd1zpLWge/acvnRW2OsbVurW5ODSOO7CGm3Zt3SEHSX9gR4zePbiH+uK4yed+oKoLMkiKPs65BIhnWR9nZ/Yd02s9p5eGY9XSFWQZj91WF0GJgjBF+AcAXLJxaL6zPUI3y3UdDZTXe3wcsa1X07GHf5vee43nunUtZGc6bufnGvP/6/n54AKPoFQ54dzYCY9KPYnZPydHNVbwMmGxMDn84Uam63WJhN5L42A40cELy7rDo+NSuS/1RgOccTYd8KRwaOQdz5TPYVjk+b22sChW4eP5O0+NvN18Dhxa233vX37QUN4JlPMUyret1aJ5Rdi+SQueb5z8/cVHlpt3eLytg4bRwHuX9pFURzGfwDcEhTuDa4YIcUFR7hfxP3I+d3z/YuPM1v4v45dd6VGwiK8AAAAASUVORK5CYII=" /></svg>
                 </a>
-                <a class="home-contact-person__social" href="#home-contact-person" aria-label="Социальная сеть 3"><svg
-                        width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <rect width="20" height="20" fill="url(#pattern0_5786_37668)" />
-                  <defs>
-                    <pattern id="pattern0_5786_37668" patternContentUnits="objectBoundingBox" width="1" height="1">
-                      <use xlink:href="#image0_5786_37668" transform="scale(0.0416667)" />
-                    </pattern>
-                    <image id="image0_5786_37668" width="24" height="24" preserveAspectRatio="none"
-                           xlink:href="data:image/png;base64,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" />
-                  </defs>
-                </svg>
+                <a class="contact-person__social" href="#contact-person" aria-label="Социальная сеть 3">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><image width="20" height="20" href="data:image/png;base64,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" /></svg>
                 </a>
               </div>
             </div>
-            <div class="home-contact-person__contact">
-              <h3 class="home-contact-person__label">Языки:</h3>
-              <p class="home-contact-person__value">Русский и английский</p>
+            <div class="contact-person__contact">
+              <h3 class="contact-person__label">Языки:</h3>
+              <p class="contact-person__value">Русский и английский</p>
             </div>
           </div>
         </div>
-        <a class="home-contact-person__button btn main-btn" href="mailto:denis@pkvesta.ru">Написать</a>
+        <a class="contact-person__button btn main-btn" href="mailto:denis@pkvesta.ru">Написать</a>
       </div>
     </div>
   </div>
