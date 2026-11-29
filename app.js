@@ -452,6 +452,7 @@ async function renderPage(pageName) {
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
     const hasApplicationSection = Boolean(main.querySelector(".application"));
     const hasCompanyFaq = Boolean(main.querySelector(".company-faq"));
+    const hasSteelBuildingProcess = Boolean(main.querySelector(".steel-building-process"));
 
     await Promise.all([
       loadStylesheet(page.css),
@@ -464,6 +465,9 @@ async function renderPage(pageName) {
         : Promise.resolve(),
       hasCompanyFaq
         ? loadScript("./components/shared/company-faq.js")
+        : Promise.resolve(),
+      hasSteelBuildingProcess
+        ? loadScript("./components/shared/steel-building-process.js")
         : Promise.resolve()
     ]);
 
@@ -481,6 +485,10 @@ async function renderPage(pageName) {
 
     if (hasCompanyFaq) {
       window.initCompanyFaq?.(main);
+    }
+
+    if (hasSteelBuildingProcess) {
+      window.initSteelBuildingProcess?.(main);
     }
 
     initializePage(page, pageName);
