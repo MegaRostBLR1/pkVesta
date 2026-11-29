@@ -347,32 +347,12 @@ function initBuildingsBase() {
       }
     });
 
-    // На ≤1100 ряд карточек растягивается по высоте самой высокой карточки. Если раскрытая карточка ушла за край ленты,
-    // под видимыми карточками остаётся пустое место. Поэтому раскрытые карточки за краем ленты сворачиваем
-    const closeHiddenItems = () => {
-      if (isVertical()) {
-        return;
-      }
-
-      const listRect = advantagesList.getBoundingClientRect();
-
-      advantagesList.querySelectorAll('.accordion__btn[aria-expanded="true"]').forEach((button) => {
-        const itemRect = button.closest(".buildings-advantages__item").getBoundingClientRect();
-
-        if (itemRect.right <= listRect.left || itemRect.left >= listRect.right) {
-          button.click();
-        }
-      });
-    };
-
-    advantagesList.addEventListener("scroll", () => {
-      updateAdvantagesArrows();
-      closeHiddenItems();
-    }, { passive: true });
+    // Горизонтальная прокрутка не меняет состояние аккордеона:
+    // раскрытый пункт остаётся открытым, даже когда временно выходит за пределы видимой области.
+    advantagesList.addEventListener("scroll", updateAdvantagesArrows, { passive: true });
     window.addEventListener("resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
-      closeHiddenItems();
     });
     updateAdvantagesArrows();
   }
