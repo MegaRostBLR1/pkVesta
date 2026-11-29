@@ -688,62 +688,6 @@ function initHome() {
 
       sync(shouldExpand);
 
-      if (
-        !shouldExpand ||
-        !exclusiveSection?.matches(".home-agro") ||
-        !window.matchMedia("(max-width: 1100px)").matches
-      ) {
-        return;
-      }
-
-      const item = btn.closest(".home-agro__item");
-
-      if (!item) {
-        return;
-      }
-
-      const scrollToItem = () => {
-        if (
-          !item.isConnected ||
-          !body.classList.contains("is-open") ||
-          !window.matchMedia("(max-width: 1100px)").matches
-        ) {
-          return;
-        }
-
-        window.scrollTo({
-          top: window.scrollY + item.getBoundingClientRect().top,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-        });
-      };
-
-      const hasTransition = window
-        .getComputedStyle(body)
-        .transitionDuration.split(",")
-        .some((duration) => Number.parseFloat(duration) > 0);
-
-      if (!hasTransition) {
-        window.requestAnimationFrame(scrollToItem);
-        return;
-      }
-
-      const handleTransitionEnd = (event) => {
-        if (event.target !== body || event.propertyName !== "grid-template-rows") {
-          return;
-        }
-
-        body.removeEventListener("transitionend", handleTransitionEnd);
-        body.removeEventListener("transitioncancel", handleTransitionCancel);
-        scrollToItem();
-      };
-
-      const handleTransitionCancel = () => {
-        body.removeEventListener("transitionend", handleTransitionEnd);
-        body.removeEventListener("transitioncancel", handleTransitionCancel);
-      };
-
-      body.addEventListener("transitionend", handleTransitionEnd);
-      body.addEventListener("transitioncancel", handleTransitionCancel);
     });
   });
 }
