@@ -2250,6 +2250,10 @@ body.mob-filter-open { overflow: hidden; }
     transition: none;
   }
 
+  :is(.inquiry-country-popup, .services-contact__country-popup),
+  :is(.inquiry-textarea, .services-contact__textarea) {
+    scroll-behavior: auto;
+  }
 }
 
 
