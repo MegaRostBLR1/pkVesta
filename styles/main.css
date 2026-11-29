@@ -1397,9 +1397,9 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 .services-contact__form .services-contact__phone-input {
-  --phone-country-padding-left: 105px;
+  --services-contact-phone-country-padding-left: 105px;
   min-height: 3.7778rem;
-  padding-left: var(--phone-country-padding-left, 105px);
+  padding-left: var(--services-contact-phone-country-padding-left, 105px);
   background-color: #324c880a;
   transition: background-color 0.15s ease;
 }
@@ -1575,7 +1575,7 @@ body.mob-filter-open { overflow: hidden; }
 .services-contact__form .services-contact__phone-input {
   width: 100%;
   min-width: 0;
-  padding: 1.3333rem 1.3333rem 1.3333rem var(--phone-country-padding-left, 105px);
+  padding: 1.3333rem 1.3333rem 1.3333rem var(--services-contact-phone-country-padding-left, 105px);
   border: 0;
   border-radius: 0.5556rem;
   background: #324c880a;
@@ -1779,7 +1779,7 @@ body.mob-filter-open { overflow: hidden; }
 
   .services-contact__form .services-contact__phone-input {
     min-height: 3.7778rem;
-    padding: 1.3333rem 1.3333rem 1.3333rem var(--phone-country-padding-left, 105px);
+    padding: 1.3333rem 1.3333rem 1.3333rem var(--services-contact-phone-country-padding-left, 105px);
     font-size: 1rem;
   }
 
@@ -1876,14 +1876,13 @@ body.mob-filter-open { overflow: hidden; }
   .services-contact__form .services-contact__phone-input {
     min-height: 56px;
     padding: 18px;
-    padding-left: var(--phone-country-padding-left, 105px);
+    padding-left: var(--services-contact-phone-country-padding-left, 105px);
     font-size: 0.8889rem;
   }
 }
 
 /* Дополнительные состояния формы и tooltip ошибки для секции заявки. */
-/* Состояния полей формы заявки на главной странице.
-   Базовая геометрия и сетка формы заданы в styles/main.css. */
+/* Состояния и валидация полей общей формы заявки. */
 
 .services-contact__form .services-contact__input {
   border-color: transparent;
