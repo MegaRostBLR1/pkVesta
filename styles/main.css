@@ -83,8 +83,8 @@ body {
 
 /* Блокируем прокрутку страницы при открытом popup выбора страны на планшетах и мобильных устройствах. */
 @media screen and (max-width: 1024px) {
-  html:is(.is-country-popup-open, .services-contact--country-popup-open),
-  html:is(.is-country-popup-open, .services-contact--country-popup-open) body {
+  html:is(.is-country-popup-open, .services-contact--country-popup-open, .has-inquiry-popup-open),
+  html:is(.is-country-popup-open, .services-contact--country-popup-open, .has-inquiry-popup-open) body {
     overflow: hidden;
   }
 }
@@ -252,7 +252,7 @@ h2 {
 
 @media screen and (max-width: 1025px) {
   .tablet-hidden,
-  .services-contact__upload-help--tablet-hidden {
+  :is(.inquiry-upload-help--tablet-hidden, .services-contact__upload-help--tablet-hidden) {
     display: none;
   }
 }
@@ -1300,13 +1300,13 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-.services-contact {
+:is(.inquiry-panel, .services-contact) {
   width: 100%;
   padding: 4.4444rem 2.5rem;
   background-color: #f5f8f7;
 }
 
-.services-contact__container {
+:is(.inquiry-layout, .services-contact__container) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
@@ -1314,7 +1314,7 @@ body.mob-filter-open { overflow: hidden; }
   margin: 0 auto;
 }
 
-.services-contact__intro {
+:is(.inquiry-intro, .services-contact__intro) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1323,7 +1323,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
-.services-contact__heading {
+:is(.inquiry-heading, .services-contact__heading) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1331,7 +1331,7 @@ body.mob-filter-open { overflow: hidden; }
   width: 100%;
 }
 
-.services-contact__eyebrow {
+:is(.inquiry-eyebrow, .services-contact__eyebrow) {
   color: #324c8880;
   font-family: "Onest-Medium", sans-serif;
   font-size: 1.1111rem;
@@ -1339,7 +1339,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.5;
 }
 
-.services-contact__title {
+:is(.inquiry-title, .services-contact__title) {
   color: #324c88;
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 2.4444rem;
@@ -1348,7 +1348,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.services-contact__description {
+:is(.inquiry-description, .services-contact__description) {
   color: #324c88;
   font-family: "Onest-Regular", sans-serif;
   font-size: 1.3889rem;
@@ -1356,12 +1356,12 @@ body.mob-filter-open { overflow: hidden; }
   margin-top: 1.7778rem;
 }
 
-.services-contact__illustration {
+:is(.inquiry-illustration, .services-contact__illustration) {
   max-width: 91%;
   align-self: flex-start;
 }
 
-.services-contact__form {
+:is(.inquiry-form, .services-contact__form) {
   display: flex;
   flex-direction: column;
   gap: 1.3333rem;
@@ -1371,20 +1371,20 @@ body.mob-filter-open { overflow: hidden; }
   background-color: #fff;
 }
 
-.services-contact__fields {
+:is(.inquiry-fields, .services-contact__fields) {
   display: grid;
   grid-template-columns: 16.6667rem minmax(0, 1fr);
   gap: 1.3333rem;
 }
 
-.services-contact__field {
+:is(.inquiry-field, .services-contact__field) {
   display: flex;
   flex-direction: column;
   gap: 0.5556rem;
   min-width: 0;
 }
 
-.services-contact__field--phone {
+:is(.inquiry-field--phone, .services-contact__field--phone) {
   position: relative;
   display: flex;
   column-gap: 1rem;
@@ -1392,19 +1392,19 @@ body.mob-filter-open { overflow: hidden; }
   grid-column: 1 / -1;
 }
 
-.services-contact__field--phone .services-contact__label {
+:is(.inquiry-field--phone, .services-contact__field--phone) :is(.inquiry-label, .services-contact__label) {
   margin-bottom: 0.5556rem;
 }
 
-.services-contact__form .services-contact__phone-input {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input) {
   --services-contact-phone-country-padding-left: 105px;
   min-height: 3.7778rem;
-  padding-left: var(--services-contact-phone-country-padding-left, 105px);
+  padding-left: var(--inquiry-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
   background-color: #324c880a;
   transition: background-color 0.15s ease;
 }
 
-.services-contact__phone-country {
+:is(.inquiry-country-trigger, .services-contact__phone-country) {
   position: absolute;
   top: calc(100% - 1.8889rem);
   left: 24px;
@@ -1419,7 +1419,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 /* Селектор кода страны в форме обратной связи. */
-.services-contact__phone-country {
+:is(.inquiry-country-trigger, .services-contact__phone-country) {
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -1430,23 +1430,23 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.services-contact__phone-country:focus-visible,
-.services-contact__country-option:focus-visible {
+:is(.inquiry-country-trigger, .services-contact__phone-country):focus-visible,
+:is(.inquiry-country-option, .services-contact__country-option):focus-visible {
   outline: 2px solid #2555bd;
   outline-offset: 2px;
 }
 
-.services-contact__country-container {
+:is(.inquiry-country-options, .services-contact__country-container) {
   background-color: #efefef;
   border-radius: 10px;
 }
 
-.services-contact__country-back {
+:is(.inquiry-country-back, .services-contact__country-back) {
   display: none;
   padding-top: 4px;
 }
 
-.services-contact__country-back :is(.services-contact__country-back-button, .back-btn) {
+:is(.inquiry-country-back, .services-contact__country-back) :is(:is(.inquiry-country-back-button, .services-contact__country-back-button), .back-btn) {
   display: block;
   width: 100%;
   padding: 22px;
@@ -1457,23 +1457,23 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.services-contact__phone-country[aria-expanded="true"] .services-contact__phone-chevron {
+:is(.inquiry-country-trigger, .services-contact__phone-country)[aria-expanded="true"] :is(.inquiry-phone-chevron, .services-contact__phone-chevron) {
   transform: rotate(180deg);
 }
 
-.services-contact__phone-chevron {
+:is(.inquiry-phone-chevron, .services-contact__phone-chevron) {
   transition: transform 0.15s ease;
 }
 
-.services-contact__country-popup[hidden] {
+:is(.inquiry-country-popup, .services-contact__country-popup)[hidden] {
   display: none;
 }
 
-.services-contact__country-popup-header {
+:is(.inquiry-country-popup-header, .services-contact__country-popup-header) {
   display: none;
 }
 
-.services-contact__country-popup {
+:is(.inquiry-country-popup, .services-contact__country-popup) {
   position: absolute;
   z-index: 10;
   top: calc(100% - 0.2rem);
@@ -1492,7 +1492,7 @@ body.mob-filter-open { overflow: hidden; }
   scrollbar-width: thin;
 }
 
-.services-contact__country-option {
+:is(.inquiry-country-option, .services-contact__country-option) {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -1512,11 +1512,11 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-.services-contact__country-option:hover:not(.services-contact__country-option--selected):not(.is-selected) {
+:is(.inquiry-country-option, .services-contact__country-option):hover:not(:is(.inquiry-country-option--selected, .services-contact__country-option--selected)):not(.is-selected) {
   background-color: transparent;
 }
 
-.services-contact__country-flag {
+:is(.inquiry-country-flag, .services-contact__country-flag) {
   display: block;
   flex: 0 0 1.1696rem;
   width: 1.1696rem;
@@ -1525,17 +1525,17 @@ body.mob-filter-open { overflow: hidden; }
   object-fit: cover;
 }
 
-.services-contact__country-code {
+:is(.inquiry-country-code, .services-contact__country-code) {
   flex: 0 0 auto;
 }
 
-.services-contact__country-name {
+:is(.inquiry-country-name, .services-contact__country-name) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.services-contact__country-check {
+:is(.inquiry-country-check, .services-contact__country-check) {
   display: block;
   flex: 0 0 1rem;
   width: 1rem;
@@ -1544,12 +1544,12 @@ body.mob-filter-open { overflow: hidden; }
   opacity: 0;
 }
 
-.services-contact__country-option--selected .services-contact__country-check,
-.services-contact__country-option.is-selected .services-contact__country-check {
+:is(.inquiry-country-option--selected, .services-contact__country-option--selected) :is(.inquiry-country-check, .services-contact__country-check),
+:is(.inquiry-country-option, .services-contact__country-option).is-selected :is(.inquiry-country-check, .services-contact__country-check) {
   opacity: 1;
 }
 
-.services-contact__phone-flag {
+:is(.inquiry-phone-flag, .services-contact__phone-flag) {
   display: block;
   flex: 0 0 1.1696rem;
   width: 1.1696rem;
@@ -1558,24 +1558,24 @@ body.mob-filter-open { overflow: hidden; }
   object-fit: cover;
 }
 
-.services-contact__phone-code {
+:is(.inquiry-phone-code, .services-contact__phone-code) {
   font-family: "Onest-Regular", sans-serif;
   font-size: 0.8889rem;
   font-weight: 400;
   line-height: 1.6;
 }
 
-.services-contact__phone-chevron {
+:is(.inquiry-phone-chevron, .services-contact__phone-chevron) {
   display: block;
   flex: 0 0 0.7778rem;
   width: 0.7778rem;
   height: 0.7778rem;
 }
 
-.services-contact__form .services-contact__phone-input {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input) {
   width: 100%;
   min-width: 0;
-  padding: 1.3333rem 1.3333rem 1.3333rem var(--services-contact-phone-country-padding-left, 105px);
+  padding: 1.3333rem 1.3333rem 1.3333rem var(--inquiry-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
   border: 0;
   border-radius: 0.5556rem;
   background: #324c880a;
@@ -1583,16 +1583,16 @@ body.mob-filter-open { overflow: hidden; }
   line-height: normal;
 }
 
-.services-contact__form .services-contact__phone-input:hover:not(:disabled):not([readonly]),
-.services-contact__form .services-contact__phone-input:focus:not(:user-invalid):not(:disabled):not([readonly]) {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input):hover:not(:disabled):not([readonly]),
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input):focus:not(:user-invalid):not(:disabled):not([readonly]) {
   background-color: #324c880f;
 }
 
-.services-contact__form .services-contact__phone-input:focus {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input):focus {
   outline: none;
 }
 
-.services-contact__label {
+:is(.inquiry-label, .services-contact__label) {
   color: #2c2c2ce6;
   font-family: "Onest-Medium", sans-serif;
   font-size: 1rem;
@@ -1600,7 +1600,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.6667rem;
 }
 
-.services-contact__input {
+:is(.inquiry-input, .services-contact__input) {
   display: block;
   width: 100%;
   min-width: 0;
@@ -1616,23 +1616,23 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.3;
 }
 
-.services-contact__input::placeholder {
+:is(.inquiry-input, .services-contact__input)::placeholder {
   color: #2c2c2c80;
   opacity: 1;
 }
 
-.services-contact__form-bottom {
+:is(.inquiry-form-bottom, .services-contact__form-bottom) {
   display: flex;
   flex-direction: column;
   gap: 1.3333rem;
 }
 
-.services-contact__textarea {
+:is(.inquiry-textarea, .services-contact__textarea) {
   min-height: 6.6667rem;
   resize: vertical;
 }
 
-.services-contact__upload {
+:is(.inquiry-upload, .services-contact__upload) {
   position: relative;
   width: 100%;
   display: flex;
@@ -1643,7 +1643,7 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 0.5556rem;
 }
 
-.services-contact__upload-border {
+:is(.inquiry-upload-border, .services-contact__upload-border) {
   stroke: #2c2c2c;
   position: absolute;
   top: 0;
@@ -1651,7 +1651,7 @@ body.mob-filter-open { overflow: hidden; }
   pointer-events: none;
 }
 
-.services-contact__upload-button {
+:is(.inquiry-upload-button, .services-contact__upload-button) {
   display: flex;
   align-items: center;
   gap: 0.5556rem;
@@ -1665,11 +1665,11 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.services-contact__file-icon {
+:is(.inquiry-file-icon, .services-contact__file-icon) {
   font-size: 0;
 }
 
-.services-contact__file-input {
+:is(.inquiry-file-input, .services-contact__file-input) {
   position: absolute;
   width: 0.0556rem;
   height: 0.0556rem;
@@ -1678,12 +1678,12 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-.services-contact__file-input:focus-visible + .services-contact__upload-help {
+:is(.inquiry-file-input, .services-contact__file-input):focus-visible + :is(.inquiry-upload-help, .services-contact__upload-help) {
   outline: 0.1111rem solid #324c88;
   outline-offset: 0.1667rem;
 }
 
-.services-contact__upload-help {
+:is(.inquiry-upload-help, .services-contact__upload-help) {
   color: #505050;
   font-family: "Onest-Regular", sans-serif;
   font-size: 0.7778rem;
@@ -1691,13 +1691,13 @@ body.mob-filter-open { overflow: hidden; }
   text-align: center;
 }
 
-.services-contact__submit-group {
+:is(.inquiry-button-group, .services-contact__submit-group) {
   display: flex;
   flex-direction: column;
   gap: 0.7778rem;
 }
 
-.services-contact__submit {
+:is(.inquiry-button, .services-contact__submit) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1717,21 +1717,21 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.services-contact__submit:hover {
+:is(.inquiry-button, .services-contact__submit):hover {
   background: #586c9e;
 }
 
-.services-contact__submit:active {
+:is(.inquiry-button, .services-contact__submit):active {
   background: #28427d;
 }
 
-.services-contact__submit:disabled {
+:is(.inquiry-button, .services-contact__submit):disabled {
   color: #a9b1c7;
   background: #c9cdd9;
   cursor: not-allowed;
 }
 
-.services-contact__consent {
+:is(.inquiry-consent, .services-contact__consent) {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
@@ -1743,7 +1743,7 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.services-contact__checkbox {
+:is(.inquiry-checkbox, .services-contact__checkbox) {
   flex: 0 0 1.3333rem;
   width: 1.3333rem;
   height: 1.3333rem;
@@ -1752,42 +1752,42 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1600px) {
-  .services-contact {
+  :is(.inquiry-panel, .services-contact) {
     padding: 2.7778rem 2.5rem;
   }
 
-  .services-contact__description {
+  :is(.inquiry-description, .services-contact__description) {
     font-size: 24px;
   }
 
-  .services-contact__illustration img {
+  :is(.inquiry-illustration, .services-contact__illustration) img {
     height: 350px;
   }
 }
 
 @media screen and (max-width: 1440px) {
-  .services-contact__form .services-contact__input::placeholder,
-  .services-contact__form .services-contact__phone-input::placeholder,
-  .services-contact__form .services-contact__textarea::placeholder {
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input)::placeholder,
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input)::placeholder,
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-textarea, .services-contact__textarea)::placeholder {
     font-size: 18px;
   }
 
-  .services-contact__phone-country {
+  :is(.inquiry-country-trigger, .services-contact__phone-country) {
     top: calc(100% - 1.8889rem);
     left: 24px;
   }
 
-  .services-contact__form .services-contact__phone-input {
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input) {
     min-height: 3.7778rem;
-    padding: 1.3333rem 1.3333rem 1.3333rem var(--services-contact-phone-country-padding-left, 105px);
+    padding: 1.3333rem 1.3333rem 1.3333rem var(--inquiry-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
     font-size: 1rem;
   }
 
-  .services-contact__phone-code {
+  :is(.inquiry-phone-code, .services-contact__phone-code) {
     font-size: 0.8889rem;
   }
 
-  .services-contact__phone-chevron {
+  :is(.inquiry-phone-chevron, .services-contact__phone-chevron) {
     width: 0.7778rem;
     height: 0.7778rem;
     flex-basis: 0.7778rem;
@@ -1795,88 +1795,88 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1300px) {
-  .services-contact {
+  :is(.inquiry-panel, .services-contact) {
     padding: 2.2222rem;
   }
 
-  .services-contact__container {
+  :is(.inquiry-layout, .services-contact__container) {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.3333rem;
   }
 
-  .services-contact__intro {
+  :is(.inquiry-intro, .services-contact__intro) {
     gap: 1.3333rem;
   }
 
-  .services-contact__heading {
+  :is(.inquiry-heading, .services-contact__heading) {
     gap: 0.9444rem;
   }
 
-  .services-contact__eyebrow {
+  :is(.inquiry-eyebrow, .services-contact__eyebrow) {
     font-size: 1.1111rem;
   }
 
-  .services-contact__title {
+  :is(.inquiry-title, .services-contact__title) {
     font-size: 1.6667rem;
   }
 
-  .services-contact__description {
+  :is(.inquiry-description, .services-contact__description) {
     font-size: 1.3889rem;
     margin-top: 7px;
   }
 
-  .services-contact__illustration {
+  :is(.inquiry-illustration, .services-contact__illustration) {
     display: none;
   }
 
-  .services-contact__field {
+  :is(.inquiry-field, .services-contact__field) {
     gap: 0.4444rem;
   }
 
-  .services-contact__label {
+  :is(.inquiry-label, .services-contact__label) {
     font-size: 0.8889rem;
     line-height: 1.3333rem;
   }
 
-  .services-contact__input {
+  :is(.inquiry-input, .services-contact__input) {
     min-height: 3.1111rem;
     padding: 1rem;
     font-size: 0.8889rem;
     line-height: 1.1;
   }
 
-  .services-contact__phone-code {
+  :is(.inquiry-phone-code, .services-contact__phone-code) {
     font-size: 0.7778rem;
   }
 
-  .services-contact__phone-chevron {
+  :is(.inquiry-phone-chevron, .services-contact__phone-chevron) {
     width: 0.6667rem;
     height: 0.6667rem;
     flex-basis: 0.6667rem;
   }
 
-  .services-contact__textarea {
+  :is(.inquiry-textarea, .services-contact__textarea) {
     min-height: 6.6667rem;
   }
 
-  .services-contact__form-bottom {
+  :is(.inquiry-form-bottom, .services-contact__form-bottom) {
     gap: 1.3333rem;
   }
 
-  .services-contact__submit {
+  :is(.inquiry-button, .services-contact__submit) {
     min-height: 3rem;
     padding: 0.8333rem 1.7778rem;
   }
 
-  .services-contact__phone-country {
+  :is(.inquiry-country-trigger, .services-contact__phone-country) {
     top: calc(100% - 28px);
     left: 18px;
   }
 
-  .services-contact__form .services-contact__phone-input {
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input) {
     min-height: 56px;
     padding: 18px;
-    padding-left: var(--services-contact-phone-country-padding-left, 105px);
+    padding-left: var(--inquiry-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
     font-size: 0.8889rem;
   }
 }
@@ -1884,88 +1884,88 @@ body.mob-filter-open { overflow: hidden; }
 /* Дополнительные состояния формы и tooltip ошибки для секции заявки. */
 /* Состояния и валидация полей общей формы заявки. */
 
-.services-contact__form .services-contact__input {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input) {
   border-color: transparent;
   background-color: #324c880a;
   color: #2c2c2ce6;
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.services-contact__form .services-contact__input:hover:not(:disabled):not([readonly]),
-.services-contact__form .services-contact__input:focus:not(:user-invalid):not(:disabled):not([readonly]) {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):hover:not(:disabled):not([readonly]),
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):focus:not(:user-invalid):not(:disabled):not([readonly]) {
   background-color: #324c880f;
 }
 
-.services-contact__form .services-contact__input:focus:not(:user-invalid):not(:disabled):not([readonly]) {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):focus:not(:user-invalid):not(:disabled):not([readonly]) {
   outline: none;
 }
 
-.services-contact__form .services-contact__input:not(:placeholder-shown) {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):not(:placeholder-shown) {
   color: #2c2c2ce6;
 }
 
-.services-contact__form .services-contact__input:disabled,
-.services-contact__form .services-contact__input[readonly] {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):disabled,
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input)[readonly] {
   border-color: transparent;
   background-color: #324c8805;
   color: #4d4d4d66;
   cursor: not-allowed;
 }
 
-.services-contact__form .services-contact__input:disabled::placeholder,
-.services-contact__form .services-contact__input[readonly]::placeholder {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):disabled::placeholder,
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input)[readonly]::placeholder {
   color: #4d4d4d66;
 }
 
-.services-contact__form .services-contact__input:user-invalid {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):user-invalid {
   border-color: #d52b1e;
   outline: 1px solid #d52b1e;
 }
 
-.services-contact__form .services-contact__input:user-invalid:focus-visible {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):user-invalid:focus-visible {
   border-color: #d52b1e;
   outline-color: #d52b1e;
 }
 
-.services-contact__form .services-contact__textarea {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-textarea, .services-contact__textarea) {
   min-height: 120px;
   resize: vertical;
 }
 
-.services-contact__form .services-contact__textarea:hover:not(:disabled):not([readonly]) {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-textarea, .services-contact__textarea):hover:not(:disabled):not([readonly]) {
   background-color: #324c880f;
 }
 
-.services-contact__upload-button {
+:is(.inquiry-upload-button, .services-contact__upload-button) {
   transition: background-color 0.15s ease, color 0.15s ease, outline-color 0.15s ease;
 }
 
-.services-contact__upload-button:hover {
+:is(.inquiry-upload-button, .services-contact__upload-button):hover {
   background-color: #324c8814;
 }
 
-.services-contact__upload-button:focus-visible,
-.services-contact__file-input:focus-visible + .services-contact__upload-help {
+:is(.inquiry-upload-button, .services-contact__upload-button):focus-visible,
+:is(.inquiry-file-input, .services-contact__file-input):focus-visible + :is(.inquiry-upload-help, .services-contact__upload-help) {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
-.services-contact__checkbox:focus-visible {
+:is(.inquiry-checkbox, .services-contact__checkbox):focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
-.services-contact__submit:focus-visible {
+:is(.inquiry-button, .services-contact__submit):focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
 /* Tooltip ошибки поля — показывается после взаимодействия с невалидным обязательным полем. */
-.services-contact__field {
+:is(.inquiry-field, .services-contact__field) {
   position: relative;
 }
 
-.services-contact__tooltip {
+:is(.inquiry-tooltip, .services-contact__tooltip) {
   position: absolute;
   z-index: 2;
   bottom: -15px;
@@ -1985,7 +1985,7 @@ body.mob-filter-open { overflow: hidden; }
   pointer-events: none;
 }
 
-.services-contact__tooltip::before {
+:is(.inquiry-tooltip, .services-contact__tooltip)::before {
   position: absolute;
   top: -0.3889rem;
   left: 0.6667rem;
@@ -1996,7 +1996,7 @@ body.mob-filter-open { overflow: hidden; }
   transform: rotate(45deg);
 }
 
-.services-contact__tooltip-icon {
+:is(.inquiry-tooltip-icon, .services-contact__tooltip-icon) {
   position: relative;
   display: grid;
   flex: 0 0 1.3333rem;
@@ -2007,7 +2007,7 @@ body.mob-filter-open { overflow: hidden; }
   background-color: #ffffff;
 }
 
-.services-contact__tooltip-icon svg {
+:is(.inquiry-tooltip-icon, .services-contact__tooltip-icon) svg {
   display: block;
   width: 0.7778rem;
   height: 0.7778rem;
@@ -2018,36 +2018,36 @@ body.mob-filter-open { overflow: hidden; }
   stroke-width: 1.8;
 }
 
-.services-contact__field:has(.services-contact__input:user-invalid, .services-contact__input--invalid)
-.services-contact__tooltip {
+:is(.inquiry-field, .services-contact__field):has(:is(.inquiry-input, .services-contact__input):user-invalid, :is(.inquiry-input--invalid, .services-contact__input--invalid))
+:is(.inquiry-tooltip, .services-contact__tooltip) {
   display: inline-flex;
 }
 
-.services-contact__field:has(.services-contact__input:user-invalid, .services-contact__input--invalid)
-.services-contact__input {
+:is(.inquiry-field, .services-contact__field):has(:is(.inquiry-input, .services-contact__input):user-invalid, :is(.inquiry-input--invalid, .services-contact__input--invalid))
+:is(.inquiry-input, .services-contact__input) {
   border-color: #d52b1e;
   outline: 1px solid #d52b1e;
 }
 
 @media screen and (max-width: 1024px) {
-  .services-contact__form .services-contact__input::placeholder,
-  .services-contact__form .services-contact__phone-input::placeholder,
-  .services-contact__form .services-contact__textarea::placeholder {
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input)::placeholder,
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input--phone, .services-contact__phone-input)::placeholder,
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-textarea, .services-contact__textarea)::placeholder {
     font-size: 16px;
   }
 
-  .services-contact__phone-code {
+  :is(.inquiry-phone-code, .services-contact__phone-code) {
     font-size: 14px;
   }
 
-  .services-contact__phone-chevron {
+  :is(.inquiry-phone-chevron, .services-contact__phone-chevron) {
     width: 14px;
     height: 14px;
     flex-basis: 14px;
   }
 
-  .services-contact__field--phone.services-contact__field--country-popup-open::before,
-  .services-contact__field--phone.is-country-popup-open::before {
+  :is(.inquiry-field--phone, .services-contact__field--phone):is(.inquiry-field--country-popup-open, .services-contact__field--country-popup-open)::before,
+  :is(.inquiry-field--phone, .services-contact__field--phone).is-country-popup-open::before {
     position: fixed;
     z-index: 9;
     inset: 0;
@@ -2055,7 +2055,7 @@ body.mob-filter-open { overflow: hidden; }
     content: "";
   }
 
-  .services-contact__country-popup {
+  :is(.inquiry-country-popup, .services-contact__country-popup) {
     position: fixed;
     z-index: 10;
     top: auto;
@@ -2077,7 +2077,7 @@ body.mob-filter-open { overflow: hidden; }
     scrollbar-color: #4d4d4d #ffffff;
   }
 
-  .services-contact__country-popup-header {
+  :is(.inquiry-country-popup-header, .services-contact__country-popup-header) {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -2090,7 +2090,7 @@ body.mob-filter-open { overflow: hidden; }
     background-color: #f8f8f8;
   }
 
-  .services-contact__country-popup-title {
+  :is(.inquiry-country-popup-title, .services-contact__country-popup-title) {
     flex: 1 1 auto;
     color: #1d4395;
     font-size: 0.8889rem;
@@ -2098,7 +2098,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.6;
   }
 
-  .services-contact__country-popup-close {
+  :is(.inquiry-country-popup-close, .services-contact__country-popup-close) {
     display: inline-flex;
     flex: 0 0 1.5rem;
     align-items: center;
@@ -2112,152 +2112,149 @@ body.mob-filter-open { overflow: hidden; }
     cursor: pointer;
   }
 
-  .services-contact__country-popup-close svg {
+  :is(.inquiry-country-popup-close, .services-contact__country-popup-close) svg {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .services-contact__country-option {
+  :is(.inquiry-country-option, .services-contact__country-option) {
     flex: 0 0 auto;
     min-height: 3rem;
     padding: 0.75rem 0.875rem;
     border-radius: 0.5556rem;
   }
 
-  .services-contact__country-back {
+  :is(.inquiry-country-back, .services-contact__country-back) {
     display: block;
     padding-top: 4px;
   }
 }
 
 @media screen and (max-width: 680px) {
-  .services-contact {
+  :is(.inquiry-panel, .services-contact) {
     padding: 1.1111rem 0.7778rem;
   }
 
-  .services-contact__container {
+  :is(.inquiry-layout, .services-contact__container) {
     gap: 1rem;
   }
 
-  .services-contact__intro {
+  :is(.inquiry-intro, .services-contact__intro) {
     gap: 1rem;
   }
 
-  .services-contact__heading {
+  :is(.inquiry-heading, .services-contact__heading) {
     gap: 0.7778rem;
   }
 
-  .services-contact__eyebrow {
+  :is(.inquiry-eyebrow, .services-contact__eyebrow) {
     font-size: 0.8889rem;
     line-height: 1.3333rem;
   }
 
-  .services-contact__title {
+  :is(.inquiry-title, .services-contact__title) {
     font-size: 1.1111rem;
     line-height: 1.5556rem;
   }
 
-  .services-contact__description {
+  :is(.inquiry-description, .services-contact__description) {
     margin-top: 0;
     font-size: 1rem;
     line-height: 1.4;
   }
 
-  .services-contact__form {
+  :is(.inquiry-form, .services-contact__form) {
     padding: 0.7778rem;
   }
 
-  .services-contact__fields {
+  :is(.inquiry-fields, .services-contact__fields) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .services-contact__field,
-  .services-contact__field--phone {
+  :is(.inquiry-field, .services-contact__field),
+  :is(.inquiry-field--phone, .services-contact__field--phone) {
     grid-column: 1 / -1;
   }
 
-  .services-contact__upload {
+  :is(.inquiry-upload, .services-contact__upload) {
     padding: 18px;
     gap: 8px;
   }
 
-  .services-contact__upload-button {
+  :is(.inquiry-upload-button, .services-contact__upload-button) {
     padding: 16px 20px;
     min-width: 217px;
     font-size: 0.7778rem;
   }
 
-  .services-contact__upload-help {
+  :is(.inquiry-upload-help, .services-contact__upload-help) {
     font-size: 12px;
     line-height: 20px;
   }
 
-  .services-contact__form-bottom {
+  :is(.inquiry-form-bottom, .services-contact__form-bottom) {
     gap: 27px;
   }
 
-  .services-contact__submit {
+  :is(.inquiry-button, .services-contact__submit) {
     font-size: 14px;
     line-height: 1.3333rem;
   }
 }
 
 @media screen and (max-width: 360px) {
-  .services-contact__country-popup {
+  :is(.inquiry-country-popup, .services-contact__country-popup) {
     padding: 4px;
   }
 
-  .services-contact__country-popup-header {
+  :is(.inquiry-country-popup-header, .services-contact__country-popup-header) {
     min-height: 0;
     padding: 14px;
   }
 
-  .services-contact__country-popup-title {
+  :is(.inquiry-country-popup-title, .services-contact__country-popup-title) {
     font-size: 16px;
   }
 
-  .services-contact__country-option {
+  :is(.inquiry-country-option, .services-contact__country-option) {
     gap: 8px;
     min-height: 0;
     padding: 12px 14px;
     font-size: 15px;
   }
 
-  .services-contact__country-flag {
+  :is(.inquiry-country-flag, .services-contact__country-flag) {
     flex-basis: 21px;
     width: 21px;
     height: 14px;
   }
 
-  .services-contact__country-check {
+  :is(.inquiry-country-check, .services-contact__country-check) {
     flex-basis: 18px;
     width: 18px;
     height: 18px;
   }
 
-  .services-contact__country-back :is(.services-contact__country-back-button, .back-btn) {
+  :is(.inquiry-country-back, .services-contact__country-back) :is(:is(.inquiry-country-back-button, .services-contact__country-back-button), .back-btn) {
     padding: 22px 14px;
     font-size: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services-contact__phone-chevron,
-  .services-contact__form .services-contact__input,
-  .services-contact__upload-button,
-  .services-contact__tooltip {
+  :is(.inquiry-phone-chevron, .services-contact__phone-chevron),
+  :is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input),
+  :is(.inquiry-upload-button, .services-contact__upload-button),
+  :is(.inquiry-tooltip, .services-contact__tooltip) {
     transition: none;
   }
 
-  .services-contact * {
-    scroll-behavior: auto;
-  }
 }
 
 
-.services-contact__form .services-contact__input:focus,
-.services-contact__form .services-contact__input:focus-visible {
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):focus,
+:is(.inquiry-form, .services-contact__form) :is(.inquiry-input, .services-contact__input):focus-visible {
   border-color: #324c88;
   outline: 1px solid #324c88;
   outline-offset: 0;
@@ -2266,7 +2263,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media (max-width: 480px) {
-  .services-contact__tooltip {
+  :is(.inquiry-tooltip, .services-contact__tooltip) {
     top: -2.3333rem;
   }
 }
