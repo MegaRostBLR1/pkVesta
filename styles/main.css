@@ -83,8 +83,8 @@ body {
 
 /* Блокируем прокрутку страницы при открытом popup выбора страны на планшетах и мобильных устройствах. */
 @media screen and (max-width: 1024px) {
-  html.is-country-popup-open,
-  html.is-country-popup-open body {
+  html:is(.is-country-popup-open, .services-contact--country-popup-open),
+  html:is(.is-country-popup-open, .services-contact--country-popup-open) body {
     overflow: hidden;
   }
 }
@@ -251,7 +251,8 @@ h2 {
 }
 
 @media screen and (max-width: 1025px) {
-  .tablet-hidden {
+  .tablet-hidden,
+  .services-contact__upload-help-tablet-hidden {
     display: none;
   }
 }
@@ -1445,13 +1446,15 @@ body.mob-filter-open { overflow: hidden; }
   padding-top: 4px;
 }
 
-.back-btn {
+.services-contact__country-back :is(.services-contact__country-back-button, .back-btn) {
   display: block;
   width: 100%;
   padding: 22px;
-  background: #d7e1f7;
-  color: #2555bd;
+  border: 0;
   border-radius: 10px;
+  color: #2555bd;
+  background: #d7e1f7;
+  cursor: pointer;
 }
 
 .services-contact__phone-country[aria-expanded="true"] .services-contact__phone-chevron {
@@ -1509,7 +1512,7 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-.services-contact__country-option:hover:not(.is-selected) {
+.services-contact__country-option:hover:not(.services-contact__country-option--selected):not(.is-selected) {
   background-color: transparent;
 }
 
@@ -1541,6 +1544,7 @@ body.mob-filter-open { overflow: hidden; }
   opacity: 0;
 }
 
+.services-contact__country-option--selected .services-contact__country-check,
 .services-contact__country-option.is-selected .services-contact__country-check {
   opacity: 1;
 }
@@ -1693,13 +1697,38 @@ body.mob-filter-open { overflow: hidden; }
   gap: 0.7778rem;
 }
 
-.services-contact__submit.btn {
+.services-contact__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 3.4444rem;
   padding: 1rem 2.6667rem;
+  border: 0;
   border-radius: 1.1111rem;
+  color: #ffffff;
+  background: #324c88;
+  font-family: "Onest-SemiBold", sans-serif;
   font-size: 1rem;
+  font-weight: 600;
   line-height: 1.4444rem;
+  text-transform: uppercase;
+  transition: color 0.1s ease, background-color 0.1s ease;
+  cursor: pointer;
+}
+
+.services-contact__submit:hover {
+  background: #586c9e;
+}
+
+.services-contact__submit:active {
+  background: #28427d;
+}
+
+.services-contact__submit:disabled {
+  color: #a9b1c7;
+  background: #c9cdd9;
+  cursor: not-allowed;
 }
 
 .services-contact__consent {
@@ -1834,7 +1863,7 @@ body.mob-filter-open { overflow: hidden; }
     gap: 1.3333rem;
   }
 
-  .services-contact__submit.btn {
+  .services-contact__submit {
     min-height: 3rem;
     padding: 0.8333rem 1.7778rem;
   }
@@ -1927,7 +1956,7 @@ body.mob-filter-open { overflow: hidden; }
   outline-offset: 3px;
 }
 
-.services-contact__submit.btn:focus-visible {
+.services-contact__submit:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
@@ -1990,12 +2019,12 @@ body.mob-filter-open { overflow: hidden; }
   stroke-width: 1.8;
 }
 
-.services-contact__field:has(.services-contact__input:user-invalid, .services-contact__input.is-invalid)
+.services-contact__field:has(.services-contact__input:user-invalid, .services-contact__input--invalid)
 .services-contact__tooltip {
   display: inline-flex;
 }
 
-.services-contact__field:has(.services-contact__input:user-invalid, .services-contact__input.is-invalid)
+.services-contact__field:has(.services-contact__input:user-invalid, .services-contact__input--invalid)
 .services-contact__input {
   border-color: #d52b1e;
   outline: 1px solid #d52b1e;
@@ -2018,6 +2047,7 @@ body.mob-filter-open { overflow: hidden; }
     flex-basis: 14px;
   }
 
+  .services-contact__field--phone.services-contact__field--country-popup-open::before,
   .services-contact__field--phone.is-country-popup-open::before {
     position: fixed;
     z-index: 9;
@@ -2168,7 +2198,7 @@ body.mob-filter-open { overflow: hidden; }
     gap: 27px;
   }
 
-  .services-contact__submit.btn {
+  .services-contact__submit {
     font-size: 14px;
     line-height: 1.3333rem;
   }
@@ -2207,7 +2237,7 @@ body.mob-filter-open { overflow: hidden; }
     height: 18px;
   }
 
-  .services-contact__country-back .back-btn {
+  .services-contact__country-back :is(.services-contact__country-back-button, .back-btn) {
     padding: 22px 14px;
     font-size: 16px;
   }
@@ -2226,6 +2256,21 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
+
+.services-contact__form .services-contact__input:focus,
+.services-contact__form .services-contact__input:focus-visible {
+  border-color: #324c88;
+  outline: 1px solid #324c88;
+  outline-offset: 0;
+  background-color: #324c880a;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .services-contact__tooltip {
+    top: -2.3333rem;
+  }
+}
 
 /* ==========================================================================
    SHARED PAGE COMPONENTS
@@ -3534,22 +3579,6 @@ body.mob-filter-open { overflow: hidden; }
     font-size: 16px;
     line-height: 22px;
   }
-}
-
-/* Дополнительные состояния общей формы, сохранённые из варианта главной страницы. */
-.services-contact__form .services-contact__input:focus,
-.services-contact__form .services-contact__input:focus-visible {
-    border-color: #324c88;
-    outline: 1px solid #324c88;
-    outline-offset: 0;
-    background-color: #324c880a;
-    box-shadow: none;
-}
-
-@media (max-width: 480px) {
-    .services-contact__tooltip {
-        top: -2.3333rem;
-    }
 }
 
 /* ==========================================================================
