@@ -36,7 +36,6 @@ const APP_CONFIG = {
     'home': {
       title: 'Главная',
       html: './components/pages/home/home.html',
-      css: './components/pages/home/home.css',
       js: './components/pages/home/home.js',
       init: 'initHome'
     },
@@ -56,7 +55,6 @@ const APP_CONFIG = {
     'buildings': {
       title: 'Быстровозводимые здания',
       html: './components/pages/buildings/buildings.html',
-      css: './components/pages/buildings/buildings.css',
       js: './components/pages/buildings/buildings.js',
       init: 'initBuildings'
     },
@@ -77,7 +75,6 @@ const APP_CONFIG = {
     'buildings-characteristics': {
       title: 'Характеристики быстровозводимых зданий',
       html: './components/pages/buildings/characteristics/characteristics.html',
-      css: './components/pages/buildings/characteristics/characteristics.css',
       js: './components/pages/buildings/characteristics/characteristics.js',
       init: 'initBuildingsCharacteristics'
     },
