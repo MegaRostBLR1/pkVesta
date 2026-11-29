@@ -896,7 +896,7 @@ function initBuildingsCharacteristics() {
 function initBuildingsWhyPkVesta() {
   const whyVesta = document.querySelector(".why-vesta");
   const descriptionAccordion = whyVesta?.querySelector(".buildings-description__accordion");
-  const desktopVisual = descriptionAccordion?.querySelector(".why-vesta__visual");
+  const desktopVisual = whyVesta?.querySelector(".why-vesta__visual");
   const items = Array.from(descriptionAccordion?.querySelectorAll(".buildings-description__item") || []);
   const entries = items
     .map((item) => {
