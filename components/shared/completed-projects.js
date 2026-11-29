@@ -1,7 +1,6 @@
 (function () {
   const COMPONENT_SELECTOR = ".completed-projects";
   const instances = new Map();
-  let instanceSequence = 0;
   let removalObserver = null;
 
   function ensureUniqueId(element, fallbackId) {
@@ -36,7 +35,7 @@
   }
 
   function cleanupDisconnectedInstances() {
-    instances.forEach((destroy, section) => {
+    instances.forEach((_, section) => {
       if (!section.isConnected) {
         destroyInstance(section);
       }
