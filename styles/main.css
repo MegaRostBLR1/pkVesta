@@ -1195,7 +1195,7 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-/* Общие стили видеокнопки: используются в home-projects и на страницах объектов. */
+/* Общие стили видеокнопки: используются в completed-projects и на страницах объектов. */
 .video-trigger {
   position: relative;
   z-index: 0;
