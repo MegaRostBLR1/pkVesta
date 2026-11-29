@@ -456,9 +456,10 @@ function initBuildingsBase() {
 
       sync(expanded);
 
+      const descriptionSection = btn.closest(".buildings-description");
       const descriptionItem = btn.closest(".buildings-description__item");
 
-      if (expanded && descriptionItem && descriptionAccordion) {
+      if (expanded && descriptionSection && descriptionItem && descriptionAccordion) {
         scrollBuildingsDescriptionItem(descriptionItem, descriptionAccordion);
       }
     });
