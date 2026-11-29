@@ -3553,865 +3553,6 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 /* ==========================================================================
-   BUILDINGS COMPARISON PAGE
-   ========================================================================== */
-
-/* Основная секция сравнения зданий. */
-.buildings-comparison {
-  --comparison-col-width: 310px;
-  margin: 0px 5px 5px;
-}
-
-.buildings-comparison__container {
-  padding: 80px 40px;
-  gap: 24px;
-  border-radius: 10px;
-  background-color: #ffffff;
-}
-
-.buildings-comparison__title {
-  margin-bottom: 12px;
-  font-weight: 600;
-  line-height: 61px;
-  color: #4d4d4d;
-  text-align: center;
-}
-
-.buildings-comparison__descr {
-  margin: 0 auto;
-  max-width: 974px;
-  font-size: 22px;
-  line-height: 140%;
-  text-align: center;
-}
-
-.comparison__content {
-  align-items: stretch;
-  gap: 24px;
-}
-
-/* Таблица сравнения и горизонтальная прокрутка колонок. */
-.comparison__table {
-  margin: 0 auto;
-  max-width: 1690px;
-  overflow: hidden;
-  width: 100%;
-}
-
-/* Навигация слайдера и карточки сравниваемых систем. */
-.comparison__nav {
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  grid-template-columns: 91px auto 91px;
-  gap: 24px;
-  margin-bottom: 24px;
-  justify-content: end;
-  position: relative;
-}
-
-.comparison__nav-arr {
-  background: #f5f5f5;
-  border: none;
-  border-radius: 20px;
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  flex-shrink: 0;
-  transform: rotate(45deg);
-}
-.comparison__nav-arr svg {
-  transform: rotate(-45deg);
-}
-.comparison__nav-arr:hover {
-  background: #e0e0e0;
-}
-.comparison__nav-arr:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-
-.comparison__nav-arr--buildings.comparison__nav-arr {
-  background: transparent;
-  border: 1px solid #4d4d4d33;
-}
-
-/* Колонки стоят в один ряд, видно три. Остальные листаются стрелками */
-.comparison__slider-wrapper {
-  flex: 0 0 auto;
-  display: grid;
-  justify-items: center;
-  align-items: center;
-  grid-auto-columns: var(--comparison-col-width);
-  grid-auto-flow: column;
-  width: calc(3 * var(--comparison-col-width));
-  overflow: hidden;
-}
-/* Колонки шапки и всех строк сдвигаются вместе: сдвиг задает JS в --comparison-shift у таблицы */
-.comparison__slider-wrapper > * {
-  transform: translateX(var(--comparison-shift, 0px));
-  transition: transform 0.3s ease;
-}
-
-.buildings-comparison .system-card {
-  text-align: center;
-  width: 100%;
-  padding: 20px;
-  gap: 8px;
-}
-.buildings-comparison .system-card__name {
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 36px;
-  text-transform: uppercase;
-  color: #4d4d4d;
-}
-
-/* Строки сравнения и раскрываемые значения. */
-.comparison__row-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 19px 0;
-  min-height: 112px;
-  cursor: pointer;
-  border-bottom: 1px solid #31313126;
-}
-
-.comparison__row-title {
-  font-weight: 500;
-  font-size: 26px;
-  line-height: 36px;
-  color: #2c2c2ce5;
-}
-
-.comparison__row-btn {
-  width: 40px;
-  height: 40px;
-  transition: transform 0.3s ease;
-}
-.comparison__row-btn svg {
-  width: 100%;
-  height: 100%;
-}
-
-.comparison__row-body {
-  display: none;
-  justify-content: center;
-  gap: 14px;
-  padding: 14px 0;
-}
-.comparison__row--open .comparison__row-body {
-  display: flex;
-  border-bottom: 1px solid #31313126;
-}
-
-.comparison__row-content {
-  display: flex;
-  gap: 25px;
-  padding: 10px 115px 10px 0;
-  min-height: 112px;
-  align-items: center;
-  justify-content: space-between;
-}
-.comparison__row--open .comparison__row-btn {
-  transform: rotate(180deg);
-}
-
-/* Дополнительные строки скрыты, пока не нажата «Показать еще» */
-
-.buildings-comparison .row-content__title {
-  max-width: 489px;
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 36px;
-  color: #00000099;
-}
-
-.buildings-comparison .row-content__value {
-  justify-self: center;
-  padding: 0 20px;
-  text-align: center;
-}
-
-.buildings-comparison .value--text {
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 24px;
-}
-
-.buildings-comparison .dot {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-}
-.buildings-comparison .dot--filled {
-  background-color: #324c88;
-}
-.buildings-comparison .dot--empty {
-  background-color: #324c881a;
-}
-
-/* Мобильные элементы управления и пагинация слайдера. */
-.comparison__slider-controls-mob {
-  display: none;
-  align-items: center;
-  justify-content: space-evenly;
-  max-width: 300px;
-  width: 100%;
-}
-.buildings-comparison .slider-controls__dots {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.buildings-comparison .slider-controls__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #324c8833;
-  cursor: pointer;
-  padding: 0;
-  transition: background-color 0.3s ease;
-}
-.buildings-comparison .slider-controls__dot--active {
-  background-color: #324c88;
-}
-
-/* Адаптивные состояния таблицы сравнения. */
-@media (max-width: 1400px) {
-  .buildings-comparison {
-    --comparison-col-width: 230px;
-  }
-  .buildings-comparison .row-content__value {
-    padding: 0 5px;
-  }
-  .comparison__nav {
-    gap: 0px;
-  }
-  .comparison__nav-arr {
-    width: 48px;
-    height: 48px;
-  }
-  .buildings-comparison .system-card {
-    padding: 10px 5px;
-  }
-  .buildings-comparison .system-card__name {
-    font-size: 18px;
-    line-height: 26px;
-  }
-  .comparison__row-title {
-    font-size: 20px;
-    line-height: 36px;
-  }
-  .comparison__row-content {
-    padding-right: 91px;
-  }
-}
-@media (max-width: 1100px) {
-  .buildings-comparison {
-    --comparison-col-width: 220px;
-  }
-  .comparison__slider-wrapper {
-    width: 455px;
-    gap: 15px;
-  }
-  .comparison__row-header {
-    min-height: 82px;
-  }
-  .comparison__row-content {
-    min-height: 68px;
-  }
-  .comparison__row-title,
-  .buildings-comparison .row-content__title {
-    font-size: 20px;
-    line-height: 36px;
-  }
-  .buildings-comparison .row-content__value {
-    padding: 0;
-  }
-  .buildings-comparison .value--text {
-    font-size: 16px;
-  }
-  .buildings-comparison .dot {
-    width: 14px;
-    height: 14px;
-  }
-}
-@media (max-width: 850px) {
-  .comparison__row-content {
-    flex-direction: column;
-    align-items: start;
-    min-height: auto;
-    gap: 8px;
-  }
-  .buildings-comparison .row-content__value-wrapper {
-    align-self: self-end;
-  }
-}
-@media (max-width: 740px) {
-  .comparison__nav-arr {
-    display: none;
-  }
-  .comparison__nav {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-    gap: 18px;
-  }
-  .comparison__slider-controls-mob {
-    display: flex;
-  }
-  .comparison__slider-controls-mob .comparison__nav-arr {
-    display: block;
-  }
-  .comparison__row-content {
-    padding: 0;
-  }
-  .buildings-comparison .row-content__value-wrapper {
-    align-self: center;
-    padding: 10px 0;
-  }
-}
-@media (max-width: 567px) {
-  .buildings-comparison {
-    --comparison-col-width: calc((100% - 15px) / 2);
-  }
-  .buildings-comparison .system-card {
-    padding: 0;
-  }
-  .comparison__slider-wrapper {
-    width: 100%;
-  }
-  .comparison__nav {
-    gap: 28px;
-    margin-bottom: 9px;
-  }
-  .comparison__row-header {
-    min-height: 68px;
-    padding: 12px 0;
-  }
-  .comparison__row-btn {
-    width: 28px;
-    height: 28px;
-  }
-  .comparison__row-content {
-    min-height: 62px;
-  }
-  .comparison__row-body {
-    gap: 8px;
-    padding: 10px 0;
-  }
-  .comparison__row-title {
-    font-size: 16px;
-    line-height: 36px;
-  }
-  .buildings-comparison .row-content__title {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  .buildings-comparison .value--text {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  .buildings-comparison .dot {
-    width: 12px;
-    height: 12px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .comparison__slider-wrapper > *,
-  .comparison__row-btn {
-    transition: none;
-  }
-}
-
-/* Адаптивные состояния заголовка и контейнера секции. */
-@media (max-width: 1100px) {
-  .buildings-comparison__container {
-    padding: 40px 40px;
-  }
-
-  .buildings-comparison__title {
-    line-height: 38px;
-    margin-bottom: 0;
-  }
-
-  .buildings-comparison__descr {
-    max-width: 780px;
-    font-size: 18px;
-    line-height: 28px;
-  }
-
-  .buildings-comparison .comparison__nav {
-    min-height: 68px;
-  }
-}
-
-@media (max-width: 567px) {
-  .buildings-comparison__container {
-    padding: 15px 10px 20px;
-    gap: 17px;
-  }
-  .buildings-comparison__title {
-    font-size: 20px;
-    line-height: 28px;
-  }
-  .buildings-comparison__descr {
-    font-size: 14px;
-    line-height: 22px;
-  }
-
-  .buildings-comparison .comparison__content {
-    margin-top: 10px;
-  }
-}
-
-/* ==========================================================================
-   BUILDINGS WHY PK VESTA PAGE
-   ========================================================================== */
-
-/* Секция «Почему PK Vesta» и её адаптивные состояния. */
-.why-vesta {
-  padding: 0 10px 10px;
-  background: #f5f8f7;
-}
-
-.why-vesta__panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 36px;
-  width: 100%;
-  padding: 96px 40px 80px;
-}
-
-.why-vesta__title {
-  width: 100%;
-  color: #4d4d4d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 61px;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.why-vesta .buildings-description__panel {
-  padding-top: 10px;
-}
-.why-vesta .buildings-description__accordion-media {
-  height: auto;
-  min-height: 609px;
-}
-.why-vesta .buildings-description__image {
-  aspect-ratio: 676 / 609;
-}
-
-/* Десктопная визуализация выбранного пункта аккордеона. */
-.why-vesta__visual {
-  position: relative;
-  min-width: 0;
-  min-height: 609px;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.why-vesta__visual > .buildings-description__accordion-media--tablet {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-}
-
-@media screen and (max-width: 1600px) {
-  .why-vesta__panel {
-    padding: 64px 40px;
-  }
-
-  .why-vesta .buildings-description__accordion {
-    grid-template-columns: minmax(0, 546px) minmax(0, 684px);
-    justify-content: space-between;
-  }
-
-  .why-vesta .buildings-description__accordion-media {
-    min-height: 515px;
-  }
-  .why-vesta .buildings-description__image {
-    aspect-ratio: 676 / 515;
-  }
-
-  .why-vesta__visual {
-    min-height: 515px;
-  }
-}
-
-@media screen and (max-width: 1100px) {
-  .why-vesta__panel {
-    gap: 25px;
-    padding: 40px;
-  }
-
-  .why-vesta__title {
-    font-size: 30px;
-    line-height: 38px;
-  }
-
-  .why-vesta .buildings-description__accordion-media {
-    min-height: auto;
-  }
-  .why-vesta .buildings-description__image {
-    aspect-ratio: 916 / 490;
-  }
-
-  .why-vesta__visual {
-    display: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .why-vesta {
-    padding: 0 14px 10px;
-  }
-
-  .why-vesta__panel {
-    padding: 20px 0 0;
-    gap: 17px;
-  }
-
-  .why-vesta__title {
-    font-size: 20px;
-    line-height: 28px;
-  }
-
-  .why-vesta .buildings-description__image {
-    aspect-ratio: 324 / 346;
-  }
-}
-
-
-/* Отдельный диалог увеличенного изображения страницы WHY PK VESTA. */
-.why-vesta__lightbox {
-  --lightbox-gutter-x: 24px;
-  --lightbox-gutter-top: 76px;
-  --lightbox-gutter-bottom: 24px;
-
-  position: fixed;
-  inset: 0;
-  box-sizing: border-box;
-  width: 100vw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: var(--lightbox-gutter-top) var(--lightbox-gutter-x) var(--lightbox-gutter-bottom);
-  overflow: hidden;
-  border: 0;
-  color: #ffffff;
-  background: transparent;
-}
-
-.why-vesta__lightbox[open] {
-  display: grid;
-  place-items: center;
-}
-
-.why-vesta__lightbox::backdrop {
-  background: rgb(0 0 0 / 88%);
-  backdrop-filter: blur(4px);
-}
-
-.why-vesta__lightbox-image {
-  display: block;
-  width: auto;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
-  max-width: calc(100vw - var(--lightbox-gutter-x) * 2);
-  max-height: calc(100dvh - var(--lightbox-gutter-top) - var(--lightbox-gutter-bottom));
-  object-fit: contain;
-}
-
-.why-vesta__lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 24px;
-  z-index: 1;
-  display: grid;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 50%;
-  color: #ffffff;
-  background: rgb(255 255 255 / 12%);
-  cursor: pointer;
-}
-
-.why-vesta__lightbox-close svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-width: 2;
-}
-
-.why-vesta__lightbox-close:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-}
-
-@media (max-width: 680px) {
-  .why-vesta__lightbox {
-    --lightbox-gutter-x: 12px;
-    --lightbox-gutter-top: 68px;
-    --lightbox-gutter-bottom: 12px;
-
-    padding: var(--lightbox-gutter-top) var(--lightbox-gutter-x) var(--lightbox-gutter-bottom);
-  }
-
-  .why-vesta__lightbox-close {
-    top: 12px;
-    right: 12px;
-  }
-}
-
-/* ==========================================================================
-   BUILDINGS CHARACTERISTICS PAGE
-   ========================================================================== */
-
-/* Технические характеристики зданий. */
-.buildings-characteristics__technical {
-  padding: 0 10px 10px;
-  border-radius: 10px;
-  background: #ffffff;
-}
-
-.buildings-characteristics__technical-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-  padding: 40px 40px 20px;
-}
-
-.buildings-characteristics__technical-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-.buildings-characteristics__technical-title {
-  width: 100%;
-  color: #4d4d4d;
-  font-size: 48px;
-  line-height: 64px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.buildings-characteristics__tabs {
-  display: flex;
-  gap: 4px;
-  max-width: 100%;
-  padding: 4px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  border-radius: 10px;
-  background: #f5f8f7;
-  scrollbar-width: thin;
-}
-
-.buildings-characteristics__tab {
-  padding: 14px 18px;
-  border-radius: 14px;
-  color: #5d5d5d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: background-color 0.15s ease;
-}
-
-.buildings-characteristics__tab.is-active {
-  background: #fff500;
-}
-
-.buildings-characteristics__tab:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 2px;
-}
-
-/* Карточки размещаются по столбцам: сначала левый, затем правый. */
-.buildings-characteristics__technical-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(var(--rows, 5), auto);
-  grid-auto-flow: column;
-  gap: 5px;
-  padding: 5px;
-  border-radius: 10px;
-  background: #f5f8f7;
-}
-
-.buildings-characteristics__technical-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 20px;
-  border-radius: 10px;
-  background: #ffffff;
-}
-
-.buildings-characteristics__technical-label {
-  color: #4d4d4d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.buildings-characteristics__technical-value {
-  width: 100%;
-  color: #4d4d4d;
-  font-size: 22px;
-  line-height: 32px;
-  overflow-wrap: anywhere;
-}
-
-.buildings-characteristics__show-more {
-  display: none;
-}
-
-.buildings-characteristics__show-more:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 4px;
-}
-
-.buildings-characteristics__show-more-icon {
-  transition: transform 0.15s ease;
-}
-
-.buildings-characteristics__show-more[aria-expanded="true"] .buildings-characteristics__show-more-icon {
-  transform: rotate(180deg);
-}
-
-@media screen and (max-width: 1100px) {
-  .buildings-characteristics__technical-inner {
-    gap: 24px;
-    padding: 20px 40px;
-  }
-
-  .buildings-characteristics__technical-title {
-    font-size: 30px;
-    line-height: 38px;
-  }
-
-  .buildings-characteristics__tab {
-    font-size: 16px;
-  }
-
-  .buildings-characteristics__technical-card {
-    gap: 8px;
-  }
-
-  .buildings-characteristics__technical-label {
-    font-size: 18px;
-  }
-
-  .buildings-characteristics__technical-value {
-    font-size: 18px;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .buildings-characteristics__technical {
-    padding: 0;
-  }
-
-  .buildings-characteristics__technical-inner {
-    padding: 15px 10px 30px;
-    gap: 12px;
-  }
-
-  .buildings-characteristics__technical-header {
-    gap: 16px;
-  }
-
-  .buildings-characteristics__technical-title {
-    font-size: 20px;
-    line-height: 28px;
-  }
-
-  .buildings-characteristics__tabs {
-    align-self: stretch;
-  }
-
-  .buildings-characteristics__tab {
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-
-  .buildings-characteristics__technical-panel {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-auto-flow: row;
-  }
-
-  .buildings-characteristics__technical-label {
-    font-size: 16px;
-  }
-
-  .buildings-characteristics__technical-value {
-    font-size: 16px;
-    line-height: 30px;
-  }
-
-  .buildings-characteristics__technical-card:nth-child(n + 5) {
-    display: none;
-  }
-
-  .buildings-characteristics__technical-panel.is-expanded .buildings-characteristics__technical-card:nth-child(n + 5) {
-    display: flex;
-  }
-
-  .buildings-characteristics__show-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    align-self: center;
-    color: #324c88;
-    font-family: "Onest-Medium", sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .buildings-characteristics__show-more-icon {
-    transition: none;
-  }
-
-  .buildings-characteristics__tab {
-    transition: none;
-  }
-}
-
-/* ==========================================================================
    HOME PAGE
    ========================================================================== */
 
@@ -8897,14 +8038,6 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 0.5556rem;
 }
 
-.buildings-prices .price-table__table-panels {
-  width: 100%;
-}
-
-.buildings-prices .price-table__table-wrap[hidden] {
-  display: none !important;
-}
-
 :is(.prices__table, .price-table__table) {
   width: 100%;
   border-collapse: separate;
@@ -9388,6 +8521,314 @@ body.mob-filter-open { overflow: hidden; }
 
 
 /* ==========================================================================
+   LISTING HEADER
+   ========================================================================== */
+.listing-header {
+  width: 100%;
+  color: #4d4d4d;
+  background-color: #fff;
+}
+
+.listing-header__panel.section__container {
+  display: flex;
+  justify-content: center;
+  padding: 2.2222rem;
+  border-radius: 1.1111rem;
+}
+
+.listing-header__container.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1111rem;
+  width: 100%;
+  max-width: 99.7778rem;
+  padding: 0;
+}
+
+.listing-header__breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1111rem;
+  color: #4d4d4d;
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4444;
+  white-space: nowrap;
+}
+
+.listing-header__breadcrumb-link {
+  color: inherit;
+}
+
+.listing-header__breadcrumb-link:hover {
+  color: #324c88;
+}
+
+.listing-header__breadcrumb-separator {
+  flex: 0 0 auto;
+  font-size: 1.1111rem;
+}
+
+.listing-header__title {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 0;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.listing-header__title-text {
+  font: inherit;
+  line-height: normal;
+}
+
+.listing-header__count {
+  color: #324c88;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 1.935rem;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.listing-header__categories {
+  display: flex;
+  align-items: center;
+  gap: 0.2222rem;
+  max-width: 100%;
+  padding: 0.2222rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 0.5556rem;
+  background-color: #f5f8f7;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.listing-header__categories::-webkit-scrollbar {
+  display: none;
+}
+
+.listing-header__category {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5556rem;
+  padding: 0.9444rem 1.3333rem;
+  border-radius: 0.7778rem;
+  color: #5d5d5d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.listing-header__category:hover {
+  background-color: #e9eeec;
+}
+
+.listing-header__category.is-active {
+  background-color: #fff500;
+}
+
+.listing-header__category:focus-visible {
+  outline: 0.1111rem solid #324c88;
+  outline-offset: 0.1111rem;
+}
+
+@media screen and (max-width: 1300px) {
+  .listing-header__category {
+    min-height: 3rem;
+    padding: 0.6667rem 0.7778rem;
+    font-size: 0.8889rem;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .listing-header__title {
+    font-family: "Onest-SemiBold", sans-serif;
+    font-size: 1.3333rem;
+    font-weight: 600;
+  }
+  .listing-header__title-text,
+  .listing-header__count {
+    line-height: 1.7778rem;
+  }
+  .listing-header__count {
+    font-size: 1.3333rem;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .listing-header__panel.section__container {
+    padding: 0.7778rem;
+    border-radius: 1.1111rem;
+  }
+  .listing-header__container.container {
+    gap: 1.1111rem;
+  }
+  .listing-header__breadcrumbs {
+    gap: 1.1111rem;
+    font-size: 0.7778rem;
+    line-height: 1.8571;
+  }
+  .listing-header__breadcrumb-separator {
+    font-size: 1.1111rem;
+  }
+  .listing-header__title-text {
+    line-height: 1.7778rem;
+  }
+  .listing-header__categories {
+    gap: 0.2222rem;
+    padding: 0.2222rem;
+    border-radius: 0.5556rem;
+  }
+  .listing-header__category {
+    min-height: 2.3333rem;
+    padding: 0.5556rem 0.7778rem;
+    border-radius: 0.7778rem;
+    font-size: 0.7778rem;
+    line-height: 1.5714;
+  }
+}
+
+.listing-header__category:focus-visible {
+  outline: 2px solid #324c88;
+  outline-offset: 3px;
+}
+
+.listing-header__categories {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f5f8f7;
+}
+
+.listing-header__category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border-radius: 14px;
+  color: #5d5d5d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease;
+}
+
+.listing-header__category.is-active {
+  background: #fff500;
+}
+
+@media screen and (max-width: 1100px) {
+  .listing-header__categories {
+    justify-content: flex-start;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .listing-header__categories {
+    justify-content: flex-start;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .listing-header__category {
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-header__category {
+    transition: none;
+  }
+}
+
+@media screen and (min-width: 681px) and (max-width: 1100px) {
+  .listing-header__categories {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-self: stretch;
+    width: 100%;
+    overflow: clip;
+  }
+  .listing-header__category {
+    flex: 0 0 auto;
+    padding: 14px 18px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .listing-header__categories {
+    align-self: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 320px;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 4px;
+  }
+  .listing-header__category {
+    flex: 0 0 auto;
+    padding: 12px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+}
+
+.listing-header__categories {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.listing-header__categories::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+
+/* BUILDINGS PAGE — PAGE SECTIONS IN HTML ORDER */
+
+
+/* Скрытие неактивных панелей объединённой страницы зданий. */
+[data-buildings-tab-panel][hidden] { display: none !important; }
+
+
+/* ==========================================================================
    BUILDINGS PAGE
    ========================================================================== */
 
@@ -9764,99 +9205,11 @@ body.mob-filter-open { overflow: hidden; }
 
 }
 
-/* Кнопка «Наверх» */
-.scroll-top {
-  position: fixed;
-  right: 14px;
-  bottom: 10px;
-  z-index: 4;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #324c88;
-  color: #ffffff;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-
-.scroll-top.is-visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-.scroll-top__icon {
-  width: 24px;
-  height: 24px;
-}
-
-.scroll-top:focus-visible {
-  outline: 0.1111rem solid #324c88;
-  outline-offset: 0.2222rem;
-}
-
-@media screen and (max-width: 680px) {
-  .scroll-top {
-    display: flex;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-top {
-    transition: none;
-  }
-}
-
-/* ==========================================================================
-   BUILDINGS PRICES PAGE
-   ========================================================================== */
-.buildings-prices {
-  color: #4d4d4d;
-  background: #ffffff;
-  border-radius: 0.5556rem;
-}
-
-.buildings-prices__container {
-  padding: 60px 40px;
-  gap: 36px;
-}
-
-.buildings-prices__title {
-  color: #2C2C2CE5;
-  line-height: 1.35;
-  text-align: center;
-}
-
-@media (max-width: 1200px) {
-  .buildings-prices__container {
-    padding: 40px;
-    gap: 20px;
-  }
-
-  .buildings-prices__title {
-    font-size: 40px;
-    line-height: 48px;
-  }
-}
-
-@media (max-width: 680px) {
-  .buildings-prices__container {
-    padding: 15px 0.7778rem 20px;
-  }
-
-  .buildings-prices__title {
-    font-size: 20px;
-    line-height: 28px;
-  }
-}
 
 /* Секция «Описание» */
 .buildings-description {
   margin: 0 0.5556rem 0.5556rem;
-  padding: 5.3333rem 2.2222rem 100px;
+  padding: 80px 2.2222rem 100px;
   background: #f5f8f7;
 }
 
@@ -9880,8 +9233,11 @@ body.mob-filter-open { overflow: hidden; }
 .buildings-description__title {
   width: 100%;
   color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
   font-size: 2.6667rem;
-  line-height: 1.27;
+  line-height: 1.25;
   text-align: center;
 }
 
@@ -10048,7 +9404,7 @@ body.mob-filter-open { overflow: hidden; }
 
 @media screen and (max-width: 1600px) {
   .buildings-description {
-    padding: 3.5556rem 31px 105px;
+    padding: 80px 31px 105px;
   }
 
   .buildings-description__inner {
@@ -10252,6 +9608,1016 @@ body.mob-filter-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .buildings-description__more {
     transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   BUILDINGS CHARACTERISTICS PAGE
+   ========================================================================== */
+
+/* Технические характеристики зданий. */
+.buildings-characteristics__technical {
+  padding: 0 10px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.buildings-characteristics__technical-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding: 80px 40px 20px;
+}
+
+.buildings-characteristics__technical-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.buildings-characteristics__technical-title {
+  width: 100%;
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 48px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.buildings-characteristics__tabs {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 10px;
+  background: #f5f8f7;
+  scrollbar-width: thin;
+}
+
+.buildings-characteristics__tab {
+  padding: 14px 18px;
+  border-radius: 14px;
+  color: #5d5d5d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.buildings-characteristics__tab.is-active {
+  background: #fff500;
+}
+
+.buildings-characteristics__tab:focus-visible {
+  outline: 2px solid #324c88;
+  outline-offset: 2px;
+}
+
+/* Карточки размещаются по столбцам: сначала левый, затем правый. */
+.buildings-characteristics__technical-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 5), auto);
+  grid-auto-flow: column;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #f5f8f7;
+}
+
+.buildings-characteristics__technical-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.buildings-characteristics__technical-label {
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.buildings-characteristics__technical-value {
+  width: 100%;
+  color: #4d4d4d;
+  font-size: 22px;
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+.buildings-characteristics__show-more {
+  display: none;
+}
+
+.buildings-characteristics__show-more:focus-visible {
+  outline: 2px solid #324c88;
+  outline-offset: 4px;
+}
+
+.buildings-characteristics__show-more-icon {
+  transition: transform 0.15s ease;
+}
+
+.buildings-characteristics__show-more[aria-expanded="true"] .buildings-characteristics__show-more-icon {
+  transform: rotate(180deg);
+}
+
+@media screen and (max-width: 1100px) {
+  .buildings-characteristics__technical-inner {
+    gap: 24px;
+    padding: 40px 40px 20px;
+  }
+
+  .buildings-characteristics__technical-title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .buildings-characteristics__tab {
+    font-size: 16px;
+  }
+
+  .buildings-characteristics__technical-card {
+    gap: 8px;
+  }
+
+  .buildings-characteristics__technical-label {
+    font-size: 18px;
+  }
+
+  .buildings-characteristics__technical-value {
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .buildings-characteristics__technical {
+    padding: 0;
+  }
+
+  .buildings-characteristics__technical-inner {
+    padding: 20px 10px 30px;
+    gap: 12px;
+  }
+
+  .buildings-characteristics__technical-header {
+    gap: 16px;
+  }
+
+  .buildings-characteristics__technical-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .buildings-characteristics__tabs {
+    align-self: stretch;
+  }
+
+  .buildings-characteristics__tab {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .buildings-characteristics__technical-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .buildings-characteristics__technical-label {
+    font-size: 16px;
+  }
+
+  .buildings-characteristics__technical-value {
+    font-size: 16px;
+    line-height: 30px;
+  }
+
+  .buildings-characteristics__technical-card:nth-child(n + 5) {
+    display: none;
+  }
+
+  .buildings-characteristics__technical-panel.is-expanded .buildings-characteristics__technical-card:nth-child(n + 5) {
+    display: flex;
+  }
+
+  .buildings-characteristics__show-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    align-self: center;
+    color: #324c88;
+    font-family: "Onest-Medium", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buildings-characteristics__show-more-icon {
+    transition: none;
+  }
+
+  .buildings-characteristics__tab {
+    transition: none;
+  }
+}
+
+
+/* Внутренние вкладки технических характеристик и их панели. */
+.buildings-characteristics__category-panels {
+  width: 100%;
+  min-width: 0;
+}
+
+.buildings-characteristics__category-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.buildings-characteristics__category-panel[hidden] {
+  display: none !important;
+}
+
+.buildings-characteristics__technical-panel[data-rows="4"] {
+  --rows: 4;
+}
+
+.buildings-characteristics__technical-panel[data-rows="5"] {
+  --rows: 5;
+}
+
+@media screen and (max-width: 680px) {
+  .buildings-characteristics__category-panel {
+    gap: 12px;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   BUILDINGS WHY PK VESTA PAGE
+   ========================================================================== */
+
+/* Секция «Почему PK Vesta» и её адаптивные состояния. */
+.why-vesta {
+  padding: 0 10px 10px;
+  background: #f5f8f7;
+}
+
+.why-vesta__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+  padding: 80px 40px 80px;
+}
+
+.why-vesta__title {
+  width: 100%;
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.why-vesta .buildings-description__panel {
+  padding-top: 10px;
+}
+.why-vesta .buildings-description__accordion-media {
+  height: auto;
+  min-height: 609px;
+}
+.why-vesta .buildings-description__image {
+  aspect-ratio: 676 / 609;
+}
+
+/* Десктопная визуализация выбранного пункта аккордеона. */
+.why-vesta__visual {
+  position: relative;
+  min-width: 0;
+  min-height: 609px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.why-vesta__visual > .buildings-description__accordion-media--tablet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+@media screen and (max-width: 1600px) {
+  .why-vesta__panel {
+    padding: 80px 40px 64px;
+  }
+
+  .why-vesta .buildings-description__accordion {
+    grid-template-columns: minmax(0, 546px) minmax(0, 684px);
+    justify-content: space-between;
+  }
+
+  .why-vesta .buildings-description__accordion-media {
+    min-height: 515px;
+  }
+  .why-vesta .buildings-description__image {
+    aspect-ratio: 676 / 515;
+  }
+
+  .why-vesta__visual {
+    min-height: 515px;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .why-vesta__panel {
+    gap: 25px;
+    padding: 40px;
+  }
+
+  .why-vesta__title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .why-vesta .buildings-description__accordion-media {
+    min-height: auto;
+  }
+  .why-vesta .buildings-description__image {
+    aspect-ratio: 916 / 490;
+  }
+
+  .why-vesta__visual {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .why-vesta {
+    padding: 0 14px 10px;
+  }
+
+  .why-vesta__panel {
+    padding: 20px 0 0;
+    gap: 17px;
+  }
+
+  .why-vesta__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .why-vesta .buildings-description__image {
+    aspect-ratio: 324 / 346;
+  }
+}
+
+
+/* Отдельный диалог увеличенного изображения страницы WHY PK VESTA. */
+.why-vesta__lightbox {
+  --lightbox-gutter-x: 24px;
+  --lightbox-gutter-top: 76px;
+  --lightbox-gutter-bottom: 24px;
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--lightbox-gutter-top) var(--lightbox-gutter-x) var(--lightbox-gutter-bottom);
+  overflow: hidden;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+}
+
+.why-vesta__lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.why-vesta__lightbox::backdrop {
+  background: rgb(0 0 0 / 88%);
+  backdrop-filter: blur(4px);
+}
+
+.why-vesta__lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: calc(100vw - var(--lightbox-gutter-x) * 2);
+  max-height: calc(100dvh - var(--lightbox-gutter-top) - var(--lightbox-gutter-bottom));
+  object-fit: contain;
+}
+
+.why-vesta__lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgb(255 255 255 / 12%);
+  cursor: pointer;
+}
+
+.why-vesta__lightbox-close svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.why-vesta__lightbox-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .why-vesta__lightbox {
+    --lightbox-gutter-x: 12px;
+    --lightbox-gutter-top: 68px;
+    --lightbox-gutter-bottom: 12px;
+
+    padding: var(--lightbox-gutter-top) var(--lightbox-gutter-x) var(--lightbox-gutter-bottom);
+  }
+
+  .why-vesta__lightbox-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+
+/* ==========================================================================
+   BUILDINGS COMPARISON PAGE
+   ========================================================================== */
+
+/* Основная секция сравнения зданий. */
+.buildings-comparison {
+  --comparison-col-width: 310px;
+  margin: 0px 5px 5px;
+}
+
+.buildings-comparison__container {
+  padding: 80px 40px;
+  gap: 24px;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.buildings-comparison__title {
+  margin-bottom: 12px;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #4d4d4d;
+  text-align: center;
+}
+
+.buildings-comparison__descr {
+  margin: 0 auto;
+  max-width: 974px;
+  font-size: 22px;
+  line-height: 140%;
+  text-align: center;
+}
+
+.comparison__content {
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* Таблица сравнения и горизонтальная прокрутка колонок. */
+.comparison__table {
+  margin: 0 auto;
+  max-width: 1690px;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Навигация слайдера и карточки сравниваемых систем. */
+.comparison__nav {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: 91px auto 91px;
+  gap: 24px;
+  margin-bottom: 24px;
+  justify-content: end;
+  position: relative;
+}
+
+.comparison__nav-arr {
+  background: #f5f5f5;
+  border: none;
+  border-radius: 20px;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+}
+.comparison__nav-arr svg {
+  transform: rotate(-45deg);
+}
+.comparison__nav-arr:hover {
+  background: #e0e0e0;
+}
+.comparison__nav-arr:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.comparison__nav-arr--buildings.comparison__nav-arr {
+  background: transparent;
+  border: 1px solid #4d4d4d33;
+}
+
+/* Колонки стоят в один ряд, видно три. Остальные листаются стрелками */
+.comparison__slider-wrapper {
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-auto-columns: var(--comparison-col-width);
+  grid-auto-flow: column;
+  width: calc(3 * var(--comparison-col-width));
+  overflow: hidden;
+}
+/* Колонки шапки и всех строк сдвигаются вместе: сдвиг задает JS в --comparison-shift у таблицы */
+.comparison__slider-wrapper > * {
+  transform: translateX(var(--comparison-shift, 0px));
+  transition: transform 0.3s ease;
+}
+
+.buildings-comparison .system-card {
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+  gap: 8px;
+}
+.buildings-comparison .system-card__name {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 36px;
+  text-transform: uppercase;
+  color: #4d4d4d;
+}
+
+/* Строки сравнения и раскрываемые значения. */
+.comparison__row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 19px 0;
+  min-height: 112px;
+  cursor: pointer;
+  border-bottom: 1px solid #31313126;
+}
+
+.comparison__row-title {
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 36px;
+  color: #2c2c2ce5;
+}
+
+.comparison__row-btn {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s ease;
+}
+.comparison__row-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.comparison__row-body {
+  display: none;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+.comparison__row--open .comparison__row-body {
+  display: flex;
+  border-bottom: 1px solid #31313126;
+}
+
+.comparison__row-content {
+  display: flex;
+  gap: 25px;
+  padding: 10px 115px 10px 0;
+  min-height: 112px;
+  align-items: center;
+  justify-content: space-between;
+}
+.comparison__row--open .comparison__row-btn {
+  transform: rotate(180deg);
+}
+
+/* Дополнительные строки скрыты, пока не нажата «Показать еще» */
+
+.buildings-comparison .row-content__title {
+  max-width: 489px;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  color: #00000099;
+}
+
+.buildings-comparison .row-content__value {
+  justify-self: center;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.buildings-comparison .value--text {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.buildings-comparison .dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.buildings-comparison .dot--filled {
+  background-color: #324c88;
+}
+.buildings-comparison .dot--empty {
+  background-color: #324c881a;
+}
+
+/* Мобильные элементы управления и пагинация слайдера. */
+.comparison__slider-controls-mob {
+  display: none;
+  align-items: center;
+  justify-content: space-evenly;
+  max-width: 300px;
+  width: 100%;
+}
+.buildings-comparison .slider-controls__dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.buildings-comparison .slider-controls__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #324c8833;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.3s ease;
+}
+.buildings-comparison .slider-controls__dot--active {
+  background-color: #324c88;
+}
+
+/* Адаптивные состояния таблицы сравнения. */
+@media (max-width: 1400px) {
+  .buildings-comparison {
+    --comparison-col-width: 230px;
+  }
+  .buildings-comparison .row-content__value {
+    padding: 0 5px;
+  }
+  .comparison__nav {
+    gap: 0px;
+  }
+  .comparison__nav-arr {
+    width: 48px;
+    height: 48px;
+  }
+  .buildings-comparison .system-card {
+    padding: 10px 5px;
+  }
+  .buildings-comparison .system-card__name {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .comparison__row-title {
+    font-size: 20px;
+    line-height: 36px;
+  }
+  .comparison__row-content {
+    padding-right: 91px;
+  }
+}
+@media (max-width: 1100px) {
+  .buildings-comparison {
+    --comparison-col-width: 220px;
+  }
+  .comparison__slider-wrapper {
+    width: 455px;
+    gap: 15px;
+  }
+  .comparison__row-header {
+    min-height: 82px;
+  }
+  .comparison__row-content {
+    min-height: 68px;
+  }
+  .comparison__row-title,
+  .buildings-comparison .row-content__title {
+    font-size: 20px;
+    line-height: 36px;
+  }
+  .buildings-comparison .row-content__value {
+    padding: 0;
+  }
+  .buildings-comparison .value--text {
+    font-size: 16px;
+  }
+  .buildings-comparison .dot {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 850px) {
+  .comparison__row-content {
+    flex-direction: column;
+    align-items: start;
+    min-height: auto;
+    gap: 8px;
+  }
+  .buildings-comparison .row-content__value-wrapper {
+    align-self: self-end;
+  }
+}
+@media (max-width: 740px) {
+  .comparison__nav-arr {
+    display: none;
+  }
+  .comparison__nav {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 18px;
+  }
+  .comparison__slider-controls-mob {
+    display: flex;
+  }
+  .comparison__slider-controls-mob .comparison__nav-arr {
+    display: block;
+  }
+  .comparison__row-content {
+    padding: 0;
+  }
+  .buildings-comparison .row-content__value-wrapper {
+    align-self: center;
+    padding: 10px 0;
+  }
+}
+@media (max-width: 567px) {
+  .buildings-comparison {
+    --comparison-col-width: calc((100% - 15px) / 2);
+  }
+  .buildings-comparison .system-card {
+    padding: 0;
+  }
+  .comparison__slider-wrapper {
+    width: 100%;
+  }
+  .comparison__nav {
+    gap: 28px;
+    margin-bottom: 9px;
+  }
+  .comparison__row-header {
+    min-height: 68px;
+    padding: 12px 0;
+  }
+  .comparison__row-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .comparison__row-content {
+    min-height: 62px;
+  }
+  .comparison__row-body {
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .comparison__row-title {
+    font-size: 16px;
+    line-height: 36px;
+  }
+  .buildings-comparison .row-content__title {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .buildings-comparison .value--text {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .buildings-comparison .dot {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comparison__slider-wrapper > *,
+  .comparison__row-btn {
+    transition: none;
+  }
+}
+
+/* Адаптивные состояния заголовка и контейнера секции. */
+@media (max-width: 1100px) {
+  .buildings-comparison__container {
+    padding: 40px 40px;
+  }
+
+  .buildings-comparison__title {
+    line-height: 38px;
+    margin-bottom: 0;
+  }
+
+  .buildings-comparison__descr {
+    max-width: 780px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .buildings-comparison .comparison__nav {
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 567px) {
+  .buildings-comparison__container {
+    padding: 20px 10px 20px;
+    gap: 17px;
+  }
+  .buildings-comparison__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .buildings-comparison__descr {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .buildings-comparison .comparison__content {
+    margin-top: 10px;
+  }
+}
+
+
+/* ==========================================================================
+   BUILDINGS PRICES PAGE
+   ========================================================================== */
+.buildings-prices {
+  color: #4d4d4d;
+  background: #ffffff;
+  border-radius: 0.5556rem;
+}
+
+.buildings-prices__container {
+  padding: 80px 40px 60px;
+  gap: 36px;
+}
+
+.buildings-prices__title {
+  color: #2C2C2CE5;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+    .buildings-prices__container {
+    padding: 80px 40px 40px;
+    gap: 20px;
+  }
+
+  .buildings-prices__title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .buildings-prices__container {
+    padding-top: 40px;
+  }
+
+  .buildings-prices__title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+}
+
+@media (max-width: 680px) {
+  .buildings-prices__container {
+    padding: 20px 0.7778rem 20px;
+  }
+
+  .buildings-prices__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+
+.buildings-prices .price-table__table-panels {
+  width: 100%;
+}
+
+.buildings-prices .price-table__table-wrap[hidden] {
+  display: none !important;
+}
+
+
+
+/* Вкладка FAQ объединённой страницы зданий. */
+.home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+  padding-top: 80px;
+}
+
+.home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 1100px) {
+  .home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+    padding-top: 40px;
+  }
+
+  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+    padding-top: 20px;
+  }
+
+  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+    font-size: 20px;
+    line-height: 28px;
+    white-space: normal;
   }
 }
 
@@ -10606,6 +10972,37 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
+
+/* Абсолютная панель преимуществ на планшетах и мобильных устройствах. */
+@media screen and (max-width: 1100px) {
+  .buildings-advantages__list {
+    /* Компенсация сохраняет исходное положение ряда, но оставляет место для панели внутри scrollport. */
+    padding-top: 360px;
+    margin-top: -360px;
+  }
+
+  .buildings-advantages__item {
+    position: relative;
+  }
+
+  .buildings-advantages__item > .accordion__body {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    z-index: 3;
+    width: auto;
+    border-radius: 20px 20px 0 0;
+    background-color: #363636;
+    pointer-events: none;
+  }
+
+  .buildings-advantages__item > .accordion__body.is-open {
+    pointer-events: auto;
+    border-radius: 20px;
+  }
+}
+
 /* Секция «Фотогалерея». */
 .buildings-gallery {
   margin: 0 5px 5px;
@@ -10750,6 +11147,220 @@ body.mob-filter-open { overflow: hidden; }
     right: 19px;
   }
 }
+
+
+/* Секция «Процесс производства». */
+.buildings-production {
+  margin: 0 5px 5px;
+}
+
+.buildings-production__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 60px 40px;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.buildings-production__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.buildings-production__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  text-align: center;
+}
+
+.buildings-production__title {
+  color: #4d4d4d;
+  font-size: 48px;
+}
+
+.buildings-production__subtitle {
+  color: #333333;
+  font-size: 24px;
+}
+
+.buildings-production__gallery {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 1736px;
+}
+
+.buildings-production__main-image {
+  flex: 0 1 1400px;
+  height: 787px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #e9eceb;
+}
+
+.buildings-production__side-images {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buildings-production__side-image {
+  flex: 1 1 0;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #e9eceb;
+}
+
+.buildings-production__main-image img,
+.buildings-production__side-image img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+.buildings-production__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: center;
+  align-items: start;
+  gap: 36px;
+  width: 100%;
+  max-width: 1389px;
+}
+
+.buildings-production__fact {
+  overflow: hidden;
+}
+
+.buildings-production__fact-title {
+  margin-bottom: 18px;
+  color: #324c88;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.buildings-production__fact-description {
+  color: #4d4d4d;
+  font-size: 22px;
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 1600px) {
+  .buildings-production__main-image {
+    flex: 0 1 1052px;
+    height: 591px;
+  }
+
+  .buildings-production__side-images {
+    flex: 1 1 280px;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .buildings-production__panel {
+    gap: 24px;
+    padding: 40px;
+  }
+
+  .buildings-production__content {
+    gap: 24px;
+  }
+
+  .buildings-production__title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .buildings-production__main-image {
+    aspect-ratio: 2520 / 1417;
+    height: auto;
+  }
+
+  .buildings-production__side-images {
+    flex: 0 0 170px;
+  }
+
+  .buildings-production__fact-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .buildings-production__fact-description {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .buildings-production {
+    margin: 0 4px 10px;
+  }
+
+  .buildings-production__panel {
+    gap: 17px;
+    padding: 30px 10px;
+    border-radius: 10px;
+  }
+
+  .buildings-production__header {
+    gap: 14px;
+  }
+
+  .buildings-production__title {
+    font-size: 20px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+
+  .buildings-production__subtitle {
+    font-size: 18px;
+  }
+
+  .buildings-production__gallery {
+    flex-direction: column;
+  }
+
+  .buildings-production__main-image {
+    flex: 0 0 auto;
+    border-radius: 20px;
+  }
+
+  .buildings-production__side-images {
+    flex: 0 0 80px;
+    flex-direction: row;
+  }
+
+  .buildings-production__side-image {
+    height: 80px;
+    border-radius: 20px;
+  }
+
+  .buildings-production__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .buildings-production__fact-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .buildings-production__fact-description {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
 
 /* Секция «Каталог отраслей». */
 .buildings-catalog {
@@ -11010,676 +11621,50 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-/* Секция «Процесс производства». */
-.buildings-production {
-  margin: 0 5px 5px;
-}
 
-.buildings-production__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  padding: 60px 40px;
-  border-radius: 20px;
-  background: #ffffff;
-}
-
-.buildings-production__content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 36px;
-}
-
-.buildings-production__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-  text-align: center;
-}
-
-.buildings-production__title {
-  color: #4d4d4d;
-  font-size: 48px;
-}
-
-.buildings-production__subtitle {
-  color: #333333;
-  font-size: 24px;
-}
-
-.buildings-production__gallery {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  max-width: 1736px;
-}
-
-.buildings-production__main-image {
-  flex: 0 1 1400px;
-  height: 787px;
-  overflow: hidden;
-  border-radius: 30px;
-  background: #e9eceb;
-}
-
-.buildings-production__side-images {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.buildings-production__side-image {
-  flex: 1 1 0;
-  overflow: hidden;
-  border-radius: 30px;
-  background: #e9eceb;
-}
-
-.buildings-production__main-image img,
-.buildings-production__side-image img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-}
-
-.buildings-production__facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-self: center;
-  align-items: start;
-  gap: 36px;
-  width: 100%;
-  max-width: 1389px;
-}
-
-.buildings-production__fact {
-  overflow: hidden;
-}
-
-.buildings-production__fact-title {
-  margin-bottom: 18px;
-  color: #324c88;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 30px;
-  font-weight: 600;
-}
-
-.buildings-production__fact-description {
-  color: #4d4d4d;
-  font-size: 22px;
-  line-height: 32px;
-  overflow-wrap: anywhere;
-}
-
-@media screen and (max-width: 1600px) {
-  .buildings-production__main-image {
-    flex: 0 1 1052px;
-    height: 591px;
-  }
-
-  .buildings-production__side-images {
-    flex: 1 1 280px;
-  }
-}
-
-@media screen and (max-width: 1100px) {
-  .buildings-production__panel {
-    gap: 24px;
-    padding: 40px;
-  }
-
-  .buildings-production__content {
-    gap: 24px;
-  }
-
-  .buildings-production__title {
-    font-size: 30px;
-    line-height: 38px;
-  }
-
-  .buildings-production__main-image {
-    aspect-ratio: 2520 / 1417;
-    height: auto;
-  }
-
-  .buildings-production__side-images {
-    flex: 0 0 170px;
-  }
-
-  .buildings-production__fact-title {
-    font-size: 22px;
-    line-height: 30px;
-  }
-
-  .buildings-production__fact-description {
-    font-size: 18px;
-    line-height: 28px;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .buildings-production {
-    margin: 0 4px 10px;
-  }
-
-  .buildings-production__panel {
-    gap: 17px;
-    padding: 30px 10px;
-    border-radius: 10px;
-  }
-
-  .buildings-production__header {
-    gap: 14px;
-  }
-
-  .buildings-production__title {
-    font-size: 20px;
-    line-height: 28px;
-    white-space: nowrap;
-  }
-
-  .buildings-production__subtitle {
-    font-size: 18px;
-  }
-
-  .buildings-production__gallery {
-    flex-direction: column;
-  }
-
-  .buildings-production__main-image {
-    flex: 0 0 auto;
-    border-radius: 20px;
-  }
-
-  .buildings-production__side-images {
-    flex: 0 0 80px;
-    flex-direction: row;
-  }
-
-  .buildings-production__side-image {
-    height: 80px;
-    border-radius: 20px;
-  }
-
-  .buildings-production__facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .buildings-production__fact-title {
-    margin-bottom: 8px;
-    font-size: 18px;
-    line-height: 26px;
-  }
-
-  .buildings-production__fact-description {
-    font-size: 14px;
-    line-height: 24px;
-  }
-}
-
-/* ==========================================================================
-   LISTING HEADER
-   ========================================================================== */
-.listing-header {
-  width: 100%;
-  color: #4d4d4d;
-  background-color: #fff;
-}
-
-.listing-header__panel.section__container {
-  display: flex;
-  justify-content: center;
-  padding: 2.2222rem;
-  border-radius: 1.1111rem;
-}
-
-.listing-header__container.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1111rem;
-  width: 100%;
-  max-width: 99.7778rem;
-  padding: 0;
-}
-
-.listing-header__breadcrumbs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1111rem;
-  color: #4d4d4d;
-  font-family: "Onest-Regular", sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.4444;
-  white-space: nowrap;
-}
-
-.listing-header__breadcrumb-link {
-  color: inherit;
-}
-
-.listing-header__breadcrumb-link:hover {
-  color: #324c88;
-}
-
-.listing-header__breadcrumb-separator {
-  flex: 0 0 auto;
-  font-size: 1.1111rem;
-}
-
-.listing-header__title {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 0;
-  color: #4d4d4d;
-  font-family: "Onest-Medium", sans-serif;
-  font-size: 3rem;
-  font-weight: 500;
-  line-height: 0;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.listing-header__title-text {
-  font: inherit;
-  line-height: normal;
-}
-
-.listing-header__count {
-  color: #324c88;
-  font-family: "Onest-Medium", sans-serif;
-  font-size: 1.935rem;
-  font-weight: 500;
-  line-height: normal;
-}
-
-.listing-header__categories {
-  display: flex;
-  align-items: center;
-  gap: 0.2222rem;
-  max-width: 100%;
-  padding: 0.2222rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  border-radius: 0.5556rem;
-  background-color: #f5f8f7;
-  scrollbar-width: none;
-  overscroll-behavior-inline: contain;
-}
-
-.listing-header__categories::-webkit-scrollbar {
+/* Кнопка «Наверх» */
+.scroll-top {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 4;
   display: none;
-}
-
-.listing-header__category {
-  display: flex;
-  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  min-height: 3.5556rem;
-  padding: 0.9444rem 1.3333rem;
-  border-radius: 0.7778rem;
-  color: #5d5d5d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.6;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #324c88;
+  color: #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-.listing-header__category:hover {
-  background-color: #e9eeec;
+.scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
 }
 
-.listing-header__category.is-active {
-  background-color: #fff500;
+.scroll-top__icon {
+  width: 24px;
+  height: 24px;
 }
 
-.listing-header__category:focus-visible {
+.scroll-top:focus-visible {
   outline: 0.1111rem solid #324c88;
-  outline-offset: 0.1111rem;
-}
-
-@media screen and (max-width: 1300px) {
-  .listing-header__category {
-    min-height: 3rem;
-    padding: 0.6667rem 0.7778rem;
-    font-size: 0.8889rem;
-  }
-}
-
-@media screen and (max-width: 1100px) {
-  .listing-header__title {
-    font-family: "Onest-SemiBold", sans-serif;
-    font-size: 1.3333rem;
-    font-weight: 600;
-  }
-  .listing-header__title-text,
-  .listing-header__count {
-    line-height: 1.7778rem;
-  }
-  .listing-header__count {
-    font-size: 1.3333rem;
-  }
+  outline-offset: 0.2222rem;
 }
 
 @media screen and (max-width: 680px) {
-  .listing-header__panel.section__container {
-    padding: 0.7778rem;
-    border-radius: 1.1111rem;
-  }
-  .listing-header__container.container {
-    gap: 1.1111rem;
-  }
-  .listing-header__breadcrumbs {
-    gap: 1.1111rem;
-    font-size: 0.7778rem;
-    line-height: 1.8571;
-  }
-  .listing-header__breadcrumb-separator {
-    font-size: 1.1111rem;
-  }
-  .listing-header__title-text {
-    line-height: 1.7778rem;
-  }
-  .listing-header__categories {
-    gap: 0.2222rem;
-    padding: 0.2222rem;
-    border-radius: 0.5556rem;
-  }
-  .listing-header__category {
-    min-height: 2.3333rem;
-    padding: 0.5556rem 0.7778rem;
-    border-radius: 0.7778rem;
-    font-size: 0.7778rem;
-    line-height: 1.5714;
-  }
-}
-
-.listing-header__category:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 3px;
-}
-
-.listing-header__categories {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  max-width: 100%;
-  padding: 4px;
-  border-radius: 10px;
-  background: #f5f8f7;
-}
-
-.listing-header__category {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 18px;
-  border-radius: 14px;
-  color: #5d5d5d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.6;
-  text-align: center;
-  text-transform: uppercase;
-  transition: background-color 0.15s ease;
-}
-
-.listing-header__category.is-active {
-  background: #fff500;
-}
-
-@media screen and (max-width: 1100px) {
-  .listing-header__categories {
-    justify-content: flex-start;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .listing-header__categories {
-    justify-content: flex-start;
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-  }
-  .listing-header__category {
-    flex: 0 0 auto;
-    padding: 10px 12px;
-    font-size: 12px;
-    white-space: nowrap;
+  .scroll-top {
+    display: flex;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .listing-header__category {
+  .scroll-top {
     transition: none;
   }
 }
 
-@media screen and (min-width: 681px) and (max-width: 1100px) {
-  .listing-header__categories {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    align-self: stretch;
-    width: 100%;
-    overflow: clip;
-  }
-  .listing-header__category {
-    flex: 0 0 auto;
-    padding: 14px 18px;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .listing-header__categories {
-    align-self: center;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    width: 320px;
-    max-width: 100%;
-    overflow: hidden;
-    padding: 4px;
-  }
-  .listing-header__category {
-    flex: 0 0 auto;
-    padding: 12px 18px;
-    font-size: 14px;
-    line-height: 1.6;
-    white-space: nowrap;
-  }
-}
-
-.listing-header__categories {
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.listing-header__categories::-webkit-scrollbar {
-  display: none;
-}
-
-
-/* Скрытие неактивных панелей объединённой страницы зданий. */
-[data-buildings-tab-panel][hidden] { display: none !important; }
-
-/* ==========================================================================
-   BUILDINGS TABBED SECTIONS — SHARED SPACING AND TYPOGRAPHY
-   ========================================================================== */
-
-/* Единый верхний отступ для шести вкладок страницы зданий. */
-.buildings-description,
-.buildings-characteristics__technical,
-.why-vesta,
-.buildings-comparison,
-.buildings-prices,
-.home-faq[data-buildings-tab-panel="faq"] {
-  --buildings-tab-section-padding-top: 80px;
-}
-
-.buildings-description {
-  padding-top: var(--buildings-tab-section-padding-top);
-}
-
-.buildings-characteristics__technical-inner {
-  padding-top: var(--buildings-tab-section-padding-top);
-}
-
-.why-vesta__panel {
-  padding-top: var(--buildings-tab-section-padding-top);
-}
-
-.buildings-comparison__container {
-  padding-top: var(--buildings-tab-section-padding-top);
-}
-
-.buildings-prices__container {
-  padding-top: var(--buildings-tab-section-padding-top);
-}
-
-.home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
-  padding-top: var(--buildings-tab-section-padding-top);
-}
-
-/* Общая типографика заголовков секций. */
-.buildings-description__title,
-.buildings-characteristics__technical-title,
-.why-vesta__title,
-.buildings-comparison__title,
-.buildings-prices__title,
-.home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-@media screen and (max-width: 1100px) {
-  .buildings-description,
-  .buildings-characteristics__technical,
-  .why-vesta,
-  .buildings-comparison,
-  .buildings-prices,
-  .home-faq[data-buildings-tab-panel="faq"] {
-    --buildings-tab-section-padding-top: 40px;
-  }
-
-  .buildings-description__title,
-  .buildings-characteristics__technical-title,
-  .why-vesta__title,
-  .buildings-comparison__title,
-  .buildings-prices__title,
-  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
-    font-size: 30px;
-    line-height: 38px;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .buildings-description,
-  .buildings-characteristics__technical,
-  .why-vesta,
-  .buildings-comparison,
-  .buildings-prices,
-  .home-faq[data-buildings-tab-panel="faq"] {
-    --buildings-tab-section-padding-top: 20px;
-  }
-
-  .buildings-description__title,
-  .buildings-characteristics__technical-title,
-  .why-vesta__title,
-  .buildings-comparison__title,
-  .buildings-prices__title,
-  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
-    font-size: 20px;
-    line-height: 28px;
-    white-space: normal;
-  }
-}
-
-/* Внутренние вкладки технических характеристик и их панели. */
-.buildings-characteristics__category-panels {
-  width: 100%;
-  min-width: 0;
-}
-
-.buildings-characteristics__category-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-  min-width: 0;
-}
-
-.buildings-characteristics__category-panel[hidden] {
-  display: none !important;
-}
-
-.buildings-characteristics__technical-panel[data-rows="4"] {
-  --rows: 4;
-}
-
-.buildings-characteristics__technical-panel[data-rows="5"] {
-  --rows: 5;
-}
-
-@media screen and (max-width: 680px) {
-  .buildings-characteristics__category-panel {
-    gap: 12px;
-  }
-}
-
-
-
-/* Абсолютная панель преимуществ на планшетах и мобильных устройствах. */
-@media screen and (max-width: 1100px) {
-  .buildings-advantages__list {
-    /* Компенсация сохраняет исходное положение ряда, но оставляет место для панели внутри scrollport. */
-    padding-top: 360px;
-    margin-top: -360px;
-  }
-
-  .buildings-advantages__item {
-    position: relative;
-  }
-
-  .buildings-advantages__item > .accordion__body {
-    position: absolute;
-    right: 0;
-    bottom: 100%;
-    left: 0;
-    z-index: 3;
-    width: auto;
-    border-radius: 20px 20px 0 0;
-    background-color: #363636;
-    pointer-events: none;
-  }
-
-  .buildings-advantages__item > .accordion__body.is-open {
-    pointer-events: auto;
-    border-radius: 20px;
-  }
-}
