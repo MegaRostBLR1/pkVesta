@@ -4016,12 +4016,12 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Блок «Стальные здания: от идеи до реализации», Figma 1857:23433. */
 
-.home-process {
+.steel-building-process {
   margin: 0 5px 5px;
   background: #f5f8f7;
 }
 
-.home-process__panel {
+.steel-building-process__panel {
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -4030,7 +4030,7 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 10px;
 }
 
-.home-process__header {
+.steel-building-process__header {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4039,7 +4039,7 @@ body.mob-filter-open { overflow: hidden; }
   text-align: center;
 }
 
-.home-process__title {
+.steel-building-process__title {
   margin: 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -4049,7 +4049,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-process__subtitle {
+.steel-building-process__subtitle {
   color: rgb(77 77 77 / 80%);
   font-family: "Onest-Regular", sans-serif;
   font-size: 24px;
@@ -4057,14 +4057,14 @@ body.mob-filter-open { overflow: hidden; }
   line-height: normal;
 }
 
-.home-process__grid {
+.steel-building-process__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
 }
 
-.home-process__card {
+.steel-building-process__card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -4077,7 +4077,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #ffffff;
 }
 
-.home-process__card::before {
+.steel-building-process__card::before {
   position: absolute;
   z-index: 0;
   bottom: -364.243px;
@@ -4092,13 +4092,13 @@ body.mob-filter-open { overflow: hidden; }
   pointer-events: none;
 }
 
-.home-process__card-content,
-.home-process__link {
+.steel-building-process__card-content,
+.steel-building-process__link {
   position: relative;
   z-index: 1;
 }
 
-.home-process__card-content {
+.steel-building-process__card-content {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -4106,7 +4106,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
-.home-process__card-header {
+.steel-building-process__card-header {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -4114,7 +4114,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
-.home-process__icon {
+.steel-building-process__icon {
   display: block;
   flex: 0 0 54px;
   width: 54px;
@@ -4126,7 +4126,7 @@ body.mob-filter-open { overflow: hidden; }
   stroke-width: 1.6;
 }
 
-.home-process__card-title {
+.steel-building-process__card-title {
   min-width: 0;
   margin: 0;
   color: #505050;
@@ -4138,14 +4138,14 @@ body.mob-filter-open { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
-.home-process__divider {
+.steel-building-process__divider {
   flex: 0 0 2px;
   width: 100%;
   height: 2px;
   background: rgb(80 80 80 / 10%);
 }
 
-.home-process__description {
+.steel-building-process__description {
   color: rgb(77 77 77 / 80%);
   font-family: "Onest-Regular", sans-serif;
   font-size: 18px;
@@ -4154,13 +4154,13 @@ body.mob-filter-open { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
-.home-process__description strong {
+.steel-building-process__description strong {
   color: #505050;
   font-family: "Onest-Bold", sans-serif;
   font-weight: 700;
 }
 
-.home-process__link {
+.steel-building-process__link {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4180,227 +4180,227 @@ body.mob-filter-open { overflow: hidden; }
   transition: background-color 0.15s ease;
 }
 
-.home-process__link:hover {
+.steel-building-process__link:hover {
   background: #e1e5ef;
 }
 
-.home-process__link:focus-visible {
+.steel-building-process__link:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
 @media screen and (max-width: 1500px) {
-  .home-process__panel {
+  .steel-building-process__panel {
     padding: 60px 30px;
   }
 
-  .home-process__title {
+  .steel-building-process__title {
     font-size: 40px;
   }
 
-  .home-process__subtitle {
+  .steel-building-process__subtitle {
     font-size: 20px;
   }
 
-  .home-process__card-title {
+  .steel-building-process__card-title {
     font-size: 24px;
   }
 
-  .home-process__icon {
+  .steel-building-process__icon {
     flex-basis: 44px;
     width: 44px;
     height: 44px;
   }
 
-  .home-process__card-header {
+  .steel-building-process__card-header {
     gap: 12px;
   }
 
-  .home-process__card {
+  .steel-building-process__card {
     padding: 16px;
   }
 }
 
 @media screen and (max-width: 1440px) {
-  .home-process__panel {
+  .steel-building-process__panel {
     padding: 48px 30px;
   }
 
-  .home-process__header {
+  .steel-building-process__header {
     gap: 24px;
   }
 
-  .home-process__title {
+  .steel-building-process__title {
     font-size: 48px;
   }
 
-  .home-process__subtitle {
+  .steel-building-process__subtitle {
     font-size: 24px;
   }
 
-  .home-process__card {
+  .steel-building-process__card {
     padding: 20px;
   }
 
-  .home-process__card-header {
+  .steel-building-process__card-header {
     gap: 18px;
   }
 
-  .home-process__icon {
+  .steel-building-process__icon {
     flex-basis: 54px;
     width: 54px;
     height: 54px;
   }
 
-  .home-process__card-title {
+  .steel-building-process__card-title {
     font-size: 26px;
     overflow-wrap: normal;
   }
 }
 
 @media screen and (max-width: 1300px) {
-  .home-process__panel {
+  .steel-building-process__panel {
     padding: 60px 30px;
   }
 
-  .home-process__header {
+  .steel-building-process__header {
     gap: 10px;
   }
 
-  .home-process__title {
+  .steel-building-process__title {
     font-size: 40px;
     line-height: normal;
   }
 
-  .home-process__subtitle {
+  .steel-building-process__subtitle {
     font-size: 20px;
   }
 
-  .home-process__card {
+  .steel-building-process__card {
     padding: 16px;
   }
 
-  .home-process__card-header {
+  .steel-building-process__card-header {
     gap: 12px;
   }
 
-  .home-process__icon {
+  .steel-building-process__icon {
     flex-basis: 44px;
     width: 44px;
     height: 44px;
   }
 
-  .home-process__card-title {
+  .steel-building-process__card-title {
     font-size: 24px;
     overflow-wrap: anywhere;
   }
 
-  .home-process__description {
+  .steel-building-process__description {
     font-size: 16px;
   }
 }
 
 @media screen and (max-width: 1100px) {
-  .home-process__panel {
+  .steel-building-process__panel {
     gap: 18px;
     padding: 40px;
   }
 
-  .home-process__header {
+  .steel-building-process__header {
     gap: 24px;
   }
 
-  .home-process__title {
+  .steel-building-process__title {
     font-size: 30px;
     line-height: 38px;
   }
 
-  .home-process__grid {
+  .steel-building-process__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .home-process__card {
+  .steel-building-process__card {
     padding: 20px;
   }
 
-  .home-process__card-header {
+  .steel-building-process__card-header {
     gap: 14px;
   }
 
-  .home-process__icon {
+  .steel-building-process__icon {
     flex-basis: 36px;
     width: 36px;
     height: 36px;
   }
 
-  .home-process__card-title {
+  .steel-building-process__card-title {
     font-size: 22px;
   }
 }
 
 @media screen and (max-width: 680px) {
-  .home-process__panel {
+  .steel-building-process__panel {
     gap: 18px;
     padding: 20px 10px;
     border-radius: 10px;
     background: transparent;
   }
 
-  .home-process__header {
+  .steel-building-process__header {
     gap: 14px;
   }
 
-  .home-process__title {
+  .steel-building-process__title {
     width: 100%;
     font-size: 20px;
     line-height: 28px;
     overflow-wrap: break-word;
   }
 
-  .home-process__subtitle {
+  .steel-building-process__subtitle {
     width: 100%;
     font-size: 16px;
     line-height: normal;
   }
 
-  .home-process__grid {
+  .steel-building-process__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
-  .home-process__card {
+  .steel-building-process__card {
     gap: 14px;
     padding: 20px;
   }
 
-  .home-process__card-content {
+  .steel-building-process__card-content {
     gap: 10px;
   }
 
-  .home-process__card-header {
+  .steel-building-process__card-header {
     gap: 14px;
   }
 
-  .home-process__icon {
+  .steel-building-process__icon {
     flex: 0 0 24px;
     width: 24px;
     height: 24px;
   }
 
-  .home-process__card-title {
+  .steel-building-process__card-title {
     font-size: 18px;
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
 
-  .home-process__description {
+  .steel-building-process__description {
     min-width: 0;
     font-size: 14px;
     line-height: 22px;
     overflow-wrap: anywhere;
   }
 
-  .home-process__link {
+  .steel-building-process__link {
     flex: 0 0 auto;
     width: 100%;
     min-height: 0;
@@ -4412,7 +4412,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-process__link {
+  .steel-building-process__link {
     transition: none;
   }
 }

@@ -430,6 +430,7 @@ async function renderPage(pageName) {
     return;
   }
 
+  window.destroySteelBuildingProcess?.(main);
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 

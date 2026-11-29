@@ -177,57 +177,6 @@ function initHomeHeroSlider(hero) {
   updateControls();
 }
 
-function initHomeProcessCards(signal) {
-  const processGrid = document.querySelector(".home-process__grid");
-
-  if (!processGrid || processGrid.dataset.headersEqualized === "true") {
-    return;
-  }
-
-  processGrid.dataset.headersEqualized = "true";
-
-  const cardHeaders = Array.from(
-    processGrid.querySelectorAll(".home-process__card-header")
-  );
-  const cardTitles = cardHeaders
-    .map((header) => header.querySelector(".home-process__card-title"))
-    .filter(Boolean);
-
-  if (cardHeaders.length < 2) {
-    return;
-  }
-
-  const equalizeCardHeaders = () => {
-    if (!processGrid.isConnected) {
-      return;
-    }
-
-    cardHeaders.forEach((header) => header.style.removeProperty("height"));
-
-    const maxHeight = Math.max(
-      0,
-      ...cardHeaders.map((header) => header.getBoundingClientRect().height)
-    );
-
-    cardHeaders.forEach((header) => {
-      header.style.height = `${maxHeight}px`;
-    });
-  };
-
-  equalizeCardHeaders();
-
-  if ("ResizeObserver" in window) {
-    const headerResizeObserver = new ResizeObserver(equalizeCardHeaders);
-    cardTitles.forEach((title) => headerResizeObserver.observe(title));
-    signal?.addEventListener("abort", () => headerResizeObserver.disconnect(), { once: true });
-  } else {
-    window.addEventListener("resize", equalizeCardHeaders, { passive: true, signal });
-  }
-
-  document.fonts?.ready.then(equalizeCardHeaders);
-}
-
-
 function initHomeNewsSlider(signal) {
   const section = document.querySelector(".home-news");
   const viewport = section?.querySelector(".home-news__viewport");
@@ -635,7 +584,6 @@ function initHome() {
 
   initHomeHeroSlider(hero);
   initHomeNewsSlider(signal);
-  initHomeProcessCards(signal);
   initHomeAgro(signal);
   initHomeAdvantages(document.querySelector(".home-advantages"));
 
