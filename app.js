@@ -448,13 +448,22 @@ async function renderPage(pageName) {
 
     main.innerHTML = html;
 
+    const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
+
     await Promise.all([
       loadStylesheet(page.css),
-      loadScript(page.js)
+      loadScript(page.js),
+      hasCompletedProjects
+        ? loadScript("./components/shared/completed-projects.js")
+        : Promise.resolve()
     ]);
 
     if (requestId !== renderRequestId) {
       return;
+    }
+
+    if (hasCompletedProjects) {
+      window.initCompletedProjects?.(main);
     }
 
     initializePage(page, pageName);
