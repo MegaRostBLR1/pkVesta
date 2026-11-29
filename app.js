@@ -25,6 +25,55 @@ const APP_CONFIG = {
       js: './components/pages/services/services.js',
       init: 'initServices'
     },
+    'laser': {
+      title: 'Лазерная резка металла',
+      html: './components/pages/services/laser/laser.html',
+      css: './components/pages/services/laser/laser.css',
+      js: './components/pages/services/laser/laser.js',
+      init: 'initLaser'
+    },
+    'buildings': {
+      title: 'Быстровозводимые здания',
+      html: './components/pages/buildings/buildings.html',
+      css: './components/pages/buildings/buildings.css',
+      js: './components/pages/buildings/buildings.js',
+      init: 'initBuildings'
+    },
+    'buildings-characteristics': {
+      title: 'Характеристики быстровозводимых зданий',
+      html: './components/pages/buildings/characteristics/characteristics.html',
+      css: './components/pages/buildings/characteristics/characteristics.css',
+      js: './components/pages/buildings/characteristics/characteristics.js',
+      init: 'initBuildingsCharacteristics'
+    },
+    'buildings-why-pk-vesta': {
+      title: 'Почему PK Vesta',
+      html: './components/pages/buildings/why-pk-vesta/why-pk-vesta.html',
+      css: './components/pages/buildings/why-pk-vesta/why-pk-vesta.css',
+      js: './components/pages/buildings/why-pk-vesta/why-pk-vesta.js',
+      init: 'initBuildingsWhyPkVesta'
+    },
+    'buildings-comparison': {
+      title: 'Сравнение',
+      html: './components/pages/buildings/comparison/comparison.html',
+      css: './components/pages/buildings/comparison/comparison.css',
+      js: './components/pages/buildings/comparison/comparison.js',
+      init: 'initBuildingsComparison'
+    },
+    'buildings-prices': {
+      title: 'Цены',
+      html: './components/pages/buildings/buildings-prices/buildings-prices.html',
+      css: './components/pages/buildings/buildings-prices/buildings-prices.css',
+      js: './components/pages/buildings/buildings-prices/buildings-prices.js',
+      init: 'initBuildingsPrices'
+    },
+    'buildings-faq': {
+      title: 'Вопросы',
+      html: './components/pages/buildings/buildings-faq/buildings-faq.html',
+      css: './components/pages/buildings/buildings-faq/buildings-faq.css',
+      js: './components/pages/buildings/buildings-faq/buildings-faq.js',
+      init: 'initBuildingsFaq'
+    },
     'objects': {
       title: 'Объекты',
       html: './components/pages/objects/objects.html',
@@ -228,13 +277,13 @@ async function renderPage(pageName) {
 function initNavigationRouting() {
   const routeByLabel = {
     'Продукция': 'objects',
-    'Быстровозводимые здания': 'objects',
+    'Быстровозводимые здания': 'buildings',
     'Легкие металлоконструкции': 'objects',
     'Сэндвич панели': 'objects',
     'Комплектующие для ворот': 'objects',
     'Оцинкованный профиль': 'objects',
     'Услуги': 'services',
-    'Лазерная резка': 'services',
+    'Лазерная резка': 'laser',
     'Лизинг зданий': 'services',
     'Консалтинг': 'services',
     'Проектирование': 'services',
