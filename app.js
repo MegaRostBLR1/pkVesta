@@ -450,9 +450,7 @@ async function renderPage(pageName) {
 
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
     const hasApplicationSection = Boolean(main.querySelector(".application, .services-contact"));
-    const hasCompanyFaq = Boolean(
-      main.querySelector(".company-faq, .home-faq, .calculator-faq .home-faq__list")
-    );
+    const hasCompanyFaq = Boolean(main.querySelector(".company-faq"));
 
     await Promise.all([
       loadStylesheet(page.css),

@@ -1394,6 +1394,12 @@
   border-radius: 10px;
 }
 
+/* Сохраняем белый фон внешнего блока, не наследуя общий фон company-faq__panel. */
+.calculator-faq .company-faq__panel {
+  background: transparent;
+  border-radius: 0;
+}
+
 .calculator-faq__container {
   padding: 40px;
   margin: 0 auto;
@@ -1407,7 +1413,7 @@
   text-align: center;
 }
 
-.calculator-faq .home-faq__item {
+.calculator-faq .company-faq__item {
   background: #324c880a;
 }
 

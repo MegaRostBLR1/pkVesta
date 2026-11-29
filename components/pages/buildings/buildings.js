@@ -379,7 +379,7 @@ function initBuildingsBase() {
     renderGallery();
   }
 
-  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -745,7 +745,7 @@ function initBuildingsCharacteristics() {
   }
 
   // Аккордеоны: кнопка .accordion__btn открывает и закрывает блок из aria-controls. На этой странице это пункты «Преимуществ»
-  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -1040,7 +1040,7 @@ function initBuildingsWhyPkVesta() {
 
   const page = whyVesta?.closest("#app-main") || document;
 
-  page.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
+  page.querySelectorAll(".accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -1427,7 +1427,7 @@ function initBuildingsComparison() {
     });
   }
 
-  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -1714,7 +1714,7 @@ function initBuildingsPrices() {
     updatePriceTablePanel();
   }
 
-  document.querySelectorAll("#app-main .accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
+  document.querySelectorAll("#app-main .accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 

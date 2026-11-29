@@ -1,11 +1,11 @@
 (() => {
   "use strict";
 
-  const ROOT_SELECTOR = ".company-faq, .home-faq";
-  const BUTTON_SELECTOR = ".company-faq__toggle, .home-faq__toggle";
-  const ITEM_SELECTOR = ".company-faq__item, .home-faq__item";
-  const BODY_SELECTOR = ".company-faq__body, .accordion__body";
-  const TITLE_SELECTOR = ".company-faq__title, .home-faq__title, .calculator-faq__title";
+  const ROOT_SELECTOR = ".company-faq";
+  const BUTTON_SELECTOR = ".company-faq__toggle";
+  const ITEM_SELECTOR = ".company-faq__item";
+  const BODY_SELECTOR = ".company-faq__body";
+  const TITLE_SELECTOR = ".company-faq__title";
   const initializedRoots = new WeakSet();
   let generatedId = 0;
 
@@ -42,18 +42,6 @@
 
     scope.querySelectorAll(ROOT_SELECTOR).forEach((root) => roots.add(root));
 
-    const addCalculatorFaq = (root) => {
-      if (root.querySelector(".home-faq__list .home-faq__toggle")) {
-        roots.add(root);
-      }
-    };
-
-    if (scope.matches?.(".calculator-faq")) {
-      addCalculatorFaq(scope);
-    }
-
-    scope.querySelectorAll(".calculator-faq").forEach(addCalculatorFaq);
-
     return roots;
   }
 
@@ -68,11 +56,12 @@
     }
 
     const items = Array.from(root.querySelectorAll(BUTTON_SELECTOR))
+      .filter((button) => button.closest(ROOT_SELECTOR) === root)
       .map((button) => {
         const item = button.closest(ITEM_SELECTOR);
         const body = item?.querySelector(BODY_SELECTOR);
 
-        if (!item || !body) {
+        if (!item || !body || body.closest(ROOT_SELECTOR) !== root) {
           return null;
         }
 
@@ -109,7 +98,7 @@
       const target = event.target instanceof Element ? event.target : null;
       const button = target?.closest(BUTTON_SELECTOR);
 
-      if (!button || !root.contains(button)) {
+      if (!button || button.closest(ROOT_SELECTOR) !== root) {
         return;
       }
 
