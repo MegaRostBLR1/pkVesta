@@ -7283,6 +7283,10 @@ body.mob-filter-open { overflow: hidden; }
   margin: 0;
 }
 
+.home-agro__visual .home-agro__item-visual[hidden] {
+  display: none;
+}
+
 .home-agro__item-visual {
   position: relative;
   display: flex;

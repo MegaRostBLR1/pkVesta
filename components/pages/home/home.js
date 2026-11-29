@@ -410,23 +410,21 @@ function initHomeAgro(signal) {
   };
 
   const showSelectedVisual = () => {
-    const currentVisual = desktopVisual.querySelector(".home-agro__item-visual");
+    entries.forEach(({ visual }) => {
+      if (visual.parentNode !== desktopVisual) {
+        desktopVisual.append(visual);
+      }
 
-    if (currentVisual === selectedEntry.visual) {
-      return;
-    }
-
-    const currentEntry = entries.find(({ visual }) => visual === currentVisual);
-
-    if (currentEntry) {
-      restoreItemVisual(currentEntry);
-    }
-
-    desktopVisual.replaceChildren(selectedEntry.visual);
+      visual.hidden = visual !== selectedEntry.visual;
+    });
   };
 
   const restoreAllItemVisuals = () => {
-    entries.forEach(restoreItemVisual);
+    entries.forEach((entry) => {
+      entry.visual.hidden = false;
+      restoreItemVisual(entry);
+    });
+
     desktopVisual.replaceChildren();
   };
 
