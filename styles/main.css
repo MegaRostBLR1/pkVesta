@@ -5893,10 +5893,10 @@ body.mob-filter-open { overflow: hidden; }
   background: #324c881a;
 }
 
-.home-advantages__tab--active {
+.home-advantages__tab--active,
+.home-advantages__tab--active:hover {
   background: #fff500;
   color: #324c88;
-  font-size: 20px;
 }
 
 .home-advantages__card {
