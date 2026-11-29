@@ -7287,6 +7287,7 @@ body.mob-filter-open { overflow: hidden; }
 
 .home-agro__item-content {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 14px;
   padding: 20px 0 0 64px;
@@ -7305,9 +7306,6 @@ body.mob-filter-open { overflow: hidden; }
   list-style: disc;
 }
 
-.home-agro__item-copy {
-  min-width: 0;
-}
 
 .home-agro__lightbox {
   --lightbox-gutter-top: 76px;
@@ -7424,11 +7422,11 @@ body.mob-filter-open { overflow: hidden; }
     font-size: 16px;
   }
 
-  .home-agro__item-copy {
+  .home-agro__item-content:has(> ul) {
     margin-left: 54px;
   }
 
-  .home-agro__item-copy ul {
+  .home-agro__item-content > ul {
     display: none;
   }
 
@@ -7450,11 +7448,11 @@ body.mob-filter-open { overflow: hidden; }
     font-size: 28px;
   }
 
-  .home-agro__item-copy {
+  .home-agro__item-content:has(> ul) {
     margin-left: 0;
   }
 
-  .home-agro__item-copy ul {
+  .home-agro__item-content > ul {
     display: flex;
   }
 
@@ -7544,11 +7542,11 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 21px;
   }
 
-  .home-agro__item-copy {
+  .home-agro__item-content:has(> ul) {
     margin-left: 54px;
   }
 
-  .home-agro__item-copy ul {
+  .home-agro__item-content > ul {
     display: none;
   }
 
