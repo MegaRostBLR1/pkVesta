@@ -876,35 +876,35 @@
   </div>
 </section>
 
-<section class="inquiry-panel" aria-labelledby="services-contact-title">
-  <div class="inquiry-layout">
-    <div class="inquiry-intro">
-      <div class="inquiry-heading">
-        <p class="inquiry-eyebrow">Задать вопрос или заказать расчет</p>
-        <h2 class="inquiry-title" id="services-contact-title">
+<section class="application" aria-labelledby="services-contact-title">
+  <div class="application-layout">
+    <div class="application-intro">
+      <div class="application-heading">
+        <p class="application-eyebrow">Задать вопрос или заказать расчет</p>
+        <h2 class="application-title" id="services-contact-title">
           Оставьте заявку и мы ответим вам в ближайшее время
         </h2>
-        <p class="inquiry-description">Оставьте заявку и мы ответим вам в ближайшее время</p>
+        <p class="application-description">Оставьте заявку и мы ответим вам в ближайшее время</p>
       </div>
-      <div class="inquiry-illustration" aria-hidden="true">
+      <div class="application-illustration" aria-hidden="true">
         <img src=./static/images/application.png alt="">
       </div>
     </div>
 
-    <form class="inquiry-form" action="#" method="post" enctype="multipart/form-data" novalidate>
-      <div class="inquiry-fields">
-        <div class="inquiry-field">
-          <label class="inquiry-label" for="services-contact-name">Имя</label>
+    <form class="application-form" action="#" method="post" enctype="multipart/form-data" novalidate>
+      <div class="application-fields">
+        <div class="application-field">
+          <label class="application-label" for="services-contact-name">Имя</label>
           <input
-                  class="inquiry-input"
+                  class="application-input"
                   id="services-contact-name"
                   name="name"
                   type="text"
                   placeholder="ivan petrov@mail.ru"
                   autocomplete="name"
                   required />
-          <span class="inquiry-tooltip" role="status" aria-live="polite">
-            <span class="inquiry-tooltip-icon" aria-hidden="true">
+          <span class="application-tooltip" role="status" aria-live="polite">
+            <span class="application-tooltip-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 11v5M12 8h.01"></path>
@@ -913,18 +913,18 @@
             <span>Ошибка</span>
           </span>
         </div>
-        <div class="inquiry-field">
-          <label class="inquiry-label" for="services-contact-email">E-mail</label>
+        <div class="application-field">
+          <label class="application-label" for="services-contact-email">E-mail</label>
           <input
-                  class="inquiry-input"
+                  class="application-input"
                   id="services-contact-email"
                   name="email"
                   type="email"
                   placeholder="ivan.petrov@mail.ru"
                   autocomplete="email"
                   required />
-          <span class="inquiry-tooltip" role="status" aria-live="polite">
-            <span class="inquiry-tooltip-icon" aria-hidden="true">
+          <span class="application-tooltip" role="status" aria-live="polite">
+            <span class="application-tooltip-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 11v5M12 8h.01"></path>
@@ -933,22 +933,22 @@
             <span>Ошибка</span>
           </span>
         </div>
-        <div class="inquiry-field inquiry-field--phone">
-          <label class="inquiry-label" for="services-contact-phone">Телефон</label>
+        <div class="application-field application-field--phone">
+          <label class="application-label" for="services-contact-phone">Телефон</label>
           <button
-                  class="inquiry-country-trigger"
+                  class="application-country-trigger"
                   type="button"
                   aria-label="Выбрать код страны"
                   aria-haspopup="listbox"
                   aria-expanded="false"
                   aria-controls="services-contact-country-list">
-            <svg class="inquiry-phone-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+            <svg class="application-phone-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
               <rect width="22" height="5" fill="#fff"></rect>
               <rect y="5" width="22" height="5" fill="#0039a6"></rect>
               <rect y="10" width="22" height="5" fill="#d52b1e"></rect>
             </svg>
-            <span class="inquiry-phone-code">+7</span>
-            <svg class="inquiry-phone-chevron" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+            <span class="application-phone-code">+7</span>
+            <svg class="application-phone-chevron" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
               <path
                       d="m3.5 5 3.5 3.5L10.5 5"
                       fill="none"
@@ -959,14 +959,14 @@
             </svg>
           </button>
           <div
-                  class="inquiry-country-popup"
+                  class="application-country-popup"
                   id="services-contact-country-list"
                   role="listbox"
                   aria-label="Код страны"
                   hidden>
-            <div class="inquiry-country-popup-header">
-              <span class="inquiry-country-popup-title">Код страны:</span>
-              <button class="inquiry-country-popup-close" type="button" aria-label="Закрыть список стран">
+            <div class="application-country-popup-header">
+              <span class="application-country-popup-title">Код страны:</span>
+              <button class="application-country-popup-close" type="button" aria-label="Закрыть список стран">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path
                           d="m6 6 12 12M18 6 6 18"
@@ -977,23 +977,23 @@
                 </svg>
               </button>
             </div>
-            <div class="inquiry-country-options">
+            <div class="application-country-options">
               <button
-                      class="inquiry-country-option inquiry-country-option--selected"
+                      class="application-country-option application-country-option--selected"
                       type="button"
                       role="option"
                       aria-selected="true"
                       data-country="ru"
                       data-code="+7"
                       data-name="Россия">
-                <svg class="inquiry-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+                <svg class="application-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
                   <rect width="22" height="5" fill="#fff"></rect>
                   <rect y="5" width="22" height="5" fill="#0039a6"></rect>
                   <rect y="10" width="22" height="5" fill="#d52b1e"></rect>
                 </svg>
-                <span class="inquiry-country-code">+7</span>
-                <span class="inquiry-country-name">Россия</span>
-                <svg class="inquiry-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <span class="application-country-code">+7</span>
+                <span class="application-country-name">Россия</span>
+                <svg class="application-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                   <path
                           d="m4 9 3.2 3.2L14 5.5"
                           fill="none"
@@ -1004,21 +1004,21 @@
                 </svg>
               </button>
               <button
-                      class="inquiry-country-option"
+                      class="application-country-option"
                       type="button"
                       role="option"
                       aria-selected="false"
                       data-country="am"
                       data-code="+374"
                       data-name="Армения">
-                <svg class="inquiry-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+                <svg class="application-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
                   <rect width="22" height="5" fill="#d90012"></rect>
                   <rect y="5" width="22" height="5" fill="#0033a0"></rect>
                   <rect y="10" width="22" height="5" fill="#f2a800"></rect>
                 </svg>
-                <span class="inquiry-country-code">+374</span>
-                <span class="inquiry-country-name">Армения</span>
-                <svg class="inquiry-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <span class="application-country-code">+374</span>
+                <span class="application-country-name">Армения</span>
+                <svg class="application-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                   <path
                           d="m4 9 3.2 3.2L14 5.5"
                           fill="none"
@@ -1029,23 +1029,23 @@
                 </svg>
               </button>
               <button
-                      class="inquiry-country-option"
+                      class="application-country-option"
                       type="button"
                       role="option"
                       aria-selected="false"
                       data-country="by"
                       data-code="+375"
                       data-name="Беларусь">
-                <svg class="inquiry-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+                <svg class="application-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
                   <rect width="22" height="10" fill="#d22730"></rect>
                   <rect y="10" width="22" height="5" fill="#009739"></rect>
                   <rect width="4" height="15" fill="#fff"></rect>
                   <path d="M1 0h2v15H1z" fill="#d22730"></path>
                   <path d="M0 2h4M0 5h4M0 8h4M0 11h4M0 14h4" stroke="#fff" stroke-width=".6"></path>
                 </svg>
-                <span class="inquiry-country-code">+375</span>
-                <span class="inquiry-country-name">Беларусь</span>
-                <svg class="inquiry-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <span class="application-country-code">+375</span>
+                <span class="application-country-name">Беларусь</span>
+                <svg class="application-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                   <path
                           d="m4 9 3.2 3.2L14 5.5"
                           fill="none"
@@ -1056,14 +1056,14 @@
                 </svg>
               </button>
               <button
-                      class="inquiry-country-option"
+                      class="application-country-option"
                       type="button"
                       role="option"
                       aria-selected="false"
                       data-country="kz"
                       data-code="+7"
                       data-name="Казахстан">
-                <svg class="inquiry-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+                <svg class="application-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
                   <rect width="22" height="15" fill="#00afca"></rect>
                   <circle cx="11" cy="6" r="2.1" fill="#f6d24a"></circle>
                   <g fill="none" stroke="#f6d24a" stroke-width=".6">
@@ -1071,9 +1071,9 @@
                     <path d="M7 11h8l-4-2z" fill="#f6d24a"></path>
                   </g>
                 </svg>
-                <span class="inquiry-country-code">+7</span>
-                <span class="inquiry-country-name">Казахстан</span>
-                <svg class="inquiry-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <span class="application-country-code">+7</span>
+                <span class="application-country-name">Казахстан</span>
+                <svg class="application-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                   <path
                           d="m4 9 3.2 3.2L14 5.5"
                           fill="none"
@@ -1084,23 +1084,23 @@
                 </svg>
               </button>
               <button
-                      class="inquiry-country-option"
+                      class="application-country-option"
                       type="button"
                       role="option"
                       aria-selected="false"
                       data-country="kg"
                       data-code="+996"
                       data-name="Киргизия">
-                <svg class="inquiry-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+                <svg class="application-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
                   <rect width="22" height="15" fill="#e8112d"></rect>
                   <circle cx="11" cy="7.5" r="3.4" fill="none" stroke="#ffde00" stroke-width=".8"></circle>
                   <g stroke="#ffde00" stroke-width=".45">
                     <path d="M11 3.5v8M7 7.5h8M8.2 4.7l5.6 5.6M13.8 4.7l-5.6 5.6"></path>
                   </g>
                 </svg>
-                <span class="inquiry-country-code">+996</span>
-                <span class="inquiry-country-name">Киргизия</span>
-                <svg class="inquiry-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <span class="application-country-code">+996</span>
+                <span class="application-country-name">Киргизия</span>
+                <svg class="application-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                   <path
                           d="m4 9 3.2 3.2L14 5.5"
                           fill="none"
@@ -1111,14 +1111,14 @@
                 </svg>
               </button>
               <button
-                      class="inquiry-country-option"
+                      class="application-country-option"
                       type="button"
                       role="option"
                       aria-selected="false"
                       data-country="uz"
                       data-code="+998"
                       data-name="Узбекистан">
-                <svg class="inquiry-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+                <svg class="application-country-flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
                   <rect width="22" height="5" fill="#1eb5e5"></rect>
                   <rect y="5" width="22" height="5" fill="#fff"></rect>
                   <rect y="10" width="22" height="5" fill="#1eb53a"></rect>
@@ -1126,9 +1126,9 @@
                   <circle cx="4" cy="2.4" r="1.1" fill="#fff"></circle>
                   <circle cx="4.4" cy="2.1" r=".9" fill="#1eb5e5"></circle>
                 </svg>
-                <span class="inquiry-country-code">+998</span>
-                <span class="inquiry-country-name">Узбекистан</span>
-                <svg class="inquiry-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <span class="application-country-code">+998</span>
+                <span class="application-country-name">Узбекистан</span>
+                <svg class="application-country-check" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                   <path
                           d="m4 9 3.2 3.2L14 5.5"
                           fill="none"
@@ -1139,20 +1139,20 @@
                 </svg>
               </button>
             </div>
-            <div class="inquiry-country-back">
-              <button class="inquiry-country-back-button" type="button">Назад</button>
+            <div class="application-country-back">
+              <button class="application-country-back-button" type="button">Назад</button>
             </div>
           </div>
           <input
-                  class="inquiry-input inquiry-input--phone"
+                  class="application-input application-input--phone"
                   id="services-contact-phone"
                   name="phone"
                   type="tel"
                   placeholder="999 123-45-24"
                   autocomplete="tel"
                   required />
-          <span class="inquiry-tooltip" role="status" aria-live="polite">
-            <span class="inquiry-tooltip-icon" aria-hidden="true">
+          <span class="application-tooltip" role="status" aria-live="polite">
+            <span class="application-tooltip-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 11v5M12 8h.01"></path>
@@ -1163,18 +1163,18 @@
         </div>
       </div>
 
-      <div class="inquiry-form-bottom">
-        <div class="inquiry-field">
-          <label class="inquiry-label" for="services-contact-comment">Комментарий</label>
+      <div class="application-form-bottom">
+        <div class="application-field">
+          <label class="application-label" for="services-contact-comment">Комментарий</label>
           <textarea
-                  class="inquiry-input inquiry-textarea"
+                  class="application-input application-textarea"
                   id="services-contact-comment"
                   name="comment"
                   placeholder="Ваш комментарий"></textarea>
         </div>
 
-        <div class="inquiry-upload">
-          <svg class="inquiry-upload-border" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <div class="application-upload">
+          <svg class="application-upload-border" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <rect
                     x="1"
                     y="1"
@@ -1186,8 +1186,8 @@
                     stroke-width="1"
                     stroke-dasharray="12 12" />
           </svg>
-          <label class="inquiry-upload-button" for="services-contact-file">
-            <span class="inquiry-file-icon" aria-hidden="true">
+          <label class="application-upload-button" for="services-contact-file">
+            <span class="application-file-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                         d="M14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V10C2 6.229 2 4.343 3.172 3.172C4.344 2.001 6.239 2 10.03 2C10.636 2 11.121 2 11.53 2.017C11.5167 2.097 11.51 2.17833 11.51 2.261L11.5 5.095C11.5 6.192 11.5 7.162 11.605 7.943C11.719 8.79 11.98 9.637 12.672 10.329C13.362 11.019 14.21 11.281 15.057 11.395C15.838 11.5 16.808 11.5 17.905 11.5H21.957C22 12.034 22 12.69 22 13.563V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22Z"
@@ -1202,22 +1202,22 @@
             <span>Выберите файл</span>
           </label>
           <input
-                  class="inquiry-file-input"
+                  class="application-file-input"
                   id="services-contact-file"
                   name="attachment"
                   type="file"
                   aria-describedby="services-contact-file-help" />
-          <p class="inquiry-upload-help" id="services-contact-file-help">
+          <p class="application-upload-help" id="services-contact-file-help">
             Прикрепите
-            <span class="inquiry-upload-help--tablet-hidden">/перетащите</span>
+            <span class="application-upload-help--tablet-hidden">/перетащите</span>
             файл, max 50 mb
           </p>
         </div>
 
-        <div class="inquiry-button-group">
-          <button class="inquiry-button" type="submit">Отправить</button>
-          <label class="inquiry-consent">
-            <input class="inquiry-checkbox" type="checkbox" name="personal-data-consent" required />
+        <div class="application-button-group">
+          <button class="application-button" type="submit">Отправить</button>
+          <label class="application-consent">
+            <input class="application-checkbox" type="checkbox" name="personal-data-consent" required />
             <span>
               Нажимая кнопку «Отправить», я даю свое согласие на обработку моих персональных данных, в соответствии с
               Федеральным законом от 27.07.2006 года №152-ФЗ «О персональных данных», на условиях и для целей,
