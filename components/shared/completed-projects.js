@@ -35,11 +35,11 @@
   }
 
   function cleanupDisconnectedInstances() {
-    instances.forEach((_, section) => {
+    for (const section of instances.keys()) {
       if (!section.isConnected) {
         destroyInstance(section);
       }
-    });
+    }
 
     if (instances.size === 0 && removalObserver) {
       removalObserver.disconnect();
