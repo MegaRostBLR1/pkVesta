@@ -6005,6 +6005,8 @@ body.mob-filter-open { overflow: hidden; }
   display: block;
   flex: 0 1 650px;
   width: 100%;
+  max-width: 650px;
+  min-width: 0;
   height: 490px;
   border-radius: 30px;
   object-fit: cover;
