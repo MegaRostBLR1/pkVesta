@@ -449,7 +449,7 @@ async function renderPage(pageName) {
     main.innerHTML = html;
 
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
-    const hasApplicationSection = Boolean(main.querySelector(".application, .services-contact"));
+    const hasApplicationSection = Boolean(main.querySelector(".application"));
     const hasCompanyFaq = Boolean(main.querySelector(".company-faq"));
 
     await Promise.all([

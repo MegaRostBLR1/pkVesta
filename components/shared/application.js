@@ -1,27 +1,18 @@
 (function () {
-  const COMPONENT_SELECTOR = ".application, .services-contact";
+  const COMPONENT_SELECTOR = ".application";
   const COUNTRY_OPEN_CLASS = "application-field--country-popup-open";
-  const LEGACY_COUNTRY_OPEN_CLASS = "services-contact__field--country-popup-open";
   const DOCUMENT_OPEN_CLASS = "has-application-popup-open";
-  const LEGACY_DOCUMENT_OPEN_CLASS = "services-contact--country-popup-open";
   const COUNTRY_SELECTED_CLASS = "application-country-option--selected";
-  const LEGACY_COUNTRY_SELECTED_CLASS = "services-contact__country-option--selected";
   const INPUT_INVALID_CLASS = "application-input--invalid";
-  const LEGACY_INPUT_INVALID_CLASS = "services-contact__input--invalid";
   const instances = new Map();
   let removalObserver = null;
 
   function updateDocumentPopupState() {
     const hasOpenPopup = document.querySelector(
-      ".application .application-field--country-popup-open, " +
-      ".services-contact .services-contact__field--country-popup-open"
-    ) !== null;
-    const hasLegacyOpenPopup = document.querySelector(
-      ".services-contact .services-contact__field--country-popup-open"
+      ".application .application-field--country-popup-open"
     ) !== null;
 
     document.documentElement.classList.toggle(DOCUMENT_OPEN_CLASS, hasOpenPopup);
-    document.documentElement.classList.toggle(LEGACY_DOCUMENT_OPEN_CLASS, hasLegacyOpenPopup);
   }
 
   function destroyInstance(section) {
@@ -69,7 +60,7 @@
   }
 
   function initFormValidation(section, signal) {
-    const form = section.querySelector(".application-form, .services-contact__form");
+    const form = section.querySelector(".application-form");
     if (!form) return;
 
     const requiredFields = Array.from(form.querySelectorAll(":required"));
@@ -77,9 +68,6 @@
     const updateFieldValidity = (field) => {
       const isInvalid = !field.checkValidity();
       field.classList.toggle(INPUT_INVALID_CLASS, isInvalid);
-      if (field.classList.contains("services-contact__input")) {
-        field.classList.toggle(LEGACY_INPUT_INVALID_CLASS, isInvalid);
-      }
       field.setAttribute("aria-invalid", String(isInvalid));
       return isInvalid;
     };
@@ -88,7 +76,7 @@
       const field = event.target;
 
       if (requiredFields.includes(field) && field.checkValidity()) {
-        field.classList.remove(INPUT_INVALID_CLASS, LEGACY_INPUT_INVALID_CLASS);
+        field.classList.remove(INPUT_INVALID_CLASS);
         field.setAttribute("aria-invalid", "false");
       }
     }, { signal });
@@ -108,20 +96,20 @@
   }
 
   function initCountrySelector(section, signal) {
-    const countrySelector = section.querySelector(".application-field--phone, .services-contact__field--phone");
+    const countrySelector = section.querySelector(".application-field--phone");
     if (!countrySelector) return;
 
-    const countryTrigger = countrySelector.querySelector(".application-country-trigger, .services-contact__phone-country");
-    const countryPopup = countrySelector.querySelector(".application-country-popup, .services-contact__country-popup");
-    const countryCode = countrySelector.querySelector(".application-phone-code, .services-contact__phone-code");
-    const countryFlag = countrySelector.querySelector(".application-phone-flag, .services-contact__phone-flag");
-    const phoneInput = countrySelector.querySelector(".application-input--phone, .services-contact__phone-input");
+    const countryTrigger = countrySelector.querySelector(".application-country-trigger");
+    const countryPopup = countrySelector.querySelector(".application-country-popup");
+    const countryCode = countrySelector.querySelector(".application-phone-code");
+    const countryFlag = countrySelector.querySelector(".application-phone-flag");
+    const phoneInput = countrySelector.querySelector(".application-input--phone");
     const countryOptions = Array.from(
-      countrySelector.querySelectorAll(".application-country-option, .services-contact__country-option")
+      countrySelector.querySelectorAll(".application-country-option")
     );
-    const countryPopupClose = countrySelector.querySelector(".application-country-popup-close, .services-contact__country-popup-close");
+    const countryPopupClose = countrySelector.querySelector(".application-country-popup-close");
     const countryPopupBackButton = countrySelector.querySelector(
-      ".application-country-back-button, .services-contact__country-back-button, .back-btn"
+      ".application-country-back-button"
     );
 
     if (!countryTrigger || !countryPopup || !countryCode || !countryFlag || !phoneInput || !countryOptions.length) {
@@ -130,9 +118,7 @@
 
     const selectedOption = countryOptions.find((option) =>
       option.getAttribute("aria-selected") === "true" ||
-      option.classList.contains(COUNTRY_SELECTED_CLASS) ||
-      option.classList.contains(LEGACY_COUNTRY_SELECTED_CLASS) ||
-      option.classList.contains("is-selected")
+      option.classList.contains(COUNTRY_SELECTED_CLASS)
     ) || countryOptions[0];
 
     const updatePhoneInputPadding = () => {
@@ -142,19 +128,13 @@
       const inputRect = phoneInput.getBoundingClientRect();
       const paddingLeft = Math.ceil(triggerRect.right - inputRect.left + 12);
 
-      const paddingVariable = phoneInput.classList.contains("application-input--phone")
-        ? "--application-phone-country-padding-left"
-        : "--services-contact-phone-country-padding-left";
-      phoneInput.style.setProperty(paddingVariable, paddingLeft + "px");
+      phoneInput.style.setProperty("--application-phone-country-padding-left", paddingLeft + "px");
     };
 
     const setCountryPopupOpen = (isOpen) => {
       countryPopup.hidden = !isOpen;
       countryTrigger.setAttribute("aria-expanded", String(isOpen));
       countrySelector.classList.toggle(COUNTRY_OPEN_CLASS, isOpen);
-      if (countrySelector.classList.contains("services-contact__field--phone")) {
-        countrySelector.classList.toggle(LEGACY_COUNTRY_OPEN_CLASS, isOpen);
-      }
       updateDocumentPopupState();
     };
 
@@ -184,10 +164,6 @@
         const isSelected = countryOption === option;
 
         countryOption.classList.toggle(COUNTRY_SELECTED_CLASS, isSelected);
-        if (countryOption.classList.contains("services-contact__country-option")) {
-          countryOption.classList.toggle(LEGACY_COUNTRY_SELECTED_CLASS, isSelected);
-        }
-        countryOption.classList.remove("is-selected");
         countryOption.setAttribute("aria-selected", String(isSelected));
       });
 

@@ -83,8 +83,8 @@ body {
 
 /* Блокируем прокрутку страницы при открытом popup выбора страны на планшетах и мобильных устройствах. */
 @media screen and (max-width: 1024px) {
-  html:is(.is-country-popup-open, .services-contact--country-popup-open, .has-application-popup-open),
-  html:is(.is-country-popup-open, .services-contact--country-popup-open, .has-application-popup-open) body {
+  html:is(.is-country-popup-open, .has-application-popup-open),
+  html:is(.is-country-popup-open, .has-application-popup-open) body {
     overflow: hidden;
   }
 }
@@ -252,7 +252,7 @@ h2 {
 
 @media screen and (max-width: 1025px) {
   .tablet-hidden,
-  :is(.application-upload-help--tablet-hidden, .services-contact__upload-help--tablet-hidden) {
+  .application-upload-help--tablet-hidden {
     display: none;
   }
 }
@@ -1300,13 +1300,13 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-:is(.application, .services-contact) {
+.application {
   width: 100%;
   padding: 4.4444rem 2.5rem;
   background-color: #f5f8f7;
 }
 
-:is(.application-layout, .services-contact__container) {
+.application-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
@@ -1314,7 +1314,7 @@ body.mob-filter-open { overflow: hidden; }
   margin: 0 auto;
 }
 
-:is(.application-intro, .services-contact__intro) {
+.application-intro {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1323,7 +1323,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
-:is(.application-heading, .services-contact__heading) {
+.application-heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1331,7 +1331,7 @@ body.mob-filter-open { overflow: hidden; }
   width: 100%;
 }
 
-:is(.application-eyebrow, .services-contact__eyebrow) {
+.application-eyebrow {
   color: #324c8880;
   font-family: "Onest-Medium", sans-serif;
   font-size: 1.1111rem;
@@ -1339,7 +1339,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.5;
 }
 
-:is(.application-title, .services-contact__title) {
+.application-title {
   color: #324c88;
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 2.4444rem;
@@ -1348,7 +1348,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-:is(.application-description, .services-contact__description) {
+.application-description {
   color: #324c88;
   font-family: "Onest-Regular", sans-serif;
   font-size: 1.3889rem;
@@ -1356,12 +1356,12 @@ body.mob-filter-open { overflow: hidden; }
   margin-top: 1.7778rem;
 }
 
-:is(.application-illustration, .services-contact__illustration) {
+.application-illustration {
   max-width: 91%;
   align-self: flex-start;
 }
 
-:is(.application-form, .services-contact__form) {
+.application-form {
   display: flex;
   flex-direction: column;
   gap: 1.3333rem;
@@ -1371,20 +1371,20 @@ body.mob-filter-open { overflow: hidden; }
   background-color: #fff;
 }
 
-:is(.application-fields, .services-contact__fields) {
+.application-fields {
   display: grid;
   grid-template-columns: 16.6667rem minmax(0, 1fr);
   gap: 1.3333rem;
 }
 
-:is(.application-field, .services-contact__field) {
+.application-field {
   display: flex;
   flex-direction: column;
   gap: 0.5556rem;
   min-width: 0;
 }
 
-:is(.application-field--phone, .services-contact__field--phone) {
+.application-field--phone {
   position: relative;
   display: flex;
   column-gap: 1rem;
@@ -1392,13 +1392,13 @@ body.mob-filter-open { overflow: hidden; }
   grid-column: 1 / -1;
 }
 
-:is(.application-field--phone, .services-contact__field--phone) :is(.application-label, .services-contact__label) {
+.application-field--phone .application-label {
   margin-bottom: 0.5556rem;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input) {
+.application-form .application-input--phone {
   min-height: 3.7778rem;
-  padding-left: var(--application-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
+  padding-left: var(--application-phone-country-padding-left, 105px);
   background-color: #324c880a;
   transition: background-color 0.15s ease;
 }
@@ -1407,11 +1407,7 @@ body.mob-filter-open { overflow: hidden; }
   --application-phone-country-padding-left: 105px;
 }
 
-.services-contact__form .services-contact__phone-input {
-  --services-contact-phone-country-padding-left: 105px;
-}
-
-:is(.application-country-trigger, .services-contact__phone-country) {
+.application-country-trigger {
   position: absolute;
   top: calc(100% - 1.8889rem);
   left: 24px;
@@ -1426,7 +1422,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 /* Селектор кода страны в форме обратной связи. */
-:is(.application-country-trigger, .services-contact__phone-country) {
+.application-country-trigger {
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -1437,23 +1433,23 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-:is(.application-country-trigger, .services-contact__phone-country):focus-visible,
-:is(.application-country-option, .services-contact__country-option):focus-visible {
+.application-country-trigger:focus-visible,
+.application-country-option:focus-visible {
   outline: 2px solid #2555bd;
   outline-offset: 2px;
 }
 
-:is(.application-country-options, .services-contact__country-container) {
+.application-country-options {
   background-color: #efefef;
   border-radius: 10px;
 }
 
-:is(.application-country-back, .services-contact__country-back) {
+.application-country-back {
   display: none;
   padding-top: 4px;
 }
 
-:is(.application-country-back, .services-contact__country-back) :is(:is(.application-country-back-button, .services-contact__country-back-button), .back-btn) {
+.application-country-back :is(.application-country-back-button, .back-btn) {
   display: block;
   width: 100%;
   padding: 22px;
@@ -1464,23 +1460,23 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-:is(.application-country-trigger, .services-contact__phone-country)[aria-expanded="true"] :is(.application-phone-chevron, .services-contact__phone-chevron) {
+.application-country-trigger[aria-expanded="true"] .application-phone-chevron {
   transform: rotate(180deg);
 }
 
-:is(.application-phone-chevron, .services-contact__phone-chevron) {
+.application-phone-chevron {
   transition: transform 0.15s ease;
 }
 
-:is(.application-country-popup, .services-contact__country-popup)[hidden] {
+.application-country-popup[hidden] {
   display: none;
 }
 
-:is(.application-country-popup-header, .services-contact__country-popup-header) {
+.application-country-popup-header {
   display: none;
 }
 
-:is(.application-country-popup, .services-contact__country-popup) {
+.application-country-popup {
   position: absolute;
   z-index: 10;
   top: calc(100% - 0.2rem);
@@ -1499,7 +1495,7 @@ body.mob-filter-open { overflow: hidden; }
   scrollbar-width: thin;
 }
 
-:is(.application-country-option, .services-contact__country-option) {
+.application-country-option {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -1519,11 +1515,11 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-:is(.application-country-option, .services-contact__country-option):hover:not(:is(.application-country-option--selected, .services-contact__country-option--selected)):not(.is-selected) {
+.application-country-option:hover:not(.application-country-option--selected):not(.is-selected) {
   background-color: transparent;
 }
 
-:is(.application-country-flag, .services-contact__country-flag) {
+.application-country-flag {
   display: block;
   flex: 0 0 1.1696rem;
   width: 1.1696rem;
@@ -1532,17 +1528,17 @@ body.mob-filter-open { overflow: hidden; }
   object-fit: cover;
 }
 
-:is(.application-country-code, .services-contact__country-code) {
+.application-country-code {
   flex: 0 0 auto;
 }
 
-:is(.application-country-name, .services-contact__country-name) {
+.application-country-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-:is(.application-country-check, .services-contact__country-check) {
+.application-country-check {
   display: block;
   flex: 0 0 1rem;
   width: 1rem;
@@ -1551,12 +1547,12 @@ body.mob-filter-open { overflow: hidden; }
   opacity: 0;
 }
 
-:is(.application-country-option--selected, .services-contact__country-option--selected) :is(.application-country-check, .services-contact__country-check),
-:is(.application-country-option, .services-contact__country-option).is-selected :is(.application-country-check, .services-contact__country-check) {
+.application-country-option--selected .application-country-check,
+.application-country-option.is-selected .application-country-check {
   opacity: 1;
 }
 
-:is(.application-phone-flag, .services-contact__phone-flag) {
+.application-phone-flag {
   display: block;
   flex: 0 0 1.1696rem;
   width: 1.1696rem;
@@ -1565,24 +1561,24 @@ body.mob-filter-open { overflow: hidden; }
   object-fit: cover;
 }
 
-:is(.application-phone-code, .services-contact__phone-code) {
+.application-phone-code {
   font-family: "Onest-Regular", sans-serif;
   font-size: 0.8889rem;
   font-weight: 400;
   line-height: 1.6;
 }
 
-:is(.application-phone-chevron, .services-contact__phone-chevron) {
+.application-phone-chevron {
   display: block;
   flex: 0 0 0.7778rem;
   width: 0.7778rem;
   height: 0.7778rem;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input) {
+.application-form .application-input--phone {
   width: 100%;
   min-width: 0;
-  padding: 1.3333rem 1.3333rem 1.3333rem var(--application-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
+  padding: 1.3333rem 1.3333rem 1.3333rem var(--application-phone-country-padding-left, 105px);
   border: 0;
   border-radius: 0.5556rem;
   background: #324c880a;
@@ -1590,16 +1586,16 @@ body.mob-filter-open { overflow: hidden; }
   line-height: normal;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input):hover:not(:disabled):not([readonly]),
-:is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input):focus:not(:user-invalid):not(:disabled):not([readonly]) {
+.application-form .application-input--phone:hover:not(:disabled):not([readonly]),
+.application-form .application-input--phone:focus:not(:user-invalid):not(:disabled):not([readonly]) {
   background-color: #324c880f;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input):focus {
+.application-form .application-input--phone:focus {
   outline: none;
 }
 
-:is(.application-label, .services-contact__label) {
+.application-label {
   color: #2c2c2ce6;
   font-family: "Onest-Medium", sans-serif;
   font-size: 1rem;
@@ -1607,7 +1603,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.6667rem;
 }
 
-:is(.application-input, .services-contact__input) {
+.application-input {
   display: block;
   width: 100%;
   min-width: 0;
@@ -1623,23 +1619,23 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.3;
 }
 
-:is(.application-input, .services-contact__input)::placeholder {
+.application-input::placeholder {
   color: #2c2c2c80;
   opacity: 1;
 }
 
-:is(.application-form-bottom, .services-contact__form-bottom) {
+.application-form-bottom {
   display: flex;
   flex-direction: column;
   gap: 1.3333rem;
 }
 
-:is(.application-textarea, .services-contact__textarea) {
+.application-textarea {
   min-height: 6.6667rem;
   resize: vertical;
 }
 
-:is(.application-upload, .services-contact__upload) {
+.application-upload {
   position: relative;
   width: 100%;
   display: flex;
@@ -1650,7 +1646,7 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 0.5556rem;
 }
 
-:is(.application-upload-border, .services-contact__upload-border) {
+.application-upload-border {
   stroke: #2c2c2c;
   position: absolute;
   top: 0;
@@ -1658,7 +1654,7 @@ body.mob-filter-open { overflow: hidden; }
   pointer-events: none;
 }
 
-:is(.application-upload-button, .services-contact__upload-button) {
+.application-upload-button {
   display: flex;
   align-items: center;
   gap: 0.5556rem;
@@ -1672,11 +1668,11 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-:is(.application-file-icon, .services-contact__file-icon) {
+.application-file-icon {
   font-size: 0;
 }
 
-:is(.application-file-input, .services-contact__file-input) {
+.application-file-input {
   position: absolute;
   width: 0.0556rem;
   height: 0.0556rem;
@@ -1685,12 +1681,12 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-:is(.application-file-input, .services-contact__file-input):focus-visible + :is(.application-upload-help, .services-contact__upload-help) {
+.application-file-input:focus-visible + .application-upload-help {
   outline: 0.1111rem solid #324c88;
   outline-offset: 0.1667rem;
 }
 
-:is(.application-upload-help, .services-contact__upload-help) {
+.application-upload-help {
   color: #505050;
   font-family: "Onest-Regular", sans-serif;
   font-size: 0.7778rem;
@@ -1698,13 +1694,13 @@ body.mob-filter-open { overflow: hidden; }
   text-align: center;
 }
 
-:is(.application-button-group, .services-contact__submit-group) {
+.application-button-group {
   display: flex;
   flex-direction: column;
   gap: 0.7778rem;
 }
 
-:is(.application-button, .services-contact__submit) {
+.application-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1724,21 +1720,21 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-:is(.application-button, .services-contact__submit):hover {
+.application-button:hover {
   background: #586c9e;
 }
 
-:is(.application-button, .services-contact__submit):active {
+.application-button:active {
   background: #28427d;
 }
 
-:is(.application-button, .services-contact__submit):disabled {
+.application-button:disabled {
   color: #a9b1c7;
   background: #c9cdd9;
   cursor: not-allowed;
 }
 
-:is(.application-consent, .services-contact__consent) {
+.application-consent {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
@@ -1750,7 +1746,7 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-:is(.application-checkbox, .services-contact__checkbox) {
+.application-checkbox {
   flex: 0 0 1.3333rem;
   width: 1.3333rem;
   height: 1.3333rem;
@@ -1759,42 +1755,42 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1600px) {
-  :is(.application, .services-contact) {
+  .application {
     padding: 2.7778rem 2.5rem;
   }
 
-  :is(.application-description, .services-contact__description) {
+  .application-description {
     font-size: 24px;
   }
 
-  :is(.application-illustration, .services-contact__illustration) img {
+  .application-illustration img {
     height: 350px;
   }
 }
 
 @media screen and (max-width: 1440px) {
-  :is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input)::placeholder,
-  :is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input)::placeholder,
-  :is(.application-form, .services-contact__form) :is(.application-textarea, .services-contact__textarea)::placeholder {
+  .application-form .application-input::placeholder,
+  .application-form .application-input--phone::placeholder,
+  .application-form .application-textarea::placeholder {
     font-size: 18px;
   }
 
-  :is(.application-country-trigger, .services-contact__phone-country) {
+  .application-country-trigger {
     top: calc(100% - 1.8889rem);
     left: 24px;
   }
 
-  :is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input) {
+  .application-form .application-input--phone {
     min-height: 3.7778rem;
-    padding: 1.3333rem 1.3333rem 1.3333rem var(--application-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
+    padding: 1.3333rem 1.3333rem 1.3333rem var(--application-phone-country-padding-left, 105px);
     font-size: 1rem;
   }
 
-  :is(.application-phone-code, .services-contact__phone-code) {
+  .application-phone-code {
     font-size: 0.8889rem;
   }
 
-  :is(.application-phone-chevron, .services-contact__phone-chevron) {
+  .application-phone-chevron {
     width: 0.7778rem;
     height: 0.7778rem;
     flex-basis: 0.7778rem;
@@ -1802,176 +1798,176 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1300px) {
-  :is(.application, .services-contact) {
+  .application {
     padding: 2.2222rem;
   }
 
-  :is(.application-layout, .services-contact__container) {
+  .application-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.3333rem;
   }
 
-  :is(.application-intro, .services-contact__intro) {
+  .application-intro {
     gap: 1.3333rem;
   }
 
-  :is(.application-heading, .services-contact__heading) {
+  .application-heading {
     gap: 0.9444rem;
   }
 
-  :is(.application-eyebrow, .services-contact__eyebrow) {
+  .application-eyebrow {
     font-size: 1.1111rem;
   }
 
-  :is(.application-title, .services-contact__title) {
+  .application-title {
     font-size: 1.6667rem;
   }
 
-  :is(.application-description, .services-contact__description) {
+  .application-description {
     font-size: 1.3889rem;
     margin-top: 7px;
   }
 
-  :is(.application-illustration, .services-contact__illustration) {
+  .application-illustration {
     display: none;
   }
 
-  :is(.application-field, .services-contact__field) {
+  .application-field {
     gap: 0.4444rem;
   }
 
-  :is(.application-label, .services-contact__label) {
+  .application-label {
     font-size: 0.8889rem;
     line-height: 1.3333rem;
   }
 
-  :is(.application-input, .services-contact__input) {
+  .application-input {
     min-height: 3.1111rem;
     padding: 1rem;
     font-size: 0.8889rem;
     line-height: 1.1;
   }
 
-  :is(.application-phone-code, .services-contact__phone-code) {
+  .application-phone-code {
     font-size: 0.7778rem;
   }
 
-  :is(.application-phone-chevron, .services-contact__phone-chevron) {
+  .application-phone-chevron {
     width: 0.6667rem;
     height: 0.6667rem;
     flex-basis: 0.6667rem;
   }
 
-  :is(.application-textarea, .services-contact__textarea) {
+  .application-textarea {
     min-height: 6.6667rem;
   }
 
-  :is(.application-form-bottom, .services-contact__form-bottom) {
+  .application-form-bottom {
     gap: 1.3333rem;
   }
 
-  :is(.application-button, .services-contact__submit) {
+  .application-button {
     min-height: 3rem;
     padding: 0.8333rem 1.7778rem;
   }
 
-  :is(.application-country-trigger, .services-contact__phone-country) {
+  .application-country-trigger {
     top: calc(100% - 28px);
     left: 18px;
   }
 
-  :is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input) {
+  .application-form .application-input--phone {
     min-height: 56px;
     padding: 18px;
-    padding-left: var(--application-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
+    padding-left: var(--application-phone-country-padding-left, 105px);
     font-size: 0.8889rem;
   }
 }
 
 /* Состояния валидации и подсказки для полей формы заявки. */
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input) {
+.application-form .application-input {
   border-color: transparent;
   background-color: #324c880a;
   color: #2c2c2ce6;
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):hover:not(:disabled):not([readonly]),
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):focus:not(:user-invalid):not(:disabled):not([readonly]) {
+.application-form .application-input:hover:not(:disabled):not([readonly]),
+.application-form .application-input:focus:not(:user-invalid):not(:disabled):not([readonly]) {
   background-color: #324c880f;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):focus:not(:user-invalid):not(:disabled):not([readonly]) {
+.application-form .application-input:focus:not(:user-invalid):not(:disabled):not([readonly]) {
   outline: none;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):not(:placeholder-shown) {
+.application-form .application-input:not(:placeholder-shown) {
   color: #2c2c2ce6;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):disabled,
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input)[readonly] {
+.application-form .application-input:disabled,
+.application-form .application-input[readonly] {
   border-color: transparent;
   background-color: #324c8805;
   color: #4d4d4d66;
   cursor: not-allowed;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):disabled::placeholder,
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input)[readonly]::placeholder {
+.application-form .application-input:disabled::placeholder,
+.application-form .application-input[readonly]::placeholder {
   color: #4d4d4d66;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):user-invalid {
+.application-form .application-input:user-invalid {
   border-color: #d52b1e;
   outline: 1px solid #d52b1e;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):user-invalid:focus-visible {
+.application-form .application-input:user-invalid:focus-visible {
   border-color: #d52b1e;
   outline-color: #d52b1e;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-textarea, .services-contact__textarea) {
+.application-form .application-textarea {
   min-height: 120px;
   resize: vertical;
 }
 
-:is(.application-form, .services-contact__form) :is(.application-textarea, .services-contact__textarea):hover:not(:disabled):not([readonly]) {
+.application-form .application-textarea:hover:not(:disabled):not([readonly]) {
   background-color: #324c880f;
 }
 
-:is(.application-upload-button, .services-contact__upload-button) {
+.application-upload-button {
   transition: background-color 0.15s ease, color 0.15s ease, outline-color 0.15s ease;
 }
 
-:is(.application-upload-button, .services-contact__upload-button):hover {
+.application-upload-button:hover {
   background-color: #324c8814;
 }
 
-:is(.application-upload-button, .services-contact__upload-button):focus-visible,
-:is(.application-file-input, .services-contact__file-input):focus-visible + :is(.application-upload-help, .services-contact__upload-help) {
+.application-upload-button:focus-visible,
+.application-file-input:focus-visible + .application-upload-help {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
-:is(.application-checkbox, .services-contact__checkbox):focus-visible {
+.application-checkbox:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
-:is(.application-button, .services-contact__submit):focus-visible {
+.application-button:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
 
 /* Tooltip ошибки поля — показывается после взаимодействия с невалидным обязательным полем. */
-:is(.application-field, .services-contact__field) {
+.application-field {
   position: relative;
 }
 
-:is(.application-tooltip, .services-contact__tooltip) {
+.application-tooltip {
   position: absolute;
   z-index: 2;
   bottom: -15px;
@@ -1991,7 +1987,7 @@ body.mob-filter-open { overflow: hidden; }
   pointer-events: none;
 }
 
-:is(.application-tooltip, .services-contact__tooltip)::before {
+.application-tooltip::before {
   position: absolute;
   top: -0.3889rem;
   left: 0.6667rem;
@@ -2002,7 +1998,7 @@ body.mob-filter-open { overflow: hidden; }
   transform: rotate(45deg);
 }
 
-:is(.application-tooltip-icon, .services-contact__tooltip-icon) {
+.application-tooltip-icon {
   position: relative;
   display: grid;
   flex: 0 0 1.3333rem;
@@ -2013,7 +2009,7 @@ body.mob-filter-open { overflow: hidden; }
   background-color: #ffffff;
 }
 
-:is(.application-tooltip-icon, .services-contact__tooltip-icon) svg {
+.application-tooltip-icon svg {
   display: block;
   width: 0.7778rem;
   height: 0.7778rem;
@@ -2024,36 +2020,36 @@ body.mob-filter-open { overflow: hidden; }
   stroke-width: 1.8;
 }
 
-:is(.application-field, .services-contact__field):has(:is(.application-input, .services-contact__input):user-invalid, :is(.application-input--invalid, .services-contact__input--invalid))
-:is(.application-tooltip, .services-contact__tooltip) {
+.application-field:has(.application-input:user-invalid, .application-input--invalid)
+.application-tooltip {
   display: inline-flex;
 }
 
-:is(.application-field, .services-contact__field):has(:is(.application-input, .services-contact__input):user-invalid, :is(.application-input--invalid, .services-contact__input--invalid))
-:is(.application-input, .services-contact__input) {
+.application-field:has(.application-input:user-invalid, .application-input--invalid)
+.application-input {
   border-color: #d52b1e;
   outline: 1px solid #d52b1e;
 }
 
 @media screen and (max-width: 1024px) {
-  :is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input)::placeholder,
-  :is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input)::placeholder,
-  :is(.application-form, .services-contact__form) :is(.application-textarea, .services-contact__textarea)::placeholder {
+  .application-form .application-input::placeholder,
+  .application-form .application-input--phone::placeholder,
+  .application-form .application-textarea::placeholder {
     font-size: 16px;
   }
 
-  :is(.application-phone-code, .services-contact__phone-code) {
+  .application-phone-code {
     font-size: 14px;
   }
 
-  :is(.application-phone-chevron, .services-contact__phone-chevron) {
+  .application-phone-chevron {
     width: 14px;
     height: 14px;
     flex-basis: 14px;
   }
 
-  :is(.application-field--phone, .services-contact__field--phone):is(.application-field--country-popup-open, .services-contact__field--country-popup-open)::before,
-  :is(.application-field--phone, .services-contact__field--phone).is-country-popup-open::before {
+  .application-field--phone.application-field--country-popup-open::before,
+  .application-field--phone.is-country-popup-open::before {
     position: fixed;
     z-index: 9;
     inset: 0;
@@ -2061,7 +2057,7 @@ body.mob-filter-open { overflow: hidden; }
     content: "";
   }
 
-  :is(.application-country-popup, .services-contact__country-popup) {
+  .application-country-popup {
     position: fixed;
     z-index: 10;
     top: auto;
@@ -2083,7 +2079,7 @@ body.mob-filter-open { overflow: hidden; }
     scrollbar-color: #4d4d4d #ffffff;
   }
 
-  :is(.application-country-popup-header, .services-contact__country-popup-header) {
+  .application-country-popup-header {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -2096,7 +2092,7 @@ body.mob-filter-open { overflow: hidden; }
     background-color: #f8f8f8;
   }
 
-  :is(.application-country-popup-title, .services-contact__country-popup-title) {
+  .application-country-popup-title {
     flex: 1 1 auto;
     color: #1d4395;
     font-size: 0.8889rem;
@@ -2104,7 +2100,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.6;
   }
 
-  :is(.application-country-popup-close, .services-contact__country-popup-close) {
+  .application-country-popup-close {
     display: inline-flex;
     flex: 0 0 1.5rem;
     align-items: center;
@@ -2118,153 +2114,153 @@ body.mob-filter-open { overflow: hidden; }
     cursor: pointer;
   }
 
-  :is(.application-country-popup-close, .services-contact__country-popup-close) svg {
+  .application-country-popup-close svg {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  :is(.application-country-option, .services-contact__country-option) {
+  .application-country-option {
     flex: 0 0 auto;
     min-height: 3rem;
     padding: 0.75rem 0.875rem;
     border-radius: 0.5556rem;
   }
 
-  :is(.application-country-back, .services-contact__country-back) {
+  .application-country-back {
     display: block;
     padding-top: 4px;
   }
 }
 
 @media screen and (max-width: 680px) {
-  :is(.application, .services-contact) {
+  .application {
     padding: 1.1111rem 0.7778rem;
   }
 
-  :is(.application-layout, .services-contact__container) {
+  .application-layout {
     gap: 1rem;
   }
 
-  :is(.application-intro, .services-contact__intro) {
+  .application-intro {
     gap: 1rem;
   }
 
-  :is(.application-heading, .services-contact__heading) {
+  .application-heading {
     gap: 0.7778rem;
   }
 
-  :is(.application-eyebrow, .services-contact__eyebrow) {
+  .application-eyebrow {
     font-size: 0.8889rem;
     line-height: 1.3333rem;
   }
 
-  :is(.application-title, .services-contact__title) {
+  .application-title {
     font-size: 1.1111rem;
     line-height: 1.5556rem;
   }
 
-  :is(.application-description, .services-contact__description) {
+  .application-description {
     margin-top: 0;
     font-size: 1rem;
     line-height: 1.4;
   }
 
-  :is(.application-form, .services-contact__form) {
+  .application-form {
     padding: 0.7778rem;
   }
 
-  :is(.application-fields, .services-contact__fields) {
+  .application-fields {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  :is(.application-field, .services-contact__field),
-  :is(.application-field--phone, .services-contact__field--phone) {
+  .application-field,
+  .application-field--phone {
     grid-column: 1 / -1;
   }
 
-  :is(.application-upload, .services-contact__upload) {
+  .application-upload {
     padding: 18px;
     gap: 8px;
   }
 
-  :is(.application-upload-button, .services-contact__upload-button) {
+  .application-upload-button {
     padding: 16px 20px;
     min-width: 217px;
     font-size: 0.7778rem;
   }
 
-  :is(.application-upload-help, .services-contact__upload-help) {
+  .application-upload-help {
     font-size: 12px;
     line-height: 20px;
   }
 
-  :is(.application-form-bottom, .services-contact__form-bottom) {
+  .application-form-bottom {
     gap: 27px;
   }
 
-  :is(.application-button, .services-contact__submit) {
+  .application-button {
     font-size: 14px;
     line-height: 1.3333rem;
   }
 }
 
 @media screen and (max-width: 360px) {
-  :is(.application-country-popup, .services-contact__country-popup) {
+  .application-country-popup {
     padding: 4px;
   }
 
-  :is(.application-country-popup-header, .services-contact__country-popup-header) {
+  .application-country-popup-header {
     min-height: 0;
     padding: 14px;
   }
 
-  :is(.application-country-popup-title, .services-contact__country-popup-title) {
+  .application-country-popup-title {
     font-size: 16px;
   }
 
-  :is(.application-country-option, .services-contact__country-option) {
+  .application-country-option {
     gap: 8px;
     min-height: 0;
     padding: 12px 14px;
     font-size: 15px;
   }
 
-  :is(.application-country-flag, .services-contact__country-flag) {
+  .application-country-flag {
     flex-basis: 21px;
     width: 21px;
     height: 14px;
   }
 
-  :is(.application-country-check, .services-contact__country-check) {
+  .application-country-check {
     flex-basis: 18px;
     width: 18px;
     height: 18px;
   }
 
-  :is(.application-country-back, .services-contact__country-back) :is(:is(.application-country-back-button, .services-contact__country-back-button), .back-btn) {
+  .application-country-back :is(.application-country-back-button, .back-btn) {
     padding: 22px 14px;
     font-size: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.application-phone-chevron, .services-contact__phone-chevron),
-  :is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input),
-  :is(.application-upload-button, .services-contact__upload-button),
-  :is(.application-tooltip, .services-contact__tooltip) {
+  .application-phone-chevron,
+  .application-form .application-input,
+  .application-upload-button,
+  .application-tooltip {
     transition: none;
   }
 
-  :is(.application-country-popup, .services-contact__country-popup),
-  :is(.application-textarea, .services-contact__textarea) {
+  .application-country-popup,
+  .application-textarea {
     scroll-behavior: auto;
   }
 }
 
 
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):focus,
-:is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input):focus-visible {
+.application-form .application-input:focus,
+.application-form .application-input:focus-visible {
   border-color: #324c88;
   outline: 1px solid #324c88;
   outline-offset: 0;
@@ -2273,7 +2269,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media (max-width: 480px) {
-  :is(.application-tooltip, .services-contact__tooltip) {
+  .application-tooltip {
     top: -2.3333rem;
   }
 }
