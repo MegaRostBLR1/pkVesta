@@ -8897,6 +8897,14 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 0.5556rem;
 }
 
+.buildings-prices .price-table__table-panels {
+  width: 100%;
+}
+
+.buildings-prices .price-table__table-wrap[hidden] {
+  display: none !important;
+}
+
 :is(.prices__table, .price-table__table) {
   width: 100%;
   border-collapse: separate;
@@ -10250,7 +10258,7 @@ body.mob-filter-open { overflow: hidden; }
 /* Секция «Преимущества». */
 
 .buildings-advantages {
-  margin: 0 5px 15px;
+  margin: 0 5px 5px;
   padding: 80px 50px 48px;
   min-height: 970px;
   overflow: hidden;
@@ -10561,7 +10569,7 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Секция «Фотогалерея». */
 .buildings-gallery {
-  margin: 0 10px 10px;
+  margin: 0 5px 5px;
   padding: 40px 40px 30px;
   border-radius: 10px;
   background: #ffffff;
@@ -10706,7 +10714,7 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Секция «Каталог отраслей». */
 .buildings-catalog {
-  margin: 0 4px;
+  margin: 0 5px 5px;
 }
 
 .buildings-catalog__panel {
@@ -10965,7 +10973,7 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Секция «Процесс производства». */
 .buildings-production {
-  margin: 0 10px 10px;
+  margin: 0 5px 5px;
 }
 
 .buildings-production__panel {

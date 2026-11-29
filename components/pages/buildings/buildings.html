@@ -1420,124 +1420,654 @@
         </div>
       </form>
 
-      <div class="price-table__mobile-summary">
-        <p class="price-table__mobile-summary-title">С 20% НДС. Поставка — EXW.</p>
+            <div class="price-table__mobile-summary">
+        <p class="price-table__mobile-summary-title">С 22% НДС. Поставка — EXW.</p>
         <div class="price-table__mobile-summary-item">
           <p>Сроки проектирования и изготовления, мес</p>
           <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
         </div>
         <div class="price-table__mobile-summary-item">
           <p>Несущий каркас, RUB</p>
-          <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+          <small data-price-table-mobile-roof-note>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
         </div>
       </div>
 
-              <div data-mobile-price-filter></div>
+      <div data-mobile-price-filter></div>
 
-      <div class="price-table__table-wrap">
-        <table class="price-table__table">
-          <colgroup>
-            <col class="price-table__label-column" />
-            <col span="6" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col">Виды работ</th>
-              <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">С 20% НДС. Поставка — EXW.</th>
+      <div class="price-table__table-panels" data-price-table-panels>
+        <div
+          class="price-table__table-wrap"
+          data-price-table-panel
+          data-region="Россия"
+          data-roof="Двухскатная"
+          data-vat-label="С 22% НДС"
+          data-delivery="EXW"
+          data-roof-description="двухскатная"
+          role="region"
+          aria-label="Таблица цен: Россия, двухскатная кровля"
+          aria-hidden="false">
+          <table class="price-table__table">
+            <colgroup>
+              <col class="price-table__label-column" />
+              <col span="6" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Виды работ</th>
+                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">С 22% НДС. Поставка — EXW.</th>
               <td>30</td>
               <td>36</td>
               <td>42</td>
               <td>48</td>
               <td>54</td>
               <td>60</td>
-            </tr>
-            <tr>
-              <th scope="row">
-                <span>Сроки проектирования и изготовления, мес</span>
-                <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-              </th>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Сроки проектирования и изготовления, мес</span>
+                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                </th>
               <td>2.5</td>
               <td>2.5</td>
               <td>2.5</td>
               <td>2.5</td>
               <td>2.5</td>
               <td>2.5</td>
-            </tr>
-            <tr>
-              <th scope="row">
-                <span>Несущий каркас, RUB</span>
-                <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
-              </th>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Несущий каркас, RUB</span>
+                  <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+                </th>
               <td>891 588 RUB</td>
               <td>1 133 396 RUB</td>
               <td>1 290 252 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 290 252 RUB</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Итого от:</th>
+              <td>1 447 108 RUB</td>
+              <td>1 603 964 RUB</td>
+              <td>1 760 820 RUB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Итого от:</th>
               <td>891 588 RUB</td>
               <td>1 133 396 RUB</td>
               <td>1 290 252 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 290 252 RUB</td>
-            </tr>
-          </tfoot>
-        </table>
+              <td>1 447 108 RUB</td>
+              <td>1 603 964 RUB</td>
+              <td>1 760 820 RUB</td>
+              </tr>
+            </tfoot>
+          </table>
 
-        <div class="price-table__mobile-table" aria-label="Цена для длины 1 метр">
-          <div class="price-table__mobile-table-heading" aria-hidden="true">
-            <span>Длина, м</span>
-            <span>Цена, RUB</span>
+          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="price-table__mobile-table-heading" aria-hidden="true">
+              <span>Длина, м</span>
+              <span>Цена, RUB</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>30</span>
+              <span>891 588</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>36</span>
+              <span>1 133 396</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>42</span>
+              <span>1 290 252</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>48</span>
+              <span>1 447 108</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>54</span>
+              <span>1 603 964</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>60</span>
+              <span>1 760 820</span>
+            </div>
+            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+              <span>Итого от:</span>
+              <span>891 588</span>
+            </div>
           </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
+        </div>
+
+        <div
+          class="price-table__table-wrap"
+          data-price-table-panel
+          data-region="Россия"
+          data-roof="Плоская"
+          data-vat-label="С 22% НДС"
+          data-delivery="EXW"
+          data-roof-description="плоская"
+          role="region"
+          aria-label="Таблица цен: Россия, плоская кровля"
+          aria-hidden="true" hidden>
+          <table class="price-table__table">
+            <colgroup>
+              <col class="price-table__label-column" />
+              <col span="6" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Виды работ</th>
+                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">С 22% НДС. Поставка — EXW.</th>
+              <td>30</td>
+              <td>36</td>
+              <td>42</td>
+              <td>48</td>
+              <td>54</td>
+              <td>60</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Сроки проектирования и изготовления, мес</span>
+                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                </th>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Несущий каркас, RUB</span>
+                  <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
+                </th>
+              <td>1 059 648 RUB</td>
+              <td>1 335 068 RUB</td>
+              <td>1 525 536 RUB</td>
+              <td>1 716 004 RUB</td>
+              <td>1 906 472 RUB</td>
+              <td>2 096 939 RUB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Итого от:</th>
+              <td>1 059 648 RUB</td>
+              <td>1 335 068 RUB</td>
+              <td>1 525 536 RUB</td>
+              <td>1 716 004 RUB</td>
+              <td>1 906 472 RUB</td>
+              <td>2 096 939 RUB</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="price-table__mobile-table-heading" aria-hidden="true">
+              <span>Длина, м</span>
+              <span>Цена, RUB</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>30</span>
+              <span>1 059 648</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>36</span>
+              <span>1 335 068</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>42</span>
+              <span>1 525 536</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>48</span>
+              <span>1 716 004</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>54</span>
+              <span>1 906 472</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>60</span>
+              <span>2 096 939</span>
+            </div>
+            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+              <span>Итого от:</span>
+              <span>1 059 648</span>
+            </div>
           </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
+        </div>
+
+        <div
+          class="price-table__table-wrap"
+          data-price-table-panel
+          data-region="СНГ"
+          data-roof="Двухскатная"
+          data-vat-label="С 22% НДС"
+          data-delivery="EXW"
+          data-roof-description="двухскатная"
+          role="region"
+          aria-label="Таблица цен: СНГ, двухскатная кровля"
+          aria-hidden="true" hidden>
+          <table class="price-table__table">
+            <colgroup>
+              <col class="price-table__label-column" />
+              <col span="6" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Виды работ</th>
+                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">С 22% НДС. Поставка — EXW.</th>
+              <td>30</td>
+              <td>36</td>
+              <td>42</td>
+              <td>48</td>
+              <td>54</td>
+              <td>60</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Сроки проектирования и изготовления, мес</span>
+                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                </th>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Несущий каркас, RUB</span>
+                  <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+                </th>
+              <td>891 588 RUB</td>
+              <td>1 133 396 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 447 108 RUB</td>
+              <td>1 603 964 RUB</td>
+              <td>1 760 820 RUB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Итого от:</th>
+              <td>891 588 RUB</td>
+              <td>1 133 396 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 447 108 RUB</td>
+              <td>1 603 964 RUB</td>
+              <td>1 760 820 RUB</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="price-table__mobile-table-heading" aria-hidden="true">
+              <span>Длина, м</span>
+              <span>Цена, RUB</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>30</span>
+              <span>891 588</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>36</span>
+              <span>1 133 396</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>42</span>
+              <span>1 290 252</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>48</span>
+              <span>1 447 108</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>54</span>
+              <span>1 603 964</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>60</span>
+              <span>1 760 820</span>
+            </div>
+            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+              <span>Итого от:</span>
+              <span>891 588</span>
+            </div>
           </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
+        </div>
+
+        <div
+          class="price-table__table-wrap"
+          data-price-table-panel
+          data-region="СНГ"
+          data-roof="Плоская"
+          data-vat-label="Без НДС"
+          data-delivery="EXW"
+          data-roof-description="плоская"
+          role="region"
+          aria-label="Таблица цен: СНГ, плоская кровля"
+          aria-hidden="true" hidden>
+          <table class="price-table__table">
+            <colgroup>
+              <col class="price-table__label-column" />
+              <col span="6" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Виды работ</th>
+                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Без НДС. Поставка — EXW.</th>
+              <td>30</td>
+              <td>36</td>
+              <td>42</td>
+              <td>48</td>
+              <td>54</td>
+              <td>60</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Сроки проектирования и изготовления, мес</span>
+                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                </th>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Несущий каркас, RUB</span>
+                  <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
+                </th>
+              <td>821 227 RUB</td>
+              <td>1 034 678 RUB</td>
+              <td>1 182 290 RUB</td>
+              <td>1 329 903 RUB</td>
+              <td>1 477 516 RUB</td>
+              <td>1 625 128 RUB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Итого от:</th>
+              <td>821 227 RUB</td>
+              <td>1 034 678 RUB</td>
+              <td>1 182 290 RUB</td>
+              <td>1 329 903 RUB</td>
+              <td>1 477 516 RUB</td>
+              <td>1 625 128 RUB</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="price-table__mobile-table-heading" aria-hidden="true">
+              <span>Длина, м</span>
+              <span>Цена, RUB</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>30</span>
+              <span>821 227</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>36</span>
+              <span>1 034 678</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>42</span>
+              <span>1 182 290</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>48</span>
+              <span>1 329 903</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>54</span>
+              <span>1 477 516</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>60</span>
+              <span>1 625 128</span>
+            </div>
+            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+              <span>Итого от:</span>
+              <span>821 227</span>
+            </div>
           </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
+        </div>
+
+        <div
+          class="price-table__table-wrap"
+          data-price-table-panel
+          data-region="Африка и Ближний Восток"
+          data-roof="Двухскатная"
+          data-vat-label="С 22% НДС"
+          data-delivery="FOB"
+          data-roof-description="двухскатная"
+          role="region"
+          aria-label="Таблица цен: Африка и Ближний Восток, двухскатная кровля"
+          aria-hidden="true" hidden>
+          <table class="price-table__table">
+            <colgroup>
+              <col class="price-table__label-column" />
+              <col span="6" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Виды работ</th>
+                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">С 22% НДС. Поставка — FOB.</th>
+              <td>30</td>
+              <td>36</td>
+              <td>42</td>
+              <td>48</td>
+              <td>54</td>
+              <td>60</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Сроки проектирования и изготовления, мес</span>
+                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                </th>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Несущий каркас, RUB</span>
+                  <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+                </th>
+              <td>891 588 RUB</td>
+              <td>1 133 396 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 447 108 RUB</td>
+              <td>1 603 964 RUB</td>
+              <td>1 760 820 RUB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Итого от:</th>
+              <td>891 588 RUB</td>
+              <td>1 133 396 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 447 108 RUB</td>
+              <td>1 603 964 RUB</td>
+              <td>1 760 820 RUB</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="price-table__mobile-table-heading" aria-hidden="true">
+              <span>Длина, м</span>
+              <span>Цена, RUB</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>30</span>
+              <span>891 588</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>36</span>
+              <span>1 133 396</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>42</span>
+              <span>1 290 252</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>48</span>
+              <span>1 447 108</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>54</span>
+              <span>1 603 964</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>60</span>
+              <span>1 760 820</span>
+            </div>
+            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+              <span>Итого от:</span>
+              <span>891 588</span>
+            </div>
           </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
-          </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
-          </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
-          </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
-          </div>
-          <div class="price-table__mobile-table-row">
-            <span>1</span>
-            <span>891 588</span>
-          </div>
-          <div class="price-table__mobile-table-row price-table__mobile-table-total">
-            <span>Итого от:</span>
-            <span>891 588 ₽</span>
+        </div>
+
+        <div
+          class="price-table__table-wrap"
+          data-price-table-panel
+          data-region="Африка и Ближний Восток"
+          data-roof="Плоская"
+          data-vat-label="Без НДС"
+          data-delivery="FOB"
+          data-roof-description="плоская"
+          role="region"
+          aria-label="Таблица цен: Африка и Ближний Восток, плоская кровля"
+          aria-hidden="true" hidden>
+          <table class="price-table__table">
+            <colgroup>
+              <col class="price-table__label-column" />
+              <col span="6" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Виды работ</th>
+                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Без НДС. Поставка — FOB.</th>
+              <td>30</td>
+              <td>36</td>
+              <td>42</td>
+              <td>48</td>
+              <td>54</td>
+              <td>60</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Сроки проектирования и изготовления, мес</span>
+                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                </th>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span>Несущий каркас, RUB</span>
+                  <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
+                </th>
+              <td>794 736 RUB</td>
+              <td>1 001 301 RUB</td>
+              <td>1 144 152 RUB</td>
+              <td>1 287 003 RUB</td>
+              <td>1 429 854 RUB</td>
+              <td>1 572 704 RUB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Итого от:</th>
+              <td>794 736 RUB</td>
+              <td>1 001 301 RUB</td>
+              <td>1 144 152 RUB</td>
+              <td>1 287 003 RUB</td>
+              <td>1 429 854 RUB</td>
+              <td>1 572 704 RUB</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="price-table__mobile-table-heading" aria-hidden="true">
+              <span>Длина, м</span>
+              <span>Цена, RUB</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>30</span>
+              <span>794 736</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>36</span>
+              <span>1 001 301</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>42</span>
+              <span>1 144 152</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>48</span>
+              <span>1 287 003</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>54</span>
+              <span>1 429 854</span>
+            </div>
+            <div class="price-table__mobile-table-row">
+              <span>60</span>
+              <span>1 572 704</span>
+            </div>
+            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+              <span>Итого от:</span>
+              <span>794 736</span>
+            </div>
           </div>
         </div>
       </div>

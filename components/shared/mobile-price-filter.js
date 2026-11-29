@@ -79,6 +79,11 @@
         item.setAttribute("aria-pressed", String(active));
       });
       updateSummary();
+
+      container.dispatchEvent(new CustomEvent("price-table:filter-change", {
+        bubbles: true,
+        detail: { type, value }
+      }));
     };
 
     dropdownButtons.forEach((item) => {
