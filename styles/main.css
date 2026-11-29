@@ -3169,7 +3169,7 @@ body.mob-filter-open { overflow: hidden; }
    SHARED PRICE CALCULATION CTA
    ========================================================================== */
 
-/* Секция расчёта стоимости — используется на главной странице и странице цен. */
+/* Независимый компонент расчёта стоимости. */
 
 
 .prices-calculation {
@@ -3230,7 +3230,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.prices-calculation__button {
+.prices-calculation .prices-calculation__button {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -3259,7 +3259,7 @@ body.mob-filter-open { overflow: hidden; }
   outline-offset: 0.2222rem;
 }
 
-.prices-calculation-img {
+.prices-calculation :is(.prices-calculation__image, .prices-calculation-img) {
   position: absolute;
   right: 2.5rem;
   bottom: 0;
@@ -3272,7 +3272,7 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Адаптив секции prices-calculation: от широких экранов к узким. */
 @media screen and (max-width: 1660px) {
-  .prices-calculation-img {
+  .prices-calculation :is(.prices-calculation__image, .prices-calculation-img) {
     width: 44%;
     right: 2rem;
   }
@@ -3297,12 +3297,12 @@ body.mob-filter-open { overflow: hidden; }
     font-size: 1rem;
   }
 
-  .prices-calculation__button {
+  .prices-calculation .prices-calculation__button {
     min-height: 4.2222rem;
     padding: 1.3333rem 2.6667rem;
   }
 
-  .prices-calculation-img {
+  .prices-calculation :is(.prices-calculation__image, .prices-calculation-img) {
     right: 1.3333rem;
   }
 }
@@ -3333,7 +3333,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.6667rem;
   }
 
-  .prices-calculation__button {
+  .prices-calculation .prices-calculation__button {
     width: 100%;
     min-height: 3rem;
     padding: 0.7778rem 1.1111rem;
@@ -3341,7 +3341,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.4444rem;
   }
 
-  .prices-calculation-img {
+  .prices-calculation :is(.prices-calculation__image, .prices-calculation-img) {
     display: none;
   }
 }
@@ -6781,7 +6781,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .prices-calculation__button {
+  .prices-calculation .prices-calculation__button {
     transition: none;
   }
 }
