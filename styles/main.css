@@ -3177,7 +3177,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #f5f8f7;
 }
 
-.prices-calculation__inner {
+.prices-calculation .prices-calculation__inner {
   position: relative;
   display: flex;
   align-items: center;
@@ -3190,7 +3190,7 @@ body.mob-filter-open { overflow: hidden; }
   color: #ffffff;
 }
 
-.prices-calculation__content {
+.prices-calculation .prices-calculation__content {
   position: relative;
   z-index: 1;
   display: flex;
@@ -3201,7 +3201,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
-.prices-calculation__text {
+.prices-calculation .prices-calculation__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -3210,7 +3210,7 @@ body.mob-filter-open { overflow: hidden; }
   max-width: 42.3333rem;
 }
 
-.prices-calculation__title {
+.prices-calculation .prices-calculation__title {
   margin: 0;
   color: #ffffff;
   font-family: "Onest-SemiBold", sans-serif;
@@ -3220,7 +3220,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.prices-calculation__subtitle {
+.prices-calculation .prices-calculation__subtitle {
   margin: 0;
   color: #ffffff;
   font-family: "Onest-Medium", sans-serif;
@@ -3250,11 +3250,11 @@ body.mob-filter-open { overflow: hidden; }
   transition: background-color 0.15s ease;
 }
 
-.prices-calculation__button:hover {
+.prices-calculation .prices-calculation__button:hover {
   background: #f5eb0a;
 }
 
-.prices-calculation__button:focus-visible {
+.prices-calculation .prices-calculation__button:focus-visible {
   outline: 0.1111rem solid #ffffff;
   outline-offset: 0.2222rem;
 }
@@ -3279,21 +3279,21 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1200px) {
-  .prices-calculation__inner {
+  .prices-calculation .prices-calculation__inner {
     min-height: 15.6667rem;
     padding: 2.2222rem;
   }
 
-  .prices-calculation__text {
+  .prices-calculation .prices-calculation__text {
     gap: 0.7778rem;
   }
 
-  .prices-calculation__title {
+  .prices-calculation .prices-calculation__title {
     font-size: 1.3333rem;
     line-height: 2.2222rem;
   }
 
-  .prices-calculation__subtitle {
+  .prices-calculation .prices-calculation__subtitle {
     font-size: 1rem;
   }
 
@@ -3312,7 +3312,7 @@ body.mob-filter-open { overflow: hidden; }
     padding: 1.1111rem 0.7778rem;
   }
 
-  .prices-calculation__inner {
+  .prices-calculation .prices-calculation__inner {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -3320,16 +3320,16 @@ body.mob-filter-open { overflow: hidden; }
     padding: 1rem;
   }
 
-  .prices-calculation__content {
+  .prices-calculation .prices-calculation__content {
     gap: 1.3333rem;
     width: 100%;
   }
 
-  .prices-calculation__text {
+  .prices-calculation .prices-calculation__text {
     max-width: none;
   }
 
-  .prices-calculation__subtitle {
+  .prices-calculation .prices-calculation__subtitle {
     line-height: 1.6667rem;
   }
 
