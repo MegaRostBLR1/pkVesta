@@ -36,7 +36,6 @@ const APP_CONFIG = {
     'home': {
       title: 'Главная',
       html: './components/pages/home/home.html',
-      css: './components/pages/home/home.css',
       js: './components/pages/home/home.js',
       init: 'initHome'
     },
@@ -56,7 +55,6 @@ const APP_CONFIG = {
     'buildings': {
       title: 'Быстровозводимые здания',
       html: './components/pages/buildings/buildings.html',
-      css: './components/pages/buildings/buildings.css',
       js: './components/pages/buildings/buildings.js',
       init: 'initBuildings'
     },
@@ -73,41 +71,6 @@ const APP_CONFIG = {
       css: './components/pages/buildings/buildings-directory/buildings-directory.css',
       js: './components/pages/buildings/buildings-directory/buildings-directory.js',
       init: 'initBuildingsDirectory'
-    },
-    'buildings-characteristics': {
-      title: 'Характеристики быстровозводимых зданий',
-      html: './components/pages/buildings/characteristics/characteristics.html',
-      css: './components/pages/buildings/characteristics/characteristics.css',
-      js: './components/pages/buildings/characteristics/characteristics.js',
-      init: 'initBuildingsCharacteristics'
-    },
-    'buildings-why-pk-vesta': {
-      title: 'Почему PK Vesta',
-      html: './components/pages/buildings/why-pk-vesta/why-pk-vesta.html',
-      css: './components/pages/buildings/why-pk-vesta/why-pk-vesta.css',
-      js: './components/pages/buildings/why-pk-vesta/why-pk-vesta.js',
-      init: 'initBuildingsWhyPkVesta'
-    },
-    'buildings-comparison': {
-      title: 'Сравнение',
-      html: './components/pages/buildings/comparison/comparison.html',
-      css: './components/pages/buildings/comparison/comparison.css',
-      js: './components/pages/buildings/comparison/comparison.js',
-      init: 'initBuildingsComparison'
-    },
-    'buildings-prices': {
-      title: 'Цены',
-      html: './components/pages/buildings/buildings-prices/buildings-prices.html',
-      css: './components/pages/buildings/buildings-prices/buildings-prices.css',
-      js: './components/pages/buildings/buildings-prices/buildings-prices.js',
-      init: 'initBuildingsPrices'
-    },
-    'buildings-faq': {
-      title: 'Вопросы',
-      html: './components/pages/buildings/buildings-faq/buildings-faq.html',
-      css: './components/pages/buildings/buildings-faq/buildings-faq.css',
-      js: './components/pages/buildings/buildings-faq/buildings-faq.js',
-      init: 'initBuildingsFaq'
     },
     'objects': {
       title: 'Объекты',
@@ -229,7 +192,38 @@ const ROUTE_ALIASES = {
   'page-4': 'press-center',
   'page-5': 'about',
   'page-6': 'prices',
-  'page-7': 'contacts'
+  'page-7': 'contacts',
+  'buildings-characteristics': 'buildings',
+  'buildings-why-pk-vesta': 'buildings',
+  'buildings-comparison': 'buildings',
+  'buildings-prices': 'buildings',
+  'buildings-faq': 'buildings'
+};
+
+const BUILDINGS_LEGACY_TABS = {
+  'buildings-characteristics': 'characteristics',
+  'buildings-why-pk-vesta': 'why-pk-vesta',
+  'buildings-comparison': 'comparison',
+  'buildings-prices': 'prices',
+  'buildings-faq': 'faq'
+};
+
+const BUILDINGS_TAB_KEYS = new Set([
+  'description',
+  'characteristics',
+  'why-pk-vesta',
+  'comparison',
+  'prices',
+  'faq'
+]);
+
+const BUILDINGS_ROUTE_TITLES = {
+  description: 'Быстровозводимые здания',
+  characteristics: 'Характеристики быстровозводимых зданий',
+  'why-pk-vesta': 'Почему PK Vesta',
+  comparison: 'Сравнение',
+  prices: 'Цены',
+  faq: 'Вопросы'
 };
 
 const NAVIGATION_ROUTES = {
@@ -348,6 +342,35 @@ async function loadComponent(target, component) {
   ]);
 }
 
+function getBuildingsTabName() {
+  const hash = window.location.hash || '';
+  const route = hash
+    .replace(/^#\/?/, '')
+    .split(/[?&]/, 1)[0]
+    .trim()
+    .toLowerCase();
+
+  if (BUILDINGS_LEGACY_TABS[route]) {
+    return BUILDINGS_LEGACY_TABS[route];
+  }
+
+  if (route !== 'buildings') {
+    return 'description';
+  }
+
+  const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
+  const tabParameter = query.split('&').find((parameter) => parameter.startsWith('tab='));
+  let tab = '';
+
+  try {
+    tab = decodeURIComponent((tabParameter?.slice(4) || '').replace(/\+/g, ' '));
+  } catch {
+    return 'description';
+  }
+
+  return BUILDINGS_TAB_KEYS.has(tab) ? tab : 'description';
+}
+
 function getPageName() {
   const hashRoute = window.location.hash
     .replace(/^#\/?/, '')
@@ -376,11 +399,21 @@ function initializePage(page, pageName) {
   const initializer = page.init ? window[page.init] : null;
 
   if (typeof initializer === 'function') {
+    if (pageName === 'buildings') {
+      initializer(getBuildingsTabName());
+      return;
+    }
+
     initializer(pageName);
   }
 }
 
 async function renderPage(pageName) {
+  if (pageName === 'buildings' && currentPageName === 'buildings') {
+    window.setBuildingsTab?.(getBuildingsTabName());
+    return;
+  }
+
   const { isObjectSection, configPageName, page } = getPageConfig(pageName);
 
   if (isObjectSection && currentPageName === 'object-page') {
@@ -397,11 +430,18 @@ async function renderPage(pageName) {
     return;
   }
 
+  window.destroySteelBuildingProcess?.(main);
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
   try {
-    const html = await loadHtml(page.html);
+    let html = await loadHtml(page.html);
+
+    if (pageName === 'prices' || pageName === 'buildings') {
+      const mobileFilterTemplate = await loadHtml('./components/shared/mobile-price-filter.html');
+      html = html.replace('<div data-mobile-price-filter></div>', mobileFilterTemplate);
+      await loadScript('./components/shared/mobile-price-filter.js');
+    }
 
     if (requestId !== renderRequestId) {
       return;
@@ -409,20 +449,55 @@ async function renderPage(pageName) {
 
     main.innerHTML = html;
 
+    const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
+    const hasApplicationSection = Boolean(main.querySelector(".application"));
+    const hasCompanyFaq = Boolean(main.querySelector(".company-faq"));
+    const hasSteelBuildingProcess = Boolean(main.querySelector(".steel-building-process"));
+
     await Promise.all([
       loadStylesheet(page.css),
-      loadScript(page.js)
+      loadScript(page.js),
+      hasCompletedProjects
+        ? loadScript("./components/shared/completed-projects.js")
+        : Promise.resolve(),
+      hasApplicationSection
+        ? loadScript("./components/shared/application.js")
+        : Promise.resolve(),
+      hasCompanyFaq
+        ? loadScript("./components/shared/company-faq.js")
+        : Promise.resolve(),
+      hasSteelBuildingProcess
+        ? loadScript("./components/shared/steel-building-process.js")
+        : Promise.resolve()
     ]);
 
     if (requestId !== renderRequestId) {
       return;
     }
 
+    if (hasCompletedProjects) {
+      window.initCompletedProjects?.(main);
+    }
+
+    if (hasApplicationSection) {
+      window.initApplication?.(main);
+    }
+
+    if (hasCompanyFaq) {
+      window.initCompanyFaq?.(main);
+    }
+
+    if (hasSteelBuildingProcess) {
+      window.initSteelBuildingProcess?.(main);
+    }
+
     initializePage(page, pageName);
 
-    document.title = isObjectSection
-      ? `pkVesta — ${OBJECT_SECTION_ROUTES[pageName].title}`
-      : `pkVesta — ${page.title}`;
+    document.title = pageName === 'buildings'
+      ? `pkVesta — ${BUILDINGS_ROUTE_TITLES[getBuildingsTabName()]}`
+      : isObjectSection
+        ? `pkVesta — ${OBJECT_SECTION_ROUTES[pageName].title}`
+        : `pkVesta — ${page.title}`;
 
     currentPageName = configPageName;
   } catch (error) {
@@ -497,7 +572,14 @@ async function initApp() {
 }
 
 window.addEventListener('hashchange', () => {
-  renderPage(getPageName());
+  const pageName = getPageName();
+
+  if (pageName === 'buildings' && currentPageName === 'buildings') {
+    window.setBuildingsTab?.(getBuildingsTabName());
+    return;
+  }
+
+  renderPage(pageName);
 });
 
 document.addEventListener('DOMContentLoaded', initApp);

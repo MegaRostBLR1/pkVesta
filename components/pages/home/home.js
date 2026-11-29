@@ -177,447 +177,6 @@ function initHomeHeroSlider(hero) {
   updateControls();
 }
 
-function initHomeProcessCards(signal) {
-  const processGrid = document.querySelector(".home-process__grid");
-
-  if (!processGrid || processGrid.dataset.headersEqualized === "true") {
-    return;
-  }
-
-  processGrid.dataset.headersEqualized = "true";
-
-  const cardHeaders = Array.from(
-    processGrid.querySelectorAll(".home-process__card-header")
-  );
-  const cardTitles = cardHeaders
-    .map((header) => header.querySelector(".home-process__card-title"))
-    .filter(Boolean);
-
-  if (cardHeaders.length < 2) {
-    return;
-  }
-
-  const equalizeCardHeaders = () => {
-    if (!processGrid.isConnected) {
-      return;
-    }
-
-    cardHeaders.forEach((header) => header.style.removeProperty("height"));
-
-    const maxHeight = Math.max(
-      0,
-      ...cardHeaders.map((header) => header.getBoundingClientRect().height)
-    );
-
-    cardHeaders.forEach((header) => {
-      header.style.height = `${maxHeight}px`;
-    });
-  };
-
-  equalizeCardHeaders();
-
-  if ("ResizeObserver" in window) {
-    const headerResizeObserver = new ResizeObserver(equalizeCardHeaders);
-    cardTitles.forEach((title) => headerResizeObserver.observe(title));
-    signal?.addEventListener("abort", () => headerResizeObserver.disconnect(), { once: true });
-  } else {
-    window.addEventListener("resize", equalizeCardHeaders, { passive: true, signal });
-  }
-
-  document.fonts?.ready.then(equalizeCardHeaders);
-}
-
-
-function initHomeProjectsSlider(signal) {
-  const section = document.querySelector(".home-projects");
-  const viewport = section?.querySelector(".home-projects__cards-viewport");
-  const track = viewport?.querySelector(".home-projects__cards");
-  const controls = section?.querySelector(".slider-controls--dark");
-  const pagination = controls?.querySelector(".slider-controls__pagination");
-  const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
-  const nextButton = controls?.querySelector(".slider-controls__arrow--next");
-
-  if (
-    !viewport ||
-    !track ||
-    !pagination ||
-    !previousButton ||
-    !nextButton ||
-    track.dataset.initialized === "true"
-  ) {
-    return;
-  }
-
-  const cards = Array.from(track.querySelectorAll(":scope > .project-card--compact"));
-
-  if (cards.length === 0) {
-    return;
-  }
-
-  track.dataset.initialized = "true";
-
-  let cardsPerPage = 0;
-  let activePage = 0;
-  let paginationDots = [];
-
-  const getCardsPerPage = () => {
-    const value = window
-      .getComputedStyle(track)
-      .getPropertyValue("--projects-visible-cards")
-      .trim();
-    const parsedValue = Number.parseInt(value, 10);
-
-    return Number.isInteger(parsedValue) && parsedValue > 0 ? parsedValue : 1;
-  };
-
-  const renderPagination = (pageCount) => {
-    paginationDots = Array.from({ length: pageCount }, (_, index) => {
-      const dot = document.createElement("button");
-
-      dot.className = "slider-controls__dot";
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Показать группу проектов ${index + 1} из ${pageCount}`);
-      dot.setAttribute("aria-controls", viewport.id);
-      dot.addEventListener("click", () => setActivePage(index));
-
-      return dot;
-    });
-
-    pagination.replaceChildren(...paginationDots);
-  };
-
-  const updateSlider = () => {
-    if (!section.isConnected) {
-      return;
-    }
-
-    const nextCardsPerPage = getCardsPerPage();
-    const currentFirstCardIndex = activePage * cardsPerPage;
-
-    if (nextCardsPerPage !== cardsPerPage) {
-      cardsPerPage = nextCardsPerPage;
-      activePage = Math.floor(currentFirstCardIndex / cardsPerPage);
-    }
-
-    const pageCount = Math.ceil(cards.length / cardsPerPage);
-    activePage = Math.min(Math.max(activePage, 0), pageCount - 1);
-
-    if (paginationDots.length !== pageCount) {
-      renderPagination(pageCount);
-    }
-
-    const firstVisibleCard = cards[activePage * cardsPerPage];
-    const trackOffset = firstVisibleCard.getBoundingClientRect().left -
-      track.getBoundingClientRect().left;
-
-    track.style.transform = `translate3d(${-trackOffset}px, 0, 0)`;
-    previousButton.disabled = activePage === 0;
-    nextButton.disabled = activePage === pageCount - 1;
-
-    paginationDots.forEach((dot, index) => {
-      const isActive = index === activePage;
-
-      dot.classList.toggle("slider-controls__dot--active", isActive);
-
-      if (isActive) {
-        dot.setAttribute("aria-current", "true");
-      } else {
-        dot.removeAttribute("aria-current");
-      }
-    });
-
-    pagination.setAttribute("aria-label", `Группа ${activePage + 1} из ${pageCount}`);
-  };
-
-  const setActivePage = (page) => {
-    activePage = page;
-    updateSlider();
-  };
-
-  previousButton.setAttribute("aria-controls", viewport.id);
-  nextButton.setAttribute("aria-controls", viewport.id);
-
-  previousButton.addEventListener("click", () => setActivePage(activePage - 1));
-  nextButton.addEventListener("click", () => setActivePage(activePage + 1));
-
-  let touchStartX = null;
-
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse") {
-      return;
-    }
-
-    touchStartX = event.clientX;
-  });
-
-  viewport.addEventListener("pointerup", (event) => {
-    if (touchStartX === null) {
-      return;
-    }
-
-    const swipeDistance = touchStartX - event.clientX;
-    touchStartX = null;
-
-    if (Math.abs(swipeDistance) >= 50) {
-      setActivePage(activePage + (swipeDistance > 0 ? 1 : -1));
-    }
-  });
-
-  viewport.addEventListener("pointercancel", () => {
-    touchStartX = null;
-  });
-
-  viewport.addEventListener("keydown", (event) => {
-    if (event.target !== viewport) {
-      return;
-    }
-
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      setActivePage(activePage + (event.key === "ArrowRight" ? 1 : -1));
-    }
-  });
-
-  if ("ResizeObserver" in window) {
-    const sliderResizeObserver = new ResizeObserver(updateSlider);
-    sliderResizeObserver.observe(viewport);
-    signal?.addEventListener("abort", () => sliderResizeObserver.disconnect(), { once: true });
-  } else {
-    window.addEventListener("resize", updateSlider, { passive: true, signal });
-  }
-
-  document.fonts?.ready.then(updateSlider);
-
-  updateSlider();
-}
-
-function initServicesContact(signal) {
-  const section = document.querySelector(".services-contact");
-
-  if (!section || section.dataset.initialized === "true") {
-    return;
-  }
-
-  section.dataset.initialized = "true";
-
-  initServicesContactValidation(section);
-  initServicesContactCountrySelector(section, signal);
-}
-
-function initServicesContactValidation(section) {
-  const form = section.querySelector(".services-contact__form");
-
-  if (!form || form.dataset.validationInitialized === "true") {
-    return;
-  }
-
-  form.dataset.validationInitialized = "true";
-
-  const requiredFields = Array.from(form.querySelectorAll(":required"));
-
-  const updateFieldValidity = (field) => {
-    const isInvalid = !field.checkValidity();
-
-    field.classList.toggle("is-invalid", isInvalid);
-    field.setAttribute("aria-invalid", String(isInvalid));
-
-    return isInvalid;
-  };
-
-  const handleFieldInput = (event) => {
-    const field = event.target;
-
-    if (requiredFields.includes(field) && field.checkValidity()) {
-      field.classList.remove("is-invalid");
-      field.setAttribute("aria-invalid", "false");
-    }
-  };
-
-  const handleFieldChange = (event) => {
-    if (requiredFields.includes(event.target)) {
-      updateFieldValidity(event.target);
-    }
-  };
-
-  form.addEventListener("input", handleFieldInput);
-  form.addEventListener("change", handleFieldChange);
-
-  form.addEventListener("submit", (event) => {
-    const invalidFields = requiredFields.filter(updateFieldValidity);
-
-    if (invalidFields.length === 0) {
-      return;
-    }
-
-    event.preventDefault();
-    invalidFields[0].focus();
-  });
-}
-
-function initServicesContactCountrySelector(section, signal) {
-  const countrySelector = section.querySelector(".services-contact__field--phone");
-
-  if (!countrySelector || countrySelector.dataset.countrySelectorInitialized === "true") {
-    return;
-  }
-
-  const countryTrigger = countrySelector.querySelector(".services-contact__phone-country");
-  const countryPopup = countrySelector.querySelector(".services-contact__country-popup");
-  const countryCode = countrySelector.querySelector(".services-contact__phone-code");
-  const countryFlag = countrySelector.querySelector(".services-contact__phone-flag");
-  const phoneInput = countrySelector.querySelector(".services-contact__phone-input");
-  const countryOptions = Array.from(
-    countrySelector.querySelectorAll(".services-contact__country-option")
-  );
-  const countryPopupClose = countrySelector.querySelector(".services-contact__country-popup-close");
-  const countryPopupBackButton = countrySelector.querySelector(".back-btn");
-
-  if (
-    !countryTrigger ||
-    !countryPopup ||
-    !countryCode ||
-    !countryFlag ||
-    !phoneInput ||
-    countryOptions.length === 0
-  ) {
-    return;
-  }
-
-  countrySelector.dataset.countrySelectorInitialized = "true";
-
-  const selectedOption = countryOptions.find((option) => option.getAttribute("aria-selected") === "true")
-    || countryOptions[0];
-
-  const updatePhoneInputPadding = () => {
-    const triggerRect = countryTrigger.getBoundingClientRect();
-    const inputRect = phoneInput.getBoundingClientRect();
-    const gap = 12;
-    const paddingLeft = Math.ceil(triggerRect.right - inputRect.left + gap);
-
-    phoneInput.style.setProperty("--phone-country-padding-left", `${paddingLeft}px`);
-  };
-
-  const setCountryPopupOpen = (isOpen) => {
-    countryPopup.hidden = !isOpen;
-    countryTrigger.setAttribute("aria-expanded", String(isOpen));
-    countrySelector.classList.toggle("is-country-popup-open", isOpen);
-    document.documentElement.classList.toggle("is-country-popup-open", isOpen);
-  };
-
-  const closeCountryPopup = ({ restoreFocus = true } = {}) => {
-    setCountryPopupOpen(false);
-
-    if (restoreFocus) {
-      countryTrigger.focus();
-    }
-  };
-
-  const renderCountrySelection = (option) => {
-    const selectedCode = option.dataset.code;
-    const selectedName = option.dataset.name;
-    const selectedFlag = option.querySelector("svg");
-
-    if (!selectedCode || !selectedName || !selectedFlag) {
-      return false;
-    }
-
-    countryCode.textContent = selectedCode;
-    countryFlag.setAttribute("viewBox", selectedFlag.getAttribute("viewBox") || "0 0 22 15");
-    countryFlag.replaceChildren(
-      ...Array.from(selectedFlag.childNodes, (node) => node.cloneNode(true))
-    );
-    countryTrigger.setAttribute("aria-label", `Код страны ${selectedName}, ${selectedCode}`);
-    phoneInput.dataset.countryCode = selectedCode;
-
-    countryOptions.forEach((countryOption) => {
-      const isSelected = countryOption === option;
-
-      countryOption.classList.toggle("is-selected", isSelected);
-      countryOption.setAttribute("aria-selected", String(isSelected));
-    });
-
-    return true;
-  };
-
-  const selectCountry = (option) => {
-    if (renderCountrySelection(option)) {
-      closeCountryPopup();
-    }
-  };
-
-  countryTrigger.addEventListener("click", () => {
-    setCountryPopupOpen(countryPopup.hidden);
-  });
-
-  countryPopupClose?.addEventListener("click", () => closeCountryPopup());
-  countryPopupBackButton?.addEventListener("click", () => closeCountryPopup());
-
-  countryOptions.forEach((option) => {
-    option.addEventListener("click", () => selectCountry(option));
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!countrySelector.contains(event.target) && !countryPopup.hidden) {
-      closeCountryPopup({ restoreFocus: false });
-    }
-  }, { signal });
-
-  countrySelector.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !countryPopup.hidden) {
-      event.preventDefault();
-      closeCountryPopup();
-      return;
-    }
-
-    if (event.target === countryTrigger && event.key === "ArrowDown") {
-      event.preventDefault();
-      setCountryPopupOpen(true);
-      countryOptions[0].focus();
-      return;
-    }
-
-    const currentIndex = countryOptions.indexOf(event.target);
-
-    if (currentIndex === -1) {
-      return;
-    }
-
-    let nextIndex = currentIndex;
-
-    if (event.key === "ArrowDown") {
-      nextIndex = (currentIndex + 1) % countryOptions.length;
-    } else if (event.key === "ArrowUp") {
-      nextIndex = (currentIndex - 1 + countryOptions.length) % countryOptions.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = countryOptions.length - 1;
-    } else {
-      return;
-    }
-
-    event.preventDefault();
-    countryOptions[nextIndex].focus();
-  });
-
-  if ("ResizeObserver" in window) {
-    const countrySelectorResizeObserver = new ResizeObserver(updatePhoneInputPadding);
-    countrySelectorResizeObserver.observe(countryTrigger);
-    countrySelectorResizeObserver.observe(phoneInput);
-    signal?.addEventListener("abort", () => countrySelectorResizeObserver.disconnect(), { once: true });
-  } else {
-    window.addEventListener("resize", updatePhoneInputPadding, { passive: true, signal });
-  }
-
-  signal?.addEventListener("abort", () => setCountryPopupOpen(false), { once: true });
-
-  if (selectedOption) {
-    renderCountrySelection(selectedOption);
-  }
-
-  updatePhoneInputPadding();
-}
-
 function initHomeNewsSlider(signal) {
   const section = document.querySelector(".home-news");
   const viewport = section?.querySelector(".home-news__viewport");
@@ -800,23 +359,21 @@ function initHomeAgro(signal) {
   };
 
   const showSelectedVisual = () => {
-    const currentVisual = desktopVisual.querySelector(".home-agro__item-visual");
+    entries.forEach(({ visual }) => {
+      if (visual.parentNode !== desktopVisual) {
+        desktopVisual.append(visual);
+      }
 
-    if (currentVisual === selectedEntry.visual) {
-      return;
-    }
-
-    const currentEntry = entries.find(({ visual }) => visual === currentVisual);
-
-    if (currentEntry) {
-      restoreItemVisual(currentEntry);
-    }
-
-    desktopVisual.replaceChildren(selectedEntry.visual);
+      visual.hidden = visual !== selectedEntry.visual;
+    });
   };
 
   const restoreAllItemVisuals = () => {
-    entries.forEach(restoreItemVisual);
+    entries.forEach((entry) => {
+      entry.visual.hidden = false;
+      restoreItemVisual(entry);
+    });
+
     desktopVisual.replaceChildren();
   };
 
@@ -935,6 +492,73 @@ function initHomeAgro(signal) {
   });
 }
 
+
+function initHomeAdvantages(section) {
+  if (!section || section.dataset.tabsInitialized === "true") {
+    return;
+  }
+
+  const tabs = Array.from(section.querySelectorAll(".home-advantages__tab"));
+  const cards = Array.from(section.querySelectorAll(".home-advantages__card"));
+
+  if (tabs.length === 0 || tabs.length !== cards.length) {
+    return;
+  }
+
+  section.dataset.tabsInitialized = "true";
+
+  const setActiveTab = (nextIndex, shouldFocus = false) => {
+    const activeIndex = (nextIndex + tabs.length) % tabs.length;
+
+    tabs.forEach((tab, index) => {
+      const isActive = index === activeIndex;
+
+      tab.classList.toggle("home-advantages__tab--active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+      cards[index].hidden = !isActive;
+    });
+
+    if (shouldFocus) {
+      tabs[activeIndex].focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => setActiveTab(index));
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+
+      switch (event.key) {
+        case "ArrowRight":
+          nextIndex = index + 1;
+          break;
+        case "ArrowLeft":
+          nextIndex = index - 1;
+          break;
+        case "Home":
+          nextIndex = 0;
+          break;
+        case "End":
+          nextIndex = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+      setActiveTab(nextIndex, true);
+    });
+  });
+
+  const initialIndex = tabs.findIndex(
+    (tab) => tab.getAttribute("aria-selected") === "true"
+  );
+
+  setActiveTab(initialIndex >= 0 ? initialIndex : 0);
+}
+
 function initHome() {
   const hero = document.querySelector(".home-hero");
 
@@ -960,14 +584,55 @@ function initHome() {
 
   initHomeHeroSlider(hero);
   initHomeNewsSlider(signal);
-  initHomeProjectsSlider(signal);
-  initServicesContact(signal);
-  initHomeProcessCards(signal);
   initHomeAgro(signal);
+  initHomeAdvantages(document.querySelector(".home-advantages"));
 
   const page = pageRoot || document;
+  let homeAgroScrollTimeout = null;
 
-  page.querySelectorAll(".accordion__btn").forEach((btn) => {
+  const getTransitionDuration = (element) => {
+    const styles = window.getComputedStyle(element);
+    const durations = styles.transitionDuration.split(",").map((value) => {
+      const duration = Number.parseFloat(value) || 0;
+      return value.trim().endsWith("ms") ? duration : duration * 1000;
+    });
+    const delays = styles.transitionDelay.split(",").map((value) => {
+      const delay = Number.parseFloat(value) || 0;
+      return value.trim().endsWith("ms") ? delay : delay * 1000;
+    });
+
+    return Math.max(
+      0,
+      ...durations.map((duration, index) => duration + (delays[index % delays.length] || 0))
+    );
+  };
+
+  const scrollHomeAgroItem = (item, body) => {
+    if (!window.matchMedia("(max-width: 1100px)").matches) {
+      return;
+    }
+
+    window.clearTimeout(homeAgroScrollTimeout);
+
+    homeAgroScrollTimeout = window.setTimeout(() => {
+      if (!item.isConnected || !body.classList.contains("is-open")) {
+        return;
+      }
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      item.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }, getTransitionDuration(body) + 50);
+  };
+
+  signal?.addEventListener("abort", () => {
+    window.clearTimeout(homeAgroScrollTimeout);
+  }, { once: true });
+
+  page.querySelectorAll(".home-agro .accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -979,7 +644,7 @@ function initHome() {
       body.classList.toggle("is-open", expanded);
     };
 
-    const exclusiveSection = btn.closest(".home-agro, .home-faq");
+    const exclusiveSection = btn.closest(".home-agro");
     const isInitiallyExpanded = btn.getAttribute("aria-expanded") === "true";
 
     const closeOtherItems = () => {
@@ -1011,6 +676,12 @@ function initHome() {
       }
 
       sync(shouldExpand);
+
+      const item = btn.closest(".home-agro__item");
+
+      if (shouldExpand && item && exclusiveSection) {
+        scrollHomeAgroItem(item, body);
+      }
     });
   });
 }

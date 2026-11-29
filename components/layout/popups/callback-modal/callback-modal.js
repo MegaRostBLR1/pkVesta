@@ -12,13 +12,13 @@ window.initCallbackModal = function() {
   const nameInput = overlay.querySelector('#callbackModalName');
   const status = overlay.querySelector('#callbackModalStatus');
   const countrySelector = overlay.querySelector('[data-callback-country-selector]');
-  const countryTrigger = countrySelector?.querySelector('.services-contact__phone-country');
-  const countryPopup = countrySelector?.querySelector('.services-contact__country-popup');
-  const countryCode = countrySelector?.querySelector('.services-contact__phone-code');
-  const countryFlag = countrySelector?.querySelector('.services-contact__phone-flag');
+  const countryTrigger = countrySelector?.querySelector('.application-country-trigger');
+  const countryPopup = countrySelector?.querySelector('.application-country-popup');
+  const countryCode = countrySelector?.querySelector('.application-phone-code');
+  const countryFlag = countrySelector?.querySelector('.application-phone-flag');
   const phoneInput = countrySelector?.querySelector('#callbackModalPhone');
-  const countryOptions = Array.from(countrySelector?.querySelectorAll('.services-contact__country-option') || []);
-  const countryPopupClose = countrySelector?.querySelector('.services-contact__country-popup-close');
+  const countryOptions = Array.from(countrySelector?.querySelectorAll('.application-country-option') || []);
+  const countryPopupClose = countrySelector?.querySelector('.application-country-popup-close');
   const countryPopupBack = countrySelector?.querySelector('[data-callback-country-close]');
 
   let opener = null;
@@ -93,7 +93,7 @@ window.initCallbackModal = function() {
 
     const selectedCode = option.dataset.code;
     const selectedName = option.dataset.name;
-    const selectedFlag = option.querySelector('.services-contact__country-flag');
+    const selectedFlag = option.querySelector('.application-country-flag');
 
     if (!selectedCode || !selectedName || !selectedFlag) {
       return;
@@ -106,7 +106,7 @@ window.initCallbackModal = function() {
 
     countryOptions.forEach((countryOption) => {
       const isSelected = countryOption === option;
-      countryOption.classList.toggle('is-selected', isSelected);
+      countryOption.classList.toggle('application-country-option--selected', isSelected);
       countryOption.setAttribute('aria-selected', String(isSelected));
     });
 
