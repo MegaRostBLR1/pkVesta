@@ -2305,12 +2305,12 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Витрина проектов: общая карточка используется также на странице зданий. */
 
-:is(.completed-projects, .home-projects) {
+.completed-projects {
   margin: 0 5px 5px;
   background-color: #f5f8f7;
 }
 
-:is(.completed-projects__panel, .home-projects__panel) {
+.completed-projects__panel {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -2320,12 +2320,12 @@ body.mob-filter-open { overflow: hidden; }
   background-color: #fff;
 }
 
-:is(.completed-projects__header, .home-projects__header) {
+.completed-projects__header {
   width: 100%;
   padding-top: 30px;
 }
 
-:is(.completed-projects__heading-row, .home-projects__heading-row) {
+.completed-projects__heading-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2333,7 +2333,7 @@ body.mob-filter-open { overflow: hidden; }
   width: 100%;
 }
 
-:is(.completed-projects__title, .home-projects__title) {
+.completed-projects__title {
   margin: 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -2343,7 +2343,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-:is(.completed-projects__all-link, .home-projects__all-link) {
+.completed-projects__all-link {
   flex: 0 0 auto;
   padding-left: 18px;
   color: #324c88;
@@ -2355,22 +2355,22 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-:is(.completed-projects__all-link, .home-projects__all-link):hover {
+.completed-projects__all-link:hover {
   color: #28427e;
 }
 
-:is(.completed-projects__all-link, .home-projects__all-link):focus-visible {
+.completed-projects__all-link:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 4px;
 }
 
-:is(.completed-projects__divider, .home-projects__divider) {
+.completed-projects__divider {
   flex: 0 0 1px;
   width: 100%;
   background-color: rgb(77 77 77 / 20%);
 }
 
-:is(.completed-projects__layout, .home-projects__layout) {
+.completed-projects__layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
@@ -2400,35 +2400,35 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 /* У каждой компактной карточки проекта — собственное изображение. */
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(1) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(1) .project-card__background {
   background-image: url("../static/images/bildings/bilding.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(2) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(2) .project-card__background {
   background-image: url("../static/images/bildings/bilding-small.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(3) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(3) .project-card__background {
   background-image: url("../static/images/bildings/gallery.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(4) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(4) .project-card__background {
   background-image: url("../static/images/bildings/industry-1.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(5) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(5) .project-card__background {
   background-image: url("../static/images/bildings/industry-2.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(6) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(6) .project-card__background {
   background-image: url("../static/images/bildings/industry-3.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(7) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(7) .project-card__background {
   background-image: url("../static/images/bildings/industry-4.jpg");
 }
 
-:is(.completed-projects__cards, .home-projects__cards) > .project-card--compact:nth-child(8) .project-card__background {
+.completed-projects__cards > .project-card--compact:nth-child(8) .project-card__background {
   background-image: url("../static/images/home/industries-big-img.png");
 }
 
@@ -2574,14 +2574,14 @@ body.mob-filter-open { overflow: hidden; }
   background-color: #fff500;
 }
 
-:is(.completed-projects__secondary, .home-projects__secondary) {
+.completed-projects__secondary {
   display: flex;
   flex-direction: column;
   gap: 24px;
   min-width: 0;
 }
 
-:is(.completed-projects__cards-viewport, .home-projects__cards-viewport) {
+.completed-projects__cards-viewport {
   display: flex;
   flex: 1 1 auto;
   min-width: 0;
@@ -2591,7 +2591,7 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 10px;
 }
 
-:is(.completed-projects__cards, .home-projects__cards) {
+.completed-projects__cards {
   --completed-projects-visible-cards: 4;
   display: grid;
   flex: 1 1 auto;
@@ -2694,7 +2694,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1600px) {
-  :is(.completed-projects__cards, .home-projects__cards) {
+  .completed-projects__cards {
     --completed-projects-visible-cards: 2;
 
     grid-template-rows: repeat(2, minmax(min-content, 1fr));
@@ -2703,26 +2703,26 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1599px) {
-  :is(.completed-projects__layout, .home-projects__layout) {
+  .completed-projects__layout {
     grid-template-columns: minmax(0, 2.1062fr) minmax(0, 1fr);
   }
 
 }
 
 @media screen and (max-width: 1300px) {
-  :is(.completed-projects__panel, .home-projects__panel) {
+  .completed-projects__panel {
     padding: 24px;
   }
 
-  :is(.completed-projects__header, .home-projects__header) {
+  .completed-projects__header {
     padding-top: 16px;
   }
 
-  :is(.completed-projects__title, .home-projects__title) {
+  .completed-projects__title {
     font-size: 32px;
   }
 
-  :is(.completed-projects__layout, .home-projects__layout) {
+  .completed-projects__layout {
     min-height: 680px;
   }
 
@@ -2794,33 +2794,33 @@ body.mob-filter-open { overflow: hidden; }
    Главная карточка занимает отдельный ряд; две дополнительные карточки
    располагаются рядом ниже, как в макете. */
 @media screen and (min-width: 681px) and (max-width: 1100px) {
-  :is(.completed-projects__panel, .home-projects__panel) {
+  .completed-projects__panel {
     padding: 40px;
   }
 
-  :is(.completed-projects__header, .home-projects__header) {
+  .completed-projects__header {
     padding-top: 30px;
   }
 
-  :is(.completed-projects__heading-row, .home-projects__heading-row) {
+  .completed-projects__heading-row {
     gap: 20px;
   }
 
-  :is(.completed-projects__title, .home-projects__title) {
+  .completed-projects__title {
     font-size: 30px;
     line-height: 38px;
   }
 
-  :is(.completed-projects__all-link, .home-projects__all-link) {
+  .completed-projects__all-link {
     font-size: 16px;
   }
 
-  :is(.completed-projects__layout, .home-projects__layout) {
+  .completed-projects__layout {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
 
-  :is(.completed-projects__featured, .home-projects__featured).project-card--featured {
+  .completed-projects__featured.project-card--featured {
     min-height: 840px;
     padding: 45px 65px;
   }
@@ -2851,7 +2851,7 @@ body.mob-filter-open { overflow: hidden; }
     height: 24px;
   }
 
-  :is(.completed-projects__cards, .home-projects__cards) {
+  .completed-projects__cards {
     grid-template-rows: minmax(360px, auto);
     grid-auto-columns: calc((100% - 5px) / 2);
   }
@@ -2899,36 +2899,36 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 680px) {
-  :is(.completed-projects__layout, .home-projects__layout) {
+  .completed-projects__layout {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     gap: 12px;
   }
 
-  :is(.completed-projects__secondary, .home-projects__secondary) {
+  .completed-projects__secondary {
     gap: 16px;
   }
 
-  :is(.completed-projects__panel, .home-projects__panel) {
+  .completed-projects__panel {
     gap: 16px;
     padding: 16px 10px;
     border-radius: 16px;
   }
 
-  :is(.completed-projects__header, .home-projects__header) {
+  .completed-projects__header {
     padding-top: 0;
   }
 
-  :is(.completed-projects__heading-row, .home-projects__heading-row) {
+  .completed-projects__heading-row {
     align-items: flex-start;
     gap: 12px;
   }
 
-  :is(.completed-projects__title, .home-projects__title) {
+  .completed-projects__title {
     font-size: 24px;
   }
 
-  :is(.completed-projects__all-link, .home-projects__all-link) {
+  .completed-projects__all-link {
     padding-left: 0;
     font-size: 11px;
     line-height: 1.5;
@@ -2978,7 +2978,7 @@ body.mob-filter-open { overflow: hidden; }
     height: 7px;
   }
 
-  :is(.completed-projects__cards, .home-projects__cards) {
+  .completed-projects__cards {
     --completed-projects-visible-cards: 1;
 
     grid-template-rows: minmax(260px, auto);
@@ -3007,13 +3007,13 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 400px) {
-  :is(.completed-projects__panel, .home-projects__panel) {
+  .completed-projects__panel {
     gap: 20px;
     padding: 20px 10px;
     border-radius: 10px;
   }
 
-  :is(.completed-projects__heading-row, .home-projects__heading-row) {
+  .completed-projects__heading-row {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
@@ -3021,20 +3021,20 @@ body.mob-filter-open { overflow: hidden; }
     text-align: center;
   }
 
-  :is(.completed-projects__title, .home-projects__title) {
+  .completed-projects__title {
     width: 100%;
     font-size: 22px;
     line-height: 30px;
   }
 
-  :is(.completed-projects__all-link, .home-projects__all-link) {
+  .completed-projects__all-link {
     align-self: center;
     padding: 0;
     font-size: 16px;
     line-height: 26px;
   }
 
-  :is(.completed-projects__layout, .home-projects__layout) {
+  .completed-projects__layout {
     gap: 5px;
   }
 
@@ -3096,7 +3096,7 @@ body.mob-filter-open { overflow: hidden; }
     height: 8px;
   }
 
-  :is(.completed-projects__cards, .home-projects__cards) {
+  .completed-projects__cards {
     gap: 4px;
   }
 
@@ -3149,7 +3149,7 @@ body.mob-filter-open { overflow: hidden; }
     white-space: nowrap;
   }
 
-  :is(.completed-projects__secondary, .home-projects__secondary) {
+  .completed-projects__secondary {
     gap: 14px;
   }
 
@@ -3159,9 +3159,9 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.completed-projects, .home-projects) *,
-  :is(.completed-projects, .home-projects) *::before,
-  :is(.completed-projects, .home-projects) *::after {
+  .completed-projects *,
+  .completed-projects *::before,
+  .completed-projects *::after {
     scroll-behavior: auto;
     transition-duration: 0s;
   }
