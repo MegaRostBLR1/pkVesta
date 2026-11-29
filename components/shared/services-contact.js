@@ -129,7 +129,7 @@
       const inputRect = phoneInput.getBoundingClientRect();
       const paddingLeft = Math.ceil(triggerRect.right - inputRect.left + 12);
 
-      phoneInput.style.setProperty("--phone-country-padding-left", paddingLeft + "px");
+      phoneInput.style.setProperty("--services-contact-phone-country-padding-left", paddingLeft + "px");
     };
 
     const setCountryPopupOpen = (isOpen) => {
