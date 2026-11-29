@@ -6394,13 +6394,15 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-/* Контактная карточка — Figma 1893:92421. */
+/* Independent contact-person component. Legacy home-contact-person selectors remain for pages not yet migrated. */
+.contact-person {
 .home-contact-person {
   margin: 0 5px 5px;
   background: #f5f8f7;
   color: #4d4d4d;
 }
 
+.contact-person__panel {
 .home-contact-person__panel {
   width: 100%;
   padding: 40px;
@@ -6408,6 +6410,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #fff;
 }
 
+.contact-person__layout {
 .home-contact-person__layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6420,6 +6423,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #f5f8f7;
 }
 
+.contact-person__photo {
 .home-contact-person__photo {
   display: flex;
   min-width: 0;
@@ -6429,6 +6433,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #fff;
 }
 
+.contact-person__photo img {
 .home-contact-person__photo img {
   display: block;
   width: 100%;
@@ -6440,6 +6445,7 @@ body.mob-filter-open { overflow: hidden; }
   object-position: 20% center;
 }
 
+.contact-person__details {
 .home-contact-person__details {
   display: flex;
   flex-direction: column;
@@ -6450,6 +6456,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #fff;
 }
 
+.contact-person__person {
 .home-contact-person__person {
   display: flex;
   flex-direction: column;
@@ -6462,6 +6469,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
+.contact-person__name {
 .home-contact-person__name {
   color: #324c88;
   font-family: "Onest-SemiBold", sans-serif;
@@ -6470,6 +6478,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.5;
 }
 
+.contact-person__position {
 .home-contact-person__position {
   color: #4d4d4d;
   font-family: "Onest-Medium", sans-serif;
@@ -6478,6 +6487,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.5;
 }
 
+.contact-person__contacts {
 .home-contact-person__contacts {
   display: flex;
   flex-direction: column;
@@ -6485,6 +6495,7 @@ body.mob-filter-open { overflow: hidden; }
   width: 100%;
 }
 
+.contact-person__contact-group {
 .home-contact-person__contact-group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6492,6 +6503,7 @@ body.mob-filter-open { overflow: hidden; }
   width: 100%;
 }
 
+.contact-person__contact {
 .home-contact-person__contact {
   display: flex;
   flex-direction: column;
@@ -6503,6 +6515,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #f5f8f7;
 }
 
+.contact-person__label {
 .home-contact-person__label {
   width: 100%;
   color: #5d5d5d;
@@ -6512,6 +6525,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.5;
 }
 
+.contact-person__phone-row {
 .home-contact-person__phone-row {
   display: flex;
   align-items: center;
@@ -6520,6 +6534,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
+.contact-person__value {
 .home-contact-person__value {
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -6530,11 +6545,13 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
+.contact-person__phone-row .contact-person__value {
 .home-contact-person__phone-row .home-contact-person__value {
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
+.contact-person__note {
 .home-contact-person__note {
   flex: 1 1 auto;
   min-width: 0;
@@ -6546,12 +6563,14 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
+.contact-person__socials {
 .home-contact-person__socials {
   display: flex;
   align-items: flex-start;
   gap: 10px;
 }
 
+.contact-person__social {
 .home-contact-person__social {
   display: flex;
   align-items: center;
@@ -6564,6 +6583,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #fff;
 }
 
+.contact-person__button.btn {
 .home-contact-person__button.btn {
   display: flex;
   flex: 0 0 62px;
@@ -6577,7 +6597,9 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 26px;
 }
 
+.contact-person__button.btn:focus-visible,
 .home-contact-person__button.btn:focus-visible,
+.contact-person__social:focus-visible {
 .home-contact-person__social:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
@@ -6585,6 +6607,7 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Wide desktop: preserve the phone-row layout exactly as currently implemented. */
 @media screen and (max-width: 1867px) {
+  .contact-person__phone-row {
   .home-contact-person__phone-row {
     flex-direction: column;
     align-items: flex-start;
@@ -6593,37 +6616,47 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Compact desktop. */
 @media screen and (max-width: 1300px) {
+  .contact-person__panel {
   .home-contact-person__panel {
     padding: 32px;
   }
 
+  .contact-person__details,
   .home-contact-person__details,
+  .contact-person__photo {
   .home-contact-person__photo {
     padding: 24px 18px;
   }
 
+  .contact-person__person {
   .home-contact-person__person {
     gap: 14px;
     padding: 24px;
   }
 
+  .contact-person__name {
   .home-contact-person__name {
     font-size: 26px;
   }
 
+  .contact-person__position {
   .home-contact-person__position {
     font-size: 17px;
   }
 
+  .contact-person__contact {
   .home-contact-person__contact {
     padding: 16px;
   }
 
+  .contact-person__label,
   .home-contact-person__label,
+  .contact-person__value {
   .home-contact-person__value {
     font-size: 16px;
   }
 
+  .contact-person__note {
   .home-contact-person__note {
     font-size: 12px;
   }
@@ -6631,66 +6664,79 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Tablet layout: stacked photo and contact details. */
 @media screen and (max-width: 1100px) {
+  .contact-person {
   .home-contact-person {
     padding: 40px 20px;
     background: #fff;
   }
 
+  .contact-person__panel {
   .home-contact-person__panel {
     padding: 0;
     border-radius: 20px;
   }
 
+  .contact-person__layout {
   .home-contact-person__layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     padding: 4px;
   }
 
+  .contact-person__photo {
   .home-contact-person__photo {
     height: 577px;
     padding: 33px 24px;
   }
 
+  .contact-person__photo img {
   .home-contact-person__photo img {
     height: 511px;
     min-height: 0;
   }
 
+  .contact-person__details {
   .home-contact-person__details {
     padding: 33px 24px;
   }
 
+  .contact-person__person {
   .home-contact-person__person {
     gap: 20px;
     padding: 30px;
   }
 
+  .contact-person__name {
   .home-contact-person__name {
     font-size: 24px;
     line-height: 1.5;
   }
 
+  .contact-person__position {
   .home-contact-person__position {
     font-size: 18px;
     line-height: 1.5;
   }
 
+  .contact-person__label {
   .home-contact-person__label {
     font-size: 18px;
     line-height: 1.5;
   }
 
+  .contact-person__value {
   .home-contact-person__value {
     font-size: 20px;
     line-height: 1.5;
   }
 
+  .contact-person__note {
   .home-contact-person__note {
     font-size: 14px;
     line-height: 1.3;
   }
 
+  .contact-person__phone-row {
   .home-contact-person__phone-row {
     flex-direction: row;
     align-items: center;
@@ -6698,6 +6744,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 923px) {
+  .contact-person__phone-row {
   .home-contact-person__phone-row {
     flex-direction: column;
     align-items: flex-start;
@@ -6706,62 +6753,75 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Mobile layout — Figma 360 px. */
 @media screen and (max-width: 680px) {
+  .contact-person {
   .home-contact-person {
     padding: 0;
     background: #f5f8f7;
   }
 
+  .contact-person__panel {
   .home-contact-person__panel {
     padding: 40px 20px;
     border-radius: 20px;
   }
 
+  .contact-person__layout {
   .home-contact-person__layout {
     border-radius: 14px;
   }
 
+  .contact-person__photo {
   .home-contact-person__photo {
     display: none;
   }
 
+  .contact-person__details {
   .home-contact-person__details {
     gap: 10px;
     padding: 14px;
     border-radius: 18px;
   }
 
+  .contact-person__position {
   .home-contact-person__position {
     font-size: 14px;
   }
 
+  .contact-person__contact-group {
   .home-contact-person__contact-group {
     grid-template-columns: minmax(0, 1fr);
     gap: 5px;
   }
 
+  .contact-person__contact {
   .home-contact-person__contact {
     gap: 10px;
     padding: 14px;
     border-radius: 14px;
   }
 
+  .contact-person__label {
   .home-contact-person__label {
     font-size: 14px;
   }
 
+  .contact-person__value {
   .home-contact-person__value {
     font-size: 16px;
   }
 
+  .contact-person__phone-row {
   .home-contact-person__phone-row {
     flex-direction: row;
     align-items: center;
   }
 
+  .contact-person__note {
   .home-contact-person__note {
     font-size: 13px;
   }
 
+  .contact-person__button.btn {
   .home-contact-person__button.btn {
     flex-basis: 65px;
     min-height: 65px;
@@ -6773,6 +6833,7 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Narrow mobile phone-row behavior is intentionally preserved unchanged. */
 @media screen and (max-width: 438px) {
+  .contact-person__phone-row {
   .home-contact-person__phone-row {
     flex-direction: column;
     align-items: flex-start;
