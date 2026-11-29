@@ -11476,3 +11476,100 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Скрытие неактивных панелей объединённой страницы зданий. */
 [data-buildings-tab-panel][hidden] { display: none !important; }
+
+/* ==========================================================================
+   BUILDINGS TABBED SECTIONS — SHARED SPACING AND TYPOGRAPHY
+   ========================================================================== */
+
+/* Единый верхний отступ для шести вкладок страницы зданий. */
+.buildings-description,
+.buildings-characteristics__technical,
+.why-vesta,
+.buildings-comparison,
+.buildings-prices,
+.home-faq[data-buildings-tab-panel="faq"] {
+  --buildings-tab-section-padding-top: 80px;
+}
+
+.buildings-description {
+  padding-top: var(--buildings-tab-section-padding-top);
+}
+
+.buildings-characteristics__technical-inner {
+  padding-top: var(--buildings-tab-section-padding-top);
+}
+
+.why-vesta__panel {
+  padding-top: var(--buildings-tab-section-padding-top);
+}
+
+.buildings-comparison__container {
+  padding-top: var(--buildings-tab-section-padding-top);
+}
+
+.buildings-prices__container {
+  padding-top: var(--buildings-tab-section-padding-top);
+}
+
+.home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+  padding-top: var(--buildings-tab-section-padding-top);
+}
+
+/* Общая типографика заголовков секций. */
+.buildings-description__title,
+.buildings-characteristics__technical-title,
+.why-vesta__title,
+.buildings-comparison__title,
+.buildings-prices__title,
+.home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 1100px) {
+  .buildings-description,
+  .buildings-characteristics__technical,
+  .why-vesta,
+  .buildings-comparison,
+  .buildings-prices,
+  .home-faq[data-buildings-tab-panel="faq"] {
+    --buildings-tab-section-padding-top: 40px;
+  }
+
+  .buildings-description__title,
+  .buildings-characteristics__technical-title,
+  .why-vesta__title,
+  .buildings-comparison__title,
+  .buildings-prices__title,
+  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .buildings-description,
+  .buildings-characteristics__technical,
+  .why-vesta,
+  .buildings-comparison,
+  .buildings-prices,
+  .home-faq[data-buildings-tab-panel="faq"] {
+    --buildings-tab-section-padding-top: 20px;
+  }
+
+  .buildings-description__title,
+  .buildings-characteristics__technical-title,
+  .why-vesta__title,
+  .buildings-comparison__title,
+  .buildings-prices__title,
+  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+    font-size: 20px;
+    line-height: 28px;
+    white-space: normal;
+  }
+}
+

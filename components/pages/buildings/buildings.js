@@ -447,10 +447,11 @@ function initBuildingsBase() {
       const expanded = btn.getAttribute("aria-expanded") !== "true";
       const descriptionAccordion = btn.closest(".buildings-description__accordion");
       const advantagesList = btn.closest(".buildings-advantages__list");
+      const faqList = btn.closest(".home-faq__list");
 
       // В каждом из этих аккордеонов одновременно может быть открыт только один пункт.
-      if (expanded && (descriptionAccordion || advantagesList)) {
-        const accordionGroup = descriptionAccordion || advantagesList;
+      if (expanded && (descriptionAccordion || advantagesList || faqList)) {
+        const accordionGroup = descriptionAccordion || advantagesList || faqList;
         accordionGroup.querySelectorAll(".accordion__btn[aria-expanded='true']").forEach((openBtn) => {
           if (openBtn === btn) return;
 
@@ -2184,10 +2185,36 @@ function initBuildingsFaq() {
       body.classList.toggle("is-open", expanded);
     };
 
-    sync(btn.getAttribute("aria-expanded") === "true");
+    // В FAQ одновременно может быть открыт только один пункт.
+    const exclusiveList = btn.closest(".home-faq__list");
+
+    const closeOtherItems = () => {
+      if (!exclusiveList) return;
+
+      exclusiveList.querySelectorAll('.accordion__btn[aria-expanded="true"]').forEach((openBtn) => {
+        if (openBtn === btn) return;
+
+        openBtn.setAttribute("aria-expanded", "false");
+        document.getElementById(openBtn.getAttribute("aria-controls"))?.classList.remove("is-open");
+      });
+    };
+
+    const isInitiallyExpanded = btn.getAttribute("aria-expanded") === "true";
+
+    if (isInitiallyExpanded) {
+      closeOtherItems();
+    }
+
+    sync(isInitiallyExpanded);
 
     btn.addEventListener("click", () => {
-      sync(btn.getAttribute("aria-expanded") !== "true");
+      const shouldExpand = btn.getAttribute("aria-expanded") !== "true";
+
+      if (shouldExpand) {
+        closeOtherItems();
+      }
+
+      sync(shouldExpand);
     });
   });
 
