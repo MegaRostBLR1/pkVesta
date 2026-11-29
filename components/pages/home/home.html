@@ -1342,39 +1342,228 @@
     </header>
 
     <div class="home-advantages__content">
-      <ul class="home-advantages__tabs" aria-label="Преимущества завода">
-        <li class="home-advantages__tab home-advantages__tab--active" aria-current="true">Традиции</li>
-        <li class="home-advantages__tab">Инновации</li>
-        <li class="home-advantages__tab">Дизайн</li>
-        <li class="home-advantages__tab">Эксклюзивность</li>
-        <li class="home-advantages__tab">Эффективность</li>
-        <li class="home-advantages__tab">Функциональность</li>
+      <ul class="home-advantages__tabs" role="tablist" aria-label="Преимущества завода">
+        <li
+          class="home-advantages__tab home-advantages__tab--active"
+          id="home-advantages-tab-traditions"
+          role="tab"
+          aria-controls="home-advantages-panel-traditions"
+          aria-selected="true"
+          tabindex="0">Традиции</li>
+        <li
+          class="home-advantages__tab"
+          id="home-advantages-tab-innovations"
+          role="tab"
+          aria-controls="home-advantages-panel-innovations"
+          aria-selected="false"
+          tabindex="-1">Инновации</li>
+        <li
+          class="home-advantages__tab"
+          id="home-advantages-tab-design"
+          role="tab"
+          aria-controls="home-advantages-panel-design"
+          aria-selected="false"
+          tabindex="-1">Дизайн</li>
+        <li
+          class="home-advantages__tab"
+          id="home-advantages-tab-exclusivity"
+          role="tab"
+          aria-controls="home-advantages-panel-exclusivity"
+          aria-selected="false"
+          tabindex="-1">Эксклюзивность</li>
+        <li
+          class="home-advantages__tab"
+          id="home-advantages-tab-efficiency"
+          role="tab"
+          aria-controls="home-advantages-panel-efficiency"
+          aria-selected="false"
+          tabindex="-1">Эффективность</li>
+        <li
+          class="home-advantages__tab"
+          id="home-advantages-tab-functionality"
+          role="tab"
+          aria-controls="home-advantages-panel-functionality"
+          aria-selected="false"
+          tabindex="-1">Функциональность</li>
       </ul>
 
-      <article class="home-advantages__card">
+      <article
+        class="home-advantages__card"
+        id="home-advantages-panel-traditions"
+        role="tabpanel"
+        aria-labelledby="home-advantages-tab-traditions"
+        data-home-advantages-panel="traditions">
         <div class="home-advantages__information">
           <span class="home-advantages__icon" aria-hidden="true">
             <img src="./static/images/home/home-advantages-icon.png" alt="" />
           </span>
 
           <div class="home-advantages__copy">
-            <p class="home-advantages__eyebrow">Проектирование</p>
+            <p class="home-advantages__eyebrow">Традиции</p>
             <h3 class="home-advantages__card-title">Продолжаем работу наших предков с XV века!</h3>
-            <p class="home-advantages__description">
-              Наш завод продолжает заниматься металлообработкой в известном индустриальном российском городе Тула, как
-              делали наши предки с 15го века, выпуская инновационную и высокотехнологичную продукцию для международных
-              рынков.
-            </p>
+            <p class="home-advantages__description">Наш завод продолжает заниматься металлообработкой в известном индустриальном российском городе Тула, как делали наши предки с 15го века, выпуская инновационную и высокотехнологичную продукцию для международных рынков.</p>
             <a class="home-advantages__button" href="#/about">Подробнее</a>
           </div>
         </div>
 
         <img
-                class="home-advantages__image"
-                src="./static/images/home/home-advantages-factory.png"
-                alt="Исторический производственный цех с металлообрабатывающим оборудованием"
-                width="650"
-                height="490" />
+          class="home-advantages__image"
+          src="./static/images/home/home-advantages-factory.png"
+          alt="Исторический производственный цех с металлообрабатывающим оборудованием"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="home-advantages__card"
+        id="home-advantages-panel-innovations"
+        role="tabpanel"
+        aria-labelledby="home-advantages-tab-innovations"
+        data-home-advantages-panel="innovations"
+        hidden>
+        <div class="home-advantages__information">
+          <span class="home-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="home-advantages__copy">
+            <p class="home-advantages__eyebrow">Инновации</p>
+            <h3 class="home-advantages__card-title">Улучшаем жизнь людей более 28 лет!</h3>
+            <p class="home-advantages__description">Мы всегда делали акцент на детальное изучение потребностей клиента, создавая и внедряя новейшие решения для строительной отрасли в России и за рубежом.</p>
+            <a class="home-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+
+        <img
+          class="home-advantages__image"
+          src="https://pkvesta.ru/upload/skyweb24.pagespeedoptimizer/images/iblock/752/275bd68b976bdd412e7ab05237395682.webp"
+          alt="Инженеры завода обсуждают технический проект за компьютером"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="home-advantages__card"
+        id="home-advantages-panel-design"
+        role="tabpanel"
+        aria-labelledby="home-advantages-tab-design"
+        data-home-advantages-panel="design"
+        hidden>
+        <div class="home-advantages__information">
+          <span class="home-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="home-advantages__copy">
+            <p class="home-advantages__eyebrow">Дизайн</p>
+            <h3 class="home-advantages__card-title">Вы сами создаете уникальный образ здания!</h3>
+            <p class="home-advantages__description">Мы следуем новой концепции на международных рынках «Smart Techno Design», где клиент сам создает свой образ здания в онлайн сервисе WebSteel в зоне технологических ограничений производства и потом заказывает комплект здания на заводе в любую точку мира.</p>
+            <a class="home-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+
+        <img
+          class="home-advantages__image"
+          src="https://pkvesta.ru/upload/skyweb24.pagespeedoptimizer/images/iblock/434/69d1d8d166dbca04eb3f6d8e4ef9b4e1.webp"
+          alt="Визуализация современного здания с индивидуальным фасадным решением"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="home-advantages__card"
+        id="home-advantages-panel-exclusivity"
+        role="tabpanel"
+        aria-labelledby="home-advantages-tab-exclusivity"
+        data-home-advantages-panel="exclusivity"
+        hidden>
+        <div class="home-advantages__information">
+          <span class="home-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="home-advantages__copy">
+            <p class="home-advantages__eyebrow">Эксклюзивность</p>
+            <h3 class="home-advantages__card-title">Здание «под ключ» в любую точку мира!</h3>
+            <p class="home-advantages__description">Работая на международных рынках, мы делаем особый акцент на учете индивидуальных потребностей клиента.</p>
+            <a class="home-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+
+        <img
+          class="home-advantages__image"
+          src="https://pkvesta.ru/upload/skyweb24.pagespeedoptimizer/images/resize_cache/iblock/624/970_475_2/77e345f4defa819ee5e62d47f9cc0f8d.webp"
+          alt="Современное здание с панорамным остеклением"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="home-advantages__card"
+        id="home-advantages-panel-efficiency"
+        role="tabpanel"
+        aria-labelledby="home-advantages-tab-efficiency"
+        data-home-advantages-panel="efficiency"
+        hidden>
+        <div class="home-advantages__information">
+          <span class="home-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="home-advantages__copy">
+            <p class="home-advantages__eyebrow">Эффективность</p>
+            <h3 class="home-advantages__card-title">Экономьте до 20–30% на новых технологиях и подходах!</h3>
+            <p class="home-advantages__description">Мы всегда делали акцент на внедрение тех технологий, которые облегчают жизнь людям и экономят их бюджет, следуя сейчас новой концепции производства «Smart Continious Production».</p>
+            <a class="home-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+
+        <img
+          class="home-advantages__image"
+          src="https://pkvesta.ru/upload/skyweb24.pagespeedoptimizer/images/iblock/8a2/1cb39009e18777b3b03744dfccc6cf93.webp"
+          alt="Металлические фермы здания, подготовленные к монтажу"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="home-advantages__card"
+        id="home-advantages-panel-functionality"
+        role="tabpanel"
+        aria-labelledby="home-advantages-tab-functionality"
+        data-home-advantages-panel="functionality"
+        hidden>
+        <div class="home-advantages__information">
+          <span class="home-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="home-advantages__copy">
+            <p class="home-advantages__eyebrow">Функциональность</p>
+            <h3 class="home-advantages__card-title">Применение зданий в более 100 сегментах отраслей!</h3>
+            <p class="home-advantages__description">Мы проектируем и производим здания для разных сегментов отраслей на международных строительных рынках, учитывая множество требований и нюансов в реализации общего проекта.</p>
+            <a class="home-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+
+        <img
+          class="home-advantages__image"
+          src="https://pkvesta.ru/upload/skyweb24.pagespeedoptimizer/images/iblock/f66/ba0f9a9569022fd4062da9d938b9c860.webp"
+          alt="Современное коммерческое здание с индивидуально разработанным фасадом"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
       </article>
     </div>
   </div>

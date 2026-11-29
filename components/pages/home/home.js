@@ -935,6 +935,73 @@ function initHomeAgro(signal) {
   });
 }
 
+
+function initHomeAdvantages(section) {
+  if (!section || section.dataset.tabsInitialized === "true") {
+    return;
+  }
+
+  const tabs = Array.from(section.querySelectorAll(".home-advantages__tab"));
+  const cards = Array.from(section.querySelectorAll(".home-advantages__card"));
+
+  if (tabs.length === 0 || tabs.length !== cards.length) {
+    return;
+  }
+
+  section.dataset.tabsInitialized = "true";
+
+  const setActiveTab = (nextIndex, shouldFocus = false) => {
+    const activeIndex = (nextIndex + tabs.length) % tabs.length;
+
+    tabs.forEach((tab, index) => {
+      const isActive = index === activeIndex;
+
+      tab.classList.toggle("home-advantages__tab--active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+      cards[index].hidden = !isActive;
+    });
+
+    if (shouldFocus) {
+      tabs[activeIndex].focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => setActiveTab(index));
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+
+      switch (event.key) {
+        case "ArrowRight":
+          nextIndex = index + 1;
+          break;
+        case "ArrowLeft":
+          nextIndex = index - 1;
+          break;
+        case "Home":
+          nextIndex = 0;
+          break;
+        case "End":
+          nextIndex = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+      setActiveTab(nextIndex, true);
+    });
+  });
+
+  const initialIndex = tabs.findIndex(
+    (tab) => tab.getAttribute("aria-selected") === "true"
+  );
+
+  setActiveTab(initialIndex >= 0 ? initialIndex : 0);
+}
+
 function initHome() {
   const hero = document.querySelector(".home-hero");
 
@@ -964,6 +1031,7 @@ function initHome() {
   initServicesContact(signal);
   initHomeProcessCards(signal);
   initHomeAgro(signal);
+  initHomeAdvantages(document.querySelector(".home-advantages"));
 
   const page = pageRoot || document;
 

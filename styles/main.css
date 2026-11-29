@@ -5910,6 +5910,10 @@ body.mob-filter-open { overflow: hidden; }
   background: #f7f8fa;
 }
 
+.home-advantages__card[hidden] {
+  display: none;
+}
+
 .home-advantages__information {
   display: flex;
   flex: 0 1 649px;
