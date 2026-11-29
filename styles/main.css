@@ -1397,11 +1397,18 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 :is(.application-form, .services-contact__form) :is(.application-input--phone, .services-contact__phone-input) {
-  --services-contact-phone-country-padding-left: 105px;
   min-height: 3.7778rem;
   padding-left: var(--application-phone-country-padding-left, var(--services-contact-phone-country-padding-left, 105px));
   background-color: #324c880a;
   transition: background-color 0.15s ease;
+}
+
+.application-form .application-input--phone {
+  --application-phone-country-padding-left: 105px;
+}
+
+.services-contact__form .services-contact__phone-input {
+  --services-contact-phone-country-padding-left: 105px;
 }
 
 :is(.application-country-trigger, .services-contact__phone-country) {
@@ -1881,8 +1888,7 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-/* Дополнительные состояния формы и tooltip ошибки для секции заявки. */
-/* Состояния и валидация полей общей формы заявки. */
+/* Состояния валидации и подсказки для полей формы заявки. */
 
 :is(.application-form, .services-contact__form) :is(.application-input, .services-contact__input) {
   border-color: transparent;
