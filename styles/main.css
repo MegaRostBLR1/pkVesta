@@ -11573,3 +11573,35 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
+/* Внутренние вкладки технических характеристик и их панели. */
+.buildings-characteristics__category-panels {
+  width: 100%;
+  min-width: 0;
+}
+
+.buildings-characteristics__category-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.buildings-characteristics__category-panel[hidden] {
+  display: none !important;
+}
+
+.buildings-characteristics__technical-panel[data-rows="4"] {
+  --rows: 4;
+}
+
+.buildings-characteristics__technical-panel[data-rows="5"] {
+  --rows: 5;
+}
+
+@media screen and (max-width: 680px) {
+  .buildings-characteristics__category-panel {
+    gap: 12px;
+  }
+}
+

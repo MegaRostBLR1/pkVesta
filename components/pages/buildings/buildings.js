@@ -634,24 +634,89 @@ function initBuildingsCharacteristics() {
     updateScrollTop();
   }
 
-  // Технические характеристики: на телефоне «Показать еще» открывает остальные карточки, «Свернуть» снова их прячет
-  const characteristicsPanel = document.querySelector(".buildings-characteristics__technical-panel");
-  const characteristicsMore = document.querySelector(".buildings-characteristics__show-more");
+  // Внутренние вкладки технических характеристик переключают отдельные наборы карточек.
+  const characteristics = document.querySelector(".buildings-characteristics__technical");
+  const characteristicsTabs = Array.from(characteristics?.querySelectorAll("[data-characteristics-tab]") || []);
+  const characteristicsPanels = Array.from(characteristics?.querySelectorAll(".buildings-characteristics__category-panel") || []);
 
-  if (characteristicsPanel && characteristicsMore && characteristicsMore.dataset.initialized !== "true") {
-    characteristicsMore.dataset.initialized = "true";
+  if (characteristics && characteristicsTabs.length && characteristicsPanels.length && characteristics.dataset.tabsInitialized !== "true") {
+    characteristics.dataset.tabsInitialized = "true";
 
-    const label = characteristicsMore.querySelector(".buildings-characteristics__show-more-label");
+    const activateCharacteristicsTab = (tab, shouldFocus = false) => {
+      const panelId = tab.getAttribute("aria-controls");
+      const activePanel = characteristicsPanels.find((panel) => panel.id === panelId);
 
-    characteristicsMore.addEventListener("click", () => {
-      const expanded = characteristicsMore.getAttribute("aria-expanded") === "true";
-
-      characteristicsMore.setAttribute("aria-expanded", String(!expanded));
-      characteristicsPanel.classList.toggle("is-expanded", !expanded);
-
-      if (label) {
-        label.textContent = expanded ? "Показать еще" : "Свернуть";
+      if (!activePanel) {
+        return;
       }
+
+      characteristicsTabs.forEach((item) => {
+        const isActive = item === tab;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+        item.tabIndex = isActive ? 0 : -1;
+      });
+
+      characteristicsPanels.forEach((panel) => {
+        panel.hidden = panel !== activePanel;
+      });
+
+      if (shouldFocus) {
+        tab.focus();
+      }
+    };
+
+    characteristicsTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateCharacteristicsTab(tab));
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+
+        if (event.key === "ArrowRight") {
+          nextIndex = (index + 1) % characteristicsTabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (index - 1 + characteristicsTabs.length) % characteristicsTabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = characteristicsTabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        activateCharacteristicsTab(characteristicsTabs[nextIndex], true);
+      });
+    });
+
+    const initialTab = characteristicsTabs.find((tab) => tab.getAttribute("aria-selected") === "true") || characteristicsTabs[0];
+    activateCharacteristicsTab(initialTab);
+
+    // Кнопка раскрытия карточек работает отдельно внутри каждой категории.
+    characteristicsPanels.forEach((panel) => {
+      const cardsPanel = panel.querySelector(".buildings-characteristics__technical-panel");
+      const moreButton = panel.querySelector(".buildings-characteristics__show-more");
+
+      if (!cardsPanel || !moreButton || moreButton.dataset.initialized === "true") {
+        return;
+      }
+
+      moreButton.dataset.initialized = "true";
+      const label = moreButton.querySelector(".buildings-characteristics__show-more-label");
+
+      const setExpanded = (expanded) => {
+        moreButton.setAttribute("aria-expanded", String(expanded));
+        cardsPanel.classList.toggle("is-expanded", expanded);
+
+        if (label) {
+          label.textContent = expanded ? "Свернуть" : "Показать еще";
+        }
+      };
+
+      setExpanded(moreButton.getAttribute("aria-expanded") === "true");
+      moreButton.addEventListener("click", () => {
+        setExpanded(moreButton.getAttribute("aria-expanded") !== "true");
+      });
     });
   }
 

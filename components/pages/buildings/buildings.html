@@ -470,17 +470,62 @@
   <div class="buildings-characteristics__technical-inner">
     <header class="buildings-characteristics__technical-header">
       <h2 class="buildings-characteristics__technical-title" id="buildings-characteristics-title">Технические характеристики:</h2>
-      <div class="buildings-characteristics__tabs" role="group" aria-label="Категории технических характеристик">
-        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">Общее</button>
-        <button class="buildings-characteristics__tab is-active" type="button" aria-pressed="true">Каркас</button>
-        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">Обшивка</button>
-        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">Проекты</button>
-        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">ЛСТК</button>
-        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">ЛМК</button>
-      </div>
+      <div class="buildings-characteristics__tabs" role="tablist" aria-label="Категории технических характеристик" aria-orientation="horizontal">
+  <button class="buildings-characteristics__tab" type="button" id="buildings-characteristics-tab-general" role="tab" data-characteristics-tab="general" aria-selected="false" aria-controls="buildings-characteristics-panel-general" tabindex="-1">Общее</button>
+  <button class="buildings-characteristics__tab is-active" type="button" id="buildings-characteristics-tab-frame" role="tab" data-characteristics-tab="frame" aria-selected="true" aria-controls="buildings-characteristics-panel-frame" tabindex="0">Каркас</button>
+  <button class="buildings-characteristics__tab" type="button" id="buildings-characteristics-tab-cladding" role="tab" data-characteristics-tab="cladding" aria-selected="false" aria-controls="buildings-characteristics-panel-cladding" tabindex="-1">Обшивка</button>
+  <button class="buildings-characteristics__tab" type="button" id="buildings-characteristics-tab-projects" role="tab" data-characteristics-tab="projects" aria-selected="false" aria-controls="buildings-characteristics-panel-projects" tabindex="-1">Проекты</button>
+  <button class="buildings-characteristics__tab" type="button" id="buildings-characteristics-tab-lstk" role="tab" data-characteristics-tab="lstk" aria-selected="false" aria-controls="buildings-characteristics-panel-lstk" tabindex="-1">ЛСТК</button>
+  <button class="buildings-characteristics__tab" type="button" id="buildings-characteristics-tab-lmk" role="tab" data-characteristics-tab="lmk" aria-selected="false" aria-controls="buildings-characteristics-panel-lmk" tabindex="-1">ЛМК</button>
+</div>
     </header>
 
-    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards">
+        <div class="buildings-characteristics__category-panels">
+  <div class="buildings-characteristics__category-panel" id="buildings-characteristics-panel-general" role="tabpanel" aria-labelledby="buildings-characteristics-tab-general" tabindex="0" hidden>
+    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards-general" data-rows="4">
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Бренд</h3>
+        <p class="buildings-characteristics__technical-value">PK VESTA</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Место производства</h3>
+        <p class="buildings-characteristics__technical-value">г. Тула, Россия</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Серии зданий</h3>
+        <p class="buildings-characteristics__technical-value">INDI — индивидуальные здания под заказ; TYP — типовые решения после разработки проекта.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Изготовление</h3>
+        <p class="buildings-characteristics__technical-value">Каркасы производятся под заказ с нуля.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">География поставок</h3>
+        <p class="buildings-characteristics__technical-value">Евразия, Африка, Ближний Восток и Латинская Америка.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Доставка</h3>
+        <p class="buildings-characteristics__technical-value">Наземным и/или морским транспортом: еврофуры и 40-футовые контейнеры.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Гарантия</h3>
+        <p class="buildings-characteristics__technical-value">От 1 до 5 лет.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Срок эксплуатации каркаса</h3>
+        <p class="buildings-characteristics__technical-value">Не менее 25 лет.</p>
+      </article>
+    </div>
+<button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards-general">
+      <span class="buildings-characteristics__show-more-label">Показать еще</span>
+      <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="buildings-characteristics__category-panel" id="buildings-characteristics-panel-frame" role="tabpanel" aria-labelledby="buildings-characteristics-tab-frame" tabindex="0">
+<div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards-frame" data-rows="5">
       <article class="buildings-characteristics__technical-card">
         <h3 class="buildings-characteristics__technical-label">Технологии каркаса:</h3>
         <p class="buildings-characteristics__technical-value">Двухскатные, односкатные, пристройки и плоские кровли (однопролетные и многопролетные)</p>
@@ -522,12 +567,186 @@
         <p class="buildings-characteristics__technical-value">только 100% болтовое соединение (высокопрочные болты нормальной прочности)</p>
       </article>
     </div>
-    <button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards">
+<button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards-frame">
       <span class="buildings-characteristics__show-more-label">Показать еще</span>
       <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
     </button>
+  </div>
+
+  <div class="buildings-characteristics__category-panel" id="buildings-characteristics-panel-cladding" role="tabpanel" aria-labelledby="buildings-characteristics-tab-cladding" tabindex="0" hidden>
+    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards-cladding" data-rows="4">
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Сэндвич-панели</h3>
+        <p class="buildings-characteristics__technical-value">Минеральная вата, пенополистирол или PIR.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Полистовая обшивка</h3>
+        <p class="buildings-characteristics__technical-value">Поэлементная сборка с применением минеральной ваты.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Профилированный лист</h3>
+        <p class="buildings-characteristics__technical-value">Вариант холодной обшивки здания.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Вентилируемый фасад</h3>
+        <p class="buildings-characteristics__technical-value">Металлические или композитные кассеты, керамогранит с основанием из минеральной ваты.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Кровля</h3>
+        <p class="buildings-characteristics__technical-value">Мембранная кровля с основанием из минеральной ваты.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Тепловой контур</h3>
+        <p class="buildings-characteristics__technical-value">Внутренний — панели устанавливаются изнутри каркаса; внешний — снаружи.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Комплектующие</h3>
+        <p class="buildings-characteristics__technical-value">Нащельники, обрамление проёмов, саморезы, световые фонари, вентиляция, ворота и стеклопакеты.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Цветовые решения</h3>
+        <p class="buildings-characteristics__technical-value">Белый RAL 9003, серый 7004, синий 5005, белый алюминий 9006, бежевый 1014, жёлтый 1018, зелёный 6002, светло-серый 9002 и коричневый 8017.</p>
+      </article>
+    </div>
+<button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards-cladding">
+      <span class="buildings-characteristics__show-more-label">Показать еще</span>
+      <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="buildings-characteristics__category-panel" id="buildings-characteristics-panel-projects" role="tabpanel" aria-labelledby="buildings-characteristics-tab-projects" tabindex="0" hidden>
+    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards-projects" data-rows="4">
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Монтажная документация</h3>
+        <p class="buildings-characteristics__technical-value">Монтажные схемы и инструкции для сборки здания.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Фундамент</h3>
+        <p class="buildings-characteristics__technical-value">Схемы расположения колонн и привязки к фундаменту.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Разделы проекта</h3>
+        <p class="buildings-characteristics__technical-value">КМ — конструкции металлические; АС — архитектурные решения; технический паспорт.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Базовые нагрузки — северные регионы</h3>
+        <p class="buildings-characteristics__technical-value">Снег — от 180 кг/м²; ветер — от 32 кг/м²; сейсмика — 6 баллов; технологическая нагрузка — от 20 кг/м².</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Базовые нагрузки — южные регионы</h3>
+        <p class="buildings-characteristics__technical-value">Снеговая нагрузка не учитывается; ветер — от 48 кг/м²; сейсмика — 7 баллов и выше; технологическая нагрузка — от 20 кг/м².</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Степень огнестойкости</h3>
+        <p class="buildings-characteristics__technical-value">IV–I.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Сертификация</h3>
+        <p class="buildings-characteristics__technical-value">ISO.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Зарубежные проекты</h3>
+        <p class="buildings-characteristics__technical-value">Исходный проект адаптируется с учётом местных норм; полную адаптацию обычно выполняет местное проектное бюро.</p>
+      </article>
+    </div>
+<button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards-projects">
+      <span class="buildings-characteristics__show-more-label">Показать еще</span>
+      <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="buildings-characteristics__category-panel" id="buildings-characteristics-panel-lstk" role="tabpanel" aria-labelledby="buildings-characteristics-tab-lstk" tabindex="0" hidden>
+    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards-lstk" data-rows="4">
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Тип профиля</h3>
+        <p class="buildings-characteristics__technical-value">Холодногнутый оцинкованный C-профиль (C-channel).</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Марка стали</h3>
+        <p class="buildings-characteristics__technical-value">S350 (предел текучести).</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Класс цинкования</h3>
+        <p class="buildings-characteristics__technical-value">1-й класс — 275 г/м² (Premium).</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Металлоёмкость</h3>
+        <p class="buildings-characteristics__technical-value">От 24 кг/м² для северных стран.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Ширина пролёта</h3>
+        <p class="buildings-characteristics__technical-value">До 36 м без внутренних колонн.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Высота здания</h3>
+        <p class="buildings-characteristics__technical-value">До 12 м до низа несущих конструкций.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Шаг рам</h3>
+        <p class="buildings-characteristics__technical-value">3–6 м между колоннами.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Изготовление</h3>
+        <p class="buildings-characteristics__technical-value">Холодное профилирование; автоматическая резка и пробивка отверстий. Покраска не требуется.</p>
+      </article>
+    </div>
+<button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards-lstk">
+      <span class="buildings-characteristics__show-more-label">Показать еще</span>
+      <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="buildings-characteristics__category-panel" id="buildings-characteristics-panel-lmk" role="tabpanel" aria-labelledby="buildings-characteristics-tab-lmk" tabindex="0" hidden>
+    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards-lmk" data-rows="4">
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Тип конструкции</h3>
+        <p class="buildings-characteristics__technical-value">Сварная двутавровая балка (I-beam).</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Марка стали</h3>
+        <p class="buildings-characteristics__technical-value">S245 (предел текучести).</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Металлоёмкость</h3>
+        <p class="buildings-characteristics__technical-value">От 28 кг/м² для северных стран.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Ширина пролёта</h3>
+        <p class="buildings-characteristics__technical-value">До 100 м без внутренних колонн.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Высота здания</h3>
+        <p class="buildings-characteristics__technical-value">До 15 м до низа несущих конструкций.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Шаг рам</h3>
+        <p class="buildings-characteristics__technical-value">6–9 м между колоннами.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Изготовление</h3>
+        <p class="buildings-characteristics__technical-value">Плазменная резка металла, сборка заготовок, сварка основных элементов и правка на стане.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Защитная обработка</h3>
+        <p class="buildings-characteristics__technical-value">Песко- или дробеструйная очистка, горячее цинкование. Заводской грунт — 20, 40 или 60 мкм; окраска — по требованию.</p>
+      </article>
+    </div>
+<button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards-lmk">
+      <span class="buildings-characteristics__show-more-label">Показать еще</span>
+      <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+    </div>
   </div>
 </section>
 
