@@ -450,6 +450,9 @@ async function renderPage(pageName) {
 
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
     const hasApplicationSection = Boolean(main.querySelector(".application, .services-contact"));
+    const hasCompanyFaq = Boolean(
+      main.querySelector(".company-faq, .home-faq, .calculator-faq .home-faq__list")
+    );
 
     await Promise.all([
       loadStylesheet(page.css),
@@ -459,6 +462,9 @@ async function renderPage(pageName) {
         : Promise.resolve(),
       hasApplicationSection
         ? loadScript("./components/shared/application.js")
+        : Promise.resolve(),
+      hasCompanyFaq
+        ? loadScript("./components/shared/company-faq.js")
         : Promise.resolve()
     ]);
 
@@ -472,6 +478,10 @@ async function renderPage(pageName) {
 
     if (hasApplicationSection) {
       window.initApplication?.(main);
+    }
+
+    if (hasCompanyFaq) {
+      window.initCompanyFaq?.(main);
     }
 
     initializePage(page, pageName);

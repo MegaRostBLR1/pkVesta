@@ -641,7 +641,7 @@ function initHome() {
 
   const page = pageRoot || document;
 
-  page.querySelectorAll(".accordion__btn").forEach((btn) => {
+  page.querySelectorAll(".home-agro .accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -653,7 +653,7 @@ function initHome() {
       body.classList.toggle("is-open", expanded);
     };
 
-    const exclusiveSection = btn.closest(".home-agro, .home-faq");
+    const exclusiveSection = btn.closest(".home-agro");
     const isInitiallyExpanded = btn.getAttribute("aria-expanded") === "true";
 
     const closeOtherItems = () => {

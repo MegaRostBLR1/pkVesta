@@ -1,5 +1,5 @@
 function initCalculator() {
-  document.querySelectorAll(".accordion__btn").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 

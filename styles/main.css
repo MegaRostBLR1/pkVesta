@@ -3353,11 +3353,11 @@ body.mob-filter-open { overflow: hidden; }
    ========================================================================== */
 
 /* Блок вопросов о компании — используется на главной, странице завода и контактов. */
-.home-faq {
+:is(.home-faq, .company-faq) {
   width: 100%;
 }
 
-.home-faq__panel {
+:is(.home-faq__panel, .company-faq__panel) {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -3369,7 +3369,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #f5f8f7;
 }
 
-.home-faq__title {
+:is(.home-faq__title, .company-faq__title) {
   align-self: center;
   margin: 0;
   color: #4d4d4d;
@@ -3381,26 +3381,26 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-faq__list {
+:is(.home-faq__list, .company-faq__list) {
   display: flex;
   flex-direction: column;
   gap: 4px;
   width: 100%;
 }
 
-.home-faq__item {
+:is(.home-faq__item, .company-faq__item) {
   min-width: 0;
   padding: 30px;
   border-radius: 20px;
   background: #ffffff;
 }
 
-.home-faq__heading {
+:is(.home-faq__heading, .company-faq__heading) {
   margin: 0;
   font: inherit;
 }
 
-.home-faq__toggle {
+:is(.home-faq__toggle, .company-faq__toggle) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3416,12 +3416,12 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.home-faq__toggle:focus-visible {
+:is(.home-faq__toggle, .company-faq__toggle):focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 4px;
 }
 
-.home-faq__question {
+:is(.home-faq__question, .company-faq__question) {
   min-width: 0;
   margin: 0;
   color: #4d4d4d;
@@ -3433,7 +3433,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-faq__answer {
+:is(.home-faq__answer, .company-faq__answer) {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -3448,57 +3448,57 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Figma desktop frame 1440 px: H3 Semibold 36/44. */
 @media screen and (max-width: 1440px) {
-  .home-faq__title {
+  :is(.home-faq__title, .company-faq__title) {
     font-size: 36px;
     line-height: 44px;
   }
 }
 
 @media screen and (max-width: 1300px) {
-  .home-faq {
+  :is(.home-faq, .company-faq) {
     padding-right: 28px;
     padding-left: 28px;
   }
 
-  .home-faq__panel {
+  :is(.home-faq__panel, .company-faq__panel) {
     padding: 32px;
   }
 
-  .home-faq__question {
+  :is(.home-faq__question, .company-faq__question) {
     font-size: 20px;
     line-height: 28px;
   }
 
-  .home-faq__item {
+  :is(.home-faq__item, .company-faq__item) {
     padding: 24px;
   }
 
-  .home-faq__answer {
+  :is(.home-faq__answer, .company-faq__answer) {
     font-size: 16px;
   }
 }
 
 /* Figma tablet frame 1024 px. */
 @media screen and (max-width: 1100px) {
-  .home-faq {
+  :is(.home-faq, .company-faq) {
     padding: 0 10px 10px;
   }
 
-  .home-faq__panel {
+  :is(.home-faq__panel, .company-faq__panel) {
     gap: 30px;
     padding: 40px;
   }
 
-  .home-faq__title {
+  :is(.home-faq__title, .company-faq__title) {
     font-size: 24px;
     line-height: 32px;
   }
 
-  .home-faq__item {
+  :is(.home-faq__item, .company-faq__item) {
     padding: 20px;
   }
 
-  .home-faq__question {
+  :is(.home-faq__question, .company-faq__question) {
     font-size: 18px;
     line-height: 30px;
   }
@@ -3506,25 +3506,25 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Сохраняем исходный промежуточный диапазон ниже tablet-breakpoint. */
 @media screen and (max-width: 760px) {
-  .home-faq {
+  :is(.home-faq, .company-faq) {
     padding-right: 28px;
     padding-left: 28px;
   }
 
-  .home-faq__panel {
+  :is(.home-faq__panel, .company-faq__panel) {
     padding: 32px;
   }
 
-  .home-faq__title {
+  :is(.home-faq__title, .company-faq__title) {
     font-size: 36px;
     line-height: 44px;
   }
 
-  .home-faq__item {
+  :is(.home-faq__item, .company-faq__item) {
     padding: 24px;
   }
 
-  .home-faq__question {
+  :is(.home-faq__question, .company-faq__question) {
     font-size: 20px;
     line-height: 28px;
   }
@@ -3532,60 +3532,132 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Figma mobile frame 360 px. */
 @media screen and (max-width: 680px) {
-  .home-faq {
+  :is(.home-faq, .company-faq) {
     padding: 0 10px 10px;
   }
 
-  .home-faq__panel {
+  :is(.home-faq__panel, .company-faq__panel) {
     gap: 20px;
     padding: 24px 12px;
   }
 
-  .home-faq__title {
+  :is(.home-faq__title, .company-faq__title) {
     font-size: 22px;
     line-height: 30px;
   }
 
-  .home-faq__item {
+  :is(.home-faq__item, .company-faq__item) {
     padding: 16px 12px;
     border-radius: 12px;
   }
 
-  .home-faq__question {
+  :is(.home-faq__question, .company-faq__question) {
     font-size: 14px;
     line-height: 21px;
   }
 
-  .home-faq__answer {
+  :is(.home-faq__answer, .company-faq__answer) {
     font-size: 14px;
   }
 }
 
 @media screen and (max-width: 400px) {
-  .home-faq {
+  :is(.home-faq, .company-faq) {
     padding: 0;
   }
 
-  .home-faq__panel {
+  :is(.home-faq__panel, .company-faq__panel) {
     gap: 30px;
     padding: 20px 24px;
     border-radius: 0;
   }
 
-  .home-faq__title {
+  :is(.home-faq__title, .company-faq__title) {
     font-size: 18px;
     line-height: 26px;
     white-space: nowrap;
   }
 
-  .home-faq__item {
+  :is(.home-faq__item, .company-faq__item) {
     padding: 18px;
     border-radius: 20px;
   }
 
-  .home-faq__question {
+  :is(.home-faq__question, .company-faq__question) {
     font-size: 16px;
     line-height: 22px;
+  }
+}
+
+
+/* Независимые состояния и анимация нового company-faq. */
+.company-faq__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.company-faq__body.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease, visibility 0s;
+}
+
+.company-faq__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.company-faq__indicator {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #324c881a;
+  transition: background-color 0.3s ease;
+}
+
+.company-faq__indicator::before,
+.company-faq__indicator::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: #324c88;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.company-faq__indicator::before {
+  width: 16px;
+  height: 2px;
+}
+
+.company-faq__indicator::after {
+  width: 2px;
+  height: 16px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.company-faq__toggle[aria-expanded="true"] .company-faq__indicator {
+  background-color: #324c88;
+}
+
+.company-faq__toggle[aria-expanded="true"] .company-faq__indicator::before,
+.company-faq__toggle[aria-expanded="true"] .company-faq__indicator::after {
+  background-color: #ffffff;
+}
+
+.company-faq__toggle[aria-expanded="true"] .company-faq__indicator::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-faq__body,
+  .company-faq__indicator,
+  .company-faq__indicator::after {
+    transition: none;
   }
 }
 
@@ -10654,11 +10726,11 @@ body.mob-filter-open { overflow: hidden; }
 
 
 /* Вкладка FAQ объединённой страницы зданий. */
-.home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+:is(.home-faq, .company-faq)[data-buildings-tab-panel="faq"] :is(.home-faq__panel, .company-faq__panel) {
   padding-top: 80px;
 }
 
-.home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+:is(.home-faq, .company-faq)[data-buildings-tab-panel="faq"] :is(.home-faq__title, .company-faq__title) {
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 48px;
   font-weight: 600;
@@ -10668,22 +10740,22 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1100px) {
-  .home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+  :is(.home-faq, .company-faq)[data-buildings-tab-panel="faq"] :is(.home-faq__panel, .company-faq__panel) {
     padding-top: 40px;
   }
 
-  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+  :is(.home-faq, .company-faq)[data-buildings-tab-panel="faq"] :is(.home-faq__title, .company-faq__title) {
     font-size: 30px;
     line-height: 38px;
   }
 }
 
 @media screen and (max-width: 680px) {
-  .home-faq[data-buildings-tab-panel="faq"] .home-faq__panel {
+  :is(.home-faq, .company-faq)[data-buildings-tab-panel="faq"] :is(.home-faq__panel, .company-faq__panel) {
     padding-top: 20px;
   }
 
-  .home-faq[data-buildings-tab-panel="faq"] .home-faq__title {
+  :is(.home-faq, .company-faq)[data-buildings-tab-panel="faq"] :is(.home-faq__title, .company-faq__title) {
     font-size: 20px;
     line-height: 28px;
     white-space: normal;

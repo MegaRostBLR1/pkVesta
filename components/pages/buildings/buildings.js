@@ -379,7 +379,7 @@ function initBuildingsBase() {
     renderGallery();
   }
 
-  document.querySelectorAll(".accordion__btn").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -397,11 +397,9 @@ function initBuildingsBase() {
       const expanded = btn.getAttribute("aria-expanded") !== "true";
       const descriptionAccordion = btn.closest(".buildings-description__accordion");
       const advantagesList = btn.closest(".buildings-advantages__list");
-      const faqList = btn.closest(".home-faq__list");
-
       // В каждом из этих аккордеонов одновременно может быть открыт только один пункт.
-      if (expanded && (descriptionAccordion || advantagesList || faqList)) {
-        const accordionGroup = descriptionAccordion || advantagesList || faqList;
+      if (expanded && (descriptionAccordion || advantagesList)) {
+        const accordionGroup = descriptionAccordion || advantagesList;
         accordionGroup.querySelectorAll(".accordion__btn[aria-expanded='true']").forEach((openBtn) => {
           if (openBtn === btn) return;
 
@@ -747,7 +745,7 @@ function initBuildingsCharacteristics() {
   }
 
   // Аккордеоны: кнопка .accordion__btn открывает и закрывает блок из aria-controls. На этой странице это пункты «Преимуществ»
-  document.querySelectorAll(".accordion__btn").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -1042,7 +1040,7 @@ function initBuildingsWhyPkVesta() {
 
   const page = whyVesta?.closest("#app-main") || document;
 
-  page.querySelectorAll(".accordion__btn").forEach((btn) => {
+  page.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -1429,7 +1427,7 @@ function initBuildingsComparison() {
     });
   }
 
-  document.querySelectorAll(".accordion__btn").forEach((btn) => {
+  document.querySelectorAll(".accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
@@ -1716,7 +1714,7 @@ function initBuildingsPrices() {
     updatePriceTablePanel();
   }
 
-  document.querySelectorAll("#app-main .accordion__btn").forEach((btn) => {
+  document.querySelectorAll("#app-main .accordion__btn:not(.home-faq__toggle):not(.company-faq__toggle)").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";
 
