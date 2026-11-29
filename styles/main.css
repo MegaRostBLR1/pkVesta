@@ -10368,12 +10368,18 @@ body.mob-filter-open { overflow: hidden; }
   overflow-y: auto;
   max-height: 320px;
   scrollbar-width: thin;
-  scrollbar-color: #fff500 rgb(255 255 255 / 8%);
+  scrollbar-color: #c5c9d3 rgb(255 255 255 / 8%);
 }
 
-/* Тонкий скроллбар в фирменных цветах секции «Преимущества». */
+/* Тонкий светло-серый скроллбар без кнопок-стрелок. */
 .buildings-advantages__item-descr::-webkit-scrollbar {
   width: 4px;
+}
+
+.buildings-advantages__item-descr::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .buildings-advantages__item-descr::-webkit-scrollbar-track {
@@ -10383,12 +10389,12 @@ body.mob-filter-open { overflow: hidden; }
 
 .buildings-advantages__item-descr::-webkit-scrollbar-thumb {
   border-radius: 4px;
-  background: #fff500;
+  background: #c5c9d3;
   transition: background-color 0.2s ease;
 }
 
 .buildings-advantages__item-descr::-webkit-scrollbar-thumb:hover {
-  background: #324c88;
+  background: #a9b1c7;
 }
 
 .buildings-advantages__item-descr h5 {
