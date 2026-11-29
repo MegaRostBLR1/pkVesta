@@ -1080,7 +1080,11 @@ function initHome() {
 
       sync(shouldExpand);
 
-      if (!shouldExpand || !exclusiveSection?.matches(".home-agro")) {
+      if (
+        !shouldExpand ||
+        !exclusiveSection?.matches(".home-agro") ||
+        !window.matchMedia("(max-width: 1100px)").matches
+      ) {
         return;
       }
 
@@ -1091,7 +1095,11 @@ function initHome() {
       }
 
       const scrollToItem = () => {
-        if (!item.isConnected || !body.classList.contains("is-open")) {
+        if (
+          !item.isConnected ||
+          !body.classList.contains("is-open") ||
+          !window.matchMedia("(max-width: 1100px)").matches
+        ) {
           return;
         }
 
