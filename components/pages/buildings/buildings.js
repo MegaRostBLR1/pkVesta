@@ -15,7 +15,7 @@ function initBuildingsBase() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    window.addEventListener("scroll", updateScrollTop, { passive: true });
+    addBuildingsPageListener(window, "scroll", updateScrollTop, { passive: true });
     updateScrollTop();
   }
 
@@ -67,7 +67,7 @@ function initBuildingsBase() {
     openPopup(lightboxOverlay, opener);
   };
 
-  document.addEventListener("click", (event) => {
+  addBuildingsPageListener(document, "click", (event) => {
     const popup = openedPopups[openedPopups.length - 1];
 
     if (popup && (event.target === popup.overlay || event.target.closest("[data-popup-close]"))) {
@@ -75,7 +75,7 @@ function initBuildingsBase() {
     }
   });
 
-  document.addEventListener("keydown", (event) => {
+  addBuildingsPageListener(document, "keydown", (event) => {
     const popup = openedPopups[openedPopups.length - 1];
 
     if (!popup) {
@@ -133,7 +133,7 @@ function initBuildingsBase() {
       industriesToggle.querySelector("span").textContent = expanded ? "Скрыть" : "Показать еще";
     });
 
-    window.addEventListener("resize", updateIndustriesToggle);
+    addBuildingsPageListener(window, "resize", updateIndustriesToggle);
     document.fonts?.ready.then(updateIndustriesToggle);
     updateIndustriesToggle();
   }
@@ -320,7 +320,7 @@ function initBuildingsBase() {
     // Горизонтальная прокрутка не меняет состояние аккордеона:
     // раскрытый пункт остаётся открытым, даже когда временно выходит за пределы видимой области.
     advantagesList.addEventListener("scroll", updateAdvantagesArrows, { passive: true });
-    window.addEventListener("resize", () => {
+    addBuildingsPageListener(window, "resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
     });
@@ -567,7 +567,7 @@ function initBuildingsBase() {
       { passive: true }
     );
 
-    window.addEventListener("resize", updateSlider);
+    addBuildingsPageListener(window, "resize", updateSlider);
     updateSlider();
   }
 }
@@ -788,7 +788,7 @@ function initBuildingsCharacteristics() {
     };
 
     advantagesList.addEventListener("scroll", closeHiddenItems, { passive: true });
-    window.addEventListener("resize", () => {
+    addBuildingsPageListener(window, "resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
       closeHiddenItems();
@@ -887,7 +887,7 @@ function initBuildingsCharacteristics() {
       }
     });
 
-    window.addEventListener("resize", updateArrows);
+    addBuildingsPageListener(window, "resize", updateArrows);
     updateArrows();
   }
 }
@@ -1268,7 +1268,7 @@ function initBuildingsWhyPkVesta() {
     };
 
     advantagesList.addEventListener("scroll", closeHiddenItems, { passive: true });
-    window.addEventListener("resize", () => {
+    addBuildingsPageListener(window, "resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
       closeHiddenItems();
@@ -1346,7 +1346,7 @@ function initBuildingsWhyPkVesta() {
       }
     });
 
-    window.addEventListener("resize", updateArrows);
+    addBuildingsPageListener(window, "resize", updateArrows);
     updateArrows();
   }
 }
@@ -1458,7 +1458,7 @@ function initBuildingsComparison() {
       { passive: true }
     );
 
-    window.addEventListener("resize", () => goTo(index));
+    addBuildingsPageListener(window, "resize", () => goTo(index));
     goTo(0);
   }
 
@@ -1627,7 +1627,7 @@ function initBuildingsComparison() {
     };
 
     advantagesList.addEventListener("scroll", closeHiddenItems, { passive: true });
-    window.addEventListener("resize", () => {
+    addBuildingsPageListener(window, "resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
       closeHiddenItems();
@@ -1705,7 +1705,7 @@ function initBuildingsComparison() {
       }
     });
 
-    window.addEventListener("resize", updateArrows);
+    addBuildingsPageListener(window, "resize", updateArrows);
     updateArrows();
   }
 }
@@ -1914,7 +1914,7 @@ function initBuildingsPrices() {
     };
 
     advantagesList.addEventListener("scroll", closeHiddenItems, { passive: true });
-    window.addEventListener("resize", () => {
+    addBuildingsPageListener(window, "resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
       closeHiddenItems();
@@ -1992,7 +1992,7 @@ function initBuildingsPrices() {
       }
     });
 
-    window.addEventListener("resize", updateArrows);
+    addBuildingsPageListener(window, "resize", updateArrows);
     updateArrows();
   }
 }
@@ -2020,14 +2020,34 @@ const BUILDINGS_TAB_INITIALIZERS = {
   faq: null
 };
 
+let buildingsPageController = null;
 let buildingsCurrentShell = null;
 let buildingsInitializedTabs = new Set();
+
+function addBuildingsPageListener(target, type, listener, options = {}) {
+  const signal = buildingsPageController?.signal;
+  target.addEventListener(type, listener, signal ? { ...options, signal } : options);
+}
+
+function destroyBuildings() {
+  if (!buildingsPageController) {
+    return;
+  }
+
+  buildingsPageController.abort();
+  buildingsPageController = null;
+  buildingsCurrentShell = null;
+  buildingsInitializedTabs = new Set();
+  document.body.style.overflow = "";
+}
 
 function initBuildings(initialTab = "description") {
   const shell = document.querySelector(".buildings-agro");
   const tabs = shell?.querySelector(".buildings-agro__tabs");
 
-  if (shell !== buildingsCurrentShell) {
+  if (shell !== buildingsCurrentShell || !buildingsPageController) {
+    destroyBuildings();
+    buildingsPageController = new AbortController();
     buildingsCurrentShell = shell;
     buildingsInitializedTabs = new Set();
   }
@@ -2092,7 +2112,7 @@ function initBuildingsTabNavigation(shell, tabs) {
     }
   });
 
-  window.addEventListener("resize", () => {
+  addBuildingsPageListener(window, "resize", () => {
     if (!window.matchMedia("(max-width: 680px)").matches) {
       setExpanded(false);
     }
@@ -2151,3 +2171,4 @@ function setBuildingsTab(tabName = "description") {
 }
 
 window.setBuildingsTab = setBuildingsTab;
+window.destroyBuildings = destroyBuildings;
