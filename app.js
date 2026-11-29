@@ -87,14 +87,12 @@ const APP_CONFIG = {
     'buildings-comparison': {
       title: 'Сравнение',
       html: './components/pages/buildings/comparison/comparison.html',
-      css: './components/pages/buildings/comparison/comparison.css',
       js: './components/pages/buildings/comparison/comparison.js',
       init: 'initBuildingsComparison'
     },
     'buildings-prices': {
       title: 'Цены',
       html: './components/pages/buildings/buildings-prices/buildings-prices.html',
-      css: './components/pages/buildings/buildings-prices/buildings-prices.css',
       js: './components/pages/buildings/buildings-prices/buildings-prices.js',
       init: 'initBuildingsPrices'
     },
