@@ -18,12 +18,12 @@
     </div>
 
     <nav class="buildings-agro__tabs" aria-label="Разделы агрокомплексов" id="buildings-agro-tab-list">
-      <a class="buildings-agro__tab is-active" href="#buildings-agro-description" aria-current="page">Описание</a>
-      <a class="buildings-agro__tab" href="#/buildings-characteristics">Характеристики</a>
-      <a class="buildings-agro__tab" href="#/buildings-why-pk-vesta">Почему PK Vesta</a>
-      <a class="buildings-agro__tab" href="#/buildings-comparison">Сравнение</a>
-      <a class="buildings-agro__tab" href="#/buildings-prices">Цены</a>
-      <a class="buildings-agro__tab" href="#/buildings-faq">Вопросы</a>
+      <a class="buildings-agro__tab is-active" href="#/buildings?tab=description" id="buildings-tab-description" data-buildings-tab="description" aria-controls="buildings-agro-description" aria-current="page">Описание</a>
+      <a class="buildings-agro__tab" href="#/buildings?tab=characteristics" id="buildings-tab-characteristics" data-buildings-tab="characteristics" aria-controls="buildings-panel-characteristics">Характеристики</a>
+      <a class="buildings-agro__tab" href="#/buildings?tab=why-pk-vesta" id="buildings-tab-why-pk-vesta" data-buildings-tab="why-pk-vesta" aria-controls="buildings-panel-why-pk-vesta">Почему PK Vesta</a>
+      <a class="buildings-agro__tab" href="#/buildings?tab=comparison" id="buildings-tab-comparison" data-buildings-tab="comparison" aria-controls="buildings-panel-comparison">Сравнение</a>
+      <a class="buildings-agro__tab" href="#/buildings?tab=prices" id="buildings-tab-prices" data-buildings-tab="prices" aria-controls="buildings-panel-prices">Цены</a>
+      <a class="buildings-agro__tab" href="#/buildings?tab=faq" id="buildings-tab-faq" data-buildings-tab="faq" aria-controls="buildings-panel-faq">Вопросы</a>
       <button
         class="buildings-agro__tabs-toggle"
         type="button"
@@ -43,7 +43,7 @@
   </div>
 </section>
 
-<section class="buildings-description" id="buildings-agro-description" aria-labelledby="buildings-description-title">
+<section class="buildings-description" id="buildings-agro-description" aria-labelledby="buildings-description-title" data-buildings-tab-panel="description" role="region">
   <div class="buildings-description__inner">
     <header class="buildings-description__header">
       <h2 class="buildings-description__title" id="buildings-description-title">Описание</h2>
@@ -466,6 +466,949 @@
   </div>
 </section>
 
+<section class="buildings-characteristics__technical" aria-labelledby="buildings-characteristics-title" id="buildings-panel-characteristics" data-buildings-tab-panel="characteristics" role="region" hidden>
+  <div class="buildings-characteristics__technical-inner">
+    <header class="buildings-characteristics__technical-header">
+      <h2 class="buildings-characteristics__technical-title" id="buildings-characteristics-title">Технические характеристики:</h2>
+      <div class="buildings-characteristics__tabs" role="group" aria-label="Категории технических характеристик">
+        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">Общее</button>
+        <button class="buildings-characteristics__tab is-active" type="button" aria-pressed="true">Каркас</button>
+        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">Обшивка</button>
+        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">Проекты</button>
+        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">ЛСТК</button>
+        <button class="buildings-characteristics__tab" type="button" aria-pressed="false">ЛМК</button>
+      </div>
+    </header>
+
+    <div class="buildings-characteristics__technical-panel" id="buildings-characteristics-cards">
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Технологии каркаса:</h3>
+        <p class="buildings-characteristics__technical-value">Двухскатные, односкатные, пристройки и плоские кровли (однопролетные и многопролетные)</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Конструкции:</h3>
+        <p class="buildings-characteristics__technical-value">Двухскатные, односкатные, пристройки и плоские кровли (однопролетные и многопролетные)</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Металл:</h3>
+        <p class="buildings-characteristics__technical-value">С245, С350 или С345</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Поставщики металла:</h3>
+        <p class="buildings-characteristics__technical-value">Российские Новолипецкий МК и СеверСталь</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Уровень подготовки:</h3>
+        <p class="buildings-characteristics__technical-value">Высокий (нумерация элементов с учетом резки на нужную длину, пробивка отверстий и упаковочного листа для быстрого поиска нужной пачки на месте строительства)</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Конструктивы:</h3>
+        <p class="buildings-characteristics__technical-value">H-обр. балки (I-Beam), C-обр. фермы/колонны (C-Channel)</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Аксессуары:</h3>
+        <p class="buildings-characteristics__technical-value">прилагаются все болты для каркаса (кроме анкерных), уголки, диагональные связи и соединительные элементы.</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Класс цинкования:</h3>
+        <p class="buildings-characteristics__technical-value">только I (275 г/кв.м.)</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Второстепенные элементы:</h3>
+        <p class="buildings-characteristics__technical-value">диагональные связи, прогонная система (С-обр. и Z-обр.)</p>
+      </article>
+      <article class="buildings-characteristics__technical-card">
+        <h3 class="buildings-characteristics__technical-label">Соединение:</h3>
+        <p class="buildings-characteristics__technical-value">только 100% болтовое соединение (высокопрочные болты нормальной прочности)</p>
+      </article>
+    </div>
+    <button class="buildings-characteristics__show-more" type="button" aria-expanded="false" aria-controls="buildings-characteristics-cards">
+      <span class="buildings-characteristics__show-more-label">Показать еще</span>
+      <svg class="buildings-characteristics__show-more-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<section class="why-vesta" aria-labelledby="why-vesta-title" id="buildings-panel-why-pk-vesta" data-buildings-tab-panel="why-pk-vesta" role="region" hidden>
+  <div class="why-vesta__panel">
+    <h2 class="why-vesta__title" id="why-vesta-title">Выбирая PK VESTA вы получите:</h2>
+
+    <div class="buildings-description__accordion">
+      <div class="buildings-description__accordion-content">
+        <article class="buildings-description__item">
+          <h3 class="buildings-description__heading">
+            <button
+              class="buildings-description__accordion-trigger accordion__btn"
+              id="why-vesta-trigger-1"
+              type="button"
+              aria-expanded="false"
+              aria-controls="why-vesta-panel-1">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span class="buildings-description__item-title">
+                Новая философия и инновационная бизнес-модель «Smart Techno Design»
+              </span>
+            </button>
+          </h3>
+          <div
+            class="accordion__body"
+            id="why-vesta-panel-1"
+            role="region"
+            aria-labelledby="why-vesta-trigger-1">
+            <div class="accordion__inner">
+              <div class="buildings-description__panel">
+                <div class="buildings-description__copy">
+                  <p>
+                    Позволяющая клиенту быстро визуализировать быстровозводимое здание онлайн в новом сервисе WebSteel,
+                    мгновенно рассчитывать стоимость базовых затрат на строительство с автоматическим учетом
+                    климатических зон (снеговая, ветровая и сейсмическая), получать эскизы с подробным техническим
+                    заданием и заказывать готовый «комплект здания» онлайн в любую точку мира.
+                  </p>
+                </div>
+                <figure class="buildings-description__accordion-media buildings-description__accordion-media--tablet">
+                  <img
+                    class="buildings-description__image"
+                    src="/static/images/bildings/full-img-accordion.jpg"
+                    alt="Быстровозводимое промышленное здание с синими и оранжевыми фасадными панелями"
+                    data-full-src="/static/images/bildings/full-img-accordion.jpg"
+                    data-caption="Промышленное здание из сэндвич-панелей"
+                    loading="lazy" />
+                  <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog" aria-controls="why-vesta__lightbox" aria-expanded="false">
+                    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+                      <path
+                        d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="buildings-description__item">
+          <h3 class="buildings-description__heading">
+            <button
+              class="buildings-description__accordion-trigger accordion__btn"
+              id="why-vesta-trigger-2"
+              type="button"
+              aria-expanded="false"
+              aria-controls="why-vesta-panel-2">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span class="buildings-description__item-title">Уникальные решения</span>
+            </button>
+          </h3>
+          <div
+            class="accordion__body"
+            id="why-vesta-panel-2"
+            role="region"
+            aria-labelledby="why-vesta-trigger-2">
+            <div class="accordion__inner">
+              <div class="buildings-description__panel">
+                <div class="buildings-description__copy">
+                  <p>
+                    Индивидуальный подход к проектированию и современные инженерные решения для задач вашего бизнеса.
+                  </p>
+                </div>
+                <figure class="buildings-description__accordion-media buildings-description__accordion-media--tablet">
+                  <img
+                    class="buildings-description__image"
+                    src="/static/images/bildings/industry-1.jpg"
+                    alt="Комплекс сельскохозяйственных зданий на открытой территории"
+                    data-full-src="/static/images/bildings/industry-1.jpg"
+                    data-caption="Комплекс сельскохозяйственных зданий"
+                    loading="lazy" />
+                  <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog" aria-controls="why-vesta__lightbox" aria-expanded="false">
+                    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+                      <path
+                        d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="buildings-description__item">
+          <h3 class="buildings-description__heading">
+            <button
+              class="buildings-description__accordion-trigger accordion__btn"
+              id="why-vesta-trigger-3"
+              type="button"
+              aria-expanded="false"
+              aria-controls="why-vesta-panel-3">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span class="buildings-description__item-title">Особый акцент на качество нашей продукции</span>
+            </button>
+          </h3>
+          <div
+            class="accordion__body"
+            id="why-vesta-panel-3"
+            role="region"
+            aria-labelledby="why-vesta-trigger-3">
+            <div class="accordion__inner">
+              <div class="buildings-description__panel">
+                <div class="buildings-description__copy">
+                  <p>Контроль качества на этапах производства и внимание к надежности готовых конструкций.</p>
+                </div>
+                <figure class="buildings-description__accordion-media buildings-description__accordion-media--tablet">
+                  <img
+                    class="buildings-description__image"
+                    src="/static/images/bildings/industry-2.jpg"
+                    alt="Внутреннее пространство здания с технологическими резервуарами"
+                    data-full-src="/static/images/bildings/industry-2.jpg"
+                    data-caption="Помещение с технологическими резервуарами"
+                    loading="lazy" />
+                  <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog" aria-controls="why-vesta__lightbox" aria-expanded="false">
+                    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+                      <path
+                        d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="buildings-description__item">
+          <h3 class="buildings-description__heading">
+            <button
+              class="buildings-description__accordion-trigger accordion__btn"
+              id="why-vesta-trigger-4"
+              type="button"
+              aria-expanded="false"
+              aria-controls="why-vesta-panel-4">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span class="buildings-description__item-title">Преимущества</span>
+            </button>
+          </h3>
+          <div
+            class="accordion__body"
+            id="why-vesta-panel-4"
+            role="region"
+            aria-labelledby="why-vesta-trigger-4">
+            <div class="accordion__inner">
+              <div class="buildings-description__panel">
+                <div class="buildings-description__copy">
+                  <p>Комплексный подход, прозрачный процесс работы и сопровождение проекта от идеи до реализации.</p>
+                </div>
+                <figure class="buildings-description__accordion-media buildings-description__accordion-media--tablet">
+                  <img
+                    class="buildings-description__image"
+                    src="/static/images/bildings/industry-3.jpg"
+                    alt="Складское помещение с рядами бочек под металлической кровлей"
+                    data-full-src="/static/images/bildings/industry-3.jpg"
+                    data-caption="Складское помещение с рядами бочек"
+                    loading="lazy" />
+                  <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog" aria-controls="why-vesta__lightbox" aria-expanded="false">
+                    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+                      <path
+                        d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="why-vesta__visual" role="group" aria-label="Изображение выбранного раздела"></div>
+    </div>
+  </div>
+  <dialog class="why-vesta__lightbox" id="why-vesta__lightbox" aria-label="Просмотр изображения">
+    <button class="why-vesta__lightbox-close" type="button" aria-label="Закрыть изображение">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="m8 8 16 16M24 8 8 24"></path>
+      </svg>
+    </button>
+    <img class="why-vesta__lightbox-image" alt="" />
+  </dialog>
+</section>
+
+<section class="buildings-comparison" id="buildings-panel-comparison" aria-labelledby="buildings-tab-comparison" data-buildings-tab-panel="comparison" role="region" hidden>
+  <div class="buildings-comparison__container flex-col">
+    <h2 class="buildings-comparison__title">Сравнение</h2>
+    <p class="buildings-comparison__descr">
+      Быстровозводимые технологии строительства сельскохозяйственных зданий помогают сократить срок окупаемости и
+      организовать бизнес максимально рентабельно.
+    </p>
+    <div class="comparison__content flex-col-ac">
+      <!-- Таблица -->
+      <div class="comparison__table" id="comparison-table">
+        <div class="comparison__nav">
+          <button class="comparison__nav-arr comparison__nav-arr--prev comparison__nav-arr--buildings" type="button" aria-label="Назад">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M25.687 27.149L18.5203 19.999L25.687 12.849L23.3203 10.4823L13.8203 19.999L23.3203 29.5156L25.687 27.149Z"
+                fill="#4D4D4D" />
+            </svg>
+          </button>
+          <div class="comparison__slider-wrapper">
+            <div class="system-card flex-col-ac">
+              <div class="system-card__name">ЛСТК-цинк</div>
+            </div>
+            <div class="system-card flex-col-ac">
+              <div class="system-card__name">ЛМК-черный</div>
+            </div>
+            <div class="system-card flex-col-ac">
+              <div class="system-card__name">железобетон</div>
+            </div>
+            <div class="system-card flex-col-ac">
+              <div class="system-card__name">ЛМК-красный</div>
+            </div>
+          </div>
+          <button class="comparison__nav-arr comparison__nav-arr--next comparison__nav-arr--buildings" type="button" aria-label="Вперед">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M14.3208 12.8511L21.4875 20.0011L14.3208 27.1511L16.6875 29.5177L26.1875 20.0011L16.6875 10.4844L14.3208 12.8511Z"
+                fill="#4D4D4D" />
+            </svg>
+          </button>
+          <div class="comparison__slider-controls-mob">
+            <button class="comparison__nav-arr comparison__nav-arr--prev comparison__nav-arr--buildings" type="button" aria-label="Назад">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M25.687 27.149L18.5203 19.999L25.687 12.849L23.3203 10.4823L13.8203 19.999L23.3203 29.5156L25.687 27.149Z"
+                  fill="#4D4D4D" />
+              </svg>
+            </button>
+            <div class="slider-controls__dots"></div>
+            <button class="comparison__nav-arr comparison__nav-arr--next comparison__nav-arr--buildings" type="button" aria-label="Вперед">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M14.3208 12.8511L21.4875 20.0011L14.3208 27.1511L16.6875 29.5177L26.1875 20.0011L16.6875 10.4844L14.3208 12.8511Z"
+                  fill="#4D4D4D" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- Строка с точками -->
+        <div class="comparison__row comparison__row--open">
+          <div class="comparison__row-header">
+            <div class="comparison__row-title">Технологии</div>
+            <button
+              class="comparison__row-btn"
+              type="button"
+              aria-label="Учет технологических"
+              aria-expanded="true"
+              aria-controls="comparison-row-3">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M27.149 14.3169L19.999 21.4836L12.849 14.3169L10.4823 16.6836L19.999 26.1836L29.5156 16.6836L27.149 14.3169Z"
+                  fill="#4D4D4D" />
+              </svg>
+            </button>
+          </div>
+          <div class="comparison__row-body flex-col" id="comparison-row-3">
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Металлоемкость каркаса</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Несущая способность</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Трудоемкость изготовления</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Трудоемкость монтажа</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Антикоррозионные свойства</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Затраты на фундамент</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Вместимость в транспортное средство</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Процесс сварки</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Предел огнестойкости</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Частота дефектов изготовления</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="value--text">Погрешность в пробивке отверстий, резки элементов на нужную длину – низкая</span>
+                </div>
+                <div class="row-content__value">
+                  <span class="value--text">Эффект грибовидности и серповидности после сварки на заводе- средняя/высокая</span>
+                </div>
+                <div class="row-content__value">
+                  <span class="value--text">Сколы бетона, трещины, разрывы и смещение арматуры – низкая/средняя.</span>
+                </div>
+                <div class="row-content__value">
+                  <span class="value--text">Сколы бетона, трещины, разрывы и смещение арматуры – низкая/средняя.</span>
+                </div>
+              </div>
+            </div>
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Частота применения в зданиях с высоким уровнем влажности и аммиачной агрессивной средой</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Закрытые строки -->
+        <div class="comparison__row">
+          <div class="comparison__row-header">
+            <div class="comparison__row-title">Сравнение с конкурентами</div>
+            <button
+              class="comparison__row-btn"
+              type="button"
+              aria-label="Учет технологических"
+              aria-expanded="false"
+              aria-controls="comparison-row-5">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M27.149 14.3169L19.999 21.4836L12.849 14.3169L10.4823 16.6836L19.999 26.1836L29.5156 16.6836L27.149 14.3169Z"
+                  fill="#4D4D4D" />
+              </svg>
+            </button>
+          </div>
+          <div class="comparison__row-body flex-col" id="comparison-row-5">
+            <div class="comparison__row-content row-content">
+              <div class="row-content__title">Платные услуги</div>
+              <div class="comparison__slider-wrapper row-content__value-wrapper">
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--empty"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+                <div class="row-content__value">
+                  <span class="dot dot--filled"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="buildings-prices" aria-labelledby="buildings-prices__title" id="buildings-panel-prices" data-buildings-tab-panel="prices" role="region" hidden>
+  <div class="buildings-prices__container flex-col">
+    <h2 class="buildings-prices__title" id="buildings-prices__title">Цены</h2>
+
+    <div class="price-table flex-col">
+      <form class="price-table__filters" aria-label="Параметры здания">
+        <div class="price-table__filter-group">
+          <fieldset class="price-table__fieldset">
+            <legend>Регион:</legend>
+            <div class="price-table__segmented" data-segmented="region">
+              <button class="price-table__option is-active" type="button" aria-pressed="true" data-filter-value="Россия">
+                Россия
+              </button>
+              <button class="price-table__option" type="button" aria-pressed="false" data-filter-value="СНГ">СНГ</button>
+              <button
+                class="price-table__option"
+                type="button"
+                aria-pressed="false"
+                data-filter-value="Африка и Ближний Восток">
+                Африка и Ближний Восток
+              </button>
+            </div>
+          </fieldset>
+          <fieldset class="price-table__fieldset">
+            <legend>Кровля:</legend>
+            <div class="price-table__segmented" data-segmented="roof">
+              <button
+                class="price-table__option is-active"
+                type="button"
+                aria-pressed="true"
+                data-filter-value="Двухскатная">
+                Двухскатная
+              </button>
+              <button class="price-table__option" type="button" aria-pressed="false" data-filter-value="Плоская">
+                Плоская
+              </button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="price-table__dimensions">
+          <div class="price-table__dimension">
+            <span id="price-table-width-label">Ширина:</span>
+            <div class="price-table__dropdown">
+              <button
+                class="price-table__dropdown-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="price-table-width-options"
+                aria-labelledby="price-table-width-label price-table-width-value"
+                data-filter-type="width"
+                data-label="">
+                <span id="price-table-width-value">12 м</span>
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
+                </svg>
+              </button>
+              <div
+                class="price-table__dropdown-menu"
+                id="price-table-width-options"
+                role="listbox"
+                aria-label="Выберите ширину"
+                hidden>
+                <button
+                  class="price-table__dropdown-option is-selected"
+                  type="button"
+                  role="option"
+                  aria-selected="true"
+                  data-filter-value="12 м">
+                  12 м
+                </button>
+                <button
+                  class="price-table__dropdown-option"
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-filter-value="18 м">
+                  18 м
+                </button>
+                <button
+                  class="price-table__dropdown-option"
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-filter-value="24 м">
+                  24 м
+                </button>
+                <button
+                  class="price-table__dropdown-option"
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-filter-value="30 м">
+                  30 м
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-table__dimension">
+            <span id="price-table-height-label">Высота:</span>
+            <div class="price-table__dropdown">
+              <button
+                class="price-table__dropdown-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="price-table-height-options"
+                aria-labelledby="price-table-height-label price-table-height-value"
+                data-filter-type="height"
+                data-label="">
+                <span id="price-table-height-value">4 м</span>
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
+                </svg>
+              </button>
+              <div
+                class="price-table__dropdown-menu"
+                id="price-table-height-options"
+                role="listbox"
+                aria-label="Выберите высоту"
+                hidden>
+                <button
+                  class="price-table__dropdown-option is-selected"
+                  type="button"
+                  role="option"
+                  aria-selected="true"
+                  data-filter-value="4 м">
+                  4 м
+                </button>
+                <button
+                  class="price-table__dropdown-option"
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-filter-value="5 м">
+                  5 м
+                </button>
+                <button
+                  class="price-table__dropdown-option"
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-filter-value="6 м">
+                  6 м
+                </button>
+                <button
+                  class="price-table__dropdown-option"
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-filter-value="7 м">
+                  7 м
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="price-table__mobile-summary">
+        <p class="price-table__mobile-summary-title">С 20% НДС. Поставка — EXW.</p>
+        <div class="price-table__mobile-summary-item">
+          <p>Сроки проектирования и изготовления, мес</p>
+          <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+        </div>
+        <div class="price-table__mobile-summary-item">
+          <p>Несущий каркас, RUB</p>
+          <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+        </div>
+      </div>
+
+              <div data-mobile-price-filter></div>
+
+      <div class="price-table__table-wrap">
+        <table class="price-table__table">
+          <colgroup>
+            <col class="price-table__label-column" />
+            <col span="6" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Виды работ</th>
+              <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">С 20% НДС. Поставка — EXW.</th>
+              <td>30</td>
+              <td>36</td>
+              <td>42</td>
+              <td>48</td>
+              <td>54</td>
+              <td>60</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span>Сроки проектирования и изготовления, мес</span>
+                <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+              </th>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+              <td>2.5</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span>Несущий каркас, RUB</span>
+                <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+              </th>
+              <td>891 588 RUB</td>
+              <td>1 133 396 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 290 252 RUB</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Итого от:</th>
+              <td>891 588 RUB</td>
+              <td>1 133 396 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 290 252 RUB</td>
+              <td>1 290 252 RUB</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="price-table__mobile-table" aria-label="Цена для длины 1 метр">
+          <div class="price-table__mobile-table-heading" aria-hidden="true">
+            <span>Длина, м</span>
+            <span>Цена, RUB</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row">
+            <span>1</span>
+            <span>891 588</span>
+          </div>
+          <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <span>Итого от:</span>
+            <span>891 588 ₽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-faq" aria-labelledby="home-faq__title" id="buildings-panel-faq" data-buildings-tab-panel="faq" role="region" hidden>
+  <div class="home-faq__panel">
+    <h2 class="home-faq__title" id="home-faq__title">Вопросы о компании</h2>
+    <div class="home-faq__list">
+      <article class="home-faq__item">
+        <h3 class="home-faq__heading">
+          <button
+            class="home-faq__toggle accordion__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="home-faq__answer-1">
+            <span class="home-faq__question">Сравнение завода ПК ВЕСТА с другими аналогичными фирмами?</span>
+            <span class="accordion__toggle accordion__toggle--main" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__body" id="home-faq__answer-1">
+          <div class="accordion__inner">
+            <div class="home-faq__answer">
+              <p>
+                ПК ВЕСТА специализируется на проектировании и производстве быстровозводимых зданий из лёгких стальных
+                тонкостенных конструкций. Решения подбираются под задачи проекта, требования к эксплуатации и условия
+                площадки.
+              </p>
+              <p>
+                При сравнении поставщиков важно учитывать не только стоимость каркаса, но и технологию производства,
+                комплектность поставки, проектную поддержку и логистику.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="home-faq__item">
+        <h3 class="home-faq__heading">
+          <button
+            class="home-faq__toggle accordion__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="home-faq__answer-2">
+            <span class="home-faq__question">Сколько изготовлено и смонтировано быстровозводимых зданий и где?</span>
+            <span class="accordion__toggle accordion__toggle--main" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__body" id="home-faq__answer-2">
+          <div class="accordion__inner">
+            <div class="home-faq__answer">
+              <p>
+                Количество реализованных объектов и география поставок зависят от периода и типа проекта. Актуальные
+                данные по конкретным объектам лучше уточнять у специалистов ПК ВЕСТА.
+              </p>
+              <p>
+                При обсуждении проекта можно запросить примеры зданий с похожим назначением, параметрами и условиями
+                монтажа.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="home-faq__item">
+        <h3 class="home-faq__heading">
+          <button
+            class="home-faq__toggle accordion__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="home-faq__answer-3">
+            <span class="home-faq__question">Сколько уже существует компания ПК Веста?</span>
+            <span class="accordion__toggle accordion__toggle--main" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__body" id="home-faq__answer-3">
+          <div class="accordion__inner">
+            <div class="home-faq__answer">
+              <p>
+                Историю компании и дату основания лучше подтвердить по официальным регистрационным данным. Это позволит
+                назвать точный срок работы без риска указать устаревшую информацию.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="buildings-advantages" aria-labelledby="buildings-advantages-title">
   <div class="buildings-advantages__inner flex-col">
     <header class="buildings-advantages__header">
@@ -751,6 +1694,69 @@
         </svg>
       </button>
     </nav>
+  </div>
+</section>
+
+<section class="buildings-production" aria-labelledby="buildings-production-title">
+  <div class="buildings-production__panel">
+    <div class="buildings-production__content">
+      <header class="buildings-production__header">
+        <h2 class="buildings-production__title" id="buildings-production-title">Процесс производства</h2>
+        <p class="buildings-production__subtitle">Выберите надежного международного поставщика стальных зданий</p>
+      </header>
+
+      <div class="buildings-production__gallery">
+        <figure class="buildings-production__main-image">
+          <img
+                  src="/static/images/bildings/bilding.jpg"
+                  alt="Производство стальных строительных конструкций"
+                  width="1400"
+                  height="787"
+                  loading="lazy">
+        </figure>
+        <div class="buildings-production__side-images">
+          <figure class="buildings-production__side-image">
+            <img
+                    src="/static/images/bildings/gallery.jpg"
+                    alt=""
+                    width="328"
+                    height="257"
+                    loading="lazy">
+          </figure>
+          <figure class="buildings-production__side-image">
+            <img
+                    src="/static/images/bildings/full-img-accordion.jpg"
+                    alt=""
+                    width="328"
+                    height="257"
+                    loading="lazy">
+          </figure>
+          <figure class="buildings-production__side-image">
+            <img
+                    src="/static/images/bildings/industry-1.jpg"
+                    alt=""
+                    width="328"
+                    height="257"
+                    loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="buildings-production__facts">
+      <article class="buildings-production__fact">
+        <h3 class="buildings-production__fact-title">Ключевой факт 1</h3>
+        <p class="buildings-production__fact-description">Двухскатные, односкатные, пристройки и плоские кровли (однопролетные и многопролетные)</p>
+      </article>
+      <article class="buildings-production__fact">
+        <h3 class="buildings-production__fact-title">Ключевой факт 2</h3>
+        <p class="buildings-production__fact-description">Двухскатные, односкатные, пристройки и плоские кровли (однопролетные и многопролетные)</p>
+      </article>
+      <article class="buildings-production__fact">
+        <h3 class="buildings-production__fact-title">Ключевой факт 3</h3>
+        <p class="buildings-production__fact-description">Двухскатные, односкатные, пристройки и плоские кровли (однопролетные и многопролетные)</p>
+      </article>
+    </div>
   </div>
 </section>
 

@@ -72,36 +72,6 @@ const APP_CONFIG = {
       js: './components/pages/buildings/buildings-directory/buildings-directory.js',
       init: 'initBuildingsDirectory'
     },
-    'buildings-characteristics': {
-      title: 'Характеристики быстровозводимых зданий',
-      html: './components/pages/buildings/characteristics/characteristics.html',
-      js: './components/pages/buildings/characteristics/characteristics.js',
-      init: 'initBuildingsCharacteristics'
-    },
-    'buildings-why-pk-vesta': {
-      title: 'Почему PK Vesta',
-      html: './components/pages/buildings/why-pk-vesta/why-pk-vesta.html',
-      js: './components/pages/buildings/why-pk-vesta/why-pk-vesta.js',
-      init: 'initBuildingsWhyPkVesta'
-    },
-    'buildings-comparison': {
-      title: 'Сравнение',
-      html: './components/pages/buildings/comparison/comparison.html',
-      js: './components/pages/buildings/comparison/comparison.js',
-      init: 'initBuildingsComparison'
-    },
-    'buildings-prices': {
-      title: 'Цены',
-      html: './components/pages/buildings/buildings-prices/buildings-prices.html',
-      js: './components/pages/buildings/buildings-prices/buildings-prices.js',
-      init: 'initBuildingsPrices'
-    },
-    'buildings-faq': {
-      title: 'Вопросы',
-      html: './components/pages/buildings/buildings-faq/buildings-faq.html',
-      js: './components/pages/buildings/buildings-faq/buildings-faq.js',
-      init: 'initBuildingsFaq'
-    },
     'objects': {
       title: 'Объекты',
       html: './components/pages/objects/objects.html',
@@ -222,7 +192,38 @@ const ROUTE_ALIASES = {
   'page-4': 'press-center',
   'page-5': 'about',
   'page-6': 'prices',
-  'page-7': 'contacts'
+  'page-7': 'contacts',
+  'buildings-characteristics': 'buildings',
+  'buildings-why-pk-vesta': 'buildings',
+  'buildings-comparison': 'buildings',
+  'buildings-prices': 'buildings',
+  'buildings-faq': 'buildings'
+};
+
+const BUILDINGS_LEGACY_TABS = {
+  'buildings-characteristics': 'characteristics',
+  'buildings-why-pk-vesta': 'why-pk-vesta',
+  'buildings-comparison': 'comparison',
+  'buildings-prices': 'prices',
+  'buildings-faq': 'faq'
+};
+
+const BUILDINGS_TAB_KEYS = new Set([
+  'description',
+  'characteristics',
+  'why-pk-vesta',
+  'comparison',
+  'prices',
+  'faq'
+]);
+
+const BUILDINGS_ROUTE_TITLES = {
+  description: 'Быстровозводимые здания',
+  characteristics: 'Характеристики быстровозводимых зданий',
+  'why-pk-vesta': 'Почему PK Vesta',
+  comparison: 'Сравнение',
+  prices: 'Цены',
+  faq: 'Вопросы'
 };
 
 const NAVIGATION_ROUTES = {
@@ -341,6 +342,35 @@ async function loadComponent(target, component) {
   ]);
 }
 
+function getBuildingsTabName() {
+  const hash = window.location.hash || '';
+  const route = hash
+    .replace(/^#\/?/, '')
+    .split(/[?&]/, 1)[0]
+    .trim()
+    .toLowerCase();
+
+  if (BUILDINGS_LEGACY_TABS[route]) {
+    return BUILDINGS_LEGACY_TABS[route];
+  }
+
+  if (route !== 'buildings') {
+    return 'description';
+  }
+
+  const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
+  const tabParameter = query.split('&').find((parameter) => parameter.startsWith('tab='));
+  let tab = '';
+
+  try {
+    tab = decodeURIComponent((tabParameter?.slice(4) || '').replace(/\+/g, ' '));
+  } catch {
+    return 'description';
+  }
+
+  return BUILDINGS_TAB_KEYS.has(tab) ? tab : 'description';
+}
+
 function getPageName() {
   const hashRoute = window.location.hash
     .replace(/^#\/?/, '')
@@ -369,11 +399,21 @@ function initializePage(page, pageName) {
   const initializer = page.init ? window[page.init] : null;
 
   if (typeof initializer === 'function') {
+    if (pageName === 'buildings') {
+      initializer(getBuildingsTabName());
+      return;
+    }
+
     initializer(pageName);
   }
 }
 
 async function renderPage(pageName) {
+  if (pageName === 'buildings' && currentPageName === 'buildings') {
+    window.setBuildingsTab?.(getBuildingsTabName());
+    return;
+  }
+
   const { isObjectSection, configPageName, page } = getPageConfig(pageName);
 
   if (isObjectSection && currentPageName === 'object-page') {
@@ -396,7 +436,7 @@ async function renderPage(pageName) {
   try {
     let html = await loadHtml(page.html);
 
-    if (pageName === 'prices' || pageName === 'buildings-prices') {
+    if (pageName === 'prices' || pageName === 'buildings') {
       const mobileFilterTemplate = await loadHtml('./components/shared/mobile-price-filter.html');
       html = html.replace('<div data-mobile-price-filter></div>', mobileFilterTemplate);
       await loadScript('./components/shared/mobile-price-filter.js');
@@ -419,9 +459,11 @@ async function renderPage(pageName) {
 
     initializePage(page, pageName);
 
-    document.title = isObjectSection
-      ? `pkVesta — ${OBJECT_SECTION_ROUTES[pageName].title}`
-      : `pkVesta — ${page.title}`;
+    document.title = pageName === 'buildings'
+      ? `pkVesta — ${BUILDINGS_ROUTE_TITLES[getBuildingsTabName()]}`
+      : isObjectSection
+        ? `pkVesta — ${OBJECT_SECTION_ROUTES[pageName].title}`
+        : `pkVesta — ${page.title}`;
 
     currentPageName = configPageName;
   } catch (error) {
@@ -496,7 +538,14 @@ async function initApp() {
 }
 
 window.addEventListener('hashchange', () => {
-  renderPage(getPageName());
+  const pageName = getPageName();
+
+  if (pageName === 'buildings' && currentPageName === 'buildings') {
+    window.setBuildingsTab?.(getBuildingsTabName());
+    return;
+  }
+
+  renderPage(pageName);
 });
 
 document.addEventListener('DOMContentLoaded', initApp);
