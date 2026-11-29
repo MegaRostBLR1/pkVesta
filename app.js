@@ -449,7 +449,7 @@ async function renderPage(pageName) {
     main.innerHTML = html;
 
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
-    const hasInquiryPanel = Boolean(main.querySelector(".application, .services-contact"));
+    const hasApplicationSection = Boolean(main.querySelector(".application, .services-contact"));
 
     await Promise.all([
       loadStylesheet(page.css),
@@ -457,7 +457,7 @@ async function renderPage(pageName) {
       hasCompletedProjects
         ? loadScript("./components/shared/completed-projects.js")
         : Promise.resolve(),
-      hasInquiryPanel
+      hasApplicationSection
         ? loadScript("./components/shared/application.js")
         : Promise.resolve()
     ]);
@@ -470,7 +470,7 @@ async function renderPage(pageName) {
       window.initCompletedProjects?.(main);
     }
 
-    if (hasInquiryPanel) {
+    if (hasApplicationSection) {
       window.initApplication?.(main);
     }
 
