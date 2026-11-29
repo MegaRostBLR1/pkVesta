@@ -449,12 +449,16 @@ async function renderPage(pageName) {
     main.innerHTML = html;
 
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
+    const hasServicesContact = Boolean(main.querySelector(".services-contact"));
 
     await Promise.all([
       loadStylesheet(page.css),
       loadScript(page.js),
       hasCompletedProjects
         ? loadScript("./components/shared/completed-projects.js")
+        : Promise.resolve(),
+      hasServicesContact
+        ? loadScript("./components/shared/services-contact.js")
         : Promise.resolve()
     ]);
 
@@ -464,6 +468,10 @@ async function renderPage(pageName) {
 
     if (hasCompletedProjects) {
       window.initCompletedProjects?.(main);
+    }
+
+    if (hasServicesContact) {
+      window.initServicesContact?.(main);
     }
 
     initializePage(page, pageName);
