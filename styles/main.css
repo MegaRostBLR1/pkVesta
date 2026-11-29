@@ -2282,15 +2282,17 @@ body.mob-filter-open { overflow: hidden; }
    SHARED PAGE COMPONENTS
    ========================================================================== */
 
-/* Вариант общей видеокнопки для блока «О компании». */
-.video-trigger--about {
+/* Legacy selector supports existing home-about markup; new markup uses the section scope. */
+.home-about .video-trigger--about,
+.company-overview .video-trigger {
   width: 170px;
   min-height: 145px;
   margin: 0;
 }
 
 @media screen and (max-width: 680px) {
-  .video-trigger--about {
+  .home-about .video-trigger--about,
+  .company-overview .video-trigger {
     width: 100%;
     min-height: 145px;
     margin: 0;
@@ -5160,13 +5162,13 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
-/* Секция «О компании» главной страницы. */
-.home-about {
+/* Переиспользуемая секция «О компании». */
+:is(.home-about, .company-overview) {
   margin: 0 5px 5px;
   background: #f5f8f7;
 }
 
-.home-about__hero {
+:is(.home-about__hero, .overview-hero) {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5181,7 +5183,7 @@ body.mob-filter-open { overflow: hidden; }
   isolation: isolate;
 }
 
-.home-about__background {
+:is(.home-about__background, .overview-background) {
   position: absolute;
   z-index: -2;
   inset: 0;
@@ -5189,7 +5191,7 @@ body.mob-filter-open { overflow: hidden; }
   background: url("../static/images/home/home-about.png") center / cover no-repeat;
 }
 
-.home-about__hero::before {
+:is(.home-about__hero, .overview-hero)::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -5198,7 +5200,7 @@ body.mob-filter-open { overflow: hidden; }
   content: "";
 }
 
-.home-about__info {
+:is(.home-about__info, .overview-info) {
   position: absolute;
   top: 45px;
   left: 45px;
@@ -5209,7 +5211,7 @@ body.mob-filter-open { overflow: hidden; }
   height: 24px;
 }
 
-.home-about__info svg {
+:is(.home-about__info, .overview-info) svg {
   width: 24px;
   height: 24px;
   fill: none;
@@ -5218,7 +5220,7 @@ body.mob-filter-open { overflow: hidden; }
   stroke-width: 1.7;
 }
 
-.home-about__intro {
+:is(.home-about__intro, .overview-intro) {
   display: flex;
   grid-column: 1;
   grid-row: 1;
@@ -5233,7 +5235,7 @@ body.mob-filter-open { overflow: hidden; }
   margin-top: 0;
 }
 
-.home-about__eyebrow {
+:is(.home-about__eyebrow, .overview-eyebrow) {
   color: #fff;
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 24px;
@@ -5242,7 +5244,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-about__title {
+:is(.home-about__title, .overview-title) {
   width: 100%;
   min-width: 0;
   max-width: 595px;
@@ -5255,7 +5257,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-about__button.btn {
+:is(.home-about__button, .overview-button).btn {
   max-width: 100%;
   min-height: 84px;
   padding: 28px 48px;
@@ -5265,7 +5267,7 @@ body.mob-filter-open { overflow: hidden; }
   white-space: normal;
 }
 
-.home-about__description {
+:is(.home-about__description, .overview-description) {
   display: flex;
   grid-column: 2;
   grid-row: 1;
@@ -5280,12 +5282,12 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 30px;
 }
 
-.home-about__video-links {
+:is(.home-about__video-links, .overview-video-links) {
   display: flex;
   gap: 18px;
 }
 
-.home-about__video-link {
+:is(.home-about__video-link, .overview-video-link) {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -5298,7 +5300,7 @@ body.mob-filter-open { overflow: hidden; }
   text-align: center;
 }
 
-.home-about__video-image {
+:is(.home-about__video-image, .overview-video-image) {
   display: block;
   width: 106px;
   height: 93px;
@@ -5306,14 +5308,14 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 4px;
 }
 
-.home-about__video-image img {
+:is(.home-about__video-image, .overview-video-image) img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.home-about__video-play {
+:is(.home-about__video-play, .overview-video-play) {
   position: absolute;
   top: 53px;
   left: 50%;
@@ -5328,13 +5330,13 @@ body.mob-filter-open { overflow: hidden; }
   background: #fff;
 }
 
-.home-about__video-play svg {
+:is(.home-about__video-play, .overview-video-play) svg {
   width: 24px;
   height: 24px;
   fill: currentColor;
 }
 
-.home-about__video-caption {
+:is(.home-about__video-caption, .overview-video-caption) {
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 18px;
   font-weight: 600;
@@ -5342,7 +5344,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-about__mobile-video {
+:is(.home-about__mobile-video, .overview-mobile-video) {
   position: absolute;
   z-index: 1;
   top: 43%;
@@ -5354,7 +5356,7 @@ body.mob-filter-open { overflow: hidden; }
 
 
 
-.home-about__stats {
+:is(.home-about__stats, .overview-stats) {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-column: 1 / -1;
@@ -5365,11 +5367,11 @@ body.mob-filter-open { overflow: hidden; }
   scrollbar-width: none;
 }
 
-.home-about__stats::-webkit-scrollbar {
+:is(.home-about__stats, .overview-stats)::-webkit-scrollbar {
   display: none;
 }
 
-.home-about__stat {
+:is(.home-about__stat, .overview-stat) {
   position: relative;
   display: flex;
   flex: 0 0 285px;
@@ -5385,7 +5387,7 @@ body.mob-filter-open { overflow: hidden; }
   background: rgb(255 255 255 / 94%);
 }
 
-.home-about__stat::before {
+:is(.home-about__stat, .overview-stat)::before {
   position: absolute;
   z-index: 0;
   top: 65px;
@@ -5398,16 +5400,16 @@ body.mob-filter-open { overflow: hidden; }
   content: "";
 }
 
-.home-about__stat--featured {
+:is(.home-about__stat--featured, .overview-stat--featured) {
   color: #fff;
   background: rgb(50 76 136 / 88%);
 }
 
-.home-about__stat--featured::before {
+:is(.home-about__stat--featured, .overview-stat--featured)::before {
   background: #1e3874;
 }
 
-.home-about__stat-value {
+:is(.home-about__stat-value, .overview-stat-value) {
   position: relative;
   z-index: 1;
   color: inherit;
@@ -5418,11 +5420,11 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-about__stat-unit {
+:is(.home-about__stat-unit, .overview-stat-unit) {
   font-size: 24px;
 }
 
-.home-about__stat-description {
+:is(.home-about__stat-description, .overview-stat-description) {
   position: relative;
   z-index: 1;
   max-width: 201px;
@@ -5433,54 +5435,54 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 28px;
 }
 
-.home-about__button:focus-visible,
-.home-about__video-link:focus-visible {
+:is(.home-about__button, .overview-button):focus-visible,
+:is(.home-about__video-link, .overview-video-link):focus-visible {
   outline: 2px solid #fff500;
   outline-offset: 4px;
 }
 
 @media screen and (max-width: 1600px) {
-  .home-about__hero {
+  :is(.home-about__hero, .overview-hero) {
     min-height: 1269px;
   }
 
-  .home-about__info {
+  :is(.home-about__info, .overview-info) {
     display: none;
   }
 
-  .home-about__description {
+  :is(.home-about__description, .overview-description) {
     max-width: none;
   }
 
-  .home-about__video-link {
+  :is(.home-about__video-link, .overview-video-link) {
     flex: 0 0 177px;
     min-width: auto;
   }
 
-  .home-about__mobile-video {
+  :is(.home-about__mobile-video, .overview-mobile-video) {
     top: 31%;
     left: 31%;
     display: block;
     width: auto;
   }
 
-  .home-about__stats {
+  :is(.home-about__stats, .overview-stats) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .home-about__stat {
+  :is(.home-about__stat, .overview-stat) {
     flex-basis: 240px;
   }
 }
 
 @media screen and (max-width: 1279px) {
-  .home-about__stats {
+  :is(.home-about__stats, .overview-stats) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media screen and (max-width: 1100px) {
-  .home-about__hero {
+  :is(.home-about__hero, .overview-hero) {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: auto auto auto;
@@ -5490,12 +5492,12 @@ body.mob-filter-open { overflow: hidden; }
     padding: 45px;
   }
 
-  .home-about__info {
+  :is(.home-about__info, .overview-info) {
     top: 32px;
     left: 32px;
   }
 
-  .home-about__intro {
+  :is(.home-about__intro, .overview-intro) {
     grid-column: 1 / span 3;
     grid-row: 1;
     align-self: start;
@@ -5503,31 +5505,31 @@ body.mob-filter-open { overflow: hidden; }
     max-width: 560px;
   }
 
-  .home-about__eyebrow {
+  :is(.home-about__eyebrow, .overview-eyebrow) {
     font-size: 18px;
   }
 
-  .home-about__title {
+  :is(.home-about__title, .overview-title) {
     max-width: 100%;
     font-size: 28px;
     line-height: 46px;
   }
 
-  .home-about__button.btn {
+  :is(.home-about__button, .overview-button).btn {
     min-height: 76px;
     padding: 24px 48px;
     font-size: 18px;
     line-height: 1.4;
   }
 
-  .home-about__description {
+  :is(.home-about__description, .overview-description) {
     display: contents;
     max-width: 620px;
     font-size: 18px;
     line-height: 1.5;
   }
 
-  .home-about__video-links {
+  :is(.home-about__video-links, .overview-video-links) {
     grid-column: 4 / span 3;
     grid-row: 1;
     justify-self: end;
@@ -5536,24 +5538,24 @@ body.mob-filter-open { overflow: hidden; }
     padding-top: 0;
   }
 
-  .home-about__video-link {
+  :is(.home-about__video-link, .overview-video-link) {
     flex: 0 1 150px;
     gap: 12px;
     width: auto;
     min-width: 0;
   }
 
-  .home-about__video-image {
+  :is(.home-about__video-image, .overview-video-image) {
     width: 105px;
     height: 93px;
   }
 
-  .home-about__video-caption {
+  :is(.home-about__video-caption, .overview-video-caption) {
     font-size: 14px;
     line-height: 1.4;
   }
 
-  .home-about__mobile-video {
+  :is(.home-about__mobile-video, .overview-mobile-video) {
     position: absolute;
     z-index: 1;
     top: 145px;
@@ -5562,7 +5564,7 @@ body.mob-filter-open { overflow: hidden; }
     width: 170px;
   }
 
-  .home-about__description > p {
+  :is(.home-about__description, .overview-description) > p {
     grid-row: 2;
     min-width: 0;
     max-width: none;
@@ -5570,15 +5572,15 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 28px;
   }
 
-  .home-about__description > p:first-of-type {
+  :is(.home-about__description, .overview-description) > p:first-of-type {
     grid-column: 1 / span 3;
   }
 
-  .home-about__description > p:last-of-type {
+  :is(.home-about__description, .overview-description) > p:last-of-type {
     grid-column: 4 / span 3;
   }
 
-  .home-about__stats {
+  :is(.home-about__stats, .overview-stats) {
     grid-column: 1 / -1;
     grid-row: 3;
     display: grid;
@@ -5587,15 +5589,15 @@ body.mob-filter-open { overflow: hidden; }
     overflow: visible;
   }
 
-  .home-about__stat-value {
+  :is(.home-about__stat-value, .overview-stat-value) {
     font-size: 36px;
   }
 
-  .home-about__stat-unit {
+  :is(.home-about__stat-unit, .overview-stat-unit) {
     font-size: 18px;
   }
 
-  .home-about__stat-description {
+  :is(.home-about__stat-description, .overview-stat-description) {
     max-width: 245px;
     font-size: 18px;
     line-height: 28px;
@@ -5603,7 +5605,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1000px) {
-  .home-about__hero {
+  :is(.home-about__hero, .overview-hero) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -5612,7 +5614,7 @@ body.mob-filter-open { overflow: hidden; }
     border-radius: 12px;
   }
 
-  .home-about__mobile-video {
+  :is(.home-about__mobile-video, .overview-mobile-video) {
     position: static;
     display: flex;
     justify-content: center;
@@ -5621,7 +5623,7 @@ body.mob-filter-open { overflow: hidden; }
     transform: none;
   }
 
-  .home-about__video-links {
+  :is(.home-about__video-links, .overview-video-links) {
     grid-column: auto;
     grid-row: auto;
     justify-content: flex-start;
@@ -5629,32 +5631,32 @@ body.mob-filter-open { overflow: hidden; }
     width: 100%;
   }
 
-  .home-about__video-link {
+  :is(.home-about__video-link, .overview-video-link) {
     flex: 1 1 0;
     min-width: 0;
   }
 }
 
 @media screen and (max-width: 680px) {
-  .home-about__info {
+  :is(.home-about__info, .overview-info) {
     top: 20px;
     left: 16px;
   }
 
-  .home-about__intro {
+  :is(.home-about__intro, .overview-intro) {
     gap: 16px;
     margin-top: 32px;
   }
 
-  .home-about__eyebrow {
+  :is(.home-about__eyebrow, .overview-eyebrow) {
     font-size: 16px;
   }
 
-  .home-about__title {
+  :is(.home-about__title, .overview-title) {
     line-height: 1.25;
   }
 
-  .home-about__button.btn {
+  :is(.home-about__button, .overview-button).btn {
     min-height: 56px;
     padding: 16px 24px;
     border-radius: 12px;
@@ -5662,7 +5664,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.4;
   }
 
-  .home-about__description {
+  :is(.home-about__description, .overview-description) {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -5671,39 +5673,39 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.5;
   }
 
-  .home-about__description > p {
+  :is(.home-about__description, .overview-description) > p {
     font-size: inherit;
     line-height: inherit;
   }
 
-  .home-about__video-link {
+  :is(.home-about__video-link, .overview-video-link) {
     gap: 10px;
     font-size: 12px;
   }
 
-  .home-about__video-image {
+  :is(.home-about__video-image, .overview-video-image) {
     width: 88px;
     max-width: 100%;
   }
 
-  .home-about__video-play {
+  :is(.home-about__video-play, .overview-video-play) {
     top: 35px;
     width: 36px;
     height: 36px;
     border-radius: 12px;
   }
 
-  .home-about__video-play svg {
+  :is(.home-about__video-play, .overview-video-play) svg {
     width: 18px;
     height: 18px;
   }
 
-  .home-about__video-caption {
+  :is(.home-about__video-caption, .overview-video-caption) {
     font-size: 11px;
     line-height: 1.4;
   }
 
-  .home-about__stats {
+  :is(.home-about__stats, .overview-stats) {
     display: flex;
     flex-wrap: nowrap;
     grid-row: 3;
@@ -5712,18 +5714,18 @@ body.mob-filter-open { overflow: hidden; }
     overflow-x: auto;
   }
 
-  .home-about__stat {
+  :is(.home-about__stat, .overview-stat) {
     flex: 0 0 220px;
     min-height: 220px;
     padding: 16px;
     border-radius: 12px;
   }
 
-  .home-about__stat-value {
+  :is(.home-about__stat-value, .overview-stat-value) {
     font-size: 34px;
   }
 
-  .home-about__stat-description {
+  :is(.home-about__stat-description, .overview-stat-description) {
     font-size: 15px;
     line-height: 1.4;
   }
@@ -5731,28 +5733,28 @@ body.mob-filter-open { overflow: hidden; }
 
 /* Секция «О компании» — mobile-frame Figma 360 px (1857:26633). */
 @media screen and (max-width: 375px) {
-  .home-about__hero {
+  :is(.home-about__hero, .overview-hero) {
     gap: 24px;
     padding: 20px 10px;
     border-radius: 12px;
   }
 
-  .home-about__intro {
+  :is(.home-about__intro, .overview-intro) {
     gap: 20px;
     margin-top: 0;
   }
 
-  .home-about__eyebrow {
+  :is(.home-about__eyebrow, .overview-eyebrow) {
     font-size: 16px;
     line-height: 1.4;
   }
 
-  .home-about__title {
+  :is(.home-about__title, .overview-title) {
     font-size: 20px;
     line-height: 28px;
   }
 
-  .home-about__button.btn {
+  :is(.home-about__button, .overview-button).btn {
     width: 100%;
     min-height: 54px;
     padding: 14px 24px;
@@ -5762,7 +5764,7 @@ body.mob-filter-open { overflow: hidden; }
     text-align: center;
   }
 
-  .home-about__description {
+  :is(.home-about__description, .overview-description) {
     width: 100%;
     min-width: 0;
     max-width: 100%;
@@ -5771,64 +5773,64 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 22px;
   }
 
-  .home-about__video-links {
+  :is(.home-about__video-links, .overview-video-links) {
     gap: 18px;
     justify-content: center;
     width: 100%;
   }
 
-  .home-about__video-link {
+  :is(.home-about__video-link, .overview-video-link) {
     flex: 0 1 147px;
     gap: 18px;
     width: 147px;
   }
 
-  .home-about__video-image {
+  :is(.home-about__video-image, .overview-video-image) {
     width: 106px;
     max-width: none;
   }
 
-  .home-about__video-play {
+  :is(.home-about__video-play, .overview-video-play) {
     top: 53px;
     width: 48px;
     height: 48px;
     border-radius: 20px;
   }
 
-  .home-about__video-play svg {
+  :is(.home-about__video-play, .overview-video-play) svg {
     width: 24px;
     height: 24px;
   }
 
-  .home-about__video-caption {
+  :is(.home-about__video-caption, .overview-video-caption) {
     font-size: 16px;
     line-height: 26px;
   }
 
 
 
-  .home-about__stats {
+  :is(.home-about__stats, .overview-stats) {
     gap: 20px;
     margin-top: 0;
     overflow-x: auto;
   }
 
-  .home-about__stat {
+  :is(.home-about__stat, .overview-stat) {
     flex: 0 0 290px;
     min-height: 280px;
     padding: 20px;
     border-radius: 12px;
   }
 
-  .home-about__stat-value {
+  :is(.home-about__stat-value, .overview-stat-value) {
     font-size: 36px;
   }
 
-  .home-about__stat-unit {
+  :is(.home-about__stat-unit, .overview-stat-unit) {
     font-size: 20px;
   }
 
-  .home-about__stat-description {
+  :is(.home-about__stat-description, .overview-stat-description) {
     max-width: 180px;
     font-size: 18px;
     line-height: 28px;
