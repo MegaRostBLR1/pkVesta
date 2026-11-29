@@ -10500,10 +10500,19 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 29px;
   }
 
+  .accordion__body.is-open .buildings-advantages__item-descr {
+    border-radius: 10px;
+  }
+
   .buildings-advantages__item-descr {
-    padding: 10px 20px 20px;
+    padding: 0 20px;
     width: 0;
     min-width: 100%;
+    margin: 0;
+  }
+
+  .accordion__body.is-open .accordion__inner {
+    margin: 20px 0 10px;
   }
 
   .buildings-advantages__content .slider-controls {
@@ -11671,5 +11680,6 @@ body.mob-filter-open { overflow: hidden; }
 
   .buildings-advantages__item > .accordion__body.is-open {
     pointer-events: auto;
+    border-radius: 20px;
   }
 }
