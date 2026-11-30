@@ -687,8 +687,6 @@
     background: #36508A;
 }
 
-
-
 .fast-buildings-process__number {
     position: absolute;
     top: -9px;
@@ -824,10 +822,7 @@
         border-radius: 14px;
     }
 
-    .fast-buildings-process__icon-picture {
-        width: 24px;
-        height: 24px;
-    }
+
 
     .fast-buildings-process__step-copy {
         gap: 8px;
