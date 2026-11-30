@@ -2321,6 +2321,10 @@
     scrollbar-width: none;
 }
 
+.fast-buildings-complectation__list-area--expanded .fast-buildings-complectation__list {
+    overscroll-behavior-y: auto;
+}
+
 .fast-buildings-complectation__list::-webkit-scrollbar {
     display: none;
 }
