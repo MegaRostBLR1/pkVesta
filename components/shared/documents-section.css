@@ -68,6 +68,10 @@
     transition: background-color 0.15s ease;
 }
 
+.documents-section__card[hidden] {
+    display: none;
+}
+
 .documents-section__card:hover {
     background: #FFFFFFCC;
 }
@@ -114,6 +118,10 @@
     font-weight: 500;
     line-height: 1.4;
     cursor: pointer;
+}
+
+.documents-section__more[hidden] {
+    display: none;
 }
 
 .documents-section__more:focus-visible {
@@ -217,14 +225,6 @@
     .documents-section__meta {
         font-size: 14px;
         line-height: 20px;
-    }
-
-    .documents-section__card:nth-child(n + 3) {
-        display: none;
-    }
-
-    .documents-section__grid.documents-section__grid--expanded .documents-section__card {
-        display: flex;
     }
 
     .documents-section__more {

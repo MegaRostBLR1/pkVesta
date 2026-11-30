@@ -431,6 +431,7 @@ async function renderPage(pageName) {
   window.destroyMobilePriceFilter?.();
   window.destroyBuildings?.();
   window.destroySteelBuildingProcess?.(main);
+  window.destroyDocumentsSection?.(main);
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
