@@ -3318,8 +3318,7 @@
 }
 
 
-
-.fast-buildings-works__catalog:focus-visible{
+.fast-buildings-works__catalog:focus-visible {
     outline: 2px solid #324C88;
     outline-offset: 3px;
 }
@@ -3490,11 +3489,6 @@
 }
 
 @media screen and (max-width: 1100px) {
-    .fast-buildings-works__panel {
-        gap: 30px;
-        padding: 40px;
-    }
-
     .fast-buildings-works__title {
         font-size: 30px;
         line-height: 38px;
@@ -3506,25 +3500,13 @@
         background: transparent;
     }
 
-    .fast-buildings-works__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 5px;
-    }
-
     .fast-buildings-works__card {
-        gap: 20px;
         padding: 4px 4px 20px;
     }
 
     .fast-buildings-works__image-wrap {
         flex-basis: 185px;
         height: 185px;
-        aspect-ratio: auto;
-    }
-
-    .fast-buildings-works__card-content {
-        gap: 15px;
-        padding: 0 10px;
     }
 
     .fast-buildings-works__card-title {
@@ -3538,14 +3520,9 @@
 }
 
 @media screen and (max-width: 680px) {
-    .fast-buildings-works {
-        padding: 0 10px 10px;
-    }
-
     .fast-buildings-works__panel {
         gap: 18px;
         padding: 40px 4px;
-        border-radius: 10px;
     }
 
     .fast-buildings-works__header {
@@ -3580,7 +3557,6 @@
 
     .fast-buildings-works__grid {
         display: flex;
-        align-items: stretch;
         gap: 10px;
         width: max-content;
     }
@@ -3589,52 +3565,15 @@
         scroll-snap-align: start;
         flex: 0 0 310px;
         width: 310px;
-        gap: 20px;
-        padding: 4px 4px 20px;
-        border-radius: 20px;
-    }
-
-    .fast-buildings-works__image-wrap {
-        flex-basis: 185px;
-        height: 185px;
-        aspect-ratio: auto;
-        padding: 10px 11px;
-    }
-
-    .fast-buildings-works__project-id {
-        padding: 10px 14px;
-        font-size: 16px;
-        line-height: 20px;
     }
 
     .fast-buildings-works__card-content {
-        gap: 15px;
         padding: 0 4px;
     }
 
-    .fast-buildings-works__card-title {
-        font-size: 18px;
-        line-height: 26px;
-    }
-
-    .fast-buildings-works__details {
-        gap: 15px;
-    }
-
     .fast-buildings-works__detail {
-        gap: 12px;
-        max-width: none;
-        min-height: 34px;
-        padding: 2px 10px 2px 2px;
         font-size: 14px;
-        line-height: 26px;
-        white-space: nowrap;
     }
 
-    .fast-buildings-works__detail-icon {
-        flex-basis: 30px;
-        width: 30px;
-        height: 30px;
-    }
 }
 
