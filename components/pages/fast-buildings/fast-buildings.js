@@ -584,6 +584,9 @@ function initFastBuildings() {
 
       listAreas.forEach((area) => {
         const list = area.querySelector('.fast-buildings-complectation__list');
+        const hasExpandedItem = selectedItem?.closest('.fast-buildings-complectation__list-area') === area;
+
+        area.classList.toggle('fast-buildings-complectation__list-area--expanded', Boolean(hasExpandedItem));
 
         if (list) {
           fitOpenItems(list);
