@@ -3345,6 +3345,7 @@
 .fast-buildings-works__card {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
     gap: 20px;
     min-width: 0;
     padding: 4px 4px 14px;
@@ -3411,6 +3412,7 @@
 
 .fast-buildings-works__card-content {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
@@ -3419,8 +3421,13 @@
 }
 
 .fast-buildings-works__card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    min-height: 4.5em;
     width: 100%;
     margin: 0;
+    overflow: hidden;
     color: #4D4D4D;
     font-family: "Onest-SemiBold", sans-serif;
     font-size: 22px;
@@ -3438,9 +3445,9 @@
 }
 
 .fast-buildings-works__details {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 15px;
     width: 100%;
     padding: 0;
@@ -3449,7 +3456,9 @@
 
 .fast-buildings-works__detail {
     display: inline-flex;
-    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
     align-items: center;
     gap: 12px;
     min-width: 0;
@@ -3463,6 +3472,12 @@
     font-weight: 500;
     line-height: 26px;
     white-space: nowrap;
+}
+
+.fast-buildings-works__detail > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .fast-buildings-works__detail-icon {
@@ -3515,6 +3530,7 @@
     }
 
     .fast-buildings-works__card-title {
+        min-height: 78px;
         font-size: 18px;
         line-height: 26px;
     }
