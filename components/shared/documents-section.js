@@ -76,12 +76,20 @@
       };
 
       const handleMoreClick = () => {
-        if (visibleCount >= cards.length) {
+        const shouldCollapse = visibleCount >= cards.length;
+
+        if (shouldCollapse) {
           visibleCount = Math.min(initialVisibleCount, cards.length);
-        } else {
-          visibleCount = Math.min(visibleCount + 4, cards.length);
+          render();
+
+          if (mobileViewport.matches) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          return;
         }
 
+        visibleCount = Math.min(visibleCount + 4, cards.length);
         render();
       };
 
