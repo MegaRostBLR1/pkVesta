@@ -17,7 +17,7 @@
     const closeButton = overlay.querySelector(".mob-filter-dialog__close");
     const backButton = overlay.querySelector(".mob-filter-overlay__back");
     const showMoreButtons = [...overlay.querySelectorAll("[data-expand-list]")];
-    const dropdownButtons = [...container.querySelectorAll(".price-table__dropdown-button[data-filter-type]")];
+    const dropdownButtons = [...container.querySelectorAll(".prices-table__dropdown-button[data-filter-type]")];
     const prefixes = new Map();
     const selected = new Map();
     let previousFocus = null;
@@ -52,7 +52,7 @@
     const setFilter = (type, value) => {
       selected.set(type, value);
 
-      container.querySelectorAll('[data-segmented="' + type + '"] .price-table__option').forEach((item) => {
+      container.querySelectorAll('[data-segmented="' + type + '"] .prices-table__option').forEach((item) => {
         const active = item.dataset.filterValue === value;
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
@@ -60,7 +60,7 @@
 
       const dropdownButton = dropdownButtons.find((item) => item.dataset.filterType === type);
       const menu = dropdownButton && getMenu(dropdownButton);
-      menu?.querySelectorAll(".price-table__dropdown-option").forEach((item) => {
+      menu?.querySelectorAll(".prices-table__dropdown-option").forEach((item) => {
         const active = item.dataset.filterValue === value;
         item.classList.toggle("is-selected", active);
         item.setAttribute("aria-selected", String(active));
@@ -80,7 +80,7 @@
       });
       updateSummary();
 
-      container.dispatchEvent(new CustomEvent("price-table:filter-change", {
+      container.dispatchEvent(new CustomEvent("prices-table:filter-change", {
         bubbles: true,
         detail: { type, value }
       }));
@@ -91,7 +91,7 @@
       const menu = getMenu(item);
       prefixes.set(type, item.dataset.label ?? item.querySelector("span")?.textContent.trim() ?? "");
 
-      const selectedOption = menu?.querySelector(".price-table__dropdown-option.is-selected");
+      const selectedOption = menu?.querySelector(".prices-table__dropdown-option.is-selected");
       if (selectedOption) selected.set(type, selectedOption.dataset.filterValue || "");
 
       item.addEventListener("click", () => {
@@ -101,7 +101,7 @@
         if (menu) menu.hidden = !shouldOpen;
       }, { signal });
 
-      menu?.querySelectorAll(".price-table__dropdown-option").forEach((option) => {
+      menu?.querySelectorAll(".prices-table__dropdown-option").forEach((option) => {
         option.addEventListener("click", () => {
           setFilter(type, option.dataset.filterValue || "");
           closeMenus();
@@ -109,11 +109,11 @@
       });
     });
 
-    container.querySelectorAll(".price-table__segmented[data-segmented]").forEach((group) => {
+    container.querySelectorAll(".prices-table__segmented[data-segmented]").forEach((group) => {
       const type = group.dataset.segmented;
-      const active = group.querySelector(".price-table__option.is-active");
+      const active = group.querySelector(".prices-table__option.is-active");
       if (active && !selected.has(type)) selected.set(type, active.dataset.filterValue || "");
-      group.querySelectorAll(".price-table__option").forEach((option) => {
+      group.querySelectorAll(".prices-table__option").forEach((option) => {
         option.addEventListener("click", () => setFilter(type, option.dataset.filterValue || ""), { signal });
       });
     });
@@ -177,7 +177,7 @@
 
     document.addEventListener("click", (event) => {
       if (!container.contains(event.target)) closeMenus();
-      else if (!event.target.closest(".price-table__dropdown")) closeMenus();
+      else if (!event.target.closest(".prices-table__dropdown")) closeMenus();
     }, { signal });
 
     document.addEventListener("keydown", (event) => {
@@ -221,4 +221,106 @@
   };
 
   window.destroyMobilePriceFilter = () => activeController?.abort();
+})();
+
+(function () {
+  const initializedTables = new WeakSet();
+  const initializedNotices = new WeakSet();
+
+  function getRoots(scope, selector) {
+    const roots = [];
+
+    if (scope instanceof Element && scope.matches(selector)) {
+      roots.push(scope);
+    }
+
+    if (scope?.querySelectorAll) {
+      roots.push(...scope.querySelectorAll(selector));
+    }
+
+    return roots;
+  }
+
+  function initTable(table) {
+    if (initializedTables.has(table)) {
+      return;
+    }
+
+    initializedTables.add(table);
+
+    const panels = Array.from(table.querySelectorAll("[data-prices-table-panel]"));
+
+    const updatePanels = () => {
+      if (!panels.length) {
+        return;
+      }
+
+      const region = table.querySelector(
+        '.prices-table__segmented[data-segmented="region"] .prices-table__option.is-active'
+      )?.dataset.filterValue;
+      const roof = table.querySelector(
+        '.prices-table__segmented[data-segmented="roof"] .prices-table__option.is-active'
+      )?.dataset.filterValue;
+
+      const activePanel = panels.find((panel) => (
+        panel.dataset.region === region && panel.dataset.roof === roof
+      ));
+
+      if (!activePanel) {
+        return;
+      }
+
+      panels.forEach((panel) => {
+        const active = panel === activePanel;
+        panel.hidden = !active;
+        panel.setAttribute("aria-hidden", String(!active));
+      });
+
+      const summaryTitle = table.querySelector(".prices-table__mobile-summary-title");
+      const summaryRoofNote = table.querySelector("[data-prices-table-mobile-roof-note]");
+
+      if (summaryTitle) {
+        summaryTitle.textContent = `${activePanel.dataset.vatLabel}. Поставка — ${activePanel.dataset.delivery}.`;
+      }
+
+      if (summaryRoofNote) {
+        summaryRoofNote.textContent = `(Этаж-1, кран-балки — нет, тип конструкции — ${activePanel.dataset.roofDescription} с 1 пролётом)`;
+      }
+    };
+
+    table.addEventListener("prices-table:filter-change", (event) => {
+      if (event.detail?.type === "region" || event.detail?.type === "roof") {
+        updatePanels();
+      }
+    });
+
+    window.initMobilePriceFilter?.(table, { showDimensions: true });
+    updatePanels();
+  }
+
+  function initNotice(section) {
+    const notice = section.querySelector(".prices__notice");
+    const toggle = notice?.querySelector(".prices__notice-toggle");
+
+    if (!notice || !toggle || initializedNotices.has(notice)) {
+      return;
+    }
+
+    initializedNotices.add(notice);
+
+    toggle.addEventListener("click", () => {
+      const expanded = notice.classList.toggle("is-expanded");
+      toggle.setAttribute("aria-expanded", String(expanded));
+
+      const label = toggle.querySelector("span");
+      if (label) {
+        label.textContent = expanded ? "Скрыть" : "Показать еще";
+      }
+    });
+  }
+
+  window.initPricesSection = function (scope = document) {
+    getRoots(scope, ".prices-table").forEach(initTable);
+    getRoots(scope, ".prices").forEach(initNotice);
+  };
 })();
