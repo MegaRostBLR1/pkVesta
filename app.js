@@ -61,7 +61,6 @@ const APP_CONFIG = {
     'fast-buildings': {
       title: 'Быстровозводимые здания',
       html: './components/pages/fast-buildings/fast-buildings.html',
-      css: './components/pages/fast-buildings/fast-buildings.css',
       js: './components/pages/fast-buildings/fast-buildings.js',
       init: 'initFastBuildings'
     },
