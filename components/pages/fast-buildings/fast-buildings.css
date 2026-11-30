@@ -2319,6 +2319,7 @@
     overflow: hidden;
     overscroll-behavior: contain;
     scrollbar-width: none;
+    border-radius: 20px;
 }
 
 .fast-buildings-complectation__list-area--expanded .fast-buildings-complectation__list {
