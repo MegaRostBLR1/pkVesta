@@ -12857,6 +12857,11 @@ body.mob-filter-open {
     background: #36508A;
 }
 
+.fast-buildings-process__icon svg {
+    width: 36px;
+    height: 36px;
+}
+
 .fast-buildings-process__number {
     position: absolute;
     top: -9px;
@@ -13022,6 +13027,14 @@ body.mob-filter-open {
         pointer-events: none;
     }
 
+}
+
+/* Размер SVG-иконок на экранах 1024px и меньше. */
+@media screen and (max-width: 1024px) {
+    .fast-buildings-process__icon svg {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 /* Мобильная геометрия секции: иконка слева, текст справа. */
