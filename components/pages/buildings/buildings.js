@@ -1713,59 +1713,6 @@ function initBuildingsComparison() {
 
 /* Инициализация страницы «Цены». */
 function initBuildingsPrices() {
-  // Таблицы цен переключаются по активной комбинации региона и типа кровли.
-  const priceTable = document.querySelector(".buildings-prices .price-table");
-
-  if (priceTable) {
-    const pricePanels = [...priceTable.querySelectorAll("[data-price-table-panel]")];
-
-    const updatePriceTablePanel = () => {
-      const region = priceTable.querySelector(
-        '.price-table__segmented[data-segmented="region"] .price-table__option.is-active'
-      )?.dataset.filterValue;
-      const roof = priceTable.querySelector(
-        '.price-table__segmented[data-segmented="roof"] .price-table__option.is-active'
-      )?.dataset.filterValue;
-
-      const activePanel = pricePanels.find(
-        (panel) => panel.dataset.region === region && panel.dataset.roof === roof
-      );
-
-      if (!activePanel) return;
-
-      pricePanels.forEach((panel) => {
-        const isActive = panel === activePanel;
-        panel.hidden = !isActive;
-        panel.setAttribute("aria-hidden", String(!isActive));
-      });
-
-      const summaryTitle = priceTable.querySelector(".price-table__mobile-summary-title");
-      const summaryRoofNote = priceTable.querySelector("[data-price-table-mobile-roof-note]");
-
-      if (summaryTitle) {
-        summaryTitle.textContent = `${activePanel.dataset.vatLabel}. Поставка — ${activePanel.dataset.delivery}.`;
-      }
-
-      if (summaryRoofNote) {
-        summaryRoofNote.textContent = `(Этаж-1, кран-балки — нет, тип конструкции — ${activePanel.dataset.roofDescription} с 1 пролётом)`;
-      }
-    };
-
-    if (priceTable.dataset.pricePanelsInitialized !== "true") {
-      priceTable.dataset.pricePanelsInitialized = "true";
-
-      priceTable.addEventListener("price-table:filter-change", (event) => {
-        if (event.detail?.type === "region" || event.detail?.type === "roof") {
-          updatePriceTablePanel();
-        }
-      });
-    }
-
-    // Общий мобильный контроллер синхронизирует десктопные фильтры и мобильный диалог.
-    window.initMobilePriceFilter?.(priceTable, { showDimensions: true });
-    updatePriceTablePanel();
-  }
-
   document.querySelectorAll("#app-main .accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
     btn.dataset.initialized = "true";

@@ -282,130 +282,6 @@
   }
 }
 
-/* calculator-value */
-.calculator-value {
-  margin: 0 5px 5px;
-  padding: 64px 40px;
-  border-radius: 0.5556rem;
-  background-color: #ffffff;
-}
-.calculator-value__container {
-  max-width: 1700px;
-  margin: auto;
-  padding: 78px 96px;
-  background-color: #f7f8fa;
-  border-radius: 30px;
-  gap: 55px;
-  justify-content: space-between;
-}
-.calculator-value__content {
-  max-width: 690px;
-  flex-shrink: 0;
-  gap: 48px;
-}
-.calculator-value__header {
-  gap: 24px;
-}
-.calculator-value__title {
-  text-align: left;
-  line-height: 160%;
-  color: #4d4d4d;
-}
-.calculator-value__descr {
-  font-size: 24px;
-  line-height: 160%;
-  color: #5d5d5d;
-}
-.calculator-value__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.calculator-value__buttons .btn {
-  padding: 32px 40px;
-}
-.calculator-value__buttons .tertiary-btn {
-  border: 1px solid #324c88;
-}
-.calculator-value__image {
-  max-width: 540px;
-}
-.calculator-value__image img {
-  display: block;
-}
-@media screen and (max-width: 1300px) {
-  .calculator-value__content {
-    flex-shrink: 1;
-  }
-  .calculator-value__image {
-    max-width: 372px;
-    width: 44%;
-    flex-shrink: 0;
-  }
-}
-@media screen and (max-width: 1100px) {
-  .calculator-value {
-    padding: 40px;
-  }
-  .calculator-value__container {
-    padding: 40px;
-    align-items: start;
-  }
-  .calculator-value__title {
-    line-height: 32px;
-  }
-  .calculator-value__descr {
-    font-size: 18px;
-  }
-  .calculator-value__buttons .btn {
-    padding: 26px 32px;
-    min-width: 297px;
-  }
-}
-@media screen and (max-width: 850px) {
-  .calculator-value__container {
-    gap: 24px;
-  }
-  .calculator-value__image {
-    width: 30%;
-  }
-  .calculator-value__buttons .btn {
-    padding: 18px 26px;
-  }
-}
-@media screen and (max-width: 600px) {
-  .calculator-value {
-    padding: 10px;
-  }
-  .calculator-value__container {
-    flex-direction: column;
-  }
-  .calculator-value__image {
-    width: 200px;
-    align-self: center;
-  }
-}
-@media screen and (max-width: 480px) {
-  .calculator-value__container {
-    padding: 20px 10px;
-  }
-  .calculator-value__header {
-    gap: 14px;
-  }
-  .calculator-value__content {
-    gap: 14px;
-  }
-  .calculator-value__title {
-    line-height: 26px;
-  }
-  .calculator-value__descr {
-    font-size: 14px;
-  }
-  .calculator-value__buttons .btn {
-    width: 100%;
-  }
-}
-
 /* CALCULATOR-STEPS */
 .calculator-steps {
   margin: 0 5px 5px;
@@ -609,12 +485,12 @@
   color: #5d5d5d;
 }
 
-.calculator-popularity .home-advantages__card {
+.calculator-popularity .company-advantages__card {
   padding: 65px 96px;
 }
 
 @media screen and (max-width: 1200px) {
-  .calculator-popularity .home-advantages__card {
+  .calculator-popularity .company-advantages__card {
     padding: 64px 40px;
   }
 }
@@ -623,7 +499,7 @@
   .calculator-popularity {
     margin: 0 5px;
   }
-  .calculator-popularity .home-advantages__card {
+  .calculator-popularity .company-advantages__card {
     padding: 18px;
   }
 }

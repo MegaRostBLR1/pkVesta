@@ -129,6 +129,12 @@ img {
   align-items: center;
 }
 
+.flex-col-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .flex-center {
   display: flex;
   align-items: center;
@@ -706,12 +712,12 @@ h2 {
 }
 
 /* Универсальный выпадающий список */
-:is(.filter-dropdown, .price-table__dropdown) {
+:is(.filter-dropdown, .prices-table__dropdown) {
   position: relative;
   flex: 0 0 auto;
 }
 
-:is(.filter-dropdown__button, .price-table__dropdown-button) {
+:is(.filter-dropdown__button, .prices-table__dropdown-button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -725,7 +731,7 @@ h2 {
   white-space: nowrap;
 }
 
-:is(.filter-dropdown__button, .price-table__dropdown-button) svg {
+:is(.filter-dropdown__button, .prices-table__dropdown-button) svg {
   display: block;
   flex: 0 0 24px;
   width: 24px;
@@ -734,15 +740,15 @@ h2 {
   transition: transform 0.2s, fill 0.2s;
 }
 
-:is(.filter-dropdown__button, .price-table__dropdown-button):hover svg {
+:is(.filter-dropdown__button, .prices-table__dropdown-button):hover svg {
   fill: #324c88;
 }
 
-:is(.filter-dropdown__button, .price-table__dropdown-button)[aria-expanded="true"] svg {
+:is(.filter-dropdown__button, .prices-table__dropdown-button)[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 
-:is(.filter-dropdown__menu, .price-table__dropdown-menu) {
+:is(.filter-dropdown__menu, .prices-table__dropdown-menu) {
   position: absolute;
   z-index: 20;
   top: 100%;
@@ -762,30 +768,30 @@ h2 {
   box-shadow: 0 6px 20px rgb(0 0 0 / 15%);
 }
 
-:is(.filter-dropdown__menu, .price-table__dropdown-menu)[hidden] {
+:is(.filter-dropdown__menu, .prices-table__dropdown-menu)[hidden] {
   display: none;
 }
 
-:is(.filter-dropdown__menu, .price-table__dropdown-menu)::-webkit-scrollbar {
+:is(.filter-dropdown__menu, .prices-table__dropdown-menu)::-webkit-scrollbar {
   width: 23px;
 }
-:is(.filter-dropdown__menu, .price-table__dropdown-menu)::-webkit-scrollbar-track {
+:is(.filter-dropdown__menu, .prices-table__dropdown-menu)::-webkit-scrollbar-track {
   margin-block: 8px;
 }
-:is(.filter-dropdown__menu, .price-table__dropdown-menu)::-webkit-scrollbar-thumb {
+:is(.filter-dropdown__menu, .prices-table__dropdown-menu)::-webkit-scrollbar-thumb {
   background: #4d4d4d;
   background-clip: padding-box;
   border: 10px solid transparent;
   border-radius: 20px;
 }
 @supports not selector(::-webkit-scrollbar) {
-  :is(.filter-dropdown__menu, .price-table__dropdown-menu) {
+  :is(.filter-dropdown__menu, .prices-table__dropdown-menu) {
     scrollbar-width: thin;
     scrollbar-color: #4d4d4d transparent;
   }
 }
 
-:is(.filter-dropdown__option, .price-table__dropdown-option) {
+:is(.filter-dropdown__option, .prices-table__dropdown-option) {
   flex: 0 0 auto;
   color: rgb(44 44 44 / 50%);
   font: 500 18px/26px "Onest-Medium", sans-serif;
@@ -793,13 +799,13 @@ h2 {
   transition: color 0.2s;
 }
 
-:is(.filter-dropdown__option, .price-table__dropdown-option):hover,
-:is(.filter-dropdown__option, .price-table__dropdown-option).is-selected {
+:is(.filter-dropdown__option, .prices-table__dropdown-option):hover,
+:is(.filter-dropdown__option, .prices-table__dropdown-option).is-selected {
   color: #4d4d4d;
 }
 
-:is(.filter-dropdown__button, .price-table__dropdown-button):focus-visible,
-:is(.filter-dropdown__option, .price-table__dropdown-option):focus-visible {
+:is(.filter-dropdown__button, .prices-table__dropdown-button):focus-visible,
+:is(.filter-dropdown__option, .prices-table__dropdown-option):focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 4px;
 }
@@ -5903,7 +5909,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 /* Преимущества завода */
-.home-advantages {
+.company-advantages:not(.calculator-popularity) {
   width: calc(100% - 10px);
   margin: 0 5px;
   border-radius: 20px;
@@ -5911,7 +5917,7 @@ body.mob-filter-open { overflow: hidden; }
   color: #5d5d5d;
 }
 
-.home-advantages__inner {
+.company-advantages__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5922,7 +5928,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #fff;
 }
 
-.home-advantages__heading {
+.company-advantages__heading {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5931,7 +5937,7 @@ body.mob-filter-open { overflow: hidden; }
   text-align: center;
 }
 
-.home-advantages__title {
+.company-advantages__title {
   margin: 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -5942,7 +5948,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-advantages__subtitle {
+.company-advantages__subtitle {
   width: 810px;
   max-width: 100%;
   color: #5d5d5d;
@@ -5953,7 +5959,7 @@ body.mob-filter-open { overflow: hidden; }
   text-align: center;
 }
 
-.home-advantages__content {
+.company-advantages__content {
   display: flex;
   flex-direction: column;
   gap: 36px;
@@ -5961,7 +5967,7 @@ body.mob-filter-open { overflow: hidden; }
   max-width: 1700px;
 }
 
-.home-advantages__tabs {
+.company-advantages__tabs {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -5972,7 +5978,7 @@ body.mob-filter-open { overflow: hidden; }
   overflow: auto;
 }
 
-.home-advantages__tab {
+.company-advantages__tab {
   display: flex;
   flex: 1 1 0;
   align-items: center;
@@ -5991,17 +5997,17 @@ body.mob-filter-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.home-advantages__tab:hover {
+.company-advantages__tab:hover {
   background: #324c881a;
 }
 
-.home-advantages__tab--active,
-.home-advantages__tab--active:hover {
+.company-advantages__tab--active,
+.company-advantages__tab--active:hover {
   background: #fff500;
   color: #324c88;
 }
 
-.home-advantages__card {
+.company-advantages__card {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6012,11 +6018,11 @@ body.mob-filter-open { overflow: hidden; }
   background: #f7f8fa;
 }
 
-.home-advantages__card[hidden] {
+.company-advantages__card[hidden] {
   display: none;
 }
 
-.home-advantages__information {
+.company-advantages__information {
   display: flex;
   flex: 0 1 649px;
   flex-direction: column;
@@ -6026,7 +6032,7 @@ body.mob-filter-open { overflow: hidden; }
   min-width: 0;
 }
 
-.home-advantages__icon {
+.company-advantages__icon {
   display: grid;
   flex: 0 0 64px;
   width: 64px;
@@ -6036,21 +6042,21 @@ body.mob-filter-open { overflow: hidden; }
   background: rgb(50 76 136 / 5%);
 }
 
-.home-advantages__icon img {
+.company-advantages__icon img {
   display: block;
   width: 36px;
   height: 36px;
   object-fit: contain;
 }
 
-.home-advantages__copy {
+.company-advantages__copy {
   display: flex;
   flex-direction: column;
   gap: 18px;
   width: 100%;
 }
 
-.home-advantages__eyebrow {
+.company-advantages__eyebrow {
   color: #324c88;
   font-family: "Onest-Bold", sans-serif;
   font-size: 20px;
@@ -6059,7 +6065,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-advantages__card-title {
+.company-advantages__card-title {
   margin: 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -6069,7 +6075,7 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.home-advantages__description {
+.company-advantages__description {
   color: #5d5d5d;
   font-family: "Onest-Regular", sans-serif;
   font-size: 24px;
@@ -6077,7 +6083,7 @@ body.mob-filter-open { overflow: hidden; }
   line-height: 1.6;
 }
 
-.home-advantages__button {
+.company-advantages__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6094,16 +6100,16 @@ body.mob-filter-open { overflow: hidden; }
   transition: background-color 0.1s ease;
 }
 
-.home-advantages__button:hover {
+.company-advantages__button:hover {
   background: #28427e;
 }
 
-.home-advantages__button:focus-visible {
+.company-advantages__button:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 4px;
 }
 
-.home-advantages__image {
+.company-advantages__image {
   display: block;
   flex: 0 1 650px;
   width: 100%;
@@ -6117,22 +6123,22 @@ body.mob-filter-open { overflow: hidden; }
 /* Figma node 1857:24978 — desktop 1440 px.
    Точные параметры этого кадра; базовые размеры 1920 px выше не изменяются. */
 @media screen and (max-width: 1600px) {
-  .home-advantages__tab {
+  .company-advantages__tab {
     min-width: auto;
   }
 
-  .home-advantages__information {
+  .company-advantages__information {
     flex: 1 0 500px;
     width: auto;
     max-width: none;
   }
 
-  .home-advantages__card {
+  .company-advantages__card {
     padding: 64px;
     gap: 36px;
   }
 
-  .home-advantages__image {
+  .company-advantages__image {
     flex: 0 1 560px;
     max-width: 560px;
     min-width: 0;
@@ -6140,37 +6146,37 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 1300px) {
-  .home-advantages__inner {
+  .company-advantages__inner {
     gap: 40px;
     padding: 48px 32px;
   }
 
-  .home-advantages__title {
+  .company-advantages__title {
     font-size: 40px;
   }
 
-  .home-advantages__subtitle {
+  .company-advantages__subtitle {
     font-size: 20px;
   }
 
-  .home-advantages__tab {
+  .company-advantages__tab {
     padding: 20px 12px;
     font-size: 15px;
   }
 
-  .home-advantages__tab--active {
+  .company-advantages__tab--active {
     font-size: 17px;
   }
 
-  .home-advantages__card {
+  .company-advantages__card {
     padding: 48px;
   }
 
-  .home-advantages__card-title {
+  .company-advantages__card-title {
     font-size: 32px;
   }
 
-  .home-advantages__description {
+  .company-advantages__description {
     font-size: 20px;
   }
 }
@@ -6178,29 +6184,29 @@ body.mob-filter-open { overflow: hidden; }
 /* Figma node 1857:25687 — планшетный макет 1024 px.
    Сохраняем desktop-структуру секции и перестраиваем карточку по Figma. */
 @media screen and (max-width: 1100px) {
-  .home-advantages__inner {
+  .company-advantages__inner {
     gap: 24px;
     padding: 40px;
   }
 
-  .home-advantages__heading {
+  .company-advantages__heading {
     gap: 18px;
   }
 
-  .home-advantages__title {
+  .company-advantages__title {
     font-size: 30px;
     line-height: 38px;
   }
 
-  .home-advantages__subtitle {
+  .company-advantages__subtitle {
     font-size: 18px;
   }
 
-  .home-advantages__content {
+  .company-advantages__content {
     gap: 24px;
   }
 
-  .home-advantages__tabs {
+  .company-advantages__tabs {
     align-self: center;
     justify-content: flex-start;
     scrollbar-width: none;
@@ -6211,12 +6217,12 @@ body.mob-filter-open { overflow: hidden; }
     overflow-x: auto;
   }
 
-  .home-advantages__tabs::-webkit-scrollbar {
+  .company-advantages__tabs::-webkit-scrollbar {
     display: none;
   }
 
-  .home-advantages__tab,
-  .home-advantages__tab--active {
+  .company-advantages__tab,
+  .company-advantages__tab--active {
     flex: 0 0 auto;
     padding: 14px 12px;
     border-radius: 14px;
@@ -6224,7 +6230,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.6;
   }
 
-  .home-advantages__card {
+  .company-advantages__card {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
@@ -6232,18 +6238,18 @@ body.mob-filter-open { overflow: hidden; }
     padding: 64px 40px;
   }
 
-  .home-advantages__information {
+  .company-advantages__information {
     flex: 0 1 auto;
     width: 100%;
     max-width: none;
   }
 
-  .home-advantages__card-title {
+  .company-advantages__card-title {
     font-size: 30px;
     line-height: 1.35;
   }
 
-  .home-advantages__button {
+  .company-advantages__button {
     align-self: stretch;
     width: 100%;
     padding: 17px 32px;
@@ -6253,7 +6259,7 @@ body.mob-filter-open { overflow: hidden; }
     text-align: center;
   }
 
-  .home-advantages__image {
+  .company-advantages__image {
     flex: 0 1 auto;
     max-width: 100%;
     height: auto;
@@ -6263,73 +6269,73 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 680px) {
-  .home-advantages__inner {
+  .company-advantages__inner {
     gap: 32px;
     padding: 40px 20px;
   }
 
-  .home-advantages__heading {
+  .company-advantages__heading {
     gap: 16px;
   }
 
-  .home-advantages__title {
+  .company-advantages__title {
     font-size: 32px;
     line-height: 1.25;
   }
 
-  .home-advantages__tabs {
+  .company-advantages__tabs {
     align-self: stretch;
     width: 100%;
   }
 
-  .home-advantages__tab {
+  .company-advantages__tab {
     padding: 16px 18px;
     font-size: 14px;
   }
 
-  .home-advantages__tab--active {
+  .company-advantages__tab--active {
     font-size: 16px;
   }
 
-  .home-advantages__card {
+  .company-advantages__card {
     padding: 24px;
     border-radius: 20px;
   }
 
-  .home-advantages__information {
+  .company-advantages__information {
     gap: 24px;
   }
 
-  .home-advantages__icon {
+  .company-advantages__icon {
     flex-basis: 56px;
     width: 56px;
     height: 56px;
     border-radius: 16px;
   }
 
-  .home-advantages__icon img {
+  .company-advantages__icon img {
     width: 32px;
     height: 32px;
   }
 
-  .home-advantages__copy {
+  .company-advantages__copy {
     gap: 14px;
   }
 
-  .home-advantages__eyebrow {
+  .company-advantages__eyebrow {
     font-size: 16px;
   }
 
-  .home-advantages__card-title {
+  .company-advantages__card-title {
     font-size: 28px;
     line-height: 1.35;
   }
 
-  .home-advantages__description {
+  .company-advantages__description {
     font-size: 16px;
   }
 
-  .home-advantages__button {
+  .company-advantages__button {
     align-self: flex-start;
     padding: 14px 20px;
     border-radius: 10px;
@@ -6337,7 +6343,7 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.6;
   }
 
-  .home-advantages__image {
+  .company-advantages__image {
     flex: 0 1 auto;
     align-self: center;
     width: 100%;
@@ -6349,93 +6355,93 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 480px) {
-  .home-advantages__inner {
+  .company-advantages__inner {
     padding: 32px 12px;
   }
 
-  .home-advantages__title {
+  .company-advantages__title {
     font-size: 25px;
   }
 
-  .home-advantages__subtitle {
+  .company-advantages__subtitle {
     font-size: 16px;
   }
 
-  .home-advantages__card {
+  .company-advantages__card {
     padding: 20px;
   }
 
-  .home-advantages__card-title {
+  .company-advantages__card-title {
     font-size: 24px;
   }
 }
 
 @media screen and (max-width: 400px) {
-  .home-advantages__tabs {
+  .company-advantages__tabs {
     background: #f5f8f7;
   }
 
-  .home-advantages__inner {
+  .company-advantages__inner {
     gap: 24px;
     padding: 20px 10px;
   }
 
-  .home-advantages__heading {
+  .company-advantages__heading {
     gap: 14px;
   }
 
-  .home-advantages__title {
+  .company-advantages__title {
     width: 100%;
     font-size: 22px;
     line-height: 32px;
   }
 
-  .home-advantages__subtitle {
+  .company-advantages__subtitle {
     width: 100%;
     font-size: 14px;
   }
 
-  .home-advantages__tab,
-  .home-advantages__tab--active {
+  .company-advantages__tab,
+  .company-advantages__tab--active {
     padding: 12px 14px;
     border-radius: 14px;
     font-size: 14px;
   }
 
-  .home-advantages__card {
+  .company-advantages__card {
     gap: 14px;
     padding: 18px;
     border-radius: 30px;
   }
 
-  .home-advantages__information {
+  .company-advantages__information {
     align-items: stretch;
     gap: 36px;
   }
 
-  .home-advantages__icon {
+  .company-advantages__icon {
     flex: 0 0 36px;
     width: 36px;
     height: 36px;
     border-radius: 20px;
   }
 
-  .home-advantages__icon img {
+  .company-advantages__icon img {
     width: 18px;
     height: 18px;
   }
 
-  .home-advantages__card-title {
+  .company-advantages__card-title {
     font-size: 20px;
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
 
-  .home-advantages__description {
+  .company-advantages__description {
     font-size: 14px;
   }
 
-  .home-advantages__button {
+  .company-advantages__button {
     align-self: stretch;
     padding: 18px 24px;
     border-radius: 20px;
@@ -6444,7 +6450,7 @@ body.mob-filter-open { overflow: hidden; }
     text-align: center;
   }
 
-  .home-advantages__image {
+  .company-advantages__image {
     flex: 0 0 auto;
     align-self: stretch;
     width: 100%;
@@ -6456,7 +6462,7 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-advantages__button {
+  .company-advantages__button {
     transition: none;
   }
 }
@@ -7990,8 +7996,7 @@ body.mob-filter-open { overflow: hidden; }
    PRICES PAGE
    ========================================================================== */
 .prices {
-  margin-top: 5px;
-  width: 100%;
+  margin: 0 5px 5px;
   color: #4d4d4d;
   background: #ffffff;
   border-radius: 0.5556rem;
@@ -8066,32 +8071,32 @@ body.mob-filter-open { overflow: hidden; }
   text-underline-offset: 0.1667rem;
 }
 
-:is(.prices__table-container, .price-table) {
+.prices-table {
   gap: 20px;
   width: 100%;
 }
 
 /* ===== Фильтры (десктоп) ===== */
 
-:is(.prices__filters, .price-table__filters) {
+.prices-table__filters {
   display: flex;
   justify-content: space-between;
   gap: 1.6667rem;
   width: 100%;
 }
 
-:is(.prices__filter-group, .price-table__filter-group),
-:is(.prices__dimensions, .price-table__dimensions) {
+.prices-table__filter-group,
+.prices-table__dimensions {
   display: flex;
   align-items: center;
   gap: 1.6667rem;
 }
 
-:is(.prices__filter-group, .price-table__filter-group) {
+.prices-table__filter-group {
   gap: 50px;
 }
 
-:is(.prices__fieldset, .price-table__fieldset) {
+.prices-table__fieldset {
   display: flex;
   align-items: center;
   gap: 1.6667rem;
@@ -8101,7 +8106,7 @@ body.mob-filter-open { overflow: hidden; }
   border: 0;
 }
 
-:is(.prices__fieldset, .price-table__fieldset) legend {
+.prices-table__fieldset legend {
   float: left;
   padding: 0;
   color: #272629;
@@ -8113,7 +8118,7 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-:is(.prices__segmented, .price-table__segmented) {
+.prices-table__segmented {
   display: flex;
   align-items: center;
   gap: 0.2222rem;
@@ -8122,7 +8127,7 @@ body.mob-filter-open { overflow: hidden; }
   background: #f5f8f7;
 }
 
-:is(.prices__option, .price-table__option) {
+.prices-table__option {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8138,16 +8143,16 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-:is(.prices__option, .price-table__option).is-active {
+.prices-table__option.is-active {
   background: #ffffff;
 }
 
-:is(.prices__option, .price-table__option):focus-visible {
+.prices-table__option:focus-visible {
   outline: 0.1111rem solid #324c88;
   outline-offset: 0.1111rem;
 }
 
-:is(.prices__dimension, .price-table__dimension) {
+.prices-table__dimension {
   display: flex;
   align-items: center;
   gap: 1.1111rem;
@@ -8159,20 +8164,20 @@ body.mob-filter-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-:is(.prices__dimension, .price-table__dimension) :is(.filter-dropdown__button, .price-table__dropdown-button) {
+.prices-table__dimension :is(.filter-dropdown__button, .prices-table__dropdown-button) {
   background: #324c880a;
   color: #272629;
 }
 
 /* ===== Таблица ===== */
 
-:is(.prices__table-wrap, .price-table__table-wrap) {
+.prices-table__table-wrap {
   width: 100%;
   overflow-x: auto;
   border-radius: 0.5556rem;
 }
 
-:is(.prices__table, .price-table__table) {
+.prices-table__table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0.1111rem 4px;
@@ -8187,12 +8192,12 @@ body.mob-filter-open { overflow: hidden; }
   border-radius: 10px;
 }
 
-:is(.prices__label-column, .price-table__label-column) {
+.prices-table__label-column {
   width: 38.34%;
 }
 
-:is(.prices__table, .price-table__table) th,
-:is(.prices__table, .price-table__table) td {
+.prices-table__table th,
+.prices-table__table td {
   padding: 0.7778rem 1rem;
   background: #ffffff;
   text-align: center;
@@ -8200,29 +8205,29 @@ body.mob-filter-open { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
-:is(.prices__table, .price-table__table) thead th {
+.prices-table__table thead th {
   background: #e2e8ed;
   color: #324c88;
   text-align: left;
 }
 
-:is(.prices__table, .price-table__table) thead th:first-child {
+.prices-table__table thead th:first-child {
   border-top-left-radius: 0.7778rem;
 }
 
-:is(.prices__table, .price-table__table) thead th:last-child {
+.prices-table__table thead th:last-child {
   border-top-right-radius: 0.7778rem;
 }
 
-:is(.prices__table, .price-table__table) tbody th {
+.prices-table__table tbody th {
   text-align: left;
 }
 
-:is(.prices__table, .price-table__table) tbody th span {
+.prices-table__table tbody th span {
   display: block;
 }
 
-:is(.prices__table, .price-table__table) small {
+.prices-table__table small {
   display: block;
   margin-top: 0.4446rem;
   color: #5d5d5dcc;
@@ -8233,27 +8238,27 @@ body.mob-filter-open { overflow: hidden; }
   text-transform: none;
 }
 
-:is(.prices__table, .price-table__table) tfoot th,
-:is(.prices__table, .price-table__table) tfoot td {
+.prices-table__table tfoot th,
+.prices-table__table tfoot td {
   padding: 20.5px 18px;
   background: #324c88;
   color: #ffffff;
 }
 
-:is(.prices__table, .price-table__table) tfoot th {
+.prices-table__table tfoot th {
   border-bottom-left-radius: 0.7778rem;
   text-align: left;
 }
 
-:is(.prices__table, .price-table__table) tfoot td:last-child {
+.prices-table__table tfoot td:last-child {
   border-bottom-right-radius: 0.7778rem;
 }
 
 /* ===== Мобильные блоки (скрыты на десктопе) ===== */
 
 .prices__notice-toggle,
-:is(.prices__mobile-summary, .price-table__mobile-summary),
-:is(.prices__mobile-table, .price-table__mobile-table) {
+.prices-table__mobile-summary,
+.prices-table__mobile-table {
   display: none;
 }
 
@@ -8300,68 +8305,68 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 1.5455;
   }
 
-  :is(.prices__filters, .price-table__filters),
-  :is(.prices__filter-group, .price-table__filter-group) {
+  .prices-table__filters,
+  .prices-table__filter-group {
     gap: 36px;
   }
 
-  :is(.prices__dimensions, .price-table__dimensions) {
+  .prices-table__dimensions {
     gap: 1.1111rem;
   }
 
-  :is(.prices__fieldset, .price-table__fieldset) {
+  .prices-table__fieldset {
     gap: 1rem;
   }
 
-  :is(.prices__fieldset, .price-table__fieldset) legend {
+  .prices-table__fieldset legend {
     font-size: 0.8889rem;
   }
 
-  :is(.prices__option, .price-table__option) {
+  .prices-table__option {
     min-height: 0;
     padding: 0.6667rem 0.7778rem;
     font-size: 0.8889rem;
   }
 
-  :is(.prices__dimension, .price-table__dimension) {
+  .prices-table__dimension {
     font-size: 0.8889rem;
   }
 
-  :is(.prices__table, .price-table__table) {
+  .prices-table__table {
     font-size: 0.8889rem;
   }
 
-  :is(.prices__label-column, .price-table__label-column) {
+  .prices-table__label-column {
     width: 540px;
   }
 
-  :is(.prices__table, .price-table__table) td,
-  :is(.prices__table, .price-table__table) tfoot td {
+  .prices-table__table td,
+  .prices-table__table tfoot td {
     padding-left: 12px;
     padding-right: 12px;
   }
 
-  :is(.prices__table, .price-table__table) thead th {
+  .prices-table__table thead th {
     font-size: 1rem;
   }
 
-  :is(.prices__table, .price-table__table) small {
+  .prices-table__table small {
     font-size: 14px;
   }
 }
 
 @media (max-width: 1400px) {
-  :is(.prices__filters, .price-table__filters) {
+  .prices-table__filters {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  :is(.prices__filter-group, .price-table__filter-group),
-  :is(.prices__dimensions, .price-table__dimensions) {
+  .prices-table__filter-group,
+  .prices-table__dimensions {
     flex-wrap: wrap;
   }
 
-  :is(.prices__table, .price-table__table) {
+  .prices-table__table {
     min-width: 61.1111rem;
   }
 }
@@ -8378,15 +8383,15 @@ body.mob-filter-open { overflow: hidden; }
     line-height: 30px;
   }
 
-  :is(.prices__filters, .price-table__filters) {
+  .prices-table__filters {
     display: none;
   }
 
-  :is(.prices__table-container, .price-table) .mob-filter-button {
+  .prices-table .mob-filter-button {
     display: flex;
   }
 
-  :is(.prices__table-container, .price-table) .mob-filter-overlay:not([hidden]) {
+  .prices-table .mob-filter-overlay:not([hidden]) {
     display: flex;
   }
 
@@ -8394,7 +8399,7 @@ body.mob-filter-open { overflow: hidden; }
     overflow: hidden;
   }
 
-  :is(.prices__mobile-summary, .price-table__mobile-summary) {
+  .prices-table__mobile-summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8333rem 36px;
@@ -8407,22 +8412,22 @@ body.mob-filter-open { overflow: hidden; }
     text-transform: uppercase;
   }
 
-  :is(.prices__mobile-summary, .price-table__mobile-summary) p {
+  .prices-table__mobile-summary p {
     margin: 0;
   }
 
-  :is(.prices__mobile-summary-title, .price-table__mobile-summary-title) {
+  .prices-table__mobile-summary-title {
     grid-column: 1 / -1;
     line-height: 1.2222rem;
   }
 
-  :is(.prices__mobile-summary-item, .price-table__mobile-summary-item) {
+  .prices-table__mobile-summary-item {
     display: flex;
     flex-direction: column;
     gap: 0.5556rem;
   }
 
-  :is(.prices__mobile-summary-item, .price-table__mobile-summary-item) small {
+  .prices-table__mobile-summary-item small {
     color: #2c2c2c80;
     font-family: "Onest-Medium", sans-serif;
     font-size: 15px;
@@ -8431,15 +8436,15 @@ body.mob-filter-open { overflow: hidden; }
     text-transform: none;
   }
 
-  :is(.prices__table-wrap, .price-table__table-wrap) {
+  .prices-table__table-wrap {
     overflow: visible;
   }
 
-  :is(.prices__table, .price-table__table) {
+  .prices-table__table {
     display: none;
   }
 
-  :is(.prices__mobile-table, .price-table__mobile-table) {
+  .prices-table__mobile-table {
     display: block;
     width: 100%;
     padding: 4px;
@@ -8449,14 +8454,14 @@ body.mob-filter-open { overflow: hidden; }
     border-radius: 10px;
   }
 
-  :is(.prices__mobile-table-heading, .price-table__mobile-table-heading) {
+  .prices-table__mobile-table-heading {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 0.1111rem;
     margin-bottom: 0.1111rem;
   }
 
-  :is(.prices__mobile-table-heading, .price-table__mobile-table-heading) span {
+  .prices-table__mobile-table-heading span {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -8472,22 +8477,22 @@ body.mob-filter-open { overflow: hidden; }
     text-transform: uppercase;
   }
 
-  :is(.prices__mobile-table-heading, .price-table__mobile-table-heading) span:first-child {
+  .prices-table__mobile-table-heading span:first-child {
     border-top-left-radius: 0.7778rem;
   }
 
-  :is(.prices__mobile-table-heading, .price-table__mobile-table-heading) span:last-child {
+  .prices-table__mobile-table-heading span:last-child {
     border-top-right-radius: 0.7778rem;
   }
 
-  :is(.prices__mobile-table-row, .price-table__mobile-table-row) {
+  .prices-table__mobile-table-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 0.1111rem;
     margin-bottom: 0.2222rem;
   }
 
-  :is(.prices__mobile-table-row, .price-table__mobile-table-row) span {
+  .prices-table__mobile-table-row span {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -8501,23 +8506,23 @@ body.mob-filter-open { overflow: hidden; }
     white-space: nowrap;
   }
 
-  :is(.prices__mobile-table-total, .price-table__mobile-table-total) {
+  .prices-table__mobile-table-total {
     min-height: 3.8889rem;
     margin-bottom: 0;
   }
 
-  :is(.prices__mobile-table-total, .price-table__mobile-table-total) span {
+  .prices-table__mobile-table-total span {
     background: #324c88;
     color: #ffffff;
     font-size: 0.8333rem;
     line-height: 1.3333rem;
   }
 
-  :is(.prices__mobile-table-total, .price-table__mobile-table-total) span:first-child {
+  .prices-table__mobile-table-total span:first-child {
     border-bottom-left-radius: 0.7778rem;
   }
 
-  :is(.prices__mobile-table-total, .price-table__mobile-table-total) span:last-child {
+  .prices-table__mobile-table-total span:last-child {
     border-bottom-right-radius: 0.7778rem;
   }
 
@@ -8571,11 +8576,11 @@ body.mob-filter-open { overflow: hidden; }
   }
 
   .prices__title {
-    font-size: 1.3333rem;
+    font-size: 20px;
     line-height: 1.7778rem;
   }
 
-  :is(.prices__table-container, .price-table) {
+  .prices-table {
     gap: 17px;
   }
 
@@ -8627,17 +8632,17 @@ body.mob-filter-open { overflow: hidden; }
     transform: rotate(180deg);
   }
 
-  :is(.prices__mobile-summary, .price-table__mobile-summary) {
+  .prices-table__mobile-summary {
     grid-template-columns: minmax(0, 1fr);
     font-size: 14px;
   }
 
-  :is(.prices__mobile-summary-item, .price-table__mobile-summary-item) small {
+  .prices-table__mobile-summary-item small {
     font-size: 13px;
   }
 
-  :is(.prices__mobile-table-heading, .price-table__mobile-table-heading),
-  :is(.prices__mobile-table-row, .price-table__mobile-table-row) {
+  .prices-table__mobile-table-heading,
+  .prices-table__mobile-table-row {
     grid-template-columns: 5.5556rem minmax(0, 1fr);
   }
 
@@ -10708,11 +10713,11 @@ body.mob-filter-open { overflow: hidden; }
 }
 
 
-.buildings-prices .price-table__table-panels {
+.prices-table__table-panels {
   width: 100%;
 }
 
-.buildings-prices .price-table__table-wrap[hidden] {
+.prices-table__table-wrap[hidden] {
   display: none !important;
 }
 
@@ -11802,3 +11807,130 @@ body.mob-filter-open { overflow: hidden; }
   }
 }
 
+/* ==========================================================================
+   WEBSTEEL VALUE — SHARED COMPONENT
+   ========================================================================== */
+
+/* websteel-value */
+.websteel-value {
+  margin: 0 5px 5px;
+  padding: 64px 40px;
+  border-radius: 0.5556rem;
+  background-color: #ffffff;
+}
+.websteel-value__container {
+  max-width: 1700px;
+  margin: auto;
+  padding: 78px 96px;
+  background-color: #f7f8fa;
+  border-radius: 30px;
+  gap: 55px;
+  justify-content: space-between;
+}
+.websteel-value__content {
+  max-width: 690px;
+  flex-shrink: 0;
+  gap: 48px;
+}
+.websteel-value__header {
+  gap: 24px;
+}
+.websteel-value__title {
+  text-align: left;
+  line-height: 160%;
+  color: #4d4d4d;
+}
+.websteel-value__descr {
+  font-size: 24px;
+  line-height: 160%;
+  color: #5d5d5d;
+}
+.websteel-value__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.websteel-value__buttons .btn {
+  padding: 32px 40px;
+}
+.websteel-value__buttons .tertiary-btn {
+  border: 1px solid #324c88;
+}
+.websteel-value__image {
+  max-width: 540px;
+}
+.websteel-value__image img {
+  display: block;
+}
+@media screen and (max-width: 1300px) {
+  .websteel-value__content {
+    flex-shrink: 1;
+  }
+  .websteel-value__image {
+    max-width: 372px;
+    width: 44%;
+    flex-shrink: 0;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .websteel-value {
+    padding: 40px;
+  }
+  .websteel-value__container {
+    padding: 40px;
+    align-items: start;
+  }
+  .websteel-value__title {
+    line-height: 32px;
+  }
+  .websteel-value__descr {
+    font-size: 18px;
+  }
+  .websteel-value__buttons .btn {
+    padding: 26px 32px;
+    min-width: 297px;
+  }
+}
+@media screen and (max-width: 850px) {
+  .websteel-value__container {
+    gap: 24px;
+  }
+  .websteel-value__image {
+    width: 30%;
+  }
+  .websteel-value__buttons .btn {
+    padding: 18px 26px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .websteel-value {
+    padding: 10px;
+  }
+  .websteel-value__container {
+    flex-direction: column;
+  }
+  .websteel-value__image {
+    width: 200px;
+    align-self: center;
+  }
+}
+@media screen and (max-width: 480px) {
+  .websteel-value__container {
+    padding: 20px 10px;
+  }
+  .websteel-value__header {
+    gap: 14px;
+  }
+  .websteel-value__content {
+    gap: 14px;
+  }
+  .websteel-value__title {
+    line-height: 26px;
+  }
+  .websteel-value__descr {
+    font-size: 14px;
+  }
+  .websteel-value__buttons .btn {
+    width: 100%;
+  }
+}
