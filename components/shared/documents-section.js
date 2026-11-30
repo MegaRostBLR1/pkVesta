@@ -1,19 +1,25 @@
 (() => {
   let documentsSectionInstanceId = 0;
   const initializedSections = new WeakSet();
+  const sectionCleanups = new WeakMap();
+  const mobileViewport = window.matchMedia('(max-width: 680px)');
 
-  function initDocumentsSection(root = document) {
-    if (!root || typeof root.querySelectorAll !== 'function') {
-      return;
-    }
-
+  function getSections(root) {
     const sections = Array.from(root.querySelectorAll('.documents-section'));
 
     if (root.nodeType === 1 && root.matches('.documents-section')) {
       sections.unshift(root);
     }
 
-    sections.forEach((section) => {
+    return sections;
+  }
+
+  function initDocumentsSection(root = document) {
+    if (!root || typeof root.querySelectorAll !== 'function') {
+      return;
+    }
+
+    getSections(root).forEach((section) => {
       if (initializedSections.has(section)) {
         return;
       }
@@ -45,27 +51,91 @@
         return;
       }
 
+      const cards = Array.from(grid.querySelectorAll('.documents-section__card'));
       const label = moreButton.querySelector('span');
       const expandedClass = 'documents-section__grid--expanded';
 
-      const setExpanded = (expanded) => {
+      let initialVisibleCount = mobileViewport.matches ? 2 : 8;
+      let visibleCount = Math.min(initialVisibleCount, cards.length);
+
+      const render = () => {
+        cards.forEach((card, index) => {
+          card.hidden = index >= visibleCount;
+        });
+
+        const expanded = visibleCount > initialVisibleCount;
+        const allVisible = visibleCount >= cards.length;
+
         grid.classList.toggle(expandedClass, expanded);
         moreButton.setAttribute('aria-expanded', String(expanded));
+        moreButton.hidden = cards.length <= initialVisibleCount;
 
         if (label) {
-          label.textContent = expanded ? 'Скрыть' : 'Показать еще';
+          label.textContent = allVisible ? 'Скрыть' : 'Показать еще';
         }
       };
 
-      setExpanded(grid.classList.contains(expandedClass));
+      const handleMoreClick = () => {
+        if (visibleCount >= cards.length) {
+          visibleCount = Math.min(initialVisibleCount, cards.length);
+        } else {
+          visibleCount = Math.min(visibleCount + 4, cards.length);
+        }
 
-      moreButton.addEventListener('click', () => {
-        setExpanded(!grid.classList.contains(expandedClass));
+        render();
+      };
+
+      const handleViewportChange = () => {
+        const wasCollapsed = visibleCount === initialVisibleCount;
+        initialVisibleCount = mobileViewport.matches ? 2 : 8;
+
+        if (wasCollapsed || visibleCount < initialVisibleCount) {
+          visibleCount = Math.min(initialVisibleCount, cards.length);
+        }
+
+        render();
+      };
+
+      const addViewportListener = () => {
+        if (typeof mobileViewport.addEventListener === 'function') {
+          mobileViewport.addEventListener('change', handleViewportChange);
+        } else {
+          mobileViewport.addListener(handleViewportChange);
+        }
+      };
+
+      const removeViewportListener = () => {
+        if (typeof mobileViewport.removeEventListener === 'function') {
+          mobileViewport.removeEventListener('change', handleViewportChange);
+        } else {
+          mobileViewport.removeListener(handleViewportChange);
+        }
+      };
+
+      moreButton.addEventListener('click', handleMoreClick);
+      addViewportListener();
+      sectionCleanups.set(section, () => {
+        moreButton.removeEventListener('click', handleMoreClick);
+        removeViewportListener();
       });
 
       initializedSections.add(section);
+      render();
+    });
+  }
+
+  function destroyDocumentsSection(root = document) {
+    if (!root || typeof root.querySelectorAll !== 'function') {
+      return;
+    }
+
+    getSections(root).forEach((section) => {
+      sectionCleanups.get(section)?.();
+      sectionCleanups.delete(section);
+      initializedSections.delete(section);
     });
   }
 
   window.initDocumentsSection = initDocumentsSection;
+  window.destroyDocumentsSection = destroyDocumentsSection;
 })();
