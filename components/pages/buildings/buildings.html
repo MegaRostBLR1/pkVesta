@@ -1263,18 +1263,18 @@
   <div class="buildings-prices__container flex-col">
     <h2 class="buildings-prices__title" id="buildings-prices__title">Цены</h2>
 
-    <div class="price-table flex-col">
-      <form class="price-table__filters" aria-label="Параметры здания">
-        <div class="price-table__filter-group">
-          <fieldset class="price-table__fieldset">
+    <div class="prices-table flex-col">
+      <form class="prices-table__filters" aria-label="Параметры здания">
+        <div class="prices-table__filter-group">
+          <fieldset class="prices-table__fieldset">
             <legend>Регион:</legend>
-            <div class="price-table__segmented" data-segmented="region">
-              <button class="price-table__option is-active" type="button" aria-pressed="true" data-filter-value="Россия">
+            <div class="prices-table__segmented" data-segmented="region">
+              <button class="prices-table__option is-active" type="button" aria-pressed="true" data-filter-value="Россия">
                 Россия
               </button>
-              <button class="price-table__option" type="button" aria-pressed="false" data-filter-value="СНГ">СНГ</button>
+              <button class="prices-table__option" type="button" aria-pressed="false" data-filter-value="СНГ">СНГ</button>
               <button
-                class="price-table__option"
+                class="prices-table__option"
                 type="button"
                 aria-pressed="false"
                 data-filter-value="Африка и Ближний Восток">
@@ -1282,49 +1282,49 @@
               </button>
             </div>
           </fieldset>
-          <fieldset class="price-table__fieldset">
+          <fieldset class="prices-table__fieldset">
             <legend>Кровля:</legend>
-            <div class="price-table__segmented" data-segmented="roof">
+            <div class="prices-table__segmented" data-segmented="roof">
               <button
-                class="price-table__option is-active"
+                class="prices-table__option is-active"
                 type="button"
                 aria-pressed="true"
                 data-filter-value="Двухскатная">
                 Двухскатная
               </button>
-              <button class="price-table__option" type="button" aria-pressed="false" data-filter-value="Плоская">
+              <button class="prices-table__option" type="button" aria-pressed="false" data-filter-value="Плоская">
                 Плоская
               </button>
             </div>
           </fieldset>
         </div>
 
-        <div class="price-table__dimensions">
-          <div class="price-table__dimension">
-            <span id="price-table-width-label">Ширина:</span>
-            <div class="price-table__dropdown">
+        <div class="prices-table__dimensions">
+          <div class="prices-table__dimension">
+            <span id="prices-table-width-label">Ширина:</span>
+            <div class="prices-table__dropdown">
               <button
-                class="price-table__dropdown-button"
+                class="prices-table__dropdown-button"
                 type="button"
                 aria-expanded="false"
-                aria-controls="price-table-width-options"
-                aria-labelledby="price-table-width-label price-table-width-value"
+                aria-controls="prices-table-width-options"
+                aria-labelledby="prices-table-width-label prices-table-width-value"
                 data-filter-type="width"
                 data-label="">
-                <span id="price-table-width-value">12 м</span>
+                <span id="prices-table-width-value">12 м</span>
                 <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path
                     d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
                 </svg>
               </button>
               <div
-                class="price-table__dropdown-menu"
-                id="price-table-width-options"
+                class="prices-table__dropdown-menu"
+                id="prices-table-width-options"
                 role="listbox"
                 aria-label="Выберите ширину"
                 hidden>
                 <button
-                  class="price-table__dropdown-option is-selected"
+                  class="prices-table__dropdown-option is-selected"
                   type="button"
                   role="option"
                   aria-selected="true"
@@ -1332,7 +1332,7 @@
                   12 м
                 </button>
                 <button
-                  class="price-table__dropdown-option"
+                  class="prices-table__dropdown-option"
                   type="button"
                   role="option"
                   aria-selected="false"
@@ -1340,7 +1340,7 @@
                   18 м
                 </button>
                 <button
-                  class="price-table__dropdown-option"
+                  class="prices-table__dropdown-option"
                   type="button"
                   role="option"
                   aria-selected="false"
@@ -1348,7 +1348,7 @@
                   24 м
                 </button>
                 <button
-                  class="price-table__dropdown-option"
+                  class="prices-table__dropdown-option"
                   type="button"
                   role="option"
                   aria-selected="false"
@@ -1359,31 +1359,31 @@
             </div>
           </div>
 
-          <div class="price-table__dimension">
-            <span id="price-table-height-label">Высота:</span>
-            <div class="price-table__dropdown">
+          <div class="prices-table__dimension">
+            <span id="prices-table-height-label">Высота:</span>
+            <div class="prices-table__dropdown">
               <button
-                class="price-table__dropdown-button"
+                class="prices-table__dropdown-button"
                 type="button"
                 aria-expanded="false"
-                aria-controls="price-table-height-options"
-                aria-labelledby="price-table-height-label price-table-height-value"
+                aria-controls="prices-table-height-options"
+                aria-labelledby="prices-table-height-label prices-table-height-value"
                 data-filter-type="height"
                 data-label="">
-                <span id="price-table-height-value">4 м</span>
+                <span id="prices-table-height-value">4 м</span>
                 <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path
                     d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
                 </svg>
               </button>
               <div
-                class="price-table__dropdown-menu"
-                id="price-table-height-options"
+                class="prices-table__dropdown-menu"
+                id="prices-table-height-options"
                 role="listbox"
                 aria-label="Выберите высоту"
                 hidden>
                 <button
-                  class="price-table__dropdown-option is-selected"
+                  class="prices-table__dropdown-option is-selected"
                   type="button"
                   role="option"
                   aria-selected="true"
@@ -1391,7 +1391,7 @@
                   4 м
                 </button>
                 <button
-                  class="price-table__dropdown-option"
+                  class="prices-table__dropdown-option"
                   type="button"
                   role="option"
                   aria-selected="false"
@@ -1399,7 +1399,7 @@
                   5 м
                 </button>
                 <button
-                  class="price-table__dropdown-option"
+                  class="prices-table__dropdown-option"
                   type="button"
                   role="option"
                   aria-selected="false"
@@ -1407,7 +1407,7 @@
                   6 м
                 </button>
                 <button
-                  class="price-table__dropdown-option"
+                  class="prices-table__dropdown-option"
                   type="button"
                   role="option"
                   aria-selected="false"
@@ -1420,24 +1420,204 @@
         </div>
       </form>
 
-            <div class="price-table__mobile-summary">
-        <p class="price-table__mobile-summary-title">С 22% НДС. Поставка — EXW.</p>
-        <div class="price-table__mobile-summary-item">
+            <div class="prices-table__mobile-summary">
+        <p class="prices-table__mobile-summary-title">С 22% НДС. Поставка — EXW.</p>
+        <div class="prices-table__mobile-summary-item">
           <p>Сроки проектирования и изготовления, мес</p>
           <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
         </div>
-        <div class="price-table__mobile-summary-item">
+        <div class="prices-table__mobile-summary-item">
           <p>Несущий каркас, RUB</p>
-          <small data-price-table-mobile-roof-note>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+          <small data-prices-table-mobile-roof-note>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
         </div>
       </div>
 
-      <div data-mobile-price-filter></div>
+      <button
+          class="mob-filter-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="prices-table-filter-dialog">
+          <span>Параметры</span>
+          <img src="./static/images/news/settings-ic.svg" alt="" aria-hidden="true" />
+        </button>
 
-      <div class="price-table__table-panels" data-price-table-panels>
+        <div class="mob-filter-overlay" id="prices-table-filter-dialog" hidden>
+          <div
+            class="mob-filter-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prices-table-filter-title"
+            tabindex="-1">
+            <div class="mob-filter-dialog__header">
+              <h2 class="mob-filter-dialog__title" id="prices-table-filter-title">Параметры</h2>
+              <button class="mob-filter-dialog__close" type="button" aria-label="Закрыть параметры">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <path
+                    d="M18 6L6 18"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor" />
+                  <path
+                    d="M6 6L18 18"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="mob-filter-dialog__content">
+              <div class="mob-filter-dialog__group" role="group" aria-labelledby="prices-table-region-title">
+                <div class="mob-filter-dialog__group-title" id="prices-table-region-title">Регион:</div>
+                <div class="mob-filter-dialog__list" data-filter-list="region">
+                  <button
+                    class="mob-filter-dialog__option is-selected"
+                    type="button"
+                    aria-pressed="true"
+                    data-filter-value="Россия">
+                    Россия
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="СНГ">
+                    СНГ
+                  </button>
+                  <button
+                    class="mob-filter-dialog__option"
+                    type="button"
+                    aria-pressed="false"
+                    data-filter-value="Африка и Ближний Восток">
+                    Африка и Ближний Восток
+                  </button>
+                </div>
+              </div>
+
+              <div class="mob-filter-dialog__group" role="group" aria-labelledby="prices-table-width-title">
+                <div class="mob-filter-dialog__group-title" id="prices-table-width-title">Ширина:</div>
+                <div class="mob-filter-dialog__list" data-filter-list="width">
+                  <button
+                    class="mob-filter-dialog__option is-selected"
+                    type="button"
+                    aria-pressed="true"
+                    data-filter-value="12 м">
+                    12 м
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="18 м">
+                    18 м
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="24 м">
+                    24 м
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="30 м">
+                    30 м
+                  </button>
+                </div>
+                <button
+                  class="mob-filter-dialog__show-more"
+                  type="button"
+                  aria-expanded="false"
+                  data-expand-list="width">
+                  <span>Показать еще</span>
+                  <svg
+                    class="mob-filter-dialog__show-more-icon"
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M6 9L12 15L18 9"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="currentColor" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mob-filter-dialog__group" role="group" aria-labelledby="prices-table-height-title">
+                <div class="mob-filter-dialog__group-title" id="prices-table-height-title">Высота:</div>
+                <div class="mob-filter-dialog__list" data-filter-list="height">
+                  <button
+                    class="mob-filter-dialog__option is-selected"
+                    type="button"
+                    aria-pressed="true"
+                    data-filter-value="4 м">
+                    4 м
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="5 м">
+                    5 м
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="6 м">
+                    6 м
+                  </button>
+                  <button class="mob-filter-dialog__option" type="button" aria-pressed="false" data-filter-value="7 м">
+                    7 м
+                  </button>
+                </div>
+                <button
+                  class="mob-filter-dialog__show-more"
+                  type="button"
+                  aria-expanded="false"
+                  data-expand-list="height">
+                  <span>Показать еще</span>
+                  <svg
+                    class="mob-filter-dialog__show-more-icon"
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M6 9L12 15L18 9"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="currentColor" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mob-filter-dialog__group" role="group" aria-labelledby="prices-table-roof-title">
+                <div class="mob-filter-dialog__group-title" id="prices-table-roof-title">Кровля:</div>
+                <div class="mob-filter-dialog__list" data-filter-list="roof">
+                  <button
+                    class="mob-filter-dialog__option is-selected"
+                    type="button"
+                    aria-pressed="true"
+                    data-filter-value="Двухскатная">
+                    Двухскатная
+                  </button>
+                  <button
+                    class="mob-filter-dialog__option"
+                    type="button"
+                    aria-pressed="false"
+                    data-filter-value="Плоская">
+                    Плоская
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mob-filter-overlay__back-wrapper">
+            <button class="mob-filter-overlay__back" type="button">Назад</button>
+          </div>
+        </div>
+
+      <div class="prices-table__table-panels" data-prices-table-panels>
         <div
-          class="price-table__table-wrap"
-          data-price-table-panel
+          class="prices-table__table-wrap"
+          data-prices-table-panel
           data-region="Россия"
           data-roof="Двухскатная"
           data-vat-label="С 22% НДС"
@@ -1446,9 +1626,9 @@
           role="region"
           aria-label="Таблица цен: Россия, двухскатная кровля"
           aria-hidden="false">
-          <table class="price-table__table">
+          <table class="prices-table__table">
             <colgroup>
-              <col class="price-table__label-column" />
+              <col class="prices-table__label-column" />
               <col span="6" />
             </colgroup>
             <thead>
@@ -1505,36 +1685,36 @@
             </tfoot>
           </table>
 
-          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="price-table__mobile-table-heading" aria-hidden="true">
+          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="prices-table__mobile-table-heading" aria-hidden="true">
               <span>Длина, м</span>
               <span>Цена, RUB</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>30</span>
               <span>891 588</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>36</span>
               <span>1 133 396</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>42</span>
               <span>1 290 252</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>48</span>
               <span>1 447 108</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>54</span>
               <span>1 603 964</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>60</span>
               <span>1 760 820</span>
             </div>
-            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
               <span>Итого от:</span>
               <span>891 588</span>
             </div>
@@ -1542,8 +1722,8 @@
         </div>
 
         <div
-          class="price-table__table-wrap"
-          data-price-table-panel
+          class="prices-table__table-wrap"
+          data-prices-table-panel
           data-region="Россия"
           data-roof="Плоская"
           data-vat-label="С 22% НДС"
@@ -1552,9 +1732,9 @@
           role="region"
           aria-label="Таблица цен: Россия, плоская кровля"
           aria-hidden="true" hidden>
-          <table class="price-table__table">
+          <table class="prices-table__table">
             <colgroup>
-              <col class="price-table__label-column" />
+              <col class="prices-table__label-column" />
               <col span="6" />
             </colgroup>
             <thead>
@@ -1611,36 +1791,36 @@
             </tfoot>
           </table>
 
-          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="price-table__mobile-table-heading" aria-hidden="true">
+          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="prices-table__mobile-table-heading" aria-hidden="true">
               <span>Длина, м</span>
               <span>Цена, RUB</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>30</span>
               <span>1 059 648</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>36</span>
               <span>1 335 068</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>42</span>
               <span>1 525 536</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>48</span>
               <span>1 716 004</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>54</span>
               <span>1 906 472</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>60</span>
               <span>2 096 939</span>
             </div>
-            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
               <span>Итого от:</span>
               <span>1 059 648</span>
             </div>
@@ -1648,8 +1828,8 @@
         </div>
 
         <div
-          class="price-table__table-wrap"
-          data-price-table-panel
+          class="prices-table__table-wrap"
+          data-prices-table-panel
           data-region="СНГ"
           data-roof="Двухскатная"
           data-vat-label="С 22% НДС"
@@ -1658,9 +1838,9 @@
           role="region"
           aria-label="Таблица цен: СНГ, двухскатная кровля"
           aria-hidden="true" hidden>
-          <table class="price-table__table">
+          <table class="prices-table__table">
             <colgroup>
-              <col class="price-table__label-column" />
+              <col class="prices-table__label-column" />
               <col span="6" />
             </colgroup>
             <thead>
@@ -1717,36 +1897,36 @@
             </tfoot>
           </table>
 
-          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="price-table__mobile-table-heading" aria-hidden="true">
+          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="prices-table__mobile-table-heading" aria-hidden="true">
               <span>Длина, м</span>
               <span>Цена, RUB</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>30</span>
               <span>891 588</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>36</span>
               <span>1 133 396</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>42</span>
               <span>1 290 252</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>48</span>
               <span>1 447 108</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>54</span>
               <span>1 603 964</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>60</span>
               <span>1 760 820</span>
             </div>
-            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
               <span>Итого от:</span>
               <span>891 588</span>
             </div>
@@ -1754,8 +1934,8 @@
         </div>
 
         <div
-          class="price-table__table-wrap"
-          data-price-table-panel
+          class="prices-table__table-wrap"
+          data-prices-table-panel
           data-region="СНГ"
           data-roof="Плоская"
           data-vat-label="Без НДС"
@@ -1764,9 +1944,9 @@
           role="region"
           aria-label="Таблица цен: СНГ, плоская кровля"
           aria-hidden="true" hidden>
-          <table class="price-table__table">
+          <table class="prices-table__table">
             <colgroup>
-              <col class="price-table__label-column" />
+              <col class="prices-table__label-column" />
               <col span="6" />
             </colgroup>
             <thead>
@@ -1823,36 +2003,36 @@
             </tfoot>
           </table>
 
-          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="price-table__mobile-table-heading" aria-hidden="true">
+          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="prices-table__mobile-table-heading" aria-hidden="true">
               <span>Длина, м</span>
               <span>Цена, RUB</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>30</span>
               <span>821 227</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>36</span>
               <span>1 034 678</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>42</span>
               <span>1 182 290</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>48</span>
               <span>1 329 903</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>54</span>
               <span>1 477 516</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>60</span>
               <span>1 625 128</span>
             </div>
-            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
               <span>Итого от:</span>
               <span>821 227</span>
             </div>
@@ -1860,8 +2040,8 @@
         </div>
 
         <div
-          class="price-table__table-wrap"
-          data-price-table-panel
+          class="prices-table__table-wrap"
+          data-prices-table-panel
           data-region="Африка и Ближний Восток"
           data-roof="Двухскатная"
           data-vat-label="С 22% НДС"
@@ -1870,9 +2050,9 @@
           role="region"
           aria-label="Таблица цен: Африка и Ближний Восток, двухскатная кровля"
           aria-hidden="true" hidden>
-          <table class="price-table__table">
+          <table class="prices-table__table">
             <colgroup>
-              <col class="price-table__label-column" />
+              <col class="prices-table__label-column" />
               <col span="6" />
             </colgroup>
             <thead>
@@ -1929,36 +2109,36 @@
             </tfoot>
           </table>
 
-          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="price-table__mobile-table-heading" aria-hidden="true">
+          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="prices-table__mobile-table-heading" aria-hidden="true">
               <span>Длина, м</span>
               <span>Цена, RUB</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>30</span>
               <span>891 588</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>36</span>
               <span>1 133 396</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>42</span>
               <span>1 290 252</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>48</span>
               <span>1 447 108</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>54</span>
               <span>1 603 964</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>60</span>
               <span>1 760 820</span>
             </div>
-            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
               <span>Итого от:</span>
               <span>891 588</span>
             </div>
@@ -1966,8 +2146,8 @@
         </div>
 
         <div
-          class="price-table__table-wrap"
-          data-price-table-panel
+          class="prices-table__table-wrap"
+          data-prices-table-panel
           data-region="Африка и Ближний Восток"
           data-roof="Плоская"
           data-vat-label="Без НДС"
@@ -1976,9 +2156,9 @@
           role="region"
           aria-label="Таблица цен: Африка и Ближний Восток, плоская кровля"
           aria-hidden="true" hidden>
-          <table class="price-table__table">
+          <table class="prices-table__table">
             <colgroup>
-              <col class="price-table__label-column" />
+              <col class="prices-table__label-column" />
               <col span="6" />
             </colgroup>
             <thead>
@@ -2035,36 +2215,36 @@
             </tfoot>
           </table>
 
-          <div class="price-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="price-table__mobile-table-heading" aria-hidden="true">
+          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+            <div class="prices-table__mobile-table-heading" aria-hidden="true">
               <span>Длина, м</span>
               <span>Цена, RUB</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>30</span>
               <span>794 736</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>36</span>
               <span>1 001 301</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>42</span>
               <span>1 144 152</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>48</span>
               <span>1 287 003</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>54</span>
               <span>1 429 854</span>
             </div>
-            <div class="price-table__mobile-table-row">
+            <div class="prices-table__mobile-table-row">
               <span>60</span>
               <span>1 572 704</span>
             </div>
-            <div class="price-table__mobile-table-row price-table__mobile-table-total">
+            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
               <span>Итого от:</span>
               <span>794 736</span>
             </div>

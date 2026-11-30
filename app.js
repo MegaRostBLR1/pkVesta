@@ -61,7 +61,6 @@ const APP_CONFIG = {
     'fast-buildings': {
       title: 'Быстровозводимые здания',
       html: './components/pages/fast-buildings/fast-buildings.html',
-      css: './components/pages/fast-buildings/fast-buildings.css',
       js: './components/pages/fast-buildings/fast-buildings.js',
       init: 'initFastBuildings'
     },
@@ -145,9 +144,7 @@ const APP_CONFIG = {
     'prices': {
       title: 'Цены',
       html: './components/pages/prices/prices.html',
-      css: './components/pages/prices/prices.css',
-      js: './components/pages/prices/prices.js',
-      init: 'initPrices'
+      css: './components/pages/prices/prices.css'
     },
     'calculator': {
       title: 'Онлайн калькулятор',
@@ -430,19 +427,15 @@ async function renderPage(pageName) {
     return;
   }
 
+  window.destroyMobilePriceFilter?.();
   window.destroyBuildings?.();
   window.destroySteelBuildingProcess?.(main);
+  window.destroyDocumentsSection?.(main);
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
   try {
     let html = await loadHtml(page.html);
-
-    if (pageName === 'prices' || pageName === 'buildings') {
-      const mobileFilterTemplate = await loadHtml('./components/shared/mobile-price-filter.html');
-      html = html.replace('<div data-mobile-price-filter></div>', mobileFilterTemplate);
-      await loadScript('./components/shared/mobile-price-filter.js');
-    }
 
     if (requestId !== renderRequestId) {
       return;
@@ -453,7 +446,10 @@ async function renderPage(pageName) {
     const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
     const hasApplicationSection = Boolean(main.querySelector(".application"));
     const hasCompanyFaq = Boolean(main.querySelector(".company-faq"));
+    const hasCompanyAdvantages = Boolean(main.querySelector(".company-advantages"));
     const hasSteelBuildingProcess = Boolean(main.querySelector(".steel-building-process"));
+    const hasPricesSection = Boolean(main.querySelector(".prices-table"));
+    const hasDocumentsSection = Boolean(main.querySelector(".documents-section"));
 
     await Promise.all([
       loadStylesheet(page.css),
@@ -467,8 +463,20 @@ async function renderPage(pageName) {
       hasCompanyFaq
         ? loadScript("./components/shared/company-faq.js")
         : Promise.resolve(),
+      hasCompanyAdvantages
+        ? loadScript("./components/shared/company-advantages.js")
+        : Promise.resolve(),
       hasSteelBuildingProcess
         ? loadScript("./components/shared/steel-building-process.js")
+        : Promise.resolve(),
+      hasPricesSection
+        ? loadScript("./components/shared/prices/prices.js")
+        : Promise.resolve(),
+      hasDocumentsSection
+        ? Promise.all([
+            loadStylesheet("./components/shared/documents-section.css"),
+            loadScript("./components/shared/documents-section.js")
+          ])
         : Promise.resolve()
     ]);
 
@@ -488,8 +496,19 @@ async function renderPage(pageName) {
       window.initCompanyFaq?.(main);
     }
 
+    if (hasCompanyAdvantages) {
+      window.initCompanyAdvantages?.(main);
+    }
+
     if (hasSteelBuildingProcess) {
       window.initSteelBuildingProcess?.(main);
+    }
+    if (hasPricesSection) {
+      window.initPricesSection?.(main);
+    }
+
+    if (hasDocumentsSection) {
+      window.initDocumentsSection?.(main);
     }
 
     initializePage(page, pageName);

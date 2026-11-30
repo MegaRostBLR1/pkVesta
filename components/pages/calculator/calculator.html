@@ -67,22 +67,22 @@
   </div>
 </section>
 
-<section class="calculator-value">
-  <div class="calculator-value__container flex-center">
-    <div class="calculator-value__content flex-col">
-      <header class="calculator-value__header flex-col-ac">
-        <h2 class="calculator-value__title">Клиент&nbsp;&ndash; это дизайнер в&nbsp;Websteel</h2>
-        <p class="calculator-value__descr">
+<section class="websteel-value">
+  <div class="websteel-value__container flex-center">
+    <div class="websteel-value__content flex-col">
+      <header class="websteel-value__header flex-col-ac">
+        <h2 class="websteel-value__title">Клиент&nbsp;&ndash; это дизайнер в&nbsp;Websteel</h2>
+        <p class="websteel-value__descr">
           Система позволяет клиенту проектировать и рассчитывать здания в режиме онлайн во многих странах с учетом
           технологических возможностей завода или партнеров
         </p>
       </header>
-      <div class="calculator-value__buttons">
+      <div class="websteel-value__buttons">
         <a class="btn main-btn" href="#">Начать проектировать</a>
         <a class="btn tertiary-btn" href="#application-form">Заказать демо</a>
       </div>
     </div>
-    <div class="calculator-value__image">
+    <div class="websteel-value__image">
       <img src="./static/images/phones.png" alt="Телефоны" />
     </div>
   </div>
@@ -152,45 +152,158 @@
   </div>
 </section>
 
-<section class="calculator-popularity" aria-labelledby="home-advantages__title">
-  <div class="home-advantages__inner">
-    <header class="home-advantages__heading">
-      <h2 class="home-advantages__title" id="home-advantages__title">В чем популярноcть системы Websteel</h2>
-      <p class="home-advantages__subtitle">
-        Основные причины почему клиенты и&nbsp;партнеры используют систему на&nbsp;постоянной основе в&nbsp;ранзых
-        странах мира
-      </p>
+<section class="calculator-popularity company-advantages" aria-labelledby="company-advantages-calculator-title">
+  <div class="company-advantages__inner">
+    <header class="company-advantages__heading">
+      <h2 class="company-advantages__title" id="company-advantages-calculator-title">В чем популярность системы Websteel</h2>
+      <p class="company-advantages__subtitle">Основные причины, почему клиенты и партнёры используют систему на постоянной основе в разных странах мира</p>
     </header>
 
-    <div class="home-advantages__content">
-      <ul class="home-advantages__tabs" aria-label="Преимущества завода">
-        <li class="home-advantages__tab home-advantages__tab--active" aria-current="true">3d -визуализация</li>
-        <li class="home-advantages__tab">Онлайн расчет</li>
-        <li class="home-advantages__tab">Онлайн документация</li>
-        <li class="home-advantages__tab">Модель SaaS</li>
+    <div class="company-advantages__content">
+      <ul class="company-advantages__tabs" role="tablist" aria-label="3D-визуализация, Онлайн расчёт, Онлайн документация, Модель SaaS">
+        <li
+          class="company-advantages__tab company-advantages__tab--active"
+          id="company-advantages-calculator-tab-visualization"
+          role="tab"
+          aria-controls="company-advantages-calculator-panel-visualization"
+          aria-selected="true"
+          tabindex="0">3D-визуализация</li>
+        <li
+          class="company-advantages__tab"
+          id="company-advantages-calculator-tab-calculation"
+          role="tab"
+          aria-controls="company-advantages-calculator-panel-calculation"
+          aria-selected="false"
+          tabindex="-1">Онлайн расчёт</li>
+        <li
+          class="company-advantages__tab"
+          id="company-advantages-calculator-tab-documentation"
+          role="tab"
+          aria-controls="company-advantages-calculator-panel-documentation"
+          aria-selected="false"
+          tabindex="-1">Онлайн документация</li>
+        <li
+          class="company-advantages__tab"
+          id="company-advantages-calculator-tab-saas"
+          role="tab"
+          aria-controls="company-advantages-calculator-panel-saas"
+          aria-selected="false"
+          tabindex="-1">Модель SaaS</li>
       </ul>
 
-      <article class="home-advantages__card">
-        <div class="home-advantages__information">
-          <span class="home-advantages__icon" aria-hidden="true">
+      <article
+        class="company-advantages__card"
+        id="company-advantages-calculator-panel-visualization"
+        role="tabpanel"
+        aria-labelledby="company-advantages-calculator-tab-visualization"
+        data-company-advantages-panel="visualization">
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
             <img src="./static/images/home/home-advantages-icon.png" alt="" />
           </span>
 
-          <div class="home-advantages__copy">
-            <p class="home-advantages__eyebrow">3d -визуализация</p>
-            <h3 class="home-advantages__card-title">Создавай свой образ здания сам</h3>
-            <p class="home-advantages__description">
-              Система позволяет клиенту проектировать и рассчитывать здания в режиме онлайн во многих странах с учетом
-              технологических возможностей завода или партнеров
-            </p>
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">3D-визуализация</p>
+            <h3 class="company-advantages__card-title">Создавай свой образ здания сам</h3>
+            <p class="company-advantages__description">Система позволяет клиенту проектировать здания в режиме онлайн, оценивать проектные решения в 3D и учитывать технологические возможности завода или партнёров.</p>
           </div>
         </div>
 
-        <img class="home-advantages__image"
-        src="./static/images/home/home-lstk.png"
-        alt="Строение"
-        width="650"
-        height="490" />
+        <img
+          class="company-advantages__image"
+          src="./static/images/home/home-lstk.png"
+          alt="Быстровозводимое здание из ЛСТК"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="company-advantages__card"
+        id="company-advantages-calculator-panel-calculation"
+        role="tabpanel"
+        aria-labelledby="company-advantages-calculator-tab-calculation"
+        data-company-advantages-panel="calculation"
+        hidden>
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">Онлайн расчёт</p>
+            <h3 class="company-advantages__card-title">Расчёт здания и актуальной стоимости онлайн</h3>
+            <p class="company-advantages__description">WebSteel учитывает геометрию здания, снеговые и ветровые нагрузки с сейсмичностью, выполняет расчёт нулевого цикла и помогает определить актуальную стоимость проекта.</p>
+          </div>
+        </div>
+
+        <img
+          class="company-advantages__image"
+          src="./static/images/calculator/building frame.jpg"
+          alt="Каркас здания"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="company-advantages__card"
+        id="company-advantages-calculator-panel-documentation"
+        role="tabpanel"
+        aria-labelledby="company-advantages-calculator-tab-documentation"
+        data-company-advantages-panel="documentation"
+        hidden>
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">Онлайн документация</p>
+            <h3 class="company-advantages__card-title">Документация на основе расчётных данных</h3>
+            <p class="company-advantages__description">На основе расчётных данных формируется проектная документация. Система также позволяет подготовить бесплатное коммерческое предложение с эскизами.</p>
+          </div>
+        </div>
+
+        <img
+          class="company-advantages__image"
+          src="./static/images/home/home-about.png"
+          alt="Специалист в защитной каске работает с цифровой документацией на планшете"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
+      </article>
+
+      <article
+        class="company-advantages__card"
+        id="company-advantages-calculator-panel-saas"
+        role="tabpanel"
+        aria-labelledby="company-advantages-calculator-tab-saas"
+        data-company-advantages-panel="saas"
+        hidden>
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
+            <img src="./static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">Модель SaaS</p>
+            <h3 class="company-advantages__card-title">Единая онлайн-платформа для участников проекта</h3>
+            <p class="company-advantages__description">WebSteel объединяет клиентов, партнёров и производителей зданий в Евразии, на Ближнем Востоке и в Африке. Клиент может проектировать и рассчитывать здание онлайн с учётом возможностей завода или партнёров.</p>
+          </div>
+        </div>
+
+        <img
+          class="company-advantages__image"
+          src="./static/images/phones.png"
+          alt="Мобильные устройства для работы с онлайн-сервисом"
+          width="650"
+          height="490"
+          loading="lazy"
+          decoding="async" />
       </article>
     </div>
   </div>

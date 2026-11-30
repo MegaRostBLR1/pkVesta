@@ -1,0 +1,238 @@
+/* Figma 1857:129413 — документы и сертификаты. */
+.documents-section {
+    display: flex;
+    justify-content: center;
+    padding: 80px 45px;
+    background: #F5F8F7;
+}
+
+.documents-section__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 1700px;
+    min-width: 0;
+}
+
+.documents-section__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    width: 100%;
+    text-align: center;
+}
+
+.documents-section__eyebrow {
+    margin: 0;
+    color: #324C8880;
+    font-family: "Onest-Medium", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.documents-section__title {
+    margin: 0;
+    color: #324C88;
+    font-family: "Onest-SemiBold", sans-serif;
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.documents-section__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 5px;
+    row-gap: 5px;
+    width: 100%;
+}
+
+.documents-section__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-width: 0;
+    min-height: 198px;
+    padding: 30px 20px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #324C88;
+    text-align: center;
+    transition: background-color 0.15s ease;
+}
+
+.documents-section__card[hidden] {
+    display: none;
+}
+
+.documents-section__card:hover {
+    background: #FFFFFFCC;
+}
+
+.documents-section__card:focus-visible {
+    outline: 2px solid #324C88;
+    outline-offset: -4px;
+}
+
+.documents-section__icon {
+    display: block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.documents-section__name {
+    margin: 0;
+    font-family: "Onest-Regular", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.documents-section__meta {
+    margin: 0;
+    font-family: "Onest-Medium", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.documents-section__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0;
+    color: #324C88;
+    font-family: "Onest-Medium", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.documents-section__more[hidden] {
+    display: none;
+}
+
+.documents-section__more:focus-visible {
+    outline: 2px solid #324C88;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.documents-section__more-icon {
+    position: relative;
+    display: block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.documents-section__more-icon::before {
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    transform: rotate(45deg);
+}
+
+/* Figma 1857:133001 — desktop frame 1440 px. */
+@media screen and (max-width: 1600px) {
+    .documents-section__container {
+        max-width: 1350px;
+    }
+}
+
+/* Figma 1857:136507 — tablet frame 1024 px. */
+@media screen and (max-width: 1100px) {
+    .documents-section {
+        padding: 40px;
+    }
+
+    .documents-section__container {
+        max-width: none;
+    }
+
+    .documents-section__title {
+        font-size: 30px;
+        line-height: 38px;
+    }
+
+    .documents-section__card {
+        min-height: 0;
+    }
+
+    .documents-section__name {
+        font-size: 18px;
+    }
+
+    .documents-section__more {
+        font-size: 18px;
+    }
+}
+
+/* Figma 1857:140010 — mobile frame 360 px. */
+@media screen and (max-width: 680px) {
+    .documents-section {
+        padding: 20px 10px;
+    }
+
+    .documents-section__header {
+        gap: 17px;
+    }
+
+    .documents-section__eyebrow {
+        font-size: 16px;
+        line-height: 24px;
+        white-space: nowrap;
+    }
+
+    .documents-section__title {
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    .documents-section__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .documents-section__card {
+        gap: 14px;
+        min-height: 0;
+        padding: 30px 20px;
+    }
+
+    .documents-section__name {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .documents-section__meta {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .documents-section__more {
+        font-size: 18px;
+        line-height: 25px;
+    }
+
+    .documents-section__more[aria-expanded="true"] .documents-section__more-icon {
+        transform: rotate(180deg);
+    }
+}
