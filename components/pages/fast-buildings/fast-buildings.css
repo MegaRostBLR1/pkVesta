@@ -3326,16 +3326,20 @@
 .fast-buildings-works__gallery {
     width: 100%;
     padding: 4px;
+    overflow: hidden;
     border-radius: 10px;
     background: #F5F8F7;
 }
 
 .fast-buildings-works__grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: stretch;
     gap: 5px;
-    width: 100%;
+    width: calc(125% + 1.25px);
+    transition: transform 400ms ease;
+    will-change: transform;
 }
 
 .fast-buildings-works__card {
@@ -3480,7 +3484,8 @@
 
 @media screen and (max-width: 1599px) {
     .fast-buildings-works__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: calc(133.333333% + 1.666667px);
     }
 
     .fast-buildings-works__card--desktop-only {
@@ -3542,17 +3547,9 @@
     .fast-buildings-works__gallery {
         width: 100%;
         padding: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
+        overflow: hidden;
         border-radius: 0;
         background: transparent;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-        scroll-snap-type: x mandatory;
-    }
-
-    .fast-buildings-works__gallery::-webkit-scrollbar {
-        display: none;
     }
 
     .fast-buildings-works__grid {
@@ -3562,7 +3559,6 @@
     }
 
     .fast-buildings-works__card {
-        scroll-snap-align: start;
         flex: 0 0 310px;
         width: 310px;
     }
@@ -3577,3 +3573,8 @@
 
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .fast-buildings-works__grid {
+        transition: none;
+    }
+}
