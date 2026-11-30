@@ -449,6 +449,7 @@ async function renderPage(pageName) {
     const hasCompanyAdvantages = Boolean(main.querySelector(".company-advantages"));
     const hasSteelBuildingProcess = Boolean(main.querySelector(".steel-building-process"));
     const hasPricesSection = Boolean(main.querySelector(".prices-table"));
+    const hasDocumentsSection = Boolean(main.querySelector(".documents-section"));
 
     await Promise.all([
       loadStylesheet(page.css),
@@ -470,6 +471,12 @@ async function renderPage(pageName) {
         : Promise.resolve(),
       hasPricesSection
         ? loadScript("./components/shared/prices/prices.js")
+        : Promise.resolve(),
+      hasDocumentsSection
+        ? Promise.all([
+            loadStylesheet("./components/shared/documents-section.css"),
+            loadScript("./components/shared/documents-section.js")
+          ])
         : Promise.resolve()
     ]);
 
@@ -498,6 +505,10 @@ async function renderPage(pageName) {
     }
     if (hasPricesSection) {
       window.initPricesSection?.(main);
+    }
+
+    if (hasDocumentsSection) {
+      window.initDocumentsSection?.(main);
     }
 
     initializePage(page, pageName);
