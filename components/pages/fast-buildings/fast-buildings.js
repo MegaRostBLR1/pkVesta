@@ -44,6 +44,7 @@ function initFastBuildings() {
         dots.forEach((dot, index) => {
           const isVisible = index < itemCount;
           dot.hidden = !isVisible;
+          dot.style.display = isVisible ? '' : 'none';
           dot.classList.toggle('slider-controls__dot--active', isVisible && index === activeIndex);
           dot.setAttribute('aria-hidden', String(!isVisible || index !== activeIndex));
         });
