@@ -14639,6 +14639,7 @@ body.mob-filter-open {
 
 .fast-buildings-complectation__options--cladding {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: auto;
 }
 
 .fast-buildings-complectation__option {
@@ -14668,14 +14669,11 @@ body.mob-filter-open {
 }
 
 .fast-buildings-complectation__option span {
-    width: 100%;
-    min-width: 0;
     color: #FFFFFF;
     font-family: "Onest-Medium", sans-serif;
     font-size: 0.7778rem;
     font-weight: 500;
     line-height: 1.5714;
-    overflow-wrap: anywhere;
 }
 
 .fast-buildings-complectation__controls {
@@ -14902,10 +14900,6 @@ body.mob-filter-open {
     .fast-buildings-complectation__description {
         font-size: 0.7778rem;
         line-height: 1.5714;
-    }
-
-    .fast-buildings-complectation__options--cladding {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .fast-buildings-complectation__option {
