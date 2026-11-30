@@ -1,4 +1,241 @@
 function initFastBuildings() {
+
+  const works = document.querySelector('.fast-buildings-works');
+
+  if (works && !works.dataset.sliderInitialized) {
+    const gallery = works.querySelector('.fast-buildings-works__gallery');
+    const grid = gallery?.querySelector('.fast-buildings-works__grid');
+    const controls = works.querySelector('.slider-controls--dark');
+    const pagination = controls?.querySelector('.slider-controls__pagination');
+    const previousButton = controls?.querySelector('.slider-controls__arrow--prev');
+    const nextButton = controls?.querySelector('.slider-controls__arrow--next');
+    const sourceCards = grid
+      ? Array.from(grid.querySelectorAll(':scope > .fast-buildings-works__card'))
+        .map((card) => card.cloneNode(true))
+      : [];
+
+    if (gallery && grid && pagination && previousButton && nextButton && sourceCards.length > 1) {
+      const desktopMedia = window.matchMedia('(min-width: 1600px)');
+      const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const appMain = works.closest('#app-main');
+
+      let activeIndex = 0;
+      let itemCount = 0;
+      let isAnimating = false;
+      let resizeFrame = 0;
+      let transitionTimer = 0;
+      let transitionHandler = null;
+
+      const getVisibleSourceCards = () => sourceCards.filter((card) => (
+        !card.classList.contains('fast-buildings-works__card--desktop-only') || desktopMedia.matches
+      ));
+
+      const createTrackClone = (card) => {
+        const clone = card.cloneNode(true);
+        clone.dataset.sliderClone = 'true';
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        return clone;
+      };
+
+      const updatePagination = () => {
+        const dots = Array.from(pagination.querySelectorAll('.slider-controls__dot'));
+
+        dots.forEach((dot, index) => {
+          const isVisible = index < itemCount;
+          dot.hidden = !isVisible;
+          dot.classList.toggle('slider-controls__dot--active', isVisible && index === activeIndex);
+          dot.setAttribute('aria-hidden', String(!isVisible || index !== activeIndex));
+        });
+
+        pagination.setAttribute('aria-label', `Проект ${activeIndex + 1} из ${itemCount}`);
+      };
+
+      const resetTrack = () => {
+        grid.style.transition = 'none';
+        grid.style.transform = 'translate3d(0, 0, 0)';
+        void grid.offsetWidth;
+        grid.style.removeProperty('transition');
+      };
+
+      const clearTransition = () => {
+        if (transitionTimer) {
+          window.clearTimeout(transitionTimer);
+          transitionTimer = 0;
+        }
+
+        if (transitionHandler) {
+          grid.removeEventListener('transitionend', transitionHandler);
+          transitionHandler = null;
+        }
+      };
+
+      const rebuildTrack = () => {
+        clearTransition();
+        isAnimating = false;
+        itemCount = getVisibleSourceCards().length;
+        activeIndex = itemCount ? activeIndex % itemCount : 0;
+
+        const orderedCards = getVisibleSourceCards()
+          .map((card, index) => ({ card, index }))
+          .sort((a, b) => (
+            (a.index - activeIndex + itemCount) % itemCount -
+            (b.index - activeIndex + itemCount) % itemCount
+          ))
+          .map(({ card, index }) => {
+            const item = card.cloneNode(true);
+            item.dataset.sliderIndex = String(index);
+            return item;
+          });
+
+        grid.style.transition = 'none';
+        grid.style.transform = 'translate3d(0, 0, 0)';
+        grid.replaceChildren(...orderedCards);
+
+        if (orderedCards.length > 0) {
+          grid.append(createTrackClone(orderedCards[0]));
+        }
+
+        void grid.offsetWidth;
+        grid.style.removeProperty('transition');
+        updatePagination();
+
+        const hasMultipleItems = itemCount > 1;
+        previousButton.disabled = !hasMultipleItems;
+        nextButton.disabled = !hasMultipleItems;
+      };
+
+      const getCardStep = () => {
+        const firstCard = grid.firstElementChild;
+        const secondCard = firstCard?.nextElementSibling;
+
+        if (!firstCard || !secondCard) {
+          return 0;
+        }
+
+        return secondCard.getBoundingClientRect().left - firstCard.getBoundingClientRect().left;
+      };
+
+      const finishTransition = (callback) => {
+        clearTransition();
+        callback();
+        resetTrack();
+        isAnimating = false;
+        updatePagination();
+      };
+
+      const animateTrack = (transform, callback) => {
+        if (reducedMotionMedia.matches) {
+          grid.style.transform = transform;
+          finishTransition(callback);
+          return;
+        }
+
+        const complete = (event) => {
+          if (event && (event.target !== grid || event.propertyName !== 'transform')) {
+            return;
+          }
+
+          finishTransition(callback);
+        };
+
+        transitionHandler = complete;
+        grid.addEventListener('transitionend', complete);
+        transitionTimer = window.setTimeout(() => complete(), 500);
+        requestAnimationFrame(() => {
+          grid.style.transform = transform;
+        });
+      };
+
+      const moveNext = () => {
+        if (isAnimating || itemCount < 2) {
+          return;
+        }
+
+        const step = getCardStep();
+
+        if (!step) {
+          return;
+        }
+
+        isAnimating = true;
+        const firstCard = grid.firstElementChild;
+
+        animateTrack(`translate3d(-${step}px, 0, 0)`, () => {
+          firstCard.remove();
+          grid.append(createTrackClone(grid.firstElementChild));
+          activeIndex = (activeIndex + 1) % itemCount;
+        });
+      };
+
+      const movePrevious = () => {
+        if (isAnimating || itemCount < 2) {
+          return;
+        }
+
+        const step = getCardStep();
+        const previousCard = grid.children[itemCount - 1];
+
+        if (!step || !previousCard) {
+          return;
+        }
+
+        isAnimating = true;
+        grid.style.transition = 'none';
+        grid.prepend(createTrackClone(previousCard));
+        grid.style.transform = `translate3d(-${step}px, 0, 0)`;
+        void grid.offsetWidth;
+        grid.style.removeProperty('transition');
+
+        animateTrack('translate3d(0, 0, 0)', () => {
+          grid.lastElementChild.remove();
+          activeIndex = (activeIndex - 1 + itemCount) % itemCount;
+        });
+      };
+
+      const handleResize = () => {
+        if (resizeFrame) {
+          window.cancelAnimationFrame(resizeFrame);
+        }
+
+        resizeFrame = window.requestAnimationFrame(() => {
+          resizeFrame = 0;
+
+          if (getVisibleSourceCards().length !== itemCount || isAnimating) {
+            rebuildTrack();
+          }
+        });
+      };
+
+      previousButton.addEventListener('click', movePrevious);
+      nextButton.addEventListener('click', moveNext);
+      window.addEventListener('resize', handleResize, { passive: true });
+
+      const removalObserver = appMain && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => {
+          if (works.isConnected) {
+            return;
+          }
+
+          window.removeEventListener('resize', handleResize);
+          previousButton.removeEventListener('click', movePrevious);
+          nextButton.removeEventListener('click', moveNext);
+          clearTransition();
+
+          if (resizeFrame) {
+            window.cancelAnimationFrame(resizeFrame);
+          }
+
+          removalObserver.disconnect();
+        })
+        : null;
+
+      removalObserver?.observe(appMain, { childList: true });
+      rebuildTrack();
+      works.dataset.sliderInitialized = 'true';
+    }
+  }
+
   const characteristics = document.querySelector('.fast-buildings-characteristics');
 
   if (characteristics && !characteristics.dataset.tabsInitialized) {
