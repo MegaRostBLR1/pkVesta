@@ -1,0 +1,538 @@
+.cookies {
+  position: fixed;
+  z-index: 1000;
+  right: 0;
+  bottom: 30px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 1080px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 30px;
+  color: #4D4D4D;
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 50%), 0 8px 32px rgb(0 0 0 / 10%);
+}
+
+.cookies[hidden] {
+  display: none;
+}
+
+.cookies__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cookies__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cookies__title {
+  min-width: 0;
+  color: #4D4D4D;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: none;
+}
+
+.cookies__close {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #4D4D4D;
+  border-radius: 8px;
+}
+
+.cookies__close-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.cookies__description {
+  margin: 0;
+  color: rgb(44 44 44 / 50%);
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 30px;
+  overflow-wrap: break-word;
+}
+
+.cookies__link {
+  color: #324C88;
+  text-decoration: none;
+}
+
+.cookies__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookies__actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cookies__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 13px 48px;
+  border: 1px solid #324C88;
+  border-radius: 20px;
+  color: #324C88;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cookies__button--settings,
+.cookies__button--block {
+  background: #FFFFFF;
+}
+
+.cookies__button--accept {
+  color: #FFFFFF;
+  background: #324C88;
+}
+
+.cookies__button--settings:hover,
+.cookies__button--block:hover {
+  background: #F5F8F7;
+}
+
+.cookies__button--accept:hover {
+  background: #28427E;
+}
+
+.cookies__button:focus-visible,
+.cookies__close:focus-visible {
+  outline: 2px solid #324C88;
+  outline-offset: 3px;
+}
+
+/* Cookie settings dialog — Figma nodes 2484:55450, 2484:55713 and 2484:55828. */
+.cookies-settings {
+  position: fixed;
+  z-index: 1001;
+  right: -20px;
+  bottom: 30px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  width: min(1080px, calc(100% - 48px));
+  height: min(776px, calc(100vh - 60px));
+  min-height: 0;
+  margin: 0 auto;
+  padding: 30px;
+  overflow: hidden;
+  color: #4D4D4D;
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 50%), 0 8px 32px rgb(0 0 0 / 10%);
+}
+
+.cookies-settings[hidden] {
+  display: none;
+}
+
+.cookies-settings__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cookies-settings__title {
+  min-width: 0;
+  color: #4D4D4D;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: none;
+}
+
+.cookies-settings__close {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #777777;
+  border-radius: 8px;
+}
+
+.cookies-settings__close-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.cookies-settings__body {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 14px;
+  padding-right: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: #2555BD #EBF0FB;
+  scrollbar-width: thin;
+}
+
+.cookies-settings__body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cookies-settings__body::-webkit-scrollbar-track {
+  background: #EBF0FB;
+  border-radius: 10px;
+}
+
+.cookies-settings__body::-webkit-scrollbar-thumb {
+  background: #2555BD;
+  border-radius: 10px;
+}
+
+.cookies-settings__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  color: rgb(44 44 44 / 50%);
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 30px;
+  overflow-wrap: break-word;
+}
+
+.cookies-settings__paragraph {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.cookies-settings__section-title {
+  margin: 0;
+  color: rgb(44 44 44 / 90%);
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 30px;
+  text-transform: none;
+}
+
+.cookies-settings__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookies-settings__actions {
+  display: grid;
+  grid-template-columns: minmax(0, calc(50% - 6px)) minmax(0, calc(50% - 8px));
+  flex: 0 0 auto;
+  gap: 14px;
+  min-width: 0;
+  margin-top: 21px;
+}
+
+.cookies-settings__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 13px 48px;
+  border: 1px solid #324C88;
+  border-radius: 20px;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cookies-settings__button--block {
+  color: #324C88;
+  background: #FFFFFF;
+}
+
+.cookies-settings__button--accept {
+  color: #FFFFFF;
+  background: #324C88;
+}
+
+.cookies-settings__button--block:hover {
+  background: #F5F8F7;
+}
+
+.cookies-settings__button--accept:hover {
+  background: #28427E;
+}
+
+.cookies-settings__button:focus-visible,
+.cookies-settings__close:focus-visible {
+  outline: 2px solid #324C88;
+  outline-offset: 3px;
+}
+
+/* Tablet — Figma 1024 px. */
+@media screen and (max-width: 1100px) {
+  .cookies {
+    right: 48px;
+    bottom: 48px;
+    left: 48px;
+    width: auto;
+    max-width: none;
+    padding: 30px;
+  }
+
+  .cookies__header {
+    gap: 16px;
+  }
+
+  .cookies__title {
+    font-size: 22px;
+    line-height: 24px;
+  }
+
+  .cookies__description {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .cookies__actions {
+    gap: 14px;
+  }
+
+  .cookies__button {
+    min-height: 48px;
+    padding: 11px 48px;
+  }
+
+  .cookies-settings {
+    right: 48px;
+    bottom: 48px;
+    left: 48px;
+    width: auto;
+    height: min(757px, calc(100vh - 96px));
+  }
+
+  .cookies-settings__title {
+    font-size: 22px;
+    line-height: 24px;
+  }
+
+  .cookies-settings__body {
+    flex: 0 1 auto;
+    margin-bottom: 37px;
+  }
+
+  .cookies-settings__text {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .cookies-settings__section-title {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .cookies-settings__actions {
+    margin-top: 0;
+    gap: 14px;
+  }
+
+  .cookies-settings__button {
+    min-height: 48px;
+    padding: 11px 24px;
+    line-height: 24px;
+  }
+}
+
+/* Compact tablet widths — allow long action labels to wrap inside their grid cells. */
+@media screen and (max-width: 900px) {
+  .cookies__button {
+    white-space: normal;
+  }
+}
+
+/* Mobile — Figma 360 px. */
+@media screen and (max-width: 680px) {
+  .cookies {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    gap: 24px;
+    width: 100%;
+    max-width: none;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .cookies__header {
+    gap: 0;
+  }
+
+  .cookies__title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .cookies__close {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .cookies__close-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cookies__description {
+    font-size: 14px;
+    line-height: 25px;
+  }
+
+  .cookies__actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .cookies__button {
+    min-height: 36px;
+    padding: 6px 48px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .cookies-settings {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 538px;
+    max-height: 90vh;
+    padding: 18px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .cookies-settings__header {
+    gap: 12px;
+  }
+
+  .cookies-settings__title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .cookies-settings__close,
+  .cookies-settings__close-icon {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .cookies-settings__body {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    margin: 14px 0 0;
+    padding-right: 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .cookies-settings__body::-webkit-scrollbar {
+    width: 2px;
+  }
+
+  .cookies-settings__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 25px;
+    overflow-wrap: anywhere;
+  }
+
+  .cookies-settings__section-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .cookies-settings__actions {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, 36px);
+    flex: 0 0 80px;
+    gap: 8px;
+    margin-top: 11px;
+  }
+
+  .cookies-settings__button {
+    min-height: 36px;
+    padding: 6px 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+/* Narrow mobile screens. */
+@media screen and (max-width: 359px) {
+  .cookies-settings {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    padding: 16px;
+  }
+
+  .cookies-settings__title {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .cookies-settings__button {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}

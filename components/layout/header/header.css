@@ -1,0 +1,1248 @@
+/* Шапка */
+.app-header-component {
+  position: relative;
+  background: #324c88;
+}
+
+/* Плашка «35 лет вместе»: наполовину заходит на блок под шапкой */
+.header-badge {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  z-index: 1;
+  width: 175px;
+  transform: translateY(50%);
+}
+
+/* Пока открыто бургер-меню, страница под ним не прокручивается */
+html.is-header-menu-open,
+html.is-header-menu-open body {
+  overflow: hidden;
+}
+
+/* Верхняя строка: страна, валюта, язык, меню и телефоны */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.2222rem;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 0.8889rem;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.header__location,
+.nav-list {
+  gap: 35px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* Страна, валюта и язык */
+.header__location-country,
+.header__location-money,
+.header__location-country-code {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1.1111rem 0;
+  cursor: pointer;
+}
+
+/* Стрелки у страны, валюты, языка и телефона */
+.arrow-svg {
+  width: 12px;
+  height: 8px;
+}
+
+/* Выпадающие списки: страна, валюта, язык и телефоны */
+.header__location-choice,
+.header__contacts-choice {
+  position: absolute;
+  top: 50px;
+  left: -4px;
+  z-index: 2;
+  flex-direction: column;
+  width: max-content;
+  min-width: 225px;
+  padding: 0.2222rem;
+  border-radius: 0.5556rem;
+  background: #ffffff;
+  text-transform: none;
+  cursor: auto;
+}
+
+.header__location-choice-title {
+  padding: 0.5556rem;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 0.8889rem;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+.header__location-choice-region:not(:last-child) {
+  margin-bottom: 0.2778rem;
+}
+
+.header__location-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1111rem;
+}
+
+.header__location-choice-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6667rem 0.7778rem;
+  border-radius: 0.5556rem;
+  background: #f7f8fa;
+  cursor: pointer;
+}
+
+/* Галочка видна только у выбранного пункта */
+.header__location-choice-item > svg {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+.header__location-choice-item--selected > svg {
+  display: block;
+}
+
+.header__location-choice-country {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  color: #2555bd;
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 0.8333rem;
+  font-weight: 400;
+  line-height: 160%;
+  white-space: nowrap;
+}
+
+.header__location-choice-icon {
+  margin-right: 0.7778rem;
+}
+
+.header__location-choice-currency {
+  display: flex;
+  align-items: center;
+  gap: 0.5556rem;
+}
+
+/* Меню */
+.nav-list__item,
+.header__contacts-phone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5556rem;
+  cursor: pointer;
+}
+
+/* Иконки пунктов меню: только прямые потомки, иначе стили попадают и на иконки в выпадающем списке */
+.nav-list__item > svg {
+  width: 12px;
+  height: 8px;
+  fill: #ffffff;
+}
+
+/* Точки у «Продукции» квадратные */
+.nav-list__item:first-child > svg {
+  width: 12px;
+  height: 12px;
+}
+
+.nav-link {
+  padding: 1.1111rem 0;
+}
+
+.nav-list__nested-list {
+  position: absolute;
+  top: 3rem;
+  left: -0.4444rem;
+  z-index: 2;
+  flex-direction: column;
+  gap: 0.1111rem;
+  padding: 0.2222rem;
+  border-radius: 0.5556rem;
+  background: #ffffff;
+  text-transform: none;
+}
+
+.nav-list__nested-list-item {
+  width: 16.2778rem;
+  padding: 0.5556rem;
+  border-radius: 0.2222rem;
+  background: #324c880d;
+  color: #324c88;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 0.8889rem;
+  font-weight: 500;
+  line-height: 100%;
+  white-space: nowrap;
+}
+
+.nav-list__nested-list-item:hover,
+.nav-list__nested-list-item:focus-within {
+  background: #324c881a;
+}
+
+.nav-list__nested-list-item:active {
+  background: #324c8826;
+}
+
+/* Неактивный пункт подменю */
+.nav-list__nested-list-item--disabled {
+  background: #324c8808;
+  cursor: not-allowed;
+}
+
+.nav-list__nested-list-link {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list__nested-list-link:focus-visible {
+  border-radius: 0.1111rem;
+  outline: 0.1111rem solid #324c88;
+  outline-offset: 0.1111rem;
+}
+
+.nav-list__nested-list-item--disabled .nav-list__nested-list-link,
+.nav-list__nested-list-link[aria-disabled="true"] {
+  color: #324c8833;
+  cursor: not-allowed;
+}
+
+.nav-list__nested-list-item--disabled .nav-list__nested-list-link {
+  pointer-events: none;
+}
+
+.nav-list__nested-list-icon {
+  margin-right: 0.7778rem;
+  padding: 0.5556rem;
+}
+
+.nav-list__nested-list-icon,
+.header__contacts-choice-icon {
+  border-radius: 0.2222rem;
+  background: #ffffff;
+}
+
+.nav-list__nested-list-icon svg,
+.header__contacts-choice-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-list__nested-list-item--disabled .nav-list__nested-list-icon {
+  background: #ffffff66;
+}
+
+/* Телефоны и соцсети */
+.header__contacts {
+  display: flex;
+  align-items: center;
+  gap: 47px;
+  color: #ffffff;
+}
+
+.header__contacts-phone {
+  padding: 1.1111rem 0;
+}
+
+.header__contacts-choice {
+  max-width: 15.5556rem;
+}
+
+.header__contacts-choice-region:not(:last-child) {
+  margin-bottom: 0.2778rem;
+}
+
+.header__contacts-choice-title {
+  padding: 0.5556rem;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 0.8889rem;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.header__contacts-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1111rem;
+}
+
+.header__contacts-choice-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 0.5556rem;
+  background: #f7f8fa;
+  cursor: pointer;
+}
+
+.header__contacts-choice-item:hover,
+.header__contacts-choice-item:focus-within {
+  background: #324c881a;
+}
+
+.header__contacts-choice-item:active {
+  background: #324c8826;
+}
+
+.header__contacts-choice-icon {
+  margin-right: 10px;
+  padding: 4px;
+}
+
+.header__contacts-choice-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3333rem;
+}
+
+.header__contacts-choice-link {
+  color: #324c88;
+  font-size: 0.7778rem;
+  line-height: 129%;
+}
+
+.header__contacts-choice-link:focus-visible {
+  border-radius: 0.1111rem;
+  outline: 0.1111rem solid #324c88;
+  outline-offset: 0.1111rem;
+}
+
+.header__contacts-choice-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  content: "";
+}
+
+.header__contacts-choice-description {
+  color: #324c88b2;
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 0.6667rem;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.header__contacts-social {
+  gap: 1.1111rem;
+}
+
+.header__contacts-social-link {
+  display: block;
+  transition: color 0.3s ease;
+}
+
+/* Иконка в ссылке: svg или картинка (WhatsApp) */
+.header__contacts-social-link > * {
+  width: 24px;
+  height: 24px;
+}
+
+.header__contacts-social-link:hover {
+  color: #ffffffc0;
+}
+
+/* Подписи «Страна», «Язык», «Основные валюты» и «Социальные сети» видны только в бургер-меню */
+.header__location-label,
+.header__contacts-social-title {
+  display: none;
+}
+
+/* Выпадающие списки открываются при наведении и при переходе по ним с клавиатуры */
+.header__location-choice,
+.nav-list__nested-list,
+.header__contacts-choice {
+  display: none;
+}
+
+.header__location-country:hover > .header__location-choice,
+.header__location-country:focus-within > .header__location-choice,
+.header__location-money:hover > .header__location-choice,
+.header__location-money:focus-within > .header__location-choice,
+.header__location-country-code:hover > .header__location-choice,
+.header__location-country-code:focus-within > .header__location-choice,
+.nav-list__item:hover > .nav-list__nested-list,
+.nav-list__item:focus-within > .nav-list__nested-list,
+.header__contacts-phone:hover > .header__contacts-choice,
+.header__contacts-phone:focus-within > .header__contacts-choice {
+  display: flex;
+}
+
+/* Кнопка «Меню»: появляется вместо верхней строки */
+.header-burger {
+  display: none;
+  gap: 0.5556rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Нижняя строка: логотип, «Решения», поиск и кнопки */
+.header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4444rem;
+  padding: 0.5556rem 0.5556rem 0.5556rem 16px;
+  border-radius: 1.1111rem 1.1111rem 0 0;
+  background: #ffffff;
+}
+
+.header-bottom__logo {
+  display: flex;
+  margin-right: 18px;
+  padding: 0.7778rem 0.8333rem;
+}
+
+/* Картинка внутри ссылки: block убирает отступ под ней */
+.header-bottom__logo-image {
+  display: block;
+  width: 126px;
+}
+
+.header-bottom__solutions {
+  display: flex;
+}
+
+.header-bottom__solutions-button {
+  gap: 1rem;
+  padding: 27px 32.5px;
+  border-radius: 0.5556rem;
+  color: #272629;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-weight: 600;
+  line-height: 23px;
+  text-transform: uppercase;
+}
+
+.header-bottom__solutions-button svg {
+  width: 26px;
+  height: 26px;
+}
+
+.header-bottom__solutions-button svg circle {
+  transition: fill 0.1s ease;
+}
+
+.header-bottom__solutions-button:hover svg circle {
+  fill: #324c88cc;
+}
+
+.header-bottom__search {
+  position: relative;
+  flex: 0 1 988px;
+}
+
+.search-svg {
+  position: absolute;
+  top: 50%;
+  left: 1.6667rem;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+}
+
+.header-bottom__search-input {
+  width: 100%;
+  height: 80px;
+  padding: 30px 30px 30px 78px;
+  border: none;
+  border-radius: 0.5556rem;
+  background: #324c880a;
+  color: #2c2c2ce6;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 100%;
+  text-transform: uppercase;
+  caret-color: #4d4d4d;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.header-bottom__search-input::placeholder {
+  color: #4d4d4d66;
+}
+
+/* Состояния поля поиска (Figma node 2265:83133) */
+.header-bottom__search-input:hover,
+.header-bottom__search-input:focus,
+.header-bottom__search-input:not(:placeholder-shown) {
+  background: #324c880f;
+}
+
+.header-bottom__search-input:focus {
+  outline: none;
+}
+
+.header-bottom__search-input:focus-visible {
+  box-shadow: inset 0 0 0 0.0556rem #324c884d;
+}
+
+.header-bottom__search-input:disabled,
+.header-bottom__search-input[aria-disabled="true"] {
+  background: #324c880f;
+  color: #4d4d4d33;
+  cursor: not-allowed;
+  -webkit-text-fill-color: #4d4d4d33;
+}
+
+.header-bottom__search-input:disabled::placeholder,
+.header-bottom__search-input[aria-disabled="true"]::placeholder {
+  color: #4d4d4d33;
+}
+
+/* Кнопки «Поиск», «Партнерам», «Websteel», «Войти» и «Онлайн расчет» */
+.header-bottom__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-bottom__action {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5556rem;
+  padding: 0.5555rem 1.1111rem;
+  border-radius: 0.8333rem;
+  text-align: center;
+}
+
+.header-bottom__action:hover {
+  background-color: #f2f2f2;
+}
+
+.header-bottom__action svg {
+  width: 32px;
+  height: 32px;
+}
+
+.header-bottom__action-search {
+  display: none;
+}
+
+.header-bottom__action-text {
+  display: block;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 0.8889rem;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+/* Только у кнопок «Поиск», «Партнерам», «Websteel», «Войти»: у «Онлайн расчет» текст остаётся синим */
+.header-bottom__actions .header-bottom__action:hover .header-bottom__action-text {
+  color: #272629;
+}
+
+.header-bottom__action-calculation {
+  background: #324c881a;
+  white-space: nowrap;
+}
+
+.header-bottom__action-calculation .header-bottom__action-text {
+  color: #324c88;
+}
+
+.header-bottom__action-calculation:hover {
+  background: #e1e5ef;
+}
+
+.header-bottom__action-calculation:focus-visible {
+  outline: 2px solid #324c88;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 1600px) {
+  .header-top {
+    padding: 0 18px;
+    font-size: 0.7778rem;
+  }
+
+  .header-bottom__action-text {
+    font-size: 0.7778rem;
+    line-height: 18px;
+  }
+
+  .header__location,
+  .nav-list,
+  .header__contacts {
+    gap: 26px;
+  }
+
+  .header-bottom__logo {
+    margin-right: 10px;
+  }
+}
+
+@media screen and (max-width: 1360px) {
+  .header__location,
+  .nav-list,
+  .header__contacts,
+  .header__contacts-social {
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 1250px) {
+  .app-header-component {
+    display: flex;
+    flex-direction: column;
+    padding-top: 52px;
+  }
+
+  .header-burger__title {
+    font-size: 14px;
+  }
+
+  .header-top {
+    display: none;
+  }
+
+  .header-bottom {
+    position: relative;
+    order: -1;
+    gap: 16px;
+  }
+
+  .header-burger {
+    position: absolute;
+    top: -52px;
+    left: 50%;
+    display: flex;
+    height: 52px;
+    color: #ffffff;
+    transform: translateX(-50%);
+  }
+
+  .burger {
+    gap: 0.125rem;
+  }
+
+  .burger-line {
+    width: 0.75rem;
+    height: 0.125rem;
+    background: #ffffff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* В открытом меню полоски складываются в крестик: сдвиг = толщина полоски + отступ между ними */
+  .app-header-component.is-menu-open .burger-line:first-child {
+    transform: translateY(0.25rem) rotate(45deg);
+  }
+
+  .app-header-component.is-menu-open .burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .app-header-component.is-menu-open .burger-line:last-child {
+    transform: translateY(-0.25rem) rotate(-45deg);
+  }
+
+  .header-bottom__logo {
+    flex: 0 1 156px;
+    justify-content: center;
+    margin-right: 5px;
+    padding: 0;
+  }
+
+  .header-bottom__logo-image {
+    height: 52px;
+    object-fit: contain;
+  }
+
+  .header-bottom__solutions {
+    flex: 0 1 200px;
+  }
+
+  .header-bottom__solutions-button {
+    width: 100%;
+    height: 80px;
+    padding: 0 20px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .header-bottom__search {
+    flex: 1 1 auto;
+  }
+
+  .header-bottom__search-input {
+    padding: 10px 20px 10px 64px;
+    font-size: 14px;
+  }
+
+  .search-svg {
+    left: 20px;
+  }
+
+  .header-bottom__action svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .header-bottom__action-calculation {
+    display: flex;
+  }
+
+  /* Бургер-меню: открывается на весь экран и прокручивается внутри */
+  .app-header-component.is-menu-open {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .app-header-component.is-menu-open .header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .app-header-component.is-menu-open .header-badge {
+    visibility: hidden;
+  }
+
+  /* В бургер-меню списки открываются не наведением, а нажатием: класс is-open ставит JS */
+  .header__location-country:hover > .header__location-choice,
+  .header__location-country:focus-within > .header__location-choice,
+  .header__location-money:hover > .header__location-choice,
+  .header__location-money:focus-within > .header__location-choice,
+  .header__location-country-code:hover > .header__location-choice,
+  .header__location-country-code:focus-within > .header__location-choice,
+  .nav-list__item:hover > .nav-list__nested-list,
+  .nav-list__item:focus-within > .nav-list__nested-list {
+    display: none;
+  }
+
+  .header__location-country.is-open > .header__location-choice,
+  .header__location-money.is-open > .header__location-choice,
+  .header__location-country-code.is-open > .header__location-choice,
+  .nav-list__item.is-open > .nav-list__nested-list {
+    display: flex;
+  }
+
+  /* Бургер-меню: пункты меню */
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 0 0 20px 20px;
+    background: #ffffff;
+    color: #2c2c2ce6;
+    overflow: hidden;
+  }
+
+  .nav-list__item {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 30px;
+    border-bottom: 2px solid #f5f8f7;
+    cursor: default;
+  }
+
+  .nav-list__item:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-list__item:hover {
+    background-color: #f2f2f2;
+  }
+
+  .nav-list__item.is-open:hover {
+    background-color: transparent;
+  }
+
+  .nav-link {
+    flex: 1;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  /* Ссылка растянута на весь пункт, поэтому нажимается вся строка */
+  .nav-link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  /* На белом фоне меню иконки тёмные */
+  .nav-list__item > svg {
+    width: 16px;
+    height: 10px;
+    fill: #2c2c2c;
+  }
+
+  .nav-list__item:first-child > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-list__item.is-open > svg {
+    transform: rotate(180deg);
+  }
+
+  .nav-list__nested-list {
+    position: static;
+    flex: 0 0 100%;
+    border-radius: 0;
+  }
+
+  .nav-list__nested-list-item {
+    width: auto;
+    padding: 16px 10px;
+    background: none;
+    color: #2c2c2c99;
+    white-space: normal;
+  }
+
+  .nav-list__nested-list-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .nav-list__nested-list-item:hover,
+  .nav-list__nested-list-item:focus-within,
+  .nav-list__nested-list-item:active {
+    background: none;
+    color: #4d4d4d;
+  }
+
+  .nav-list__nested-list-icon {
+    display: none;
+  }
+
+  /* Бургер-меню: телефоны и соцсети */
+  .header__contacts {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 28px 18px 14px;
+  }
+
+  .header__contacts-phone {
+    display: block;
+    padding: 0;
+  }
+
+  .header__tel-number,
+  .header__contacts .arrow-svg {
+    display: none;
+  }
+
+  .header__contacts-choice {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 58px;
+    width: auto;
+    max-width: none;
+    margin-bottom: 5px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .header__contacts-phone:hover > .header__contacts-choice,
+  .header__contacts-phone:focus-within > .header__contacts-choice {
+    display: grid;
+  }
+
+  .header__contacts-choice-region:not(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .header__contacts-choice-title,
+  .header__contacts-social-title {
+    padding: 0 0 18px;
+    border-bottom: 1px solid #ffffff1a;
+    color: #ffffff;
+    font-family: "Onest-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* Заголовок соцсетей шириной с колонку «Телефоны»: половина минус половина отступа между колонками (58px) */
+  .header__contacts-social-title {
+    display: block;
+    width: calc(50% - 29px);
+  }
+
+  .header__contacts-choice-list {
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .header__contacts-choice-item {
+    padding: 0;
+  }
+
+  .header__contacts-choice-item,
+  .header__contacts-choice-item:hover,
+  .header__contacts-choice-item:focus-within,
+  .header__contacts-choice-item:active {
+    background: none;
+  }
+
+  .header__contacts-choice-icon {
+    flex: 0 0 34px;
+    height: 34px;
+    margin-right: 14px;
+    background: #fff500;
+  }
+
+  .header__contacts-choice-info {
+    gap: 8px;
+  }
+
+  .header__contacts-choice-link {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .header__contacts-choice-link:hover {
+    color: #ffffffd9;
+  }
+
+  /* Синяя рамка фокуса не видна на синем фоне меню */
+  .header__contacts-choice-link:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .header__contacts-choice-description {
+    color: #ffffffb2;
+    font-size: 14px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .header__contacts-social {
+    justify-content: flex-start;
+    gap: 24px;
+  }
+
+  .header__contacts-social-link > * {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Бургер-меню: страна, язык и валюта, по порядку как в макете */
+  .header__location {
+    order: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 4px 23px 14px 18px;
+  }
+
+  .header__location-country,
+  .header__location-money,
+  .header__location-country-code {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0;
+  }
+
+  .header__location-country {
+    order: 1;
+  }
+
+  .header__location-country-code {
+    order: 2;
+  }
+
+  .header__location-money {
+    order: 3;
+  }
+
+  .header__location-label {
+    display: block;
+    flex: 0 0 100%;
+    color: #ffffffb2;
+    font-family: "Onest-Medium", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    text-transform: none;
+  }
+
+  .header__location .arrow-svg {
+    transition: transform 0.2s ease;
+  }
+
+  .header__location .is-open > .arrow-svg {
+    transform: rotate(180deg);
+  }
+
+  .header__location-current {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .header__location-choice {
+    position: static;
+    flex: 0 0 100%;
+    margin-top: 6px;
+    padding: 0;
+    background: none;
+  }
+
+  .header__location-choice-list {
+    padding: 4px;
+    border-radius: 6px;
+    background: #ffffff0d;
+  }
+
+  /* Первый заголовок списка в меню стоит подписью над значением, внутри списка он не повторяется */
+  .header__location-choice > .header__location-choice-title,
+  .header__location-choice-region:first-child > .header__location-choice-title {
+    display: none;
+  }
+
+  .header__location-choice-title {
+    padding: 12px 0;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .header__location-choice-item {
+    background: none;
+  }
+
+  .header__location-choice-item > svg path {
+    stroke: #ffffff;
+  }
+
+  .header__location-choice-country {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 26px;
+    white-space: normal;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .header-bottom__search {
+    display: none;
+  }
+
+  .header-bottom__action-search {
+    display: flex;
+  }
+
+  .header-bottom__action-calculation {
+    flex-grow: 1;
+  }
+
+  .header-bottom__actions {
+    flex-basis: 408px;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  .header-bottom {
+    gap: 8px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .app-header-component {
+    padding-top: 0;
+  }
+
+  .header-badge {
+    width: 134px;
+  }
+
+  .header-bottom {
+    gap: 4px;
+    border-radius: 0;
+  }
+
+  .burger {
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .burger-line {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: #324c88;
+  }
+
+  .app-header-component.is-menu-open .burger-line:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .app-header-component.is-menu-open .burger-line:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .header-bottom__logo {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    padding: 0 10px;
+  }
+
+  .header-bottom__logo-image {
+    width: 107px;
+    max-width: 100%;
+    height: 44px;
+  }
+
+  .header-burger {
+    position: static;
+    height: auto;
+    transform: none;
+  }
+
+  .header-burger__title {
+    display: none;
+  }
+
+  .header-bottom__solutions,
+  .header-bottom__actions {
+    display: none;
+  }
+
+  .header-bottom__action-calculation {
+    flex-grow: 0;
+    gap: 5px;
+    padding: 12px 20px;
+    border-radius: 20px;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .header-bottom__action-calculation svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header-bottom__action-calculation .header-bottom__action-text {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .header-bottom {
+    padding: 12px 10px;
+  }
+
+  /* Бургер-меню */
+  .nav-list__nested-list {
+    padding: 0;
+  }
+
+  .nav-list__item {
+    gap: 10px;
+    padding: 24px 32px;
+  }
+
+  .nav-link {
+    font-size: 16px;
+  }
+
+  .nav-list__item:first-child > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .nav-list__nested-list-item {
+    padding: 11px 15px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .header__contacts-choice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 23px;
+  }
+
+  .header__contacts-choice-title,
+  .header__contacts-social-title {
+    font-size: 16px;
+  }
+
+  .header__contacts-social-title {
+    width: auto;
+  }
+
+  .header__contacts-choice-icon {
+    flex-basis: 24px;
+    height: 24px;
+    margin-right: 10px;
+  }
+
+  .header__contacts-choice-info {
+    gap: 6px;
+  }
+
+  .header__contacts-choice-link {
+    font-size: 14px;
+  }
+
+  .header__contacts-choice-description {
+    font-size: 12px;
+  }
+
+  .header__contacts-social {
+    gap: 20px;
+  }
+
+  .header__location-label {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .header__location-choice-country {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .header__location-choice-title {
+    padding: 10px 0;
+  }
+
+  .header__contacts-social-link > * {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger-line,
+  .header__contacts-social-link,
+  .header-bottom__solutions-button svg circle,
+  .header-bottom__search-input,
+  .header__location .arrow-svg {
+    transition: none;
+  }
+}
