@@ -8106,6 +8106,8 @@ body.mob-filter-open {
 
     .listing-header__category {
         min-height: 2.3333rem;
+        padding: 10px 12px;
+        font-size: 12px;
     }
 }
 
