@@ -595,8 +595,7 @@
   text-transform: uppercase;
 }
 
-.laser-materials__toggle:focus-visible,
-.laser-materials__zoom:focus-visible {
+.laser-materials__toggle:focus-visible{
   outline: 0.1111rem solid #324c88;
   outline-offset: 0.2222rem;
 }
@@ -692,30 +691,6 @@
   height: 100%;
   border-radius: 1.6667rem;
   object-fit: cover;
-}
-
-.laser-materials__zoom {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5556rem;
-  height: 3.5556rem;
-  padding: 0.1111rem;
-  overflow: hidden;
-  border-radius: 0.5556rem;
-  background: #ffffff0a;
-  backdrop-filter: blur(1.3333rem);
-  box-shadow: inset 0 0 3.3333rem #ffffff08;
-}
-
-.laser-materials__zoom img {
-  display: block;
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
 }
 
 @media screen and (max-width: 1300px) {
@@ -848,19 +823,6 @@
 
   .laser-materials__image {
     border-radius: 26px;
-  }
-
-  .laser-materials__zoom {
-    right: 10px;
-    bottom: 10px;
-    width: 64px;
-    height: 64px;
-    border-radius: 10px;
-  }
-
-  .laser-materials__zoom img {
-    width: 36px;
-    height: 36px;
   }
 }
 
@@ -999,16 +961,6 @@
   .laser-materials__image {
     border-radius: 1.1111rem;
   }
-
-  .laser-materials__zoom {
-    width: 2.7778rem;
-    height: 2.7778rem;
-  }
-
-  .laser-materials__zoom img {
-    width: 1.6667rem;
-    height: 1.6667rem;
-  }
 }
 
 @media screen and (max-width: 480px) {
@@ -1119,17 +1071,6 @@
   .laser-materials__image {
     min-width: 0;
     border-radius: 26px;
-  }
-
-  .laser-materials__zoom {
-    width: 48px;
-    height: 48px;
-    padding: 0;
-  }
-
-  .laser-materials__zoom img {
-    width: 28px;
-    height: 28px;
   }
 }
 

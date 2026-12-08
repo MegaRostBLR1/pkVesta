@@ -9518,6 +9518,18 @@ body.mob-filter-open {
   object-fit: cover;
 }
 
+.buildings-description__visual {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.buildings-description__visual > .buildings-description__accordion-media--tablet {
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+
 .buildings-description__item {
   padding: 23px 0;
   border-top: 1px solid #0000000d;
@@ -9684,7 +9696,9 @@ body.mob-filter-open {
   .buildings-description__accordion-media:not(.buildings-description__accordion-media--tablet) {
     display: none;
   }
-
+ .buildings-description__visual {
+    display: none;
+  }
   .buildings-description__accordion-media--tablet {
     display: block;
     width: 100%;
