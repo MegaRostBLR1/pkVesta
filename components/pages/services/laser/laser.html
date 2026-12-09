@@ -424,64 +424,62 @@
           </header>
 
           <div class="laser-calculator__mobile-dialog-content">
+            <!-- Регион -->
             <section class="laser-calculator__mobile-group" aria-labelledby="laser-calculator-mobile-region">
               <h4 class="laser-calculator__mobile-group-title" id="laser-calculator-mobile-region">Регион:</h4>
+
               <div class="laser-calculator__mobile-options" role="group" aria-label="Регион">
                 <button class="laser-calculator__mobile-option is-selected" type="button" aria-pressed="true">
                   Россия
                 </button>
-                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">СНГ</button>
-                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">
-                  Африка и Ближний Восток
-                </button>
+                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">За рубеж</button>
               </div>
             </section>
 
-            <section class="laser-calculator__mobile-group" aria-labelledby="laser-calculator-mobile-width">
-              <h4 class="laser-calculator__mobile-group-title" id="laser-calculator-mobile-width">Ширина:</h4>
-              <div
-                class="laser-calculator__mobile-options laser-calculator__mobile-options--compact"
-                role="group"
-                aria-label="Ширина">
+            <!-- Металл -->
+            <section class="laser-calculator__mobile-group" aria-labelledby="laser-calculator-mobile-metal">
+              <h4 class="laser-calculator__mobile-group-title" id="laser-calculator-mobile-metal">Металл:</h4>
+
+              <div class="laser-calculator__mobile-options" role="group" aria-label="Металл">
                 <button class="laser-calculator__mobile-option is-selected" type="button" aria-pressed="true">
-                  2 м
+                  Черная сталь
                 </button>
-                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">4 м</button>
+                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">Нержавейка</button>
+                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">Алюминий</button>
                 <button
                   class="laser-calculator__mobile-option"
                   type="button"
                   aria-pressed="false"
                   data-extra-option
                   hidden>
-                  4 м
+                  Медь
                 </button>
               </div>
-              <button class="laser-calculator__mobile-more" type="button" aria-expanded="false">
-                Показать еще
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
+
+              <button class="laser-calculator__mobile-more" type="button" aria-expanded="false">Показать еще</button>
             </section>
 
-            <section class="laser-calculator__mobile-group" aria-labelledby="laser-calculator-mobile-height">
-              <h4 class="laser-calculator__mobile-group-title" id="laser-calculator-mobile-height">Высота:</h4>
-              <div
-                class="laser-calculator__mobile-options laser-calculator__mobile-options--compact"
-                role="group"
-                aria-label="Высота">
+            <!-- Объем -->
+            <section class="laser-calculator__mobile-group" aria-labelledby="laser-calculator-mobile-volume">
+              <h4 class="laser-calculator__mobile-group-title" id="laser-calculator-mobile-volume">Объем, пог.м.:</h4>
+
+              <div class="laser-calculator__mobile-options" role="group" aria-label="Объём резки">
                 <button class="laser-calculator__mobile-option is-selected" type="button" aria-pressed="true">
-                  2 м
+                  Выше 3000
                 </button>
-                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">4 м</button>
-                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false" hidden>4 м</button>
+                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">До 100</button>
+                <button class="laser-calculator__mobile-option" type="button" aria-pressed="false">100–1000</button>
+                <button
+                  class="laser-calculator__mobile-option"
+                  type="button"
+                  aria-pressed="false"
+                  data-extra-option
+                  hidden>
+                  1000–3000
+                </button>
               </div>
-              <button class="laser-calculator__mobile-more" type="button" aria-expanded="false">
-                Показать еще
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
+
+              <button class="laser-calculator__mobile-more" type="button" aria-expanded="false">Показать еще</button>
             </section>
           </div>
 
@@ -588,7 +586,7 @@
               <figure class="laser-accordion__visual laser-accordion__visual--tablet">
                 <img
                   class="laser-accordion__image"
-                  src="../../../../static/images/angar.png"
+                  src="../../../../static/images/face-company.png"
                   alt="Производственное здание с металлическим фасадом"
                   width="710"
                   height="480"
@@ -613,7 +611,7 @@
             <button
               class="laser-accordion__toggle accordion__btn"
               type="button"
-              aria-expanded="true"
+              aria-expanded="false"
               aria-controls="laser-materials-aluminium">
               <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Алюминий</span>
@@ -679,7 +677,7 @@
               <figure class="laser-accordion__visual laser-accordion__visual--tablet">
                 <img
                   class="laser-accordion__image"
-                  src="../../../../static/images/angar.png"
+                  src="../../../../static/images/oil-workshop.png"
                   alt="Производственное здание с металлическим фасадом"
                   width="710"
                   height="480"
@@ -724,7 +722,7 @@
               <figure class="laser-accordion__visual laser-accordion__visual--tablet">
                 <img
                   class="laser-accordion__image"
-                  src="../../../../static/images/angar.png"
+                  src="../../../../static/images/team-pkvesta.png"
                   alt="Производственное здание с металлическим фасадом"
                   width="710"
                   height="480"
@@ -906,7 +904,7 @@
             <button
               class="laser-accordion__toggle accordion__btn"
               type="button"
-              aria-expanded="true"
+              aria-expanded="false"
               aria-controls="laser-cutting-advantages-materials">
               <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Универсальность материалов</span>
@@ -928,16 +926,12 @@
               <figure class="laser-accordion__visual laser-accordion__visual--tablet">
                 <img
                   class="laser-accordion__image"
-                  src="../../../../static/images/angar.png"
+                  src="../../../../static/images/oil-workshop.png"
                   alt="Производственное здание из металлоконструкций"
                   width="710"
                   height="480"
                   loading="lazy" />
-                <button
-                  class="zoom-button"
-                  type="button"
-                  aria-label="Увеличить фотографию"
-                  aria-haspopup="dialog">
+                <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                   <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                     <path
                       d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
@@ -981,11 +975,7 @@
                   width="710"
                   height="480"
                   loading="lazy" />
-                <button
-                  class="zoom-button"
-                  type="button"
-                  aria-label="Увеличить фотографию"
-                  aria-haspopup="dialog">
+                <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                   <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                     <path
                       d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
@@ -1021,16 +1011,12 @@
               <figure class="laser-accordion__visual laser-accordion__visual--tablet">
                 <img
                   class="laser-accordion__image"
-                  src="../../../../static/images/angar.png"
+                  src="../../../../static/images/face-company.png"
                   alt="Производственное здание из металлоконструкций"
                   width="710"
                   height="480"
                   loading="lazy" />
-                <button
-                  class="zoom-button"
-                  type="button"
-                  aria-label="Увеличить фотографию"
-                  aria-haspopup="dialog">
+                <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                   <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                     <path
                       d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
@@ -1054,11 +1040,7 @@
           width="710"
           height="691"
           loading="lazy" />
-        <button
-          class="zoom-button"
-          type="button"
-          aria-label="Увеличить фотографию"
-          aria-haspopup="dialog">
+        <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
           <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
             <path
               d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
