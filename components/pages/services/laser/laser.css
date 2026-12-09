@@ -496,17 +496,12 @@
 .laser-accordion__list {
   display: flex;
   flex-direction: column;
-  gap: 1.4444rem;
+  gap: 1.2778rem;
   min-width: 0;
-  padding-top: 0.0556rem;
 }
 
 .laser-accordion__item {
   min-width: 0;
-}
-
-.laser-accordion__item-heading {
-  margin: 0;
 }
 
 .laser-accordion__toggle {
@@ -515,7 +510,6 @@
   gap: 1.3333rem;
   width: 100%;
   min-width: 0;
-  padding: 0 0 1.1111rem;
   color: #4d4d4d;
   font-family: 'Onest-SemiBold', sans-serif;
   font-size: 1.1111rem;
@@ -530,44 +524,12 @@
   outline-offset: 0.2222rem;
 }
 
-.laser-accordion__toggle-icon {
-  display: flex;
-  flex: 0 0 2.2222rem;
-  align-items: center;
-  justify-content: center;
-  width: 2.2222rem;
-  height: 2.2222rem;
-  border-radius: 50%;
-  background: #fff500;
-}
-
-.laser-accordion__toggle-icon svg {
-  display: block;
-  width: 1.3333rem;
-  height: 1.3333rem;
-  object-fit: contain;
-}
-
-.laser-accordion__toggle-icon svg path {
-  fill: currentColor;
-}
-
-.laser-accordion__toggle-plus,
-.laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-minus {
-  display: block;
-}
-
-.laser-accordion__toggle-minus,
-.laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-plus {
-  display: none;
-}
-
 .laser-accordion__description {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1rem;
-  padding: 0 0 1.1111rem 3.5556rem;
+  padding-left: 3.5556rem;
 }
 
 .laser-accordion__description[hidden] {
@@ -592,6 +554,7 @@
 }
 
 .laser-accordion__divider {
+  margin-top: 1.2778rem;
   width: 100%;
   height: 0.0556rem;
   background: #0000000d;
@@ -623,61 +586,25 @@
   object-fit: cover;
 }
 
-@media screen and (max-width: 1300px) {
-  .laser-accordion__toggle {
-    gap: 0.8889rem;
-    font-size: 0.9444rem;
-  }
-
-  .laser-accordion__description {
-    padding-left: 2.8889rem;
-  }
-}
-
 @media screen and (max-width: 1100px) {
+  .laser-accordion__body.accordion__body.is-open .accordion__inner {
+    margin: 11px 0 0;
+  }
+
   .laser-accordion__layout {
     display: block;
     width: 100%;
   }
 
-  .laser-accordion__list {
-    gap: 26px;
-    padding-top: 0;
-  }
-
-  .laser-accordion__item {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
   .laser-accordion__toggle {
-    align-items: center;
-    gap: 24px;
-    padding: 0;
     font-size: 18px;
     line-height: 27px;
   }
 
-  .laser-accordion__toggle-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .laser-accordion__toggle-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-
   .laser-accordion__description {
     gap: 14px;
-    padding: 0 0 0 54px;
+    padding-left: 54px;
+    margin-bottom: 14px;
   }
 
   .laser-accordion__description p {
@@ -708,16 +635,7 @@
 }
 
 @media screen and (max-width: 760px) {
-  .laser-accordion__list {
-    padding-top: 0.0556rem;
-  }
-
-  .laser-accordion__item {
-    display: block;
-  }
-
-  .laser-accordion__toggle {
-    padding: 0 0 1.1111rem;
+   .laser-accordion__toggle {
     line-height: 1.5;
   }
 
@@ -732,58 +650,7 @@
 }
 
 @media screen and (max-width: 680px) {
-  .laser-accordion__list {
-    gap: 0.8889rem;
-  }
-
-  .laser-accordion__item {
-    gap: 0.6667rem;
-  }
-
-  .laser-accordion__toggle {
-    gap: 0.7778rem;
-    padding-bottom: 0.7778rem;
-    font-size: 0.8333rem;
-  }
-
-  .laser-accordion__toggle-icon {
-    flex-basis: 1.7778rem;
-    width: 1.7778rem;
-    height: 1.7778rem;
-  }
-
-  .laser-accordion__toggle-icon svg {
-    width: 1.1111rem;
-    height: 1.1111rem;
-  }
-
-  .laser-accordion__description {
-    gap: 0.7778rem;
-    padding: 0 0 0.7778rem 2.5556rem;
-  }
-
-  .laser-accordion__description p {
-    font-size: 0.7778rem;
-  }
-
-  .laser-accordion__more.btn {
-    padding: 0.6667rem 1rem;
-    font-size: 0.7222rem;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .laser-accordion__list {
-    padding: 0 10px;
-  }
-
-  .laser-accordion__item {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .laser-accordion__toggle {
+   .laser-accordion__toggle {
     align-items: flex-start;
     gap: 24px;
     padding: 0;
@@ -791,24 +658,9 @@
     line-height: 24px;
   }
 
-  .laser-accordion__toggle-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .laser-accordion__toggle-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-
   .laser-accordion__description {
     padding: 0 0 0 54px;
+    gap: 0.7778rem;
   }
 
   .laser-accordion__description p {
@@ -844,6 +696,7 @@
   .laser-accordion__image {
     min-width: 0;
   }
+  
 }
 
 /* laser-materials — оформление секций с аккордеонами */
