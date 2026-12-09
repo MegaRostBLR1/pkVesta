@@ -482,9 +482,372 @@
   }
 }
 
-/* laser-materials */
+/* laser-accordion — общие стили аккордеонов */
 
-/* Сырьё и готовые изделия — Figma 1857:37050. */
+.laser-accordion__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 658fr) minmax(0, 702fr);
+  align-items: start;
+  gap: 7.7778rem;
+  width: 100%;
+  max-width: 1508px;
+}
+
+.laser-accordion__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4444rem;
+  min-width: 0;
+  padding-top: 0.0556rem;
+}
+
+.laser-accordion__item {
+  min-width: 0;
+}
+
+.laser-accordion__item-heading {
+  margin: 0;
+}
+
+.laser-accordion__toggle {
+  display: flex;
+  align-items: center;
+  gap: 1.3333rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 1.1111rem;
+  color: #4d4d4d;
+  font-family: 'Onest-SemiBold', sans-serif;
+  font-size: 1.1111rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.laser-accordion__toggle:focus-visible {
+  outline: 0.1111rem solid #324c88;
+  outline-offset: 0.2222rem;
+}
+
+.laser-accordion__toggle-icon {
+  display: flex;
+  flex: 0 0 2.2222rem;
+  align-items: center;
+  justify-content: center;
+  width: 2.2222rem;
+  height: 2.2222rem;
+  border-radius: 50%;
+  background: #fff500;
+}
+
+.laser-accordion__toggle-icon svg {
+  display: block;
+  width: 1.3333rem;
+  height: 1.3333rem;
+  object-fit: contain;
+}
+
+.laser-accordion__toggle-icon svg path {
+  fill: currentColor;
+}
+
+.laser-accordion__toggle-plus,
+.laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-minus {
+  display: block;
+}
+
+.laser-accordion__toggle-minus,
+.laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-plus {
+  display: none;
+}
+
+.laser-accordion__description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0 0 1.1111rem 3.5556rem;
+}
+
+.laser-accordion__description[hidden] {
+  display: none;
+}
+
+.laser-accordion__description p {
+  margin: 0;
+  color: #4d4d4dcc;
+  font-family: 'Onest-Regular', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.laser-accordion__more.btn {
+  min-height: 0;
+  padding: 1rem 1.6667rem;
+  border-radius: 0.5556rem;
+  font-size: 0.8333rem;
+  line-height: 1.6;
+}
+
+.laser-accordion__divider {
+  width: 100%;
+  height: 0.0556rem;
+  background: #0000000d;
+}
+
+.laser-accordion__visual {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+  aspect-ratio: 710 / 691;
+  margin: 0;
+  padding: 0.2222rem;
+  overflow: hidden;
+  border-radius: 1.6667rem;
+  background: #ffffff;
+}
+
+.laser-accordion__visual--tablet {
+  display: none;
+}
+
+.laser-accordion__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.6667rem;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 1300px) {
+  .laser-accordion__toggle {
+    gap: 0.8889rem;
+    font-size: 0.9444rem;
+  }
+
+  .laser-accordion__description {
+    padding-left: 2.8889rem;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .laser-accordion__layout {
+    display: block;
+    width: 100%;
+  }
+
+  .laser-accordion__list {
+    gap: 26px;
+    padding-top: 0;
+  }
+
+  .laser-accordion__item {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .laser-accordion__toggle {
+    align-items: center;
+    gap: 24px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .laser-accordion__toggle-icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .laser-accordion__toggle-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .laser-accordion__description {
+    gap: 14px;
+    padding: 0 0 0 54px;
+  }
+
+  .laser-accordion__description p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .laser-accordion__more.btn {
+    min-height: 48px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 22.4px;
+  }
+
+  .laser-accordion__visual--desktop {
+    display: none;
+  }
+
+  .laser-accordion__visual--tablet {
+    display: flex;
+    flex: 0 0 auto;
+    height: 480px;
+    aspect-ratio: auto;
+    padding: 4px;
+    border-radius: 30px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .laser-accordion__list {
+    padding-top: 0.0556rem;
+  }
+
+  .laser-accordion__item {
+    display: block;
+  }
+
+  .laser-accordion__toggle {
+    padding: 0 0 1.1111rem;
+    line-height: 1.5;
+  }
+
+  .laser-accordion__description p {
+    line-height: 1.5;
+  }
+
+  .laser-accordion__more.btn {
+    min-height: 0;
+    line-height: 1.6;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .laser-accordion__list {
+    gap: 0.8889rem;
+  }
+
+  .laser-accordion__item {
+    gap: 0.6667rem;
+  }
+
+  .laser-accordion__toggle {
+    gap: 0.7778rem;
+    padding-bottom: 0.7778rem;
+    font-size: 0.8333rem;
+  }
+
+  .laser-accordion__toggle-icon {
+    flex-basis: 1.7778rem;
+    width: 1.7778rem;
+    height: 1.7778rem;
+  }
+
+  .laser-accordion__toggle-icon svg {
+    width: 1.1111rem;
+    height: 1.1111rem;
+  }
+
+  .laser-accordion__description {
+    gap: 0.7778rem;
+    padding: 0 0 0.7778rem 2.5556rem;
+  }
+
+  .laser-accordion__description p {
+    font-size: 0.7778rem;
+  }
+
+  .laser-accordion__more.btn {
+    padding: 0.6667rem 1rem;
+    font-size: 0.7222rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .laser-accordion__list {
+    padding: 0 10px;
+  }
+
+  .laser-accordion__item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .laser-accordion__toggle {
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .laser-accordion__toggle-icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .laser-accordion__toggle-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .laser-accordion__toggle[aria-expanded="true"] .laser-accordion__toggle-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .laser-accordion__description {
+    padding: 0 0 0 54px;
+  }
+
+  .laser-accordion__description p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .laser-accordion__more.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 22.4px;
+  }
+
+  .laser-accordion__visual--desktop {
+    display: none;
+  }
+
+  .laser-accordion__visual--tablet {
+    display: flex;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 265px;
+    aspect-ratio: auto;
+    padding: 4px;
+    border-radius: 30px;
+  }
+
+  .laser-accordion__image {
+    min-width: 0;
+  }
+}
+
+/* laser-materials — оформление секций с аккордеонами */
+
 .laser-materials {
   width: calc(100% - 1.1111rem);
   margin: 0 auto;
@@ -554,145 +917,6 @@
   background: #5d5d5d;
 }
 
-.laser-materials__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 39.4444rem;
-  align-items: start;
-  gap: 7.7778rem;
-  width: 100%;
-  max-width: 1508px;
-}
-
-.laser-materials__list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4444rem;
-  min-width: 0;
-  padding-top: 0.0556rem;
-}
-
-.laser-materials__item {
-  min-width: 0;
-}
-
-.laser-materials__item-heading {
-  margin: 0;
-}
-
-.laser-materials__toggle {
-  display: flex;
-  align-items: center;
-  gap: 1.3333rem;
-  width: 100%;
-  min-width: 0;
-  padding: 0 0 1.1111rem;
-  color: #4d4d4d;
-  font-family: 'Onest-SemiBold', sans-serif;
-  font-size: 1.1111rem;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.laser-materials__toggle:focus-visible{
-  outline: 0.1111rem solid #324c88;
-  outline-offset: 0.2222rem;
-}
-
-.laser-materials__toggle-icon {
-  display: flex;
-  flex: 0 0 2.2222rem;
-  align-items: center;
-  justify-content: center;
-  width: 2.2222rem;
-  height: 2.2222rem;
-  border-radius: 50%;
-  background: #fff500;
-}
-
-.laser-materials__toggle-icon svg {
-  display: block;
-  width: 1.3333rem;
-  height: 1.3333rem;
-  object-fit: contain;
-}
-
-.laser-materials__toggle-icon svg path {
-  fill: currentColor;
-}
-
-.laser-materials__toggle-plus,
-.laser-materials__toggle[aria-expanded="true"] .laser-materials__toggle-minus {
-  display: block;
-}
-
-.laser-materials__toggle-minus,
-.laser-materials__toggle[aria-expanded="true"] .laser-materials__toggle-plus {
-  display: none;
-}
-
-.laser-materials__divider {
-  width: 100%;
-  height: 0.0556rem;
-  background: #0000000d;
-}
-
-.laser-materials__description {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 0 0 1.1111rem 3.5556rem;
-}
-
-.laser-materials__description[hidden] {
-  display: none;
-}
-
-.laser-materials__description p {
-  margin: 0;
-  color: #4d4d4dcc;
-  font-family: 'Onest-Regular', sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.laser-materials__more.btn {
-  min-height: 0;
-  padding: 1rem 1.6667rem;
-  border-radius: 0.5556rem;
-  font-size: 0.8333rem;
-  line-height: 1.6;
-}
-
-.laser-materials__visual {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  width: 100%;
-  aspect-ratio: 710 / 691;
-  margin: 0;
-  padding: 0.2222rem;
-  overflow: hidden;
-  border-radius: 1.6667rem;
-  background: #ffffff;
-}
-
-.laser-materials__visual--tablet {
-  display: none;
-}
-
-.laser-materials__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 1.6667rem;
-  object-fit: cover;
-}
-
 @media screen and (max-width: 1300px) {
   .laser-materials__panel {
     padding: 2.2222rem 1.3333rem;
@@ -700,20 +924,6 @@
 
   .laser-materials__title {
     font-size: 1.6667rem;
-  }
-
-  .laser-materials__layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-    gap: 2.2222rem;
-  }
-
-  .laser-materials__toggle {
-    gap: 0.8889rem;
-    font-size: 0.9444rem;
-  }
-
-  .laser-materials__description {
-    padding-left: 2.8889rem;
   }
 }
 
@@ -749,86 +959,9 @@
     width: 4px;
     height: 4px;
   }
-
-  .laser-materials__layout {
-    display: block;
-    width: 100%;
-  }
-
-  .laser-materials__list {
-    gap: 26px;
-    padding-top: 0;
-  }
-
-  .laser-materials__item {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .laser-materials__toggle {
-    align-items: center;
-    gap: 24px;
-    padding: 0;
-    font-size: 18px;
-    line-height: 27px;
-  }
-
-  .laser-materials__toggle-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .laser-materials__toggle-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .laser-materials__toggle[aria-expanded="true"] .laser-materials__toggle-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .laser-materials__description {
-    gap: 14px;
-    padding: 0 0 0 54px;
-  }
-
-  .laser-materials__description p {
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .laser-materials__more.btn {
-    min-height: 48px;
-    padding: 12px 30px;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 22.4px;
-  }
-
-  .laser-materials__visual--desktop {
-    display: none;
-  }
-
-  .laser-materials__visual--tablet {
-    display: flex;
-    flex: 0 0 auto;
-    height: 480px;
-    aspect-ratio: auto;
-    padding: 4px;
-    border-radius: 30px;
-  }
-
-  .laser-materials__image {
-    border-radius: 26px;
-  }
 }
 
 @media screen and (max-width: 760px) {
-
-  /* Restore the base layout below the tablet breakpoint before mobile overrides. */
   .laser-materials__panel {
     align-items: center;
   }
@@ -839,41 +972,6 @@
 
   .laser-materials__tab {
     line-height: 1.6;
-  }
-
-  .laser-materials__layout {
-    display: grid;
-  }
-
-  .laser-materials__list {
-    padding-top: 0.0556rem;
-  }
-
-  .laser-materials__item {
-    display: block;
-  }
-
-  .laser-materials__toggle {
-    padding: 0 0 1.1111rem;
-    line-height: 1.5;
-  }
-
-  .laser-materials__description p {
-    line-height: 1.5;
-  }
-
-  .laser-materials__more.btn {
-    min-height: 0;
-    line-height: 1.6;
-  }
-
-  .laser-materials__visual--desktop {
-    display: flex;
-  }
-
-  .laser-materials__visual--tablet {
-    display: none;
-    flex: initial;
   }
 
   .laser-materials {
@@ -905,62 +1003,6 @@
     font-size: 0.7778rem;
   }
 
-  .laser-materials__layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.3333rem;
-  }
-
-  .laser-materials__list {
-    gap: 0.8889rem;
-  }
-
-  .laser-materials__item {
-    gap: 0.6667rem;
-  }
-
-  .laser-materials__toggle {
-    gap: 0.7778rem;
-    padding-bottom: 0.7778rem;
-    font-size: 0.8333rem;
-  }
-
-  .laser-materials__toggle-icon {
-    flex-basis: 1.7778rem;
-    width: 1.7778rem;
-    height: 1.7778rem;
-  }
-
-  .laser-materials__toggle-icon svg {
-    width: 1.1111rem;
-    height: 1.1111rem;
-  }
-
-  .laser-materials__description {
-    gap: 0.7778rem;
-    padding: 0 0 0.7778rem 2.5556rem;
-  }
-
-  .laser-materials__description p {
-    font-size: 0.7778rem;
-  }
-
-  .laser-materials__more.btn {
-    padding: 0.6667rem 1rem;
-    font-size: 0.7222rem;
-  }
-
-  .laser-materials__visual {
-    border-radius: 1.1111rem;
-  }
-
-  .laser-materials__visual--tablet {
-    height: auto;
-    aspect-ratio: 710 / 480;
-  }
-
-  .laser-materials__image {
-    border-radius: 1.1111rem;
-  }
 }
 
 @media screen and (max-width: 480px) {
@@ -993,84 +1035,6 @@
   .laser-materials__tab {
     font-size: 14px;
     line-height: 22.4px;
-  }
-
-  .laser-materials__layout {
-    display: block;
-    width: 100%;
-  }
-
-  .laser-materials__list {
-    padding: 0 10px;
-  }
-
-  .laser-materials__item {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .laser-materials__toggle {
-    align-items: flex-start;
-    gap: 24px;
-    padding: 0;
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .laser-materials__toggle-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .laser-materials__toggle-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .laser-materials__toggle[aria-expanded="true"] .laser-materials__toggle-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .laser-materials__description {
-    padding: 0 0 0 54px;
-  }
-
-  .laser-materials__description p {
-    font-size: 14px;
-    line-height: 21px;
-  }
-
-  .laser-materials__more.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 30px;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 22.4px;
-  }
-
-  .laser-materials__visual--desktop {
-    display: none;
-  }
-
-  .laser-materials__visual--tablet {
-    display: flex;
-    flex: 0 0 auto;
-    width: 100%;
-    height: 265px;
-    aspect-ratio: auto;
-    padding: 4px;
-    border-radius: 30px;
-  }
-
-  .laser-materials__image {
-    min-width: 0;
-    border-radius: 26px;
   }
 }
 
@@ -2430,177 +2394,6 @@
   background: #5d5d5d;
 }
 
-.laser-cutting-advantages__layout {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 140px;
-  width: 100%;
-  max-width: 1508px;
-}
-
-.laser-cutting-advantages__list {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 26px;
-  min-width: 0;
-}
-
-.laser-cutting-advantages__item {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.laser-cutting-advantages__item-heading {
-  margin: 0;
-}
-
-.laser-cutting-advantages__toggle {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #4d4d4d;
-  font-family: 'Onest-SemiBold', sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: left;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.laser-cutting-advantages__toggle:focus-visible,
-.laser-cutting-advantages__zoom:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 3px;
-}
-
-.laser-cutting-advantages__toggle-icon {
-  display: flex;
-  flex: 0 0 40px;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #fff500;
-}
-
-.laser-cutting-advantages__toggle-icon svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-}
-
-.laser-cutting-advantages__toggle-icon svg path {
-  fill: currentColor;
-}
-
-.laser-cutting-advantages__toggle-plus,
-.laser-cutting-advantages__toggle[aria-expanded="true"] .laser-cutting-advantages__toggle-minus {
-  display: block;
-}
-
-.laser-cutting-advantages__toggle-minus,
-.laser-cutting-advantages__toggle[aria-expanded="true"] .laser-cutting-advantages__toggle-plus {
-  display: none;
-}
-
-.laser-cutting-advantages__description {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  padding-left: 64px;
-}
-
-.laser-cutting-advantages__description[hidden] {
-  display: none;
-}
-
-.laser-cutting-advantages__description p {
-  margin: 0;
-  color: #4d4d4dcc;
-  font-family: 'Onest-Regular', sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.laser-cutting-advantages__more.btn {
-  min-height: 0;
-  padding: 18px 30px;
-  border-radius: 10px;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.laser-cutting-advantages__divider {
-  width: 100%;
-  height: 1px;
-  background: #0000000d;
-}
-
-.laser-cutting-advantages__visual {
-  position: relative;
-  display: flex;
-  flex: 0 0 710px;
-  align-items: stretch;
-  justify-content: stretch;
-  width: 710px;
-  height: 691px;
-  margin: 0;
-  padding: 4px;
-  overflow: hidden;
-  border-radius: 30px;
-  background: #ffffff;
-}
-
-.laser-cutting-advantages__visual--tablet {
-  display: none;
-}
-
-.laser-cutting-advantages__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 26px;
-  object-fit: cover;
-}
-
-.laser-cutting-advantages__zoom {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  padding: 2px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 10px;
-  background: #ffffff0a;
-  backdrop-filter: blur(24px);
-  box-shadow: inset 0 0 60px #ffffff08;
-  cursor: pointer;
-}
-
-.laser-cutting-advantages__zoom svg {
-  display: block;
-  width: 36px;
-  height: 36px;
-}
-
 @media screen and (max-width: 1600px) {
   .laser-cutting-advantages__title {
     font-size: 36px;
@@ -2622,55 +2415,6 @@
 
   .laser-cutting-advantages__tabs {
     display: flex;
-  }
-
-  .laser-cutting-advantages__layout {
-    display: block;
-    width: 100%;
-  }
-
-  .laser-cutting-advantages__list {
-    gap: 26px;
-  }
-
-  .laser-cutting-advantages__toggle {
-    gap: 24px;
-    font-size: 18px;
-  }
-
-  .laser-cutting-advantages__toggle-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .laser-cutting-advantages__description {
-    gap: 14px;
-    padding-left: 54px;
-  }
-
-  .laser-cutting-advantages__description p {
-    font-size: 16px;
-  }
-
-  .laser-cutting-advantages__more.btn {
-    min-height: 48px;
-    padding: 12px 30px;
-    border-radius: 10px;
-    font-size: 14px;
-  }
-
-  .laser-cutting-advantages__visual--desktop {
-    display: none;
-  }
-
-  .laser-cutting-advantages__visual--tablet {
-    display: flex;
-    flex: 0 0 auto;
-    width: 100%;
-    height: 480px;
-    aspect-ratio: auto;
-    border-radius: 30px;
   }
 }
 
@@ -2694,40 +2438,5 @@
     gap: 20px;
     padding: 4px;
     font-size: 14px;
-  }
-
-  .laser-cutting-advantages__toggle {
-    gap: 14px;
-    font-size: 16px;
-  }
-
-  .laser-cutting-advantages__description {
-    gap: 14px;
-    padding-left: 44px;
-  }
-
-  .laser-cutting-advantages__description p {
-    font-size: 14px;
-  }
-
-  .laser-cutting-advantages__more.btn {
-    min-height: 48px;
-    padding: 12px 30px;
-    font-size: 14px;
-  }
-
-  .laser-cutting-advantages__visual--tablet {
-    height: auto;
-    aspect-ratio: 710 / 480;
-  }
-
-  .laser-cutting-advantages__zoom {
-    width: 44px;
-    height: 44px;
-  }
-
-  .laser-cutting-advantages__zoom svg {
-    width: 24px;
-    height: 24px;
   }
 }
