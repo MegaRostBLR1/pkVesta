@@ -52,13 +52,10 @@
           type="button"
           role="tab"
           aria-selected="true"
-          aria-controls="laser-benefits-panel-benefits"
-          data-category-tab="benefits">
+          aria-controls="laser-benefits-panel-benefits">
           Преимущества лазерной резки
         </button>
-
         <span class="laser__tab-separator" aria-hidden="true"></span>
-
         <button
           class="laser__tab"
           id="laser-benefits-tab-applications"
@@ -66,13 +63,10 @@
           role="tab"
           aria-selected="false"
           aria-controls="laser-benefits-panel-applications"
-          data-category-tab="applications"
           tabindex="-1">
           Области применения
         </button>
-
         <span class="laser__tab-separator" aria-hidden="true"></span>
-
         <button
           class="laser__tab"
           id="laser-benefits-tab-metals"
@@ -80,13 +74,10 @@
           role="tab"
           aria-selected="false"
           aria-controls="laser-benefits-panel-metals"
-          data-category-tab="metals"
           tabindex="-1">
           Типы металлов
         </button>
-
         <span class="laser__tab-separator" aria-hidden="true"></span>
-
         <button
           class="laser__tab"
           id="laser-benefits-tab-process"
@@ -94,7 +85,6 @@
           role="tab"
           aria-selected="false"
           aria-controls="laser-benefits-panel-process"
-          data-category-tab="process"
           tabindex="-1">
           Технологический процесс
         </button>
@@ -105,8 +95,7 @@
       class="laser-benefits__grid"
       id="laser-benefits-panel-benefits"
       role="tabpanel"
-      aria-labelledby="laser-benefits-tab-benefits"
-      data-category-panel="benefits">
+      aria-labelledby="laser-benefits-tab-benefits">
       <article class="laser-benefits__card">
         <span class="laser-benefits__number" aria-hidden="true">01</span>
         <div class="laser-benefits__card-content">
@@ -157,7 +146,6 @@
       id="laser-benefits-panel-applications"
       role="tabpanel"
       aria-labelledby="laser-benefits-tab-applications"
-      data-category-panel="applications"
       hidden>
       <article class="laser-benefits__card">
         <span class="laser-benefits__number" aria-hidden="true">01</span>
@@ -207,7 +195,6 @@
       id="laser-benefits-panel-metals"
       role="tabpanel"
       aria-labelledby="laser-benefits-tab-metals"
-      data-category-panel="metals"
       hidden>
       <article class="laser-benefits__card">
         <span class="laser-benefits__number" aria-hidden="true">01</span>
@@ -257,7 +244,6 @@
       id="laser-benefits-panel-process"
       role="tabpanel"
       aria-labelledby="laser-benefits-tab-process"
-      data-category-panel="process"
       hidden>
       <article class="laser-benefits__card">
         <span class="laser-benefits__number" aria-hidden="true">01</span>
@@ -763,8 +749,7 @@
           type="button"
           role="tab"
           aria-selected="true"
-          aria-controls="laser-materials-panel-metal"
-          data-materials-tab="metal">
+          aria-controls="laser-materials-panel-metal">
           Металл
         </button>
         <span class="laser__tab-separator" aria-hidden="true"></span>
@@ -775,7 +760,6 @@
           role="tab"
           aria-selected="false"
           aria-controls="laser-materials-panel-products"
-          data-materials-tab="products"
           tabindex="-1">
           Продукция
         </button>
@@ -785,8 +769,7 @@
       class="laser-materials__content"
       id="laser-materials-panel-metal"
       role="tabpanel"
-      aria-labelledby="laser-materials-tab-metal"
-      data-materials-panel="metal">
+      aria-labelledby="laser-materials-tab-metal">
       <div class="laser-accordion__layout">
         <div class="laser-accordion__list">
           <article class="laser-accordion__item">
@@ -999,7 +982,6 @@
       id="laser-materials-panel-products"
       role="tabpanel"
       aria-labelledby="laser-materials-tab-products"
-      data-materials-panel="products"
       hidden>
       <div class="laser-accordion__layout">
         <div class="laser-accordion__list">
@@ -1084,7 +1066,7 @@
                   <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                     <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                       <path
-                        d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                        d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
                         fill-rule="evenodd"
                         clip-rule="evenodd" />
                     </svg>
@@ -1155,7 +1137,7 @@
           <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
             <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
               <path
-                d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 22.54 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
                 fill-rule="evenodd"
                 clip-rule="evenodd" />
             </svg>
@@ -1355,7 +1337,7 @@
                 <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                   <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                     <path
-                      d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                      d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.8811 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
                       fill-rule="evenodd"
                       clip-rule="evenodd" />
                   </svg>
@@ -1400,7 +1382,7 @@
                 <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                   <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                     <path
-                      d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                      d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.8811 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
                       fill-rule="evenodd"
                       clip-rule="evenodd" />
                   </svg>
@@ -1442,7 +1424,7 @@
                 <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
                   <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
                     <path
-                      d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                      d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.8811 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
                       fill-rule="evenodd"
                       clip-rule="evenodd" />
                   </svg>
@@ -1466,7 +1448,7 @@
         <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
           <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
             <path
-              d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+              d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.8811 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
               fill-rule="evenodd"
               clip-rule="evenodd" />
           </svg>

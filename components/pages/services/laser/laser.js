@@ -165,23 +165,35 @@ function initLaserAccordions() {
   });
 }
 
-function initLaserBenefitsTabs() {
-  document.querySelectorAll(".laser-benefits").forEach((root) => {
-    if (root.dataset.tabsInitialized === "true") return;
+function initLaserTabs() {
+  document.querySelectorAll(".laser__tabs[role='tablist']").forEach((tablist) => {
+    if (tablist.dataset.tabsInitialized === "true") return;
 
-    const tabs = Array.from(root.querySelectorAll("[data-category-tab]"));
-    const panels = Array.from(root.querySelectorAll("[data-category-panel]"));
+    const section = tablist.closest("section");
+
+    if (!section) return;
+
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(section.querySelectorAll('[role="tabpanel"]'));
 
     if (!tabs.length || !panels.length) return;
 
-    const activateCategory = (category) => {
-      const selectedPanel = panels.find((panel) => panel.dataset.categoryPanel === category);
-      const selectedTab = tabs.find((tab) => tab.dataset.categoryTab === category);
+    const getPanel = (tab) => {
+      const panelId = tab.getAttribute("aria-controls");
 
-      if (!selectedPanel || !selectedTab) return;
+      return panels.find((panel) => panel.id === panelId);
+    };
+
+    if (tabs.some((tab) => !getPanel(tab))) return;
+
+    const activateTab = (selectedTab) => {
+      const selectedPanel = getPanel(selectedTab);
+
+      if (!selectedPanel) return;
 
       panels.forEach((panel) => {
         const active = panel === selectedPanel;
+
         panel.hidden = !active;
         panel.setAttribute("aria-hidden", String(!active));
       });
@@ -195,13 +207,14 @@ function initLaserBenefitsTabs() {
       });
     };
 
-    const initiallySelected = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+    const initiallySelected =
+      tabs.find((tab) => tab.getAttribute("aria-selected") === "true" && getPanel(tab)) || tabs[0];
 
-    activateCategory(initiallySelected.dataset.categoryTab);
+    activateTab(initiallySelected);
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        activateCategory(tab.dataset.categoryTab);
+        activateTab(tab);
       });
 
       tab.addEventListener("keydown", (event) => {
@@ -225,17 +238,17 @@ function initLaserBenefitsTabs() {
         const nextTab = tabs[nextIndex];
 
         nextTab.focus();
-        activateCategory(nextTab.dataset.categoryTab);
+        activateTab(nextTab);
       });
     });
 
-    root.dataset.tabsInitialized = "true";
+    tablist.dataset.tabsInitialized = "true";
   });
 }
 
 function initLaser() {
   initLaserAccordions();
-  initLaserBenefitsTabs();
+  initLaserTabs();
 
   document.querySelectorAll(".laser-work-with-us").forEach((root) => {
     const cards = root.querySelector(".laser-work-with-us__cards");

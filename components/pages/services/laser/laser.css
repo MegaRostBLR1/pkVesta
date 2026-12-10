@@ -2127,6 +2127,26 @@
     font-size: 0.7778rem;
   }
 }
+@media screen and (max-width: 540px) {
+  .laser-benefits .laser__tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0.2222rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .laser-benefits .laser__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .laser-benefits .laser__tab {
+    flex: 0 0 auto;
+  }
+}
 
 .laser__tab--active {
   color: #5d5d5d;
