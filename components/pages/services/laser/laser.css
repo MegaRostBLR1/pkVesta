@@ -739,20 +739,8 @@
   text-transform: uppercase;
 }
 
-.laser-materials__tabs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1111rem;
-  padding: 0.2222rem 0.2222rem 0.2222rem 1rem;
-}
-
-.laser-materials__tab {
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1.1111rem;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
+.laser-materials__content[hidden] {
+  display: none;
 }
 
 @media screen and (max-width: 1300px) {
@@ -781,40 +769,19 @@
     font-size: 24px;
     line-height: 32px;
   }
-
-  .laser-materials__tabs {
-    gap: 20px;
-    padding: 4px 4px 4px 18px;
-  }
-
-  .laser-materials__tab {
-    font-size: 18px;
-    line-height: 28.8px;
-  }
 }
 
 @media screen and (max-width: 760px) {
   .laser-materials__panel {
     align-items: center;
-  }
-
-  .laser-materials__tabs {
-    padding: 0.2222rem 0.2222rem 0.2222rem 1rem;
-  }
-
-  .laser-materials__tab {
-    line-height: 1.6;
+    gap: 1.5556rem;
+    padding: 1.6667rem 0.7778rem;
+    border-radius: 0.5556rem;
   }
 
   .laser-materials {
     width: calc(100% - 0.7778rem);
     padding: 0;
-  }
-
-  .laser-materials__panel {
-    gap: 1.5556rem;
-    padding: 1.6667rem 0.7778rem;
-    border-radius: 0.5556rem;
   }
 
   .laser-materials__header {
@@ -824,15 +791,6 @@
   .laser-materials__title {
     font-size: 1.2222rem;
     line-height: 1.5;
-  }
-
-  .laser-materials__tabs {
-    gap: 0.6667rem;
-    padding-left: 0.4444rem;
-  }
-
-  .laser-materials__tab {
-    font-size: 0.7778rem;
   }
 }
 
@@ -857,15 +815,6 @@
     font-size: 20px;
     line-height: 28px;
     overflow-wrap: normal;
-  }
-
-  .laser-materials__tabs {
-    padding: 4px;
-  }
-
-  .laser-materials__tab {
-    font-size: 14px;
-    line-height: 22.4px;
   }
 }
 
@@ -1525,22 +1474,6 @@
   text-transform: uppercase;
 }
 
-.laser-benefits__topics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  max-width: 100%;
-  padding: 4px;
-  color: #5d5d5d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
-
 .laser-benefits__grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1801,10 +1734,6 @@
     line-height: 32px;
   }
 
-  .laser-benefits__topics {
-    font-size: 18px;
-  }
-
   .laser-benefits__card-title {
     font-size: 18px;
   }
@@ -2060,13 +1989,6 @@
     line-height: 28px;
   }
 
-  .laser-benefits__topics {
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    font-size: 14px;
-  }
-
   .laser-benefits__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -2175,61 +2097,66 @@
   }
 }
 
-.laser-benefits__topic,
-.laser-materials__tab {
-  color: #5d5d5d4d;
-  white-space: nowrap;
-  cursor: pointer;
-  text-transform:uppercase;
-  transition: color .3s ease;
-}
-
-.laser-benefits__topic--active,
-.laser-materials__tab--active {
+.laser__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1111rem;
+  max-width: 100%;
+  padding: 0.2222rem;
   color: #5d5d5d;
 }
+.laser__tab {
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1.1111rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #5d5d5d4d;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+@media screen and (max-width: 1100px) {
+  .laser__tab {
+    font-size: 1rem;
+  }
+}
+@media screen and (max-width: 680px) {
+  .laser__tab {
+    font-size: 0.7778rem;
+  }
+}
 
-.laser-benefits__topic-separator,
-.laser-materials__tab-separator {
+.laser__tab--active {
+  color: #5d5d5d;
+}
+.laser__tab-separator {
   flex: 0 0 0.2222rem;
   width: 0.2222rem;
   height: 0.2222rem;
   border-radius: 50%;
   background: #5d5d5d;
 }
-
-.laser-benefits__topic.laser-benefits__topic--active::after,
-.laser-materials__tab.laser-materials__tab--active::after {
+.laser__tab.laser__tab--active::after {
   background: #5d5d5d;
 }
-
-.laser-benefits__topic:hover,
-.laser-materials__tab:hover{
+.laser__tab:hover {
   color: #5d5d5db2;
 }
-
-.laser-benefits__topic:hover::after,
-.laser-materials__tab:hover::after{
+.laser__tab:hover::after {
   background: #5d5d5db2;
 }
-
-.laser-benefits__topic:active,
-.laser-materials__tab:active {
+.laser__tab:active {
   color: #5d5d5de5;
 }
-
-.laser-benefits__topic:active::after,
-.laser-materials__tab:active::after {
+.laser__tab:active::after {
   background: #5d5d5de5;
 }
-
-.laser-benefits__topic.laser-benefits__topic--active,
-.laser-materials__tab.laser-materials__tab--active {
+.laser__tab.laser__tab--active {
   color: #5d5d5d;
 }
-.laser-benefits__topic:focus-visible,
-.laser-materials__tab:focus-visible {
+.laser__tab:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
 }
-

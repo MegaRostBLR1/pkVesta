@@ -189,7 +189,7 @@ function initLaserBenefitsTabs() {
       tabs.forEach((tab) => {
         const active = tab === selectedTab;
 
-        tab.classList.toggle("laser-benefits__topic--active", active);
+        tab.classList.toggle("laser__tab--active", active);
         tab.setAttribute("aria-selected", String(active));
         tab.tabIndex = active ? 0 : -1;
       });
