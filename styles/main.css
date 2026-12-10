@@ -332,6 +332,7 @@ h2 {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
+  z-index: 2;
 }
 
 .slider-controls__pagination {

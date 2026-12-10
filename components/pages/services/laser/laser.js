@@ -165,16 +165,85 @@ function initLaserAccordions() {
   });
 }
 
+function initLaserBenefitsTabs() {
+  document.querySelectorAll(".laser-benefits").forEach((root) => {
+    if (root.dataset.tabsInitialized === "true") return;
+
+    const tabs = Array.from(root.querySelectorAll("[data-category-tab]"));
+    const panels = Array.from(root.querySelectorAll("[data-category-panel]"));
+
+    if (!tabs.length || !panels.length) return;
+
+    const activateCategory = (category) => {
+      const selectedPanel = panels.find((panel) => panel.dataset.categoryPanel === category);
+      const selectedTab = tabs.find((tab) => tab.dataset.categoryTab === category);
+
+      if (!selectedPanel || !selectedTab) return;
+
+      panels.forEach((panel) => {
+        const active = panel === selectedPanel;
+        panel.hidden = !active;
+        panel.setAttribute("aria-hidden", String(!active));
+      });
+
+      tabs.forEach((tab) => {
+        const active = tab === selectedTab;
+
+        tab.classList.toggle("laser-benefits__topic--active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+    };
+
+    const initiallySelected = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+
+    activateCategory(initiallySelected.dataset.categoryTab);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activateCategory(tab.dataset.categoryTab);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        const currentIndex = tabs.indexOf(tab);
+        let nextIndex = currentIndex;
+
+        if (event.key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+
+        const nextTab = tabs[nextIndex];
+
+        nextTab.focus();
+        activateCategory(nextTab.dataset.categoryTab);
+      });
+    });
+
+    root.dataset.tabsInitialized = "true";
+  });
+}
+
 function initLaser() {
   initLaserAccordions();
+  initLaserBenefitsTabs();
 
   document.querySelectorAll(".laser-work-with-us").forEach((root) => {
     const cards = root.querySelector(".laser-work-with-us__cards");
     const previous = root.querySelector(".slider-controls__arrow--prev");
     const next = root.querySelector(".slider-controls__arrow--next");
-    const pagination = Array.from(root.querySelectorAll(".slider-controls__pagination .slider-controls__dot"));
+    const paginationContainer = root.querySelector(".slider-controls__pagination");
 
-    if (!cards || !previous || !next || !pagination.length || cards.dataset.initialized === "true") {
+    if (!cards || !previous || !next || !paginationContainer || cards.dataset.initialized === "true") {
       return;
     }
 
@@ -184,12 +253,55 @@ function initLaser() {
 
     cards.dataset.initialized = "true";
 
+    let pagination = [];
+    let paginationCount = 0;
+    let visibleCount = 1;
+    let maxStartIndex = 0;
+
+    const updatePagination = (count) => {
+      if (paginationCount === count) return;
+
+      paginationCount = count;
+
+      pagination = Array.from({ length: count }, (_, index) => {
+        const dot = document.createElement("span");
+
+        dot.className = "slider-controls__dot";
+
+        if (index === 0) {
+          dot.classList.add("slider-controls__dot--active");
+        }
+
+        dot.setAttribute("aria-hidden", "true");
+
+        return dot;
+      });
+
+      paginationContainer.replaceChildren(...pagination);
+    };
+
+    const updateVisibleCount = () => {
+      const firstItem = items[0];
+      const secondItem = items[1];
+
+      const itemWidth = firstItem.getBoundingClientRect().width;
+
+      if (!itemWidth || !cards.clientWidth) return;
+
+      const gap = secondItem ? secondItem.getBoundingClientRect().left - firstItem.getBoundingClientRect().right : 0;
+
+      visibleCount = Math.max(1, Math.min(items.length, Math.floor((cards.clientWidth + gap + 1) / (itemWidth + gap))));
+
+      maxStartIndex = Math.max(0, items.length - visibleCount);
+
+      updatePagination(maxStartIndex + 1);
+    };
+
     const getActiveIndex = () => {
       const cardsLeft = cards.getBoundingClientRect().left;
 
-      return items.reduce((activeIndex, item, index) => {
+      return items.slice(0, maxStartIndex + 1).reduce((activeIndex, item, index) => {
         const currentDistance = Math.abs(items[activeIndex].getBoundingClientRect().left - cardsLeft);
-
         const nextDistance = Math.abs(item.getBoundingClientRect().left - cardsLeft);
 
         return nextDistance < currentDistance ? index : activeIndex;
@@ -197,7 +309,7 @@ function initLaser() {
     };
 
     const scrollToItem = (index) => {
-      const target = items[index];
+      const target = items[Math.max(0, Math.min(maxStartIndex, index))];
 
       if (!target) return;
 
@@ -211,29 +323,27 @@ function initLaser() {
     };
 
     const updateNavigation = () => {
+      updateVisibleCount();
+
       const activeIndex = getActiveIndex();
-      const canScroll = cards.scrollWidth > cards.clientWidth + 1;
+      const canScroll = maxStartIndex > 0;
 
       previous.disabled = !canScroll || activeIndex === 0;
-      next.disabled = !canScroll || activeIndex === items.length - 1;
+      next.disabled = !canScroll || activeIndex === maxStartIndex;
 
       pagination.forEach((dot, index) => {
-        const isActive = index === activeIndex;
-
-        dot.classList.toggle("slider-controls__dot--active", isActive);
+        dot.classList.toggle("slider-controls__dot--active", index === activeIndex);
       });
 
-      const paginationContainer = root.querySelector(".slider-controls__pagination");
-
-      paginationContainer?.setAttribute("aria-label", `Слайд ${activeIndex + 1} из ${items.length}`);
+      paginationContainer.setAttribute("aria-label", `Позиция ${activeIndex + 1} из ${maxStartIndex + 1}`);
     };
 
     previous.addEventListener("click", () => {
-      scrollToItem(Math.max(0, getActiveIndex() - 1));
+      scrollToItem(getActiveIndex() - 1);
     });
 
     next.addEventListener("click", () => {
-      scrollToItem(Math.min(items.length - 1, getActiveIndex() + 1));
+      scrollToItem(getActiveIndex() + 1);
     });
 
     cards.addEventListener("scroll", updateNavigation, { passive: true });
