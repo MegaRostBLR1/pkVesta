@@ -1,3 +1,691 @@
+/* laser-accordion — общие стили аккордеонов */
+.laser-accordion__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 658fr) minmax(0, 702fr);
+  align-items: start;
+  gap: 7.7778rem;
+  width: 100%;
+  max-width: 1508px;
+}
+
+.laser-accordion__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2778rem;
+  min-width: 0;
+}
+
+.laser-accordion__item {
+  min-width: 0;
+}
+
+.laser-accordion__toggle {
+  display: flex;
+  align-items: center;
+  gap: 1.3333rem;
+  width: 100%;
+  min-width: 0;
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1.1111rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.laser-accordion__toggle:focus-visible {
+  outline: 0.1111rem solid #324c88;
+  outline-offset: 0.2222rem;
+}
+
+.laser-accordion__description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-left: 3.5556rem;
+}
+
+.laser-accordion__description[hidden] {
+  display: none;
+}
+
+.laser-accordion__description p {
+  margin: 0;
+  color: #4d4d4dcc;
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.laser-accordion__more.btn {
+  min-height: 0;
+  padding: 1rem 1.6667rem;
+  border-radius: 0.5556rem;
+  font-size: 0.8333rem;
+  line-height: 1.6;
+}
+
+.laser-accordion__divider {
+  margin-top: 1.2778rem;
+  width: 100%;
+  height: 0.0556rem;
+  background: #0000000d;
+}
+
+.laser-accordion__visual {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+  aspect-ratio: 710 / 691;
+  margin: 0;
+  padding: 0.2222rem;
+  overflow: hidden;
+  border-radius: 1.6667rem;
+  background: #ffffff;
+}
+
+.laser-accordion__visual--tablet {
+  display: none;
+}
+
+.laser-accordion__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.6667rem;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 1100px) {
+  .laser-accordion__body.accordion__body.is-open .accordion__inner {
+    margin: 11px 0 0;
+  }
+
+  .laser-accordion__layout {
+    display: block;
+    width: 100%;
+  }
+
+  .laser-accordion__toggle {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .laser-accordion__description {
+    gap: 14px;
+    padding-left: 54px;
+    margin-bottom: 14px;
+  }
+
+  .laser-accordion__description p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .laser-accordion__more.btn {
+    min-height: 48px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 22.4px;
+  }
+
+  .laser-accordion__visual--desktop {
+    display: none;
+  }
+
+  .laser-accordion__visual--tablet {
+    display: flex;
+    flex: 0 0 auto;
+    height: 480px;
+    aspect-ratio: auto;
+    padding: 4px;
+    border-radius: 30px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .laser-accordion__toggle {
+    line-height: 1.5;
+  }
+
+  .laser-accordion__description p {
+    line-height: 1.5;
+  }
+
+  .laser-accordion__more.btn {
+    min-height: 0;
+    line-height: 1.6;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .laser-accordion__toggle {
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .laser-accordion__description {
+    padding: 0 0 0 54px;
+    gap: 0.7778rem;
+  }
+
+  .laser-accordion__description p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .laser-accordion__more.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 22.4px;
+  }
+
+  .laser-accordion__visual--desktop {
+    display: none;
+  }
+
+  .laser-accordion__visual--tablet {
+    display: flex;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 265px;
+    aspect-ratio: auto;
+    padding: 4px;
+    border-radius: 30px;
+  }
+
+  .laser-accordion__image {
+    min-width: 0;
+  }
+}
+
+/* кнопки-переключатели */
+.laser__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1111rem;
+  max-width: 100%;
+  padding: 0.2222rem;
+  color: #5d5d5d;
+}
+.laser__tab {
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1.1111rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #5d5d5d4d;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.laser__tab-separator {
+  flex: 0 0 0.2222rem;
+  width: 0.2222rem;
+  height: 0.2222rem;
+  border-radius: 50%;
+  background: #5d5d5d;
+}
+.laser__tab:hover {
+  color: #5d5d5db2;
+}
+.laser__tab:active {
+  color: #5d5d5de5;
+}
+.laser__tab.laser__tab--active {
+  color: #5d5d5d;
+}
+.laser__tab:focus-visible {
+  outline: 2px solid #324c88;
+  outline-offset: 3px;
+}
+@media screen and (max-width: 1100px) {
+  .laser__tab {
+    font-size: 1rem;
+  }
+}
+@media screen and (max-width: 680px) {
+  .laser__tab {
+    font-size: 0.7778rem;
+  }
+}
+@media screen and (max-width: 540px) {
+  .laser-benefits .laser__tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0.2222rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .laser-benefits .laser__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .laser-benefits .laser__tab {
+    flex: 0 0 auto;
+  }
+}
+
+/* Страница услуги: лазерная резка металла */
+.laser {
+  padding: 0 5px 5px;
+  background-color: #ffffff;
+}
+
+.laser__breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.1111rem;
+  width: calc(100% - 0.5556rem);
+  max-width: 106.1111rem;
+  min-height: 3.4444rem;
+  margin: 0 auto;
+  padding: 0 0.2778rem;
+  color: #4d4d4d;
+  font-size: 1.1111rem;
+  line-height: 1.4444rem;
+}
+
+.laser__breadcrumb-link {
+  color: inherit;
+}
+
+.laser__breadcrumb-link:hover {
+  color: #324c88;
+}
+
+.laser__breadcrumb-separator {
+  color: #979a9b;
+  font-size: 1.1111rem;
+  line-height: 1.4444rem;
+}
+
+.laser__hero {
+  display: flex;
+  justify-content: center;
+  min-height: 46.6111rem;
+  padding: 2.2222rem;
+  overflow: clip;
+  border-radius: 1.1111rem;
+  color: #ffffff;
+  text-align: center;
+  background-color: #25313a;
+  background-image: linear-gradient(#00000080, #00000080), url("../../../../static/images/home/featured.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.laser__hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 55.7222rem;
+}
+
+.laser__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7778rem;
+  width: 100%;
+}
+
+.laser__title {
+  max-width: 100%;
+  margin: 0;
+  color: #ffffff;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 3.5556rem;
+  font-weight: 600;
+  line-height: 5.2222rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.laser__description {
+  width: 100%;
+  max-width: 55.7222rem;
+  margin: 0;
+  color: #ffffff;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4444rem;
+  text-align: center;
+}
+
+.laser__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7778rem;
+  margin: 0;
+}
+
+.laser__action.btn {
+  min-height: 0;
+  padding: 1.7778rem 2.2222rem;
+  border-radius: 1.1111rem;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1.1111rem;
+  font-weight: 600;
+  line-height: 1.26;
+  white-space: nowrap;
+}
+
+.laser__price-link {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 15.7135rem;
+  height: 15.7135rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.laser__price-link:focus-visible {
+  outline: 0.1111rem solid #ffffff;
+  outline-offset: 0.2222rem;
+  border-radius: 0.5556rem;
+}
+
+.laser__price-diamond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 11.1111rem;
+  height: 11.1111rem;
+  border-radius: 0.5556rem;
+  background: #ffffff1a;
+  transform: rotate(45deg);
+}
+
+.laser__price-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 0.5556rem;
+  transform: rotate(-45deg);
+}
+
+.laser__price-icon {
+  display: flex;
+  flex: 0 0 2.6667rem;
+  align-items: center;
+  justify-content: center;
+  width: 2.6667rem;
+  height: 2.6667rem;
+  border-radius: 1.1111rem;
+  color: #324c88;
+  background: #ffffff;
+}
+
+.laser__price-icon svg {
+  display: block;
+  width: 1.3333rem;
+  height: 1.3333rem;
+  fill: currentColor;
+}
+
+.laser__price-icon path {
+  stroke: none;
+}
+
+.laser__price-label {
+  display: block;
+  width: 9.8333rem;
+  margin-top: 0.6667rem;
+  color: #ffffff;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4444rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Секция laser-benefits */
+.laser-benefits {
+  margin: 0 5px 5px;
+  background: #f5f8f7;
+}
+
+.laser-benefits__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 40px;
+  border-radius: 30px;
+  background: #ffffff;
+}
+
+.laser-benefits__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.laser-benefits__title {
+  max-width: 100%;
+  margin: 0;
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 56px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.laser-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+.laser-benefits__grid[hidden] {
+  display: none;
+}
+
+.laser-benefits__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+  min-width: 0;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #f5f8f7;
+}
+
+.laser-benefits__number {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 20px;
+  background: #36508a;
+  color: #ffffff;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.laser-benefits__card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.laser-benefits__card-title {
+  margin: 0;
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.laser-benefits__description {
+  margin: 0;
+  color: #4d4d4dcc;
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@media screen and (max-width: 1600px) {
+  .laser-benefits__title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .laser-benefits__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Этапы работы — Figma node 1857:33415, desktop 1920 px. */
+.laser-process {
+  margin: 0 5px 5px;
+  padding: 10px;
+  border-radius: 30px;
+  background: #ffffff;
+}
+
+.laser-process__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+  padding: 48px 40px;
+  border-radius: 30px;
+}
+
+.laser-process__header {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.laser-process__title {
+  margin: 0;
+  color: #4d4d4d;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.laser-process__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.laser-process__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  min-height: 240px;
+  padding: 36px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ebedf3;
+}
+
+.laser-process__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 168px;
+}
+
+.laser-process__card-title {
+  margin: 0;
+  color: #324c88;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.laser-process__description {
+  max-width: 544px;
+  margin: 0;
+  color: #1e3874;
+  font-family: "Onest-Regular", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.laser-process__number {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  color: #324c8833;
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 120px;
+  font-weight: 600;
+  line-height: 0.6;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Секция laser-calculator */
 .laser-calculator {
   margin: 0 5px 5px;
   background: #f5f8f7;
@@ -104,6 +792,8 @@
 
 .laser-calculator__mobile-summary {
   display: none;
+  cursor: pointer;
+  text-align: left;
 }
 
 .laser-calculator__table-wrap {
@@ -465,11 +1155,6 @@
   cursor: pointer;
 }
 
-.laser-calculator__mobile-summary {
-  cursor: pointer;
-  text-align: left;
-}
-
 .laser-calculator__mobile-summary:focus-visible,
 .laser-calculator__mobile-dialog button:focus-visible {
   outline: 2px solid #2555bd;
@@ -482,224 +1167,7 @@
   }
 }
 
-/* laser-accordion — общие стили аккордеонов */
-
-.laser-accordion__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 658fr) minmax(0, 702fr);
-  align-items: start;
-  gap: 7.7778rem;
-  width: 100%;
-  max-width: 1508px;
-}
-
-.laser-accordion__list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2778rem;
-  min-width: 0;
-}
-
-.laser-accordion__item {
-  min-width: 0;
-}
-
-.laser-accordion__toggle {
-  display: flex;
-  align-items: center;
-  gap: 1.3333rem;
-  width: 100%;
-  min-width: 0;
-  color: #4d4d4d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1.1111rem;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.laser-accordion__toggle:focus-visible {
-  outline: 0.1111rem solid #324c88;
-  outline-offset: 0.2222rem;
-}
-
-.laser-accordion__description {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  padding-left: 3.5556rem;
-}
-
-.laser-accordion__description[hidden] {
-  display: none;
-}
-
-.laser-accordion__description p {
-  margin: 0;
-  color: #4d4d4dcc;
-  font-family: "Onest-Regular", sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.laser-accordion__more.btn {
-  min-height: 0;
-  padding: 1rem 1.6667rem;
-  border-radius: 0.5556rem;
-  font-size: 0.8333rem;
-  line-height: 1.6;
-}
-
-.laser-accordion__divider {
-  margin-top: 1.2778rem;
-  width: 100%;
-  height: 0.0556rem;
-  background: #0000000d;
-}
-
-.laser-accordion__visual {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  width: 100%;
-  aspect-ratio: 710 / 691;
-  margin: 0;
-  padding: 0.2222rem;
-  overflow: hidden;
-  border-radius: 1.6667rem;
-  background: #ffffff;
-}
-
-.laser-accordion__visual--tablet {
-  display: none;
-}
-
-.laser-accordion__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 1.6667rem;
-  object-fit: cover;
-}
-
-@media screen and (max-width: 1100px) {
-  .laser-accordion__body.accordion__body.is-open .accordion__inner {
-    margin: 11px 0 0;
-  }
-
-  .laser-accordion__layout {
-    display: block;
-    width: 100%;
-  }
-
-  .laser-accordion__toggle {
-    font-size: 18px;
-    line-height: 27px;
-  }
-
-  .laser-accordion__description {
-    gap: 14px;
-    padding-left: 54px;
-    margin-bottom: 14px;
-  }
-
-  .laser-accordion__description p {
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .laser-accordion__more.btn {
-    min-height: 48px;
-    padding: 12px 30px;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 22.4px;
-  }
-
-  .laser-accordion__visual--desktop {
-    display: none;
-  }
-
-  .laser-accordion__visual--tablet {
-    display: flex;
-    flex: 0 0 auto;
-    height: 480px;
-    aspect-ratio: auto;
-    padding: 4px;
-    border-radius: 30px;
-  }
-}
-
-@media screen and (max-width: 760px) {
-  .laser-accordion__toggle {
-    line-height: 1.5;
-  }
-
-  .laser-accordion__description p {
-    line-height: 1.5;
-  }
-
-  .laser-accordion__more.btn {
-    min-height: 0;
-    line-height: 1.6;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .laser-accordion__toggle {
-    align-items: flex-start;
-    gap: 24px;
-    padding: 0;
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .laser-accordion__description {
-    padding: 0 0 0 54px;
-    gap: 0.7778rem;
-  }
-
-  .laser-accordion__description p {
-    font-size: 14px;
-    line-height: 21px;
-  }
-
-  .laser-accordion__more.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 30px;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 22.4px;
-  }
-
-  .laser-accordion__visual--desktop {
-    display: none;
-  }
-
-  .laser-accordion__visual--tablet {
-    display: flex;
-    flex: 0 0 auto;
-    width: 100%;
-    height: 265px;
-    aspect-ratio: auto;
-    padding: 4px;
-    border-radius: 30px;
-  }
-
-  .laser-accordion__image {
-    min-width: 0;
-  }
-}
-
 /* laser-materials — оформление секций с аккордеонами */
-
 .laser-materials {
   width: calc(100% - 1.1111rem);
   margin: 0 auto;
@@ -936,294 +1404,6 @@
   }
 }
 
-/* Страница услуги: лазерная резка металла */
-.laser {
-  padding: 0 5px 5px;
-  background-color: #ffffff;
-}
-
-.laser__breadcrumbs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1.1111rem;
-  width: calc(100% - 0.5556rem);
-  max-width: 106.1111rem;
-  min-height: 3.4444rem;
-  margin: 0 auto;
-  padding: 0 0.2778rem;
-  color: #4d4d4d;
-  font-size: 1.1111rem;
-  line-height: 1.4444rem;
-}
-
-.laser__breadcrumb-link {
-  color: inherit;
-}
-
-.laser__breadcrumb-link:hover {
-  color: #324c88;
-}
-
-.laser__breadcrumb-separator {
-  color: #979a9b;
-  font-size: 1.1111rem;
-  line-height: 1.4444rem;
-}
-
-.laser__hero {
-  display: flex;
-  justify-content: center;
-  min-height: 46.6111rem;
-  padding: 2.2222rem;
-  overflow: clip;
-  border-radius: 1.1111rem;
-  color: #ffffff;
-  text-align: center;
-  background-color: #25313a;
-  background-image: linear-gradient(#00000080, #00000080), url("../../../../static/images/home/featured.png");
-  background-position: center;
-  background-size: cover;
-}
-
-.laser__hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  width: 100%;
-  max-width: 55.7222rem;
-}
-
-.laser__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.7778rem;
-  width: 100%;
-}
-
-.laser__title {
-  max-width: 100%;
-  margin: 0;
-  color: #ffffff;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 3.5556rem;
-  font-weight: 600;
-  line-height: 5.2222rem;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.laser__description {
-  width: 100%;
-  max-width: 55.7222rem;
-  margin: 0;
-  color: #ffffff;
-  font-family: "Onest-Medium", sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.4444rem;
-  text-align: center;
-}
-
-.laser__actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.7778rem;
-  margin: 0;
-}
-
-.laser__action.btn {
-  min-height: 0;
-  padding: 1.7778rem 2.2222rem;
-  border-radius: 1.1111rem;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1.1111rem;
-  font-weight: 600;
-  line-height: 1.26;
-  white-space: nowrap;
-}
-
-.laser__price-link {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 15.7135rem;
-  height: 15.7135rem;
-  color: #ffffff;
-  text-align: center;
-}
-
-.laser__price-link:focus-visible {
-  outline: 0.1111rem solid #ffffff;
-  outline-offset: 0.2222rem;
-  border-radius: 0.5556rem;
-}
-
-.laser__price-diamond {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 11.1111rem;
-  height: 11.1111rem;
-  border-radius: 0.5556rem;
-  background: #ffffff1a;
-  transform: rotate(45deg);
-}
-
-.laser__price-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding-top: 0.5556rem;
-  transform: rotate(-45deg);
-}
-
-.laser__price-icon {
-  display: flex;
-  flex: 0 0 2.6667rem;
-  align-items: center;
-  justify-content: center;
-  width: 2.6667rem;
-  height: 2.6667rem;
-  border-radius: 1.1111rem;
-  color: #324c88;
-  background: #ffffff;
-}
-
-.laser__price-icon svg {
-  display: block;
-  width: 1.3333rem;
-  height: 1.3333rem;
-  fill: currentColor;
-}
-
-.laser__price-icon path {
-  stroke: none;
-}
-
-.laser__price-label {
-  display: block;
-  width: 9.8333rem;
-  margin-top: 0.6667rem;
-  color: #ffffff;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4444rem;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-/* Этапы работы — Figma node 1857:33415, desktop 1920 px. */
-.laser-process {
-  margin: 0 5px 5px;
-  padding: 10px;
-  border-radius: 30px;
-  background: #ffffff;
-}
-
-.laser-process__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  width: 100%;
-  padding: 48px 40px;
-  border-radius: 30px;
-}
-
-.laser-process__header {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.laser-process__title {
-  margin: 0;
-  color: #4d4d4d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.laser-process__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.laser-process__card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-  min-height: 240px;
-  padding: 36px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #ebedf3;
-}
-
-.laser-process__content {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  flex: 1 1 auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 168px;
-}
-
-.laser-process__card-title {
-  margin: 0;
-  color: #324c88;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.laser-process__description {
-  max-width: 544px;
-  margin: 0;
-  color: #1e3874;
-  font-family: "Onest-Regular", sans-serif;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.laser-process__number {
-  flex: 0 0 auto;
-  align-self: flex-end;
-  color: #324c8833;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 120px;
-  font-weight: 600;
-  line-height: 0.6;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
 /* Секция «Работать с нами», Figma 1857:35402. Общая fluid-геометрия для desktop 1440/1920 px. */
 .laser-work-with-us {
   margin: 0 0.2778rem 0.2778rem;
@@ -1439,117 +1619,6 @@
   border: 0;
 }
 
-.laser-benefits {
-  margin: 0 5px 5px;
-  background: #f5f8f7;
-}
-
-.laser-benefits__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  padding: 40px;
-  border-radius: 30px;
-  background: #ffffff;
-}
-
-.laser-benefits__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-}
-
-.laser-benefits__title {
-  max-width: 100%;
-  margin: 0;
-  color: #4d4d4d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 56px;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.laser-benefits__grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
-  width: 100%;
-}
-.laser-benefits__grid[hidden] {
-  display: none;
-}
-
-.laser-benefits__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 36px;
-  min-width: 0;
-  padding: 24px;
-  overflow: hidden;
-  border-radius: 30px;
-  background: #f5f8f7;
-}
-
-.laser-benefits__number {
-  display: flex;
-  flex: 0 0 48px;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 20px;
-  background: #36508a;
-  color: #ffffff;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.laser-benefits__card-content {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-}
-
-.laser-benefits__card-title {
-  margin: 0;
-  color: #4d4d4d;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.laser-benefits__description {
-  margin: 0;
-  color: #4d4d4dcc;
-  font-family: "Onest-Regular", sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-@media screen and (max-width: 1600px) {
-  .laser-benefits__title {
-    font-size: 36px;
-    line-height: 44px;
-  }
-
-  .laser-benefits__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 @media screen and (max-width: 1400px) {
   .laser-work-with-us__card-title {
     font-size: 26px;
@@ -2016,9 +2085,7 @@
   .laser-benefits__description {
     font-size: 14px;
   }
-}
 
-@media screen and (max-width: 680px) {
   body.laser-calculator-dialog-open {
     overflow: hidden;
   }
@@ -2095,88 +2162,4 @@
     font-size: 20px;
     line-height: 28px;
   }
-}
-
-.laser__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1111rem;
-  max-width: 100%;
-  padding: 0.2222rem;
-  color: #5d5d5d;
-}
-.laser__tab {
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1.1111rem;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: #5d5d5d4d;
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-@media screen and (max-width: 1100px) {
-  .laser__tab {
-    font-size: 1rem;
-  }
-}
-@media screen and (max-width: 680px) {
-  .laser__tab {
-    font-size: 0.7778rem;
-  }
-}
-@media screen and (max-width: 540px) {
-  .laser-benefits .laser__tabs {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    width: 100%;
-    min-width: 0;
-    padding: 5px 0.2222rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .laser-benefits .laser__tabs::-webkit-scrollbar {
-    display: none;
-  }
-  .laser-benefits .laser__tab {
-    flex: 0 0 auto;
-  }
-}
-
-.laser__tab--active {
-  color: #5d5d5d;
-}
-.laser__tab-separator {
-  flex: 0 0 0.2222rem;
-  width: 0.2222rem;
-  height: 0.2222rem;
-  border-radius: 50%;
-  background: #5d5d5d;
-}
-.laser__tab.laser__tab--active::after {
-  background: #5d5d5d;
-}
-.laser__tab:hover {
-  color: #5d5d5db2;
-}
-.laser__tab:hover::after {
-  background: #5d5d5db2;
-}
-.laser__tab:active {
-  color: #5d5d5de5;
-}
-.laser__tab:active::after {
-  background: #5d5d5de5;
-}
-.laser__tab.laser__tab--active {
-  color: #5d5d5d;
-}
-.laser__tab:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 3px;
 }
