@@ -213,78 +213,6 @@
   }
 }
 
-/* кнопки-переключатели */
-.laser__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1111rem;
-  max-width: 100%;
-  padding: 0.2222rem;
-  color: #5d5d5d;
-}
-.laser__tab {
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 1.1111rem;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: #5d5d5d4d;
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-.laser__tab-separator {
-  flex: 0 0 0.2222rem;
-  width: 0.2222rem;
-  height: 0.2222rem;
-  border-radius: 50%;
-  background: #5d5d5d;
-}
-.laser__tab:hover {
-  color: #5d5d5db2;
-}
-.laser__tab:active {
-  color: #5d5d5de5;
-}
-.laser__tab.laser__tab--active {
-  color: #5d5d5d;
-}
-.laser__tab:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 3px;
-}
-@media screen and (max-width: 1100px) {
-  .laser__tab {
-    font-size: 1rem;
-  }
-}
-@media screen and (max-width: 680px) {
-  .laser__tab {
-    font-size: 0.7778rem;
-  }
-}
-@media screen and (max-width: 540px) {
-  .laser-benefits .laser__tabs {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    width: 100%;
-    min-width: 0;
-    padding: 5px 0.2222rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .laser-benefits .laser__tabs::-webkit-scrollbar {
-    display: none;
-  }
-  .laser-benefits .laser__tab {
-    flex: 0 0 auto;
-  }
-}
-
 /* Страница услуги: лазерная резка металла */
 .laser {
   padding: 0 5px 5px;
@@ -584,6 +512,79 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* кнопки-переключатели */
+.laser__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1111rem;
+  max-width: 100%;
+  padding: 0.2222rem;
+  color: #5d5d5d;
+}
+.laser__tab {
+  font-family: "Onest-SemiBold", sans-serif;
+  font-size: 1.1111rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #5d5d5d4d;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.laser__tab-separator {
+  flex: 0 0 0.2222rem;
+  width: 0.2222rem;
+  height: 0.2222rem;
+  border-radius: 50%;
+  background: #5d5d5d;
+}
+.laser__tab:hover {
+  color: #5d5d5db2;
+}
+.laser__tab:active {
+  color: #5d5d5de5;
+}
+.laser__tab.laser__tab--active {
+  color: #5d5d5d;
+}
+.laser__tab:focus-visible {
+  outline: 2px solid #324c88;
+  outline-offset: 3px;
+}
+@media screen and (max-width: 1100px) {
+  .laser__tab {
+    font-size: 1rem;
+  }
+}
+@media screen and (max-width: 680px) {
+  .laser__tab {
+    font-size: 0.7778rem;
+  }
+}
+@media screen and (max-width: 540px) {
+  .laser-benefits .laser__tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0.2222rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .laser-benefits .laser__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .laser-benefits .laser__tab {
+    flex: 0 0 auto;
+  }
+}
+
 
 /* Этапы работы — Figma node 1857:33415, desktop 1920 px. */
 .laser-process {
@@ -1548,77 +1549,6 @@
   object-fit: cover;
 }
 
-.laser-work-with-us__carousel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.3333rem;
-  min-height: 5.0283rem;
-}
-
-.laser-work-with-us__arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 3.5556rem;
-  width: 3.5556rem;
-  height: 3.5556rem;
-  padding: 0.5556rem;
-  border: 0.0556rem solid #4d4d4d33;
-  border-radius: 1.1111rem;
-  color: #4d4d4d;
-  background: #ffffff;
-}
-
-.laser-work-with-us__arrow svg {
-  display: block;
-  width: 2.2222rem;
-  height: 2.2222rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.laser-work-with-us__arrow:disabled {
-  cursor: default;
-  opacity: 0.5;
-}
-
-.laser-work-with-us__pagination {
-  display: flex;
-  align-items: center;
-  gap: 0.2222rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.laser-work-with-us__pagination li {
-  flex: 0 0 0.5556rem;
-  width: 0.5556rem;
-  height: 0.5556rem;
-  border-radius: 1.6667rem;
-  background: #324c8833;
-}
-
-.laser-work-with-us__pagination li.is-active {
-  background: #324c88;
-}
-
-.laser-work-with-us__visually-hidden {
-  position: absolute;
-  width: 0.0556rem;
-  height: 0.0556rem;
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 @media screen and (max-width: 1400px) {
   .laser-work-with-us__card-title {
     font-size: 26px;
@@ -2017,24 +1947,6 @@
 
   .laser-work-with-us__card-image {
     border-radius: 0;
-  }
-
-  .laser-work-with-us__carousel {
-    gap: 24px;
-    min-height: 68px;
-  }
-
-  .laser-work-with-us__arrow {
-    flex-basis: 48px;
-    width: 48px;
-    height: 48px;
-    padding: 8px;
-    border-radius: 20px;
-  }
-
-  .laser-work-with-us__arrow svg {
-    width: 30px;
-    height: 30px;
   }
 
   .laser-benefits {
