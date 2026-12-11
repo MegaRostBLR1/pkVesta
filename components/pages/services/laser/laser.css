@@ -513,6 +513,71 @@
   }
 }
 
+@media screen and (max-width: 1100px) {
+  .laser-benefits__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .laser-benefits__card-title {
+    font-size: 18px;
+  }
+
+  .laser-benefits__description {
+    font-size: 16px;
+  }
+}
+@media screen and (max-width: 680px) {
+  .laser-benefits {
+    padding: 0 10px 10px;
+    background: #ffffff;
+  }
+
+  .laser-benefits__panel {
+    gap: 14px;
+    padding: 0;
+    border-radius: 20px;
+  }
+
+  .laser-benefits__header {
+    gap: 14px;
+    padding: 20px 0 0;
+  }
+
+  .laser-benefits__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .laser-benefits__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .laser-benefits__card {
+    gap: 18px;
+    padding: 18px;
+    border-radius: 30px;
+  }
+
+  .laser-benefits__number {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .laser-benefits__card-title {
+    font-size: 16px;
+  }
+
+  .laser-benefits__description {
+    font-size: 14px;
+  }
+}
+
 /* кнопки-переключатели */
 .laser__tabs {
   display: flex;
@@ -1728,18 +1793,6 @@
     line-height: 1.5;
   }
 
-  .laser-benefits__title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .laser-benefits__card-title {
-    font-size: 18px;
-  }
-
-  .laser-benefits__description {
-    font-size: 16px;
-  }
 }
 
 @media screen and (max-width: 680px) {
@@ -1949,54 +2002,6 @@
     border-radius: 0;
   }
 
-  .laser-benefits {
-    padding: 0 10px 10px;
-    background: #ffffff;
-  }
-
-  .laser-benefits__panel {
-    gap: 14px;
-    padding: 0;
-    border-radius: 20px;
-  }
-
-  .laser-benefits__header {
-    gap: 14px;
-    padding: 20px 0 0;
-  }
-
-  .laser-benefits__title {
-    font-size: 20px;
-    line-height: 28px;
-  }
-
-  .laser-benefits__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .laser-benefits__card {
-    gap: 18px;
-    padding: 18px;
-    border-radius: 30px;
-  }
-
-  .laser-benefits__number {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-    border-radius: 14px;
-    font-size: 14px;
-    line-height: 22px;
-  }
-
-  .laser-benefits__card-title {
-    font-size: 16px;
-  }
-
-  .laser-benefits__description {
-    font-size: 14px;
-  }
 
   body.laser-calculator-dialog-open {
     overflow: hidden;
