@@ -8230,6 +8230,7 @@ body.mob-filter-open {
     font-size: 0.7778rem;
     line-height: 1.3889rem;
   }
+}
 
 @media screen and (max-width: 850px) {
     .service-card__button.btn {
