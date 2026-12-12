@@ -8132,6 +8132,10 @@ body.mob-filter-open {
     background-color: #fff;
 }
 
+.services-list__panel[hidden] {
+    display: none;
+}
+
 .services-list__container {
     width: 100%;
     max-width: 99.7778rem;
