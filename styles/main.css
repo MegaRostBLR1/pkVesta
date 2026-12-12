@@ -8106,19 +8106,13 @@ body.mob-filter-open {
     .listing-header__category {
         min-height: 2.3333rem;
         padding: 10px 12px;
-        font-size: 12px;
+        font-size: 14px;
     }
 }
 
 @media screen and (max-width: 480px) {
-    .listing-header__categories {
-        align-self: center;
-        width: 320px;
-    }
-
     .listing-header__category {
         padding: 12px 18px;
-        font-size: 14px;
     }
 }
 
