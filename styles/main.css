@@ -8259,7 +8259,6 @@ body.mob-filter-open {
 @media screen and (max-width: 800px) {
     .services-list__grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.2778rem;
     }
 
     .service-card {
