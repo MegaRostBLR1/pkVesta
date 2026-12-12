@@ -12,134 +12,569 @@
         <span class="listing-header__count">(9)</span>
       </h1>
 
-      <nav class="listing-header__categories" aria-label="Категории услуг">
-        <button class="listing-header__category is-active" type="button" aria-pressed="true" data-category="all">Все
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="metal-cutting">
-          Резка металла
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="building-leasing">
-          Лизинг зданий
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="consulting">
-          Консалтинг
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="design">
-          Проектирование
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="manufacturing">
-          Изготовление
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="foundation">
-          Фундамент
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="delivery">
-          Доставка
-        </button>
-        <button class="listing-header__category" type="button" aria-pressed="false" data-category="installation">
-          Монтаж
-        </button>
+      <nav class="listing-header__categories" aria-label="Категории услуг" role="tablist">
+        <button class="listing-header__category is-active" id="listing-header-category-all" type="button" role="tab" aria-selected="true" aria-controls="services-list-panel-all" tabindex="0" data-category="all">Все</button>
+        <button class="listing-header__category" id="listing-header-category-metal-cutting" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-metal-cutting" tabindex="-1" data-category="metal-cutting">Резка металла</button>
+        <button class="listing-header__category" id="listing-header-category-building-leasing" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-building-leasing" tabindex="-1" data-category="building-leasing">Лизинг зданий</button>
+        <button class="listing-header__category" id="listing-header-category-consulting" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-consulting" tabindex="-1" data-category="consulting">Консалтинг</button>
+        <button class="listing-header__category" id="listing-header-category-design" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-design" tabindex="-1" data-category="design">Проектирование</button>
+        <button class="listing-header__category" id="listing-header-category-manufacturing" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-manufacturing" tabindex="-1" data-category="manufacturing">Изготовление</button>
+        <button class="listing-header__category" id="listing-header-category-foundation" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-foundation" tabindex="-1" data-category="foundation">Фундамент</button>
+        <button class="listing-header__category" id="listing-header-category-delivery" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-delivery" tabindex="-1" data-category="delivery">Доставка</button>
+        <button class="listing-header__category" id="listing-header-category-installation" type="button" role="tab" aria-selected="false" aria-controls="services-list-panel-installation" tabindex="-1" data-category="installation">Монтаж</button>
       </nav>
     </div>
   </div>
 </section>
 
 <section class="services-list" aria-label="Список услуг">
-  <div class="services-list__panel">
+  <div class="services-list__panel" id="services-list-panel-all" role="tabpanel" aria-labelledby="listing-header-category-all" tabindex="0">
     <div class="services-list__container">
       <div class="services-list__grid">
-        <article class="service-card" data-category="metal-cutting">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Оборудование для лазерной резки" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Лазерная резка</h2>
-              <p class="service-card__description">Резка металла уникальных изделий под ключ для
-                уникальных проектов</p>
+              <h2 class="service-card__title">Лазерная резка металла</h2>
+              <p class="service-card__description">Точная раскройка листового металла по цифровым чертежам. Подбираем режим обработки под толщину и марку стали.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/laser">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="building-leasing">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/bilding.jpg" alt="Готовое быстровозводимое здание" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Лизинг зданий</h2>
-              <p class="service-card__description">Реализуйте проект под низкие % без необходимости ввода
-                здания в эксплуатацию</p>
+              <h2 class="service-card__title">Лизинг быстровозводимых зданий</h2>
+              <p class="service-card__description">Помогаем подобрать финансовую модель строительства с распределением платежей и понятным графиком реализации.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="consulting">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/face-company.png" alt="Команда инженерных специалистов" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Консалтинг</h2>
-              <p class="service-card__description">Мы поделимся нашим опытом реализации уникальных
-                проектов с 1991 г</p>
+              <h2 class="service-card__title">Инженерный и технический консалтинг</h2>
+              <p class="service-card__description">Анализируем задачу, оцениваем ограничения площадки и помогаем выбрать рациональную конструктивную схему.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="design">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Чертеж проектируемой конструкции" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Проектирование</h2>
-              <p class="service-card__description">Учитываем ЕвроКод, Российские и Американские нормы для
-                международных рынков</p>
+              <h2 class="service-card__title">Проектирование металлоконструкций</h2>
+              <p class="service-card__description">Разрабатываем комплект проектной документации с учетом нагрузок, назначения объекта и требований нормативов.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="manufacturing">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Производственный цех" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Изготовление</h2>
-              <p class="service-card__description">Сделаем здание-конструктор LEGO с высокой степенью
-                заводской готовности в любую точку мира</p>
+              <h2 class="service-card__title">Изготовление конструкций на производстве</h2>
+              <p class="service-card__description">Производим элементы каркаса, выполняем подготовку поверхностей и контролируем качество на каждом этапе.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="foundation">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Промышленная площадка и фундаментные работы" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Фундамент</h2>
-              <p class="service-card__description">Наши партнеры возьмут на себя все земельные и
-                фундаментные работы</p>
+              <h2 class="service-card__title">Подготовка площадки и устройство фундамента</h2>
+              <p class="service-card__description">Организуем подготовительные и фундаментные работы с учетом геологии участка и проектных нагрузок.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="delivery">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/copter.png" alt="Контроль логистики и доставки" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Доставка</h2>
-              <p class="service-card__description">Поставляем комплекты зданий на международные рынки в
-                евро-фурах и 40-футовых контейнерах</p>
+              <h2 class="service-card__title">Комплектация и доставка на объект</h2>
+              <p class="service-card__description">Формируем комплект поставки, планируем логистику и доставляем элементы здания с учетом очередности монтажа.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>
         </article>
-        <article class="service-card" data-category="installation">
-          <img class="service-card__image" src="./static/images/angar.png" alt="" width="170" height="200"
-               loading="lazy">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Монтаж промышленного здания" width="170" height="200" loading="lazy">
           <div class="service-card__content">
             <div class="service-card__text">
-              <h2 class="service-card__title">Монтаж</h2>
-              <p class="service-card__description">Наши партнеры примут комплект здания и смонтируют его в
-                короткие сроки</p>
+              <h2 class="service-card__title">Монтаж здания на площадке</h2>
+              <p class="service-card__description">Организуем сборку конструкций, координируем монтажные этапы и проверяем соответствие проектной документации.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Техническое сопровождение проекта" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Техническое сопровождение проекта</h2>
+              <p class="service-card__description">Координируем инженерные и производственные этапы, контролируем выполнение согласованных решений.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/laser">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-metal-cutting" role="tabpanel" aria-labelledby="listing-header-category-metal-cutting" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Оборудование для лазерной резки" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Лазерная резка металла</h2>
+              <p class="service-card__description">Точная раскройка листового металла по цифровым чертежам. Подбираем режим обработки под толщину и марку стали.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/laser">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Производственный участок обработки металла" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Плазменная резка металла</h2>
+              <p class="service-card__description">Раскрой толстолистового проката для несущих элементов и деталей промышленного назначения.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Оборудование для обработки листового металла" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Гильотинная резка листа</h2>
+              <p class="service-card__description">Прямолинейная резка листового металла с подготовкой заготовок под дальнейшую обработку.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Лазерная резка труб и профиля" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Лазерная резка труб и профиля</h2>
+              <p class="service-card__description">Выполняем точную обработку трубного и профильного проката по подготовленным чертежам.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/laser">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Подготовка деталей под сварку" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Подготовка деталей под сварку</h2>
+              <p class="service-card__description">Раскраиваем заготовки с учетом последующей сборки и требований к геометрии соединений.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-building-leasing" role="tabpanel" aria-labelledby="listing-header-category-building-leasing" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/bilding.jpg" alt="Готовое быстровозводимое здание" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Лизинг быстровозводимых зданий</h2>
+              <p class="service-card__description">Помогаем подобрать финансовую модель строительства с распределением платежей и понятным графиком реализации.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Проектная документация здания" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Финансовая модель строительства</h2>
+              <p class="service-card__description">Подбираем график финансирования с учетом этапов проектирования, изготовления и монтажа здания.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Промышленное здание" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Лизинг производственных помещений</h2>
+              <p class="service-card__description">Помогаем спланировать приобретение производственного объекта без единовременной полной оплаты.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/bilding.jpg" alt="Готовое быстровозводимое здание" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Расчет лизингового проекта</h2>
+              <p class="service-card__description">Готовим предварительный расчет стоимости и платежей для оценки инвестиционной нагрузки.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/bilding.jpg" alt="Подбор программы финансирования" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Подбор программы финансирования</h2>
+              <p class="service-card__description">Сравниваем финансовые сценарии и подбираем подходящий график платежей.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Лизинг складских комплексов" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Лизинг складских комплексов</h2>
+              <p class="service-card__description">Рассчитываем условия финансирования быстровозводимых складских и логистических объектов.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Сопровождение лизинговой сделки" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Сопровождение лизинговой сделки</h2>
+              <p class="service-card__description">Помогаем подготовить исходные данные и согласовать основные параметры сделки.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-consulting" role="tabpanel" aria-labelledby="listing-header-category-consulting" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/face-company.png" alt="Команда инженерных специалистов" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Инженерный и технический консалтинг</h2>
+              <p class="service-card__description">Анализируем задачу, оцениваем ограничения площадки и помогаем выбрать рациональную конструктивную схему.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Площадка промышленного объекта" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Аудит строительной площадки</h2>
+              <p class="service-card__description">Оцениваем исходные условия участка, подъездные пути и ограничения для будущего строительства.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-design" role="tabpanel" aria-labelledby="listing-header-category-design" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Чертеж проектируемой конструкции" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Проектирование металлоконструкций</h2>
+              <p class="service-card__description">Разрабатываем комплект проектной документации с учетом нагрузок, назначения объекта и требований нормативов.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Чертежи металлических конструкций" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Разработка КМ и КМД</h2>
+              <p class="service-card__description">Подготавливаем чертежи металлических конструкций и деталировку элементов для производства.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Производство металлических конструкций" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Расчет нагрузок и узлов</h2>
+              <p class="service-card__description">Прорабатываем расчетные схемы, соединения и узлы с учетом условий эксплуатации объекта.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/bilding.jpg" alt="Архитектура промышленного здания" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Архитектурная концепция здания</h2>
+              <p class="service-card__description">Формируем планировочную и объемную концепцию с учетом технологических процессов заказчика.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Разработка КМ и КМД" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Разработка КМ и КМД</h2>
+              <p class="service-card__description">Подготавливаем чертежи металлических конструкций и деталировочные решения для производства.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/plan_1.png" alt="Расчет нагрузок и узлов" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Расчет нагрузок и узлов</h2>
+              <p class="service-card__description">Проверяем расчетные нагрузки и прорабатываем конструктивные узлы будущего здания.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-manufacturing" role="tabpanel" aria-labelledby="listing-header-category-manufacturing" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Производственный цех" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Изготовление конструкций на производстве</h2>
+              <p class="service-card__description">Производим элементы каркаса, выполняем подготовку поверхностей и контролируем качество на каждом этапе.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Сварочное производство" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Сварка металлоконструкций</h2>
+              <p class="service-card__description">Изготавливаем сварные элементы каркаса с контролем геометрии и качества соединений.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Производственное оборудование" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Подготовка и окраска металла</h2>
+              <p class="service-card__description">Выполняем подготовку поверхности и защитную обработку элементов для эксплуатации.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Сварка металлоконструкций" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Сварка металлоконструкций</h2>
+              <p class="service-card__description">Изготавливаем сварные элементы каркаса с контролем геометрии и качества соединений.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-foundation" role="tabpanel" aria-labelledby="listing-header-category-foundation" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Промышленная площадка и фундаментные работы" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Подготовка площадки и устройство фундамента</h2>
+              <p class="service-card__description">Организуем подготовительные и фундаментные работы с учетом геологии участка и проектных нагрузок.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Подготовка промышленной площадки" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Земляные работы</h2>
+              <p class="service-card__description">Подготавливаем строительную площадку и выполняем земляные работы в соответствии с проектом.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Строительная площадка" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Устройство монолитных оснований</h2>
+              <p class="service-card__description">Организуем устройство фундаментов и контроль соответствия проектным параметрам.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Изготовление металлических элементов" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Анкерные группы и закладные детали</h2>
+              <p class="service-card__description">Подготавливаем и устанавливаем закладные элементы для точного монтажа каркаса.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Геодезическая подготовка участка" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Геодезическая подготовка участка</h2>
+              <p class="service-card__description">Организуем разбивку осей и подготовку площадки перед началом фундаментных работ.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-1.jpg" alt="Земляные работы" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Земляные работы</h2>
+              <p class="service-card__description">Выполняем разработку грунта и подготовку основания в соответствии с проектом.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Устройство монолитных оснований" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Устройство монолитных оснований</h2>
+              <p class="service-card__description">Выполняем бетонные работы с учетом проектных размеров и требований к армированию.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/ceh.png" alt="Контроль готовности фундамента" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Контроль готовности фундамента</h2>
+              <p class="service-card__description">Проверяем геометрию и готовность основания перед передачей площадки монтажной бригаде.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-delivery" role="tabpanel" aria-labelledby="listing-header-category-delivery" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/copter.png" alt="Контроль логистики и доставки" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Комплектация и доставка на объект</h2>
+              <p class="service-card__description">Формируем комплект поставки, планируем логистику и доставляем элементы здания с учетом очередности монтажа.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/equipment.png" alt="Комплектующие и оборудование" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Поставка комплектующих</h2>
+              <p class="service-card__description">Комплектуем объект крепежом, доборными элементами и сопутствующими материалами.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/copter.png" alt="Контроль доставки на объект" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Логистика негабаритных конструкций</h2>
+              <p class="service-card__description">Планируем транспортировку крупногабаритных элементов с учетом маршрута и условий разгрузки.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        
+      </div>
+      <button class="services-list__more" type="button" aria-expanded="false">Показать ещё</button>
+    </div>
+  </div>
+  <div class="services-list__panel" id="services-list-panel-installation" role="tabpanel" aria-labelledby="listing-header-category-installation" tabindex="0" hidden>
+    <div class="services-list__container">
+      <div class="services-list__grid">
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Монтаж промышленного здания" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Монтаж здания на площадке</h2>
+              <p class="service-card__description">Организуем сборку конструкций, координируем монтажные этапы и проверяем соответствие проектной документации.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+              <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Монтаж промышленного каркаса" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Монтаж металлического каркаса</h2>
+              <p class="service-card__description">Собираем несущие конструкции и выполняем выверку геометрии каркаса на площадке.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Монтаж ограждающих конструкций" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Монтаж ограждающих конструкций</h2>
+              <p class="service-card__description">Устанавливаем стеновые и кровельные элементы с соблюдением проектной последовательности.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Монтаж кровельных элементов" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Монтаж кровельных элементов</h2>
+              <p class="service-card__description">Выполняем установку кровельных панелей и доборных элементов с контролем примыканий.</p>
+            </div>
+            <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-card__image" src="./static/images/bildings/industry-2.jpg" alt="Контроль качества монтажа" width="170" height="200" loading="lazy">
+          <div class="service-card__content">
+            <div class="service-card__text">
+              <h2 class="service-card__title">Контроль качества монтажа</h2>
+              <p class="service-card__description">Проверяем геометрию сборки, крепежные соединения и соответствие выполненных работ проекту.</p>
             </div>
             <a class="btn main-btn service-card__button" href="#/services">Подробнее</a>
           </div>

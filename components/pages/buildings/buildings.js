@@ -138,14 +138,96 @@ function initBuildingsBase() {
     updateIndustriesToggle();
   }
 
-  //  аккордеон
+  // Аккордеон: на десктопе изображение активного пункта показывается в общем визуальном контейнере.
   const accordion = description?.querySelector(".buildings-description__accordion");
-  const mainImage = description?.querySelector(
-    ".buildings-description__accordion-media--main .buildings-description__image"
-  );
+  const desktopVisual = description?.querySelector(".buildings-description__visual");
+  const accordionItems = Array.from(accordion?.querySelectorAll(".buildings-description__item") || []);
+  const visualEntries = accordionItems
+    .map((item) => {
+      const visual = item.querySelector(".buildings-description__accordion-media--tablet");
+      const toggle = item.querySelector(".buildings-description__accordion-trigger");
+
+      if (!visual || !toggle) {
+        return null;
+      }
+
+      return { visual, toggle };
+    })
+    .filter(Boolean);
+
+  if (
+    accordion &&
+    desktopVisual &&
+    visualEntries.length &&
+    visualEntries.length === accordionItems.length &&
+    desktopVisual.dataset.visualInitialized !== "true"
+  ) {
+    // Запоминаем исходные места изображений, чтобы вернуть их внутрь пунктов на планшетах и телефонах.
+    visualEntries.forEach((entry) => {
+      entry.placeholder = document.createComment("buildings-description-item-visual");
+      entry.visual.parentNode.insertBefore(entry.placeholder, entry.visual);
+    });
+
+    desktopVisual.dataset.visualInitialized = "true";
+
+    let selectedEntry =
+      visualEntries.find(({ toggle }) => toggle.getAttribute("aria-expanded") === "true") || visualEntries[0];
+
+    const desktopMedia = window.matchMedia("(min-width: 1101px)");
+
+    const restoreItemVisual = ({ visual, placeholder }) => {
+      if (placeholder.parentNode) {
+        placeholder.parentNode.insertBefore(visual, placeholder);
+      }
+    };
+
+    const showSelectedVisual = () => {
+      const currentVisual = desktopVisual.querySelector(".buildings-description__accordion-media--tablet");
+
+      if (currentVisual === selectedEntry.visual) {
+        return;
+      }
+
+      const currentEntry = visualEntries.find(({ visual }) => visual === currentVisual);
+
+      if (currentEntry) {
+        restoreItemVisual(currentEntry);
+      }
+
+      desktopVisual.replaceChildren(selectedEntry.visual);
+    };
+
+    const restoreAllItemVisuals = () => {
+      visualEntries.forEach(restoreItemVisual);
+      desktopVisual.replaceChildren();
+    };
+
+    const syncVisualPlacement = () => {
+      if (desktopMedia.matches) {
+        showSelectedVisual();
+        return;
+      }
+
+      restoreAllItemVisuals();
+    };
+
+    visualEntries.forEach((entry) => {
+      addBuildingsPageListener(entry.toggle, "click", () => {
+        selectedEntry = entry;
+
+        if (desktopMedia.matches) {
+          showSelectedVisual();
+        }
+      });
+    });
+
+    addBuildingsPageListener(window, "resize", syncVisualPlacement);
+    syncVisualPlacement();
+  }
+
   const modalOverlay = description?.querySelector(".accordion-item__modal-overlay");
 
-  if (accordion && mainImage && modalOverlay && lightboxOverlay && accordion.dataset.initialized !== "true") {
+  if (accordion && modalOverlay && lightboxOverlay && accordion.dataset.initialized !== "true") {
     accordion.dataset.initialized = "true";
 
     const modalImage = modalOverlay.querySelector(".accordion-item__modal-image");
@@ -170,36 +252,47 @@ function initBuildingsBase() {
 
       modalTitle.textContent = item.querySelector(".buildings-description__item-title").textContent;
       modalText.innerHTML = details.querySelector(".buildings-description__details-content").innerHTML;
-      modalPhotos = [
-        item.querySelector(".buildings-description__image"),
-        ...details.querySelectorAll(".buildings-description__details-photos img"),
-      ];
+
+      const itemVisual =
+        item.querySelector(".buildings-description__accordion-media--tablet") ||
+        desktopVisual.querySelector(".buildings-description__accordion-media--tablet");
+
+      const itemImage = itemVisual?.querySelector(".buildings-description__image");
+
+      modalPhotos = [itemImage, ...details.querySelectorAll(".buildings-description__details-photos img")].filter(
+        Boolean
+      );
+
+      if (!modalPhotos.length) {
+        return;
+      }
+
       modalPagination.innerHTML = modalPhotos
         .map(() => '<span class="slider-controls__dot" aria-hidden="true"></span>')
         .join("");
+
       modalSlider.hidden = modalPhotos.length < 2;
+
       showModalPhoto(0);
       openPopup(modalOverlay, opener);
     };
 
     description.addEventListener("click", (event) => {
-      const trigger = event.target.closest(".buildings-description__accordion-trigger");
       const more = event.target.closest(".buildings-description__more");
       const zoom = event.target.closest(".zoom-button");
       const arrow = event.target.closest(".accordion-item__modal-slider .slider-controls__arrow");
-
-      // Открыли пункт аккордеона: большое фото слева меняется на фото этого пункта
-      if (trigger && trigger.getAttribute("aria-expanded") === "true") {
-        const item = trigger.closest(".buildings-description__item");
-        copyPhoto(item.querySelector(".buildings-description__image"), mainImage);
-      }
 
       if (more) {
         openModal(more.closest(".buildings-description__item"), more);
       }
 
       if (zoom) {
-        openLightbox(zoom.parentElement.querySelector("img"), zoom);
+        const visual = zoom.closest(".buildings-description__accordion-media");
+        const image = visual?.querySelector(".buildings-description__image");
+
+        if (image) {
+          openLightbox(image, zoom);
+        }
       }
 
       if (arrow) {
@@ -208,7 +301,7 @@ function initBuildingsBase() {
     });
   }
 
-   // «Преимущества»: стрелки листают пункты по одному. На десктопе список вертикальный, на ≤1100 — горизонтальный.
+  // «Преимущества»: стрелки листают пункты по одному. На десктопе список вертикальный, на ≤1100 — горизонтальный.
   // На тач-экранах стрелки скрыты, пункты листают свайпом
   const advantages = document.querySelector(".buildings-advantages");
   const advantagesList = advantages?.querySelector(".buildings-advantages__list");
@@ -242,13 +335,17 @@ function initBuildingsBase() {
           ? advantagesList.scrollHeight - advantagesList.clientHeight
           : advantagesList.scrollWidth - advantagesList.clientWidth;
       const listStart = advantagesList.getBoundingClientRect()[side];
+
       // Где начинается каждый видимый пункт внутри списка
       const starts = Array.from(advantagesList.children)
         .filter((item) => item.getClientRects().length)
         .map((item) => item.getBoundingClientRect()[side] - listStart + position);
-      const nextStart = direction > 0
-        ? starts.find((start) => start > position + 1)
-        : starts.filter((start) => start < position - 1).pop();
+
+      const nextStart =
+        direction > 0
+          ? starts.find((start) => start > position + 1)
+          : starts.filter((start) => start < position - 1).pop();
+
       const target = Math.max(0, Math.min(max, nextStart ?? (direction > 0 ? max : 0)));
 
       advantagesList.scrollTo({ [side]: target, behavior: "smooth" });
@@ -267,12 +364,16 @@ function initBuildingsBase() {
       }
 
       // Полная высота раскрытой карточки, даже если анимация ещё не закончилась
-      const openHeights = Array.from(advantagesList.querySelectorAll('.accordion__btn[aria-expanded="true"]'), (button) => {
-        const item = button.closest(".buildings-advantages__item");
-        const inner = item.querySelector(".accordion__inner");
+      const openHeights = Array.from(
+        advantagesList.querySelectorAll('.accordion__btn[aria-expanded="true"]'),
+        (button) => {
+          const item = button.closest(".buildings-advantages__item");
+          const inner = item.querySelector(".accordion__inner");
 
-        return item.offsetHeight + (inner ? inner.scrollHeight - inner.clientHeight : 0);
-      });
+          return item.offsetHeight + (inner ? inner.scrollHeight - inner.clientHeight : 0);
+        }
+      );
+
       const tallest = Math.max(0, ...openHeights);
 
       if (tallest > advantagesList.clientHeight) {
@@ -320,10 +421,12 @@ function initBuildingsBase() {
     // Горизонтальная прокрутка не меняет состояние аккордеона:
     // раскрытый пункт остаётся открытым, даже когда временно выходит за пределы видимой области.
     advantagesList.addEventListener("scroll", updateAdvantagesArrows, { passive: true });
+
     addBuildingsPageListener(window, "resize", () => {
       fitOpenItems();
       updateAdvantagesArrows();
     });
+
     updateAdvantagesArrows();
   }
 
@@ -387,15 +490,13 @@ function initBuildingsBase() {
       const duration = Number.parseFloat(value) || 0;
       return value.trim().endsWith("ms") ? duration : duration * 1000;
     });
+
     const delays = styles.transitionDelay.split(",").map((value) => {
       const delay = Number.parseFloat(value) || 0;
       return value.trim().endsWith("ms") ? delay : delay * 1000;
     });
 
-    return Math.max(
-      0,
-      ...durations.map((duration, index) => duration + (delays[index % delays.length] || 0))
-    );
+    return Math.max(0, ...durations.map((duration, index) => duration + (delays[index % delays.length] || 0)));
   };
 
   const scrollBuildingsDescriptionItem = (item, accordion) => {
@@ -419,7 +520,7 @@ function initBuildingsBase() {
 
       item.scrollIntoView({
         behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start"
+        block: "start",
       });
     }, transitionDuration + 50);
   };
@@ -442,9 +543,11 @@ function initBuildingsBase() {
       const expanded = btn.getAttribute("aria-expanded") !== "true";
       const descriptionAccordion = btn.closest(".buildings-description__accordion");
       const advantagesList = btn.closest(".buildings-advantages__list");
+
       // В каждом из этих аккордеонов одновременно может быть открыт только один пункт.
       if (expanded && (descriptionAccordion || advantagesList)) {
         const accordionGroup = descriptionAccordion || advantagesList;
+
         accordionGroup.querySelectorAll(".accordion__btn[aria-expanded='true']").forEach((openBtn) => {
           if (openBtn === btn) return;
 
@@ -472,13 +575,7 @@ function initBuildingsBase() {
   const catalogNext = catalog?.querySelector(".slider-controls__arrow--next");
   const catalogPagination = catalog?.querySelector(".slider-controls__pagination");
 
-  if (
-    catalogViewport &&
-    catalogTrack &&
-    catalogPrev &&
-    catalogNext &&
-    catalog.dataset.sliderInitialized !== "true"
-  ) {
+  if (catalogViewport && catalogTrack && catalogPrev && catalogNext && catalog.dataset.sliderInitialized !== "true") {
     catalog.dataset.sliderInitialized = "true";
 
     const catalogCards = Array.from(catalogTrack.children);
@@ -493,13 +590,11 @@ function initBuildingsBase() {
       const gap = parseFloat(trackStyles.columnGap) || 0;
       const cardWidth = firstCard?.getBoundingClientRect().width || 0;
       const step = cardWidth + gap;
-      const visibleCount = step
-        ? Math.max(1, Math.floor((catalogViewport.clientWidth + gap) / step))
-        : 1;
+      const visibleCount = step ? Math.max(1, Math.floor((catalogViewport.clientWidth + gap) / step)) : 1;
 
       return {
         step,
-        maxIndex: Math.max(0, catalogCards.length - visibleCount)
+        maxIndex: Math.max(0, catalogCards.length - visibleCount),
       };
     };
 
@@ -510,6 +605,7 @@ function initBuildingsBase() {
       catalogCards.forEach((card) => {
         card.style.transform = `translateX(-${currentIndex * step}px)`;
       });
+
       catalogPrev.disabled = maxIndex === 0;
       catalogNext.disabled = maxIndex === 0;
 
@@ -519,10 +615,7 @@ function initBuildingsBase() {
       });
 
       if (catalogPagination) {
-        catalogPagination.setAttribute(
-          "aria-label",
-          `Слайд ${currentIndex + 1} из ${maxIndex + 1}`
-        );
+        catalogPagination.setAttribute("aria-label", `Слайд ${currentIndex + 1} из ${maxIndex + 1}`);
       }
     };
 
@@ -572,14 +665,20 @@ function initBuildingsBase() {
   }
 }
 
-
 function initBuildingsCharacteristics() {
   // Внутренние вкладки технических характеристик переключают отдельные наборы карточек.
   const characteristics = document.querySelector(".buildings-characteristics__technical");
   const characteristicsTabs = Array.from(characteristics?.querySelectorAll("[data-characteristics-tab]") || []);
-  const characteristicsPanels = Array.from(characteristics?.querySelectorAll(".buildings-characteristics__category-panel") || []);
+  const characteristicsPanels = Array.from(
+    characteristics?.querySelectorAll(".buildings-characteristics__category-panel") || []
+  );
 
-  if (characteristics && characteristicsTabs.length && characteristicsPanels.length && characteristics.dataset.tabsInitialized !== "true") {
+  if (
+    characteristics &&
+    characteristicsTabs.length &&
+    characteristicsPanels.length &&
+    characteristics.dataset.tabsInitialized !== "true"
+  ) {
     characteristics.dataset.tabsInitialized = "true";
 
     const activateCharacteristicsTab = (tab, shouldFocus = false) => {
@@ -629,7 +728,8 @@ function initBuildingsCharacteristics() {
       });
     });
 
-    const initialTab = characteristicsTabs.find((tab) => tab.getAttribute("aria-selected") === "true") || characteristicsTabs[0];
+    const initialTab =
+      characteristicsTabs.find((tab) => tab.getAttribute("aria-selected") === "true") || characteristicsTabs[0];
     activateCharacteristicsTab(initialTab);
 
     // Кнопка раскрытия карточек работает отдельно внутри каждой категории.
@@ -719,12 +819,15 @@ function initBuildingsCharacteristics() {
       }
 
       // Полная высота раскрытой карточки, даже если анимация ещё не закончилась
-      const openHeights = Array.from(advantagesList.querySelectorAll('.accordion__btn[aria-expanded="true"]'), (button) => {
-        const item = button.closest(".buildings-advantages__item");
-        const inner = item.querySelector(".accordion__inner");
+      const openHeights = Array.from(
+        advantagesList.querySelectorAll('.accordion__btn[aria-expanded="true"]'),
+        (button) => {
+          const item = button.closest(".buildings-advantages__item");
+          const inner = item.querySelector(".accordion__inner");
 
-        return item.offsetHeight + (inner ? inner.scrollHeight - inner.clientHeight : 0);
-      });
+          return item.offsetHeight + (inner ? inner.scrollHeight - inner.clientHeight : 0);
+        }
+      );
       const tallest = Math.max(0, ...openHeights);
 
       if (tallest > advantagesList.clientHeight) {
@@ -892,7 +995,6 @@ function initBuildingsCharacteristics() {
   }
 }
 
-
 function initBuildingsWhyPkVesta() {
   const whyVesta = document.querySelector(".why-vesta");
   const descriptionAccordion = whyVesta?.querySelector(".buildings-description__accordion");
@@ -925,9 +1027,7 @@ function initBuildingsWhyPkVesta() {
 
     descriptionAccordion.dataset.visualInitialized = "true";
 
-    let selectedEntry = entries.find(
-      ({ toggle }) => toggle.getAttribute("aria-expanded") === "true"
-    ) || entries[0];
+    let selectedEntry = entries.find(({ toggle }) => toggle.getAttribute("aria-expanded") === "true") || entries[0];
 
     const desktopMedia = window.matchMedia("(min-width: 1101px)");
     const restoreItemVisual = ({ visual, placeholder }) => {
@@ -1008,48 +1108,76 @@ function initBuildingsWhyPkVesta() {
 
     if (typeof desktopMedia.addEventListener === "function") {
       desktopMedia.addEventListener("change", handleVisualBreakpointChange);
-      signal.addEventListener("abort", () => {
-        desktopMedia.removeEventListener("change", handleVisualBreakpointChange);
-      }, { once: true });
+      signal.addEventListener(
+        "abort",
+        () => {
+          desktopMedia.removeEventListener("change", handleVisualBreakpointChange);
+        },
+        { once: true }
+      );
     } else {
       desktopMedia.addListener(handleVisualBreakpointChange);
-      signal.addEventListener("abort", () => {
-        desktopMedia.removeListener(handleVisualBreakpointChange);
-      }, { once: true });
+      signal.addEventListener(
+        "abort",
+        () => {
+          desktopMedia.removeListener(handleVisualBreakpointChange);
+        },
+        { once: true }
+      );
     }
 
     syncVisualPlacement();
   }
 
+  // Увеличение фотографий в секции «Почему PK Vesta»
   const zoomButtons = whyVesta?.querySelectorAll(".zoom-button");
-  const lightbox = whyVesta?.querySelector(".why-vesta__lightbox");
-  const lightboxImage = lightbox?.querySelector(".why-vesta__lightbox-image");
-  const lightboxCloseButton = lightbox?.querySelector(".why-vesta__lightbox-close");
+  const lightboxOverlay = document.querySelector(".photo-lightbox-overlay");
+  const lightboxImage = lightboxOverlay?.querySelector(".photo-lightbox__image");
+  const lightboxCaption = lightboxOverlay?.querySelector(".photo-lightbox__caption");
 
   if (
     zoomButtons?.length &&
-    lightbox &&
+    lightboxOverlay &&
     lightboxImage &&
-    lightboxCloseButton &&
-    typeof lightbox.showModal === "function" &&
-    lightbox.dataset.initialized !== "true"
+    lightboxCaption &&
+    whyVesta.dataset.lightboxInitialized !== "true"
   ) {
-    lightbox.dataset.initialized = "true";
+    whyVesta.dataset.lightboxInitialized = "true";
 
     let activeZoomButton = null;
 
-    const resetZoomButtons = () => {
-      zoomButtons.forEach((button) => {
-        button.setAttribute("aria-expanded", "false");
-      });
+    // Открытие увеличенного фото
+    const openLightbox = (image, button) => {
+      lightboxImage.src = image.dataset.fullSrc || image.getAttribute("src");
+      lightboxImage.alt = image.alt;
+
+      lightboxCaption.textContent = image.dataset.caption || "";
+      lightboxCaption.hidden = !image.dataset.caption;
+
+      activeZoomButton = button;
+
+      lightboxOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      lightboxOverlay.querySelector("[data-popup-close]")?.focus();
     };
 
+    // Закрытие увеличенного фото
     const closeLightbox = () => {
-      if (lightbox.open) {
-        lightbox.close();
+      if (!lightboxOverlay.classList.contains("active")) {
+        return;
       }
+
+      lightboxOverlay.classList.remove("active");
+      document.body.style.overflow = "";
+
+      const trigger = activeZoomButton;
+      activeZoomButton = null;
+
+      trigger?.focus();
     };
 
+    // Обработка кнопок увеличения
     zoomButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const visual = button.closest(".buildings-description__accordion-media");
@@ -1059,34 +1187,47 @@ function initBuildingsWhyPkVesta() {
           return;
         }
 
-        activeZoomButton = button;
-        lightboxImage.src = image.currentSrc || image.src;
-        lightboxImage.alt = image.alt;
-        resetZoomButtons();
-        button.setAttribute("aria-expanded", "true");
-
-        if (!lightbox.open) {
-          lightbox.showModal();
-        }
+        openLightbox(image, button);
       });
     });
 
-    lightboxCloseButton.addEventListener("click", closeLightbox);
-
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
+    // Закрытие по кнопке или клику на затемнение
+    addBuildingsPageListener(document, "click", (event) => {
+      if (event.target === lightboxOverlay || event.target.closest(".photo-lightbox__close")) {
         closeLightbox();
       }
     });
 
-    lightbox.addEventListener("close", () => {
-      resetZoomButtons();
-      lightboxImage.removeAttribute("src");
-      lightboxImage.alt = "";
+    // Закрытие по Escape и управление фокусом через Tab
+    addBuildingsPageListener(document, "keydown", (event) => {
+      if (!lightboxOverlay.classList.contains("active")) {
+        return;
+      }
 
-      const trigger = activeZoomButton;
-      activeZoomButton = null;
-      trigger?.focus();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const focusable = Array.from(lightboxOverlay.querySelectorAll("a[href], button:not([disabled])")).filter(
+        (element) => element.getClientRects().length
+      );
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
   }
 
@@ -1350,7 +1491,6 @@ function initBuildingsWhyPkVesta() {
     updateArrows();
   }
 }
-
 
 function initBuildingsComparison() {
   const comparison = document.querySelector(".buildings-comparison");
@@ -1710,7 +1850,6 @@ function initBuildingsComparison() {
   }
 }
 
-
 /* Инициализация страницы «Цены». */
 function initBuildingsPrices() {
   document.querySelectorAll("#app-main .accordion__btn").forEach((btn) => {
@@ -1944,7 +2083,6 @@ function initBuildingsPrices() {
   }
 }
 
-
 /*
  * Единый оркестратор раздела «Быстровозводимые здания».
  * Общие блоки инициализируются один раз, уникальные панели — при первом открытии.
@@ -1955,7 +2093,7 @@ const BUILDINGS_TAB_TITLES = {
   "why-pk-vesta": "Почему PK Vesta",
   comparison: "Сравнение",
   prices: "Цены",
-  faq: "Вопросы"
+  faq: "Вопросы",
 };
 
 const BUILDINGS_TAB_INITIALIZERS = {
@@ -1964,7 +2102,7 @@ const BUILDINGS_TAB_INITIALIZERS = {
   "why-pk-vesta": initBuildingsWhyPkVesta,
   comparison: initBuildingsComparison,
   prices: initBuildingsPrices,
-  faq: null
+  faq: null,
 };
 
 let buildingsPageController = null;
@@ -2018,10 +2156,7 @@ function initBuildingsTabNavigation(shell, tabs) {
   const setExpanded = (expanded) => {
     tabs.classList.toggle("is-open", expanded);
     toggle?.setAttribute("aria-expanded", String(expanded));
-    toggle?.setAttribute(
-      "aria-label",
-      expanded ? "Закрыть разделы агрокомплекса" : "Открыть разделы агрокомплекса"
-    );
+    toggle?.setAttribute("aria-label", expanded ? "Закрыть разделы агрокомплекса" : "Открыть разделы агрокомплекса");
   };
 
   setExpanded(false);
@@ -2064,13 +2199,10 @@ function initBuildingsTabNavigation(shell, tabs) {
       setExpanded(false);
     }
   });
-
 }
 
 function setBuildingsTab(tabName = "description") {
-  const tab = Object.prototype.hasOwnProperty.call(BUILDINGS_TAB_INITIALIZERS, tabName)
-    ? tabName
-    : "description";
+  const tab = Object.prototype.hasOwnProperty.call(BUILDINGS_TAB_INITIALIZERS, tabName) ? tabName : "description";
   const shell = document.querySelector(".buildings-agro");
   const tabs = shell?.querySelector(".buildings-agro__tabs");
 
@@ -2079,9 +2211,7 @@ function setBuildingsTab(tabName = "description") {
   }
 
   const links = Array.from(tabs.querySelectorAll(".buildings-agro__tab"));
-  const panels = Array.from(
-    document.querySelectorAll("[data-buildings-tab-panel]")
-  );
+  const panels = Array.from(document.querySelectorAll("[data-buildings-tab-panel]"));
   const activeLink = links.find((link) => link.dataset.buildingsTab === tab);
   const activePanel = panels.find((panel) => panel.dataset.buildingsTabPanel === tab);
 

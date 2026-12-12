@@ -251,6 +251,45 @@ const NAVIGATION_ROUTES = {
   'Контакты': 'contacts'
 };
 
+const PAGE_SHARED_MODULES = [
+  {
+    selector: '.completed-projects',
+    js: './components/shared/completed-projects.js',
+    init: 'initCompletedProjects'
+  },
+  {
+    selector: '.application',
+    js: './components/shared/application.js',
+    init: 'initApplication'
+  },
+  {
+    selector: '.company-faq',
+    js: './components/shared/company-faq.js',
+    init: 'initCompanyFaq'
+  },
+  {
+    selector: '.company-advantages',
+    js: './components/shared/company-advantages.js',
+    init: 'initCompanyAdvantages'
+  },
+  {
+    selector: '.steel-building-process',
+    js: './components/shared/steel-building-process.js',
+    init: 'initSteelBuildingProcess'
+  },
+  {
+    selector: '.prices-table',
+    js: './components/shared/prices/prices.js',
+    init: 'initPricesSection'
+  },
+  {
+    selector: '.documents-section',
+    css: './components/shared/documents-section.css',
+    js: './components/shared/documents-section.js',
+    init: 'initDocumentsSection'
+  }
+];
+
 async function loadHtml(url) {
   const response = await fetch(url);
 
@@ -273,7 +312,22 @@ function loadStylesheet(url) {
   const existingLink = document.querySelector(`link[data-page-style="${url}"]`);
 
   if (existingLink) {
-    return Promise.resolve();
+    if (existingLink.sheet) {
+      loadedStylesheets.set(url, Promise.resolve());
+      return Promise.resolve();
+    }
+
+    const existingPromise = new Promise((resolve, reject) => {
+      existingLink.addEventListener('load', resolve, { once: true });
+      existingLink.addEventListener('error', () => {
+        existingLink.remove();
+        loadedStylesheets.delete(url);
+        reject(new Error(`Не удалось загрузить таблицу стилей: ${url}`));
+      }, { once: true });
+    });
+
+    loadedStylesheets.set(url, existingPromise);
+    return existingPromise;
   }
 
   const link = document.createElement('link');
@@ -331,12 +385,14 @@ async function loadComponent(target, component) {
     return;
   }
 
-  target.innerHTML = await loadHtml(component.html);
-
-  await Promise.all([
-    loadStylesheet(component.css),
-    loadScript(component.js)
+  const [html] = await Promise.all([
+    loadHtml(component.html),
+    loadStylesheet(component.css)
   ]);
+
+  target.innerHTML = html;
+
+  await loadScript(component.js);
 }
 
 function getBuildingsTabName() {
@@ -435,7 +491,10 @@ async function renderPage(pageName) {
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
   try {
-    let html = await loadHtml(page.html);
+    const [html] = await Promise.all([
+      loadHtml(page.html),
+      loadStylesheet(page.css)
+    ]);
 
     if (requestId !== renderRequestId) {
       return;
@@ -443,73 +502,31 @@ async function renderPage(pageName) {
 
     main.innerHTML = html;
 
-    const hasCompletedProjects = Boolean(main.querySelector(".completed-projects"));
-    const hasApplicationSection = Boolean(main.querySelector(".application"));
-    const hasCompanyFaq = Boolean(main.querySelector(".company-faq"));
-    const hasCompanyAdvantages = Boolean(main.querySelector(".company-advantages"));
-    const hasSteelBuildingProcess = Boolean(main.querySelector(".steel-building-process"));
-    const hasPricesSection = Boolean(main.querySelector(".prices-table"));
-    const hasDocumentsSection = Boolean(main.querySelector(".documents-section"));
+    const sharedModules = PAGE_SHARED_MODULES.filter(({ selector }) =>
+      main.querySelector(selector)
+    );
 
     await Promise.all([
-      loadStylesheet(page.css),
       loadScript(page.js),
-      hasCompletedProjects
-        ? loadScript("./components/shared/completed-projects.js")
-        : Promise.resolve(),
-      hasApplicationSection
-        ? loadScript("./components/shared/application.js")
-        : Promise.resolve(),
-      hasCompanyFaq
-        ? loadScript("./components/shared/company-faq.js")
-        : Promise.resolve(),
-      hasCompanyAdvantages
-        ? loadScript("./components/shared/company-advantages.js")
-        : Promise.resolve(),
-      hasSteelBuildingProcess
-        ? loadScript("./components/shared/steel-building-process.js")
-        : Promise.resolve(),
-      hasPricesSection
-        ? loadScript("./components/shared/prices/prices.js")
-        : Promise.resolve(),
-      hasDocumentsSection
-        ? Promise.all([
-            loadStylesheet("./components/shared/documents-section.css"),
-            loadScript("./components/shared/documents-section.js")
-          ])
-        : Promise.resolve()
+      ...sharedModules.map(({ css, js }) =>
+        Promise.all([
+          loadStylesheet(css),
+          loadScript(js)
+        ])
+      )
     ]);
 
     if (requestId !== renderRequestId) {
       return;
     }
 
-    if (hasCompletedProjects) {
-      window.initCompletedProjects?.(main);
-    }
+    sharedModules.forEach(({ init }) => {
+      const initializer = window[init];
 
-    if (hasApplicationSection) {
-      window.initApplication?.(main);
-    }
-
-    if (hasCompanyFaq) {
-      window.initCompanyFaq?.(main);
-    }
-
-    if (hasCompanyAdvantages) {
-      window.initCompanyAdvantages?.(main);
-    }
-
-    if (hasSteelBuildingProcess) {
-      window.initSteelBuildingProcess?.(main);
-    }
-    if (hasPricesSection) {
-      window.initPricesSection?.(main);
-    }
-
-    if (hasDocumentsSection) {
-      window.initDocumentsSection?.(main);
-    }
+      if (typeof initializer === 'function') {
+        initializer(main);
+      }
+    });
 
     initializePage(page, pageName);
 
@@ -573,9 +590,14 @@ async function initApp() {
     { target: document.querySelector('#app-callback-modal'), config: APP_CONFIG.callbackModal }
   ];
 
-  const results = await Promise.allSettled(
-    components.map(({ target, config }) => loadComponent(target, config))
+  const componentPromises = components.map(({ target, config }) =>
+    loadComponent(target, config)
   );
+
+  // Страница начинает загружаться одновременно с общими компонентами.
+  const pagePromise = renderPage(getPageName());
+
+  const results = await Promise.allSettled(componentPromises);
 
   results.forEach((result) => {
     if (result.status === 'rejected') {
@@ -588,7 +610,7 @@ async function initApp() {
   });
 
   initNavigationRouting();
-  await renderPage(getPageName());
+  await pagePromise;
 }
 
 window.addEventListener('hashchange', () => {
