@@ -31,7 +31,7 @@ const APP_CONFIG = {
     js: './components/layout/popups/callback-modal/callback-modal.js',
     init: 'initCallbackModal'
   },
-  defaultPage: 'home',
+  defaultPage: 'buildings',
   pages: {
     'home': {
       title: 'Главная',

@@ -2,7 +2,7 @@ const HOME_HERO_SLIDES = [
   "./static/images/home/featured.png",
   "./static/images/home/home-about.png",
   "./static/images/home/home-lstk.png",
-  "./static/images/home/home-advantages-factory.png"
+  "./static/images/home/home-advantages-factory.png",
 ];
 
 function initHomeHeroSlider(hero) {
@@ -12,13 +12,7 @@ function initHomeHeroSlider(hero) {
   const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
   const nextButton = controls?.querySelector(".slider-controls__arrow--next");
 
-  if (
-    !background ||
-    !pagination ||
-    !previousButton ||
-    !nextButton ||
-    controls.dataset.initialized === "true"
-  ) {
+  if (!background || !pagination || !previousButton || !nextButton || controls.dataset.initialized === "true") {
     return;
   }
 
@@ -59,10 +53,8 @@ function initHomeHeroSlider(hero) {
     dot.type = "button";
     dot.setAttribute("aria-label", `Показать слайд ${index + 1}`);
     dot.addEventListener("click", () => {
-      const forwardDistance =
-        (index - activeIndex + HOME_HERO_SLIDES.length) % HOME_HERO_SLIDES.length;
-      const backwardDistance =
-        (activeIndex - index + HOME_HERO_SLIDES.length) % HOME_HERO_SLIDES.length;
+      const forwardDistance = (index - activeIndex + HOME_HERO_SLIDES.length) % HOME_HERO_SLIDES.length;
+      const backwardDistance = (activeIndex - index + HOME_HERO_SLIDES.length) % HOME_HERO_SLIDES.length;
       const direction = forwardDistance <= backwardDistance ? 1 : -1;
 
       setActiveSlide(index, direction);
@@ -87,10 +79,7 @@ function initHomeHeroSlider(hero) {
       }
     });
 
-    pagination.setAttribute(
-      "aria-label",
-      `Слайд ${activeIndex + 1} из ${HOME_HERO_SLIDES.length}`
-    );
+    pagination.setAttribute("aria-label", `Слайд ${activeIndex + 1} из ${HOME_HERO_SLIDES.length}`);
   };
 
   const updateControls = () => {
@@ -121,9 +110,7 @@ function initHomeHeroSlider(hero) {
       nextSlide.style.backgroundImage = `url("${HOME_HERO_SLIDES[nextIndex]}")`;
       background.append(nextSlide);
 
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (prefersReducedMotion) {
         activeSlide.remove();
@@ -131,25 +118,16 @@ function initHomeHeroSlider(hero) {
       } else {
         const slideDirection = direction ?? (nextIndex > activeIndex ? 1 : -1);
         const outgoingAnimation = activeSlide.animate(
-          [
-            { transform: "translateX(0)" },
-            { transform: `translateX(${slideDirection * -100}%)` },
-          ],
+          [{ transform: "translateX(0)" }, { transform: `translateX(${slideDirection * -100}%)` }],
           { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
         );
         const incomingAnimation = nextSlide.animate(
-          [
-            { transform: `translateX(${slideDirection * 100}%)` },
-            { transform: "translateX(0)" },
-          ],
+          [{ transform: `translateX(${slideDirection * 100}%)` }, { transform: "translateX(0)" }],
           { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
         );
 
         try {
-          await Promise.all([
-            outgoingAnimation.finished,
-            incomingAnimation.finished,
-          ]);
+          await Promise.all([outgoingAnimation.finished, incomingAnimation.finished]);
         } catch {
           // При прерывании анимации оставляем актуальный слайд видимым.
         }
@@ -186,14 +164,7 @@ function initHomeNewsSlider(signal) {
   const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
   const nextButton = controls?.querySelector(".slider-controls__arrow--next");
 
-  if (
-    !viewport ||
-    !track ||
-    !pagination ||
-    !previousButton ||
-    !nextButton ||
-    track.dataset.initialized === "true"
-  ) {
+  if (!viewport || !track || !pagination || !previousButton || !nextButton || track.dataset.initialized === "true") {
     return;
   }
 
@@ -209,10 +180,7 @@ function initHomeNewsSlider(signal) {
   let paginationDots = [];
 
   const getVisibleCards = () => {
-    const value = window
-      .getComputedStyle(viewport)
-      .getPropertyValue("--home-news-visible-cards")
-      .trim();
+    const value = window.getComputedStyle(viewport).getPropertyValue("--home-news-visible-cards").trim();
     const parsedValue = Number.parseInt(value, 10);
 
     return Number.isInteger(parsedValue) && parsedValue > 0 ? parsedValue : 1;
@@ -268,10 +236,7 @@ function initHomeNewsSlider(signal) {
       }
     });
 
-    pagination.setAttribute(
-      "aria-label",
-      "Новости. Активная карточка " + (activeIndex + 1) + " из " + cards.length
-    );
+    pagination.setAttribute("aria-label", "Новости. Активная карточка " + (activeIndex + 1) + " из " + cards.length);
   };
 
   const setActiveIndex = (index) => {
@@ -330,11 +295,7 @@ function initHomeAgro(signal) {
     })
     .filter(Boolean);
 
-  if (
-    !desktopVisual ||
-    entries.length !== items.length ||
-    entries.some(({ visual }) => !visual.parentNode)
-  ) {
+  if (!desktopVisual || entries.length !== items.length || entries.some(({ visual }) => !visual.parentNode)) {
     return;
   }
 
@@ -346,9 +307,7 @@ function initHomeAgro(signal) {
 
   section.dataset.initialized = "true";
 
-  let selectedEntry = entries.find(
-    ({ toggle }) => toggle.getAttribute("aria-expanded") === "true"
-  ) || entries[0];
+  let selectedEntry = entries.find(({ toggle }) => toggle.getAttribute("aria-expanded") === "true") || entries[0];
 
   const desktopMedia = window.matchMedia("(min-width: 1101px)");
 
@@ -412,86 +371,145 @@ function initHomeAgro(signal) {
 
   if (typeof desktopMedia.addEventListener === "function") {
     desktopMedia.addEventListener("change", handleVisualBreakpointChange);
-    signal?.addEventListener("abort", () => {
-      desktopMedia.removeEventListener("change", handleVisualBreakpointChange);
-    }, { once: true });
+    signal?.addEventListener(
+      "abort",
+      () => {
+        desktopMedia.removeEventListener("change", handleVisualBreakpointChange);
+      },
+      { once: true }
+    );
   } else {
     desktopMedia.addListener(handleVisualBreakpointChange);
-    signal?.addEventListener("abort", () => {
-      desktopMedia.removeListener(handleVisualBreakpointChange);
-    }, { once: true });
+    signal?.addEventListener(
+      "abort",
+      () => {
+        desktopMedia.removeListener(handleVisualBreakpointChange);
+      },
+      { once: true }
+    );
   }
 
   syncVisualPlacement();
 
-  const zoomButtons = section.querySelectorAll(".home-agro__zoom");
-  const lightbox = section.querySelector(".home-agro__lightbox");
-  const lightboxImage = lightbox?.querySelector(".home-agro__lightbox-image");
-  const lightboxCloseButton = lightbox?.querySelector(".home-agro__lightbox-close");
+  const zoomButtons = section?.querySelectorAll(".zoom-button");
+  const lightboxOverlay = document.querySelector(".photo-lightbox-overlay");
+  const lightboxImage = lightboxOverlay?.querySelector(".photo-lightbox__image");
+  const lightboxCaption = lightboxOverlay?.querySelector(".photo-lightbox__caption");
 
   if (
-    !lightbox ||
-    !lightboxImage ||
-    !lightboxCloseButton ||
-    typeof lightbox.showModal !== "function"
+    zoomButtons?.length &&
+    lightboxOverlay &&
+    lightboxImage &&
+    lightboxCaption &&
+    section.dataset.lightboxInitialized !== "true"
   ) {
-    return;
-  }
+    section.dataset.lightboxInitialized = "true";
 
-  let activeZoomButton = null;
+    const lightboxController = new AbortController();
+    const { signal } = lightboxController;
 
-  const resetZoomButtons = () => {
-    zoomButtons.forEach((button) => {
-      button.setAttribute("aria-expanded", "false");
-    });
-  };
+    let activeZoomButton = null;
 
-  const closeLightbox = () => {
-    if (lightbox.open) {
-      lightbox.close();
-    }
-  };
+    // Открытие увеличенного фото
+    const openLightbox = (image, button) => {
+      lightboxImage.src = image.dataset.fullSrc || image.getAttribute("src");
+      lightboxImage.alt = image.alt;
 
-  zoomButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const visual = button.closest(".home-agro__item-visual");
-      const image = visual?.querySelector(".home-agro__image");
+      lightboxCaption.textContent = image.dataset.caption || "";
+      lightboxCaption.hidden = !image.dataset.caption;
 
-      if (!image) {
+      activeZoomButton = button;
+
+      lightboxOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      lightboxOverlay.querySelector("[data-popup-close]")?.focus();
+    };
+
+    // Закрытие увеличенного фото
+    const closeLightbox = () => {
+      if (!lightboxOverlay.classList.contains("active")) {
         return;
       }
 
-      activeZoomButton = button;
-      lightboxImage.src = image.currentSrc || image.src;
-      lightboxImage.alt = image.alt;
-      resetZoomButtons();
-      button.setAttribute("aria-expanded", "true");
+      lightboxOverlay.classList.remove("active");
+      document.body.style.overflow = "";
 
-      if (!lightbox.open) {
-        lightbox.showModal();
-      }
+      const trigger = activeZoomButton;
+      activeZoomButton = null;
+
+      trigger?.focus();
+    };
+
+    // Обработка кнопок увеличения
+    zoomButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const visual = button.closest(".home-agro__item-visual");
+        const image = visual?.querySelector(".home-agro__image");
+
+        if (!image) {
+          return;
+        }
+
+        openLightbox(image, button);
+      });
     });
-  });
 
-  lightboxCloseButton.addEventListener("click", closeLightbox);
+    // Закрытие по кнопке или клику на затемнение
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target;
 
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  });
+        if (target === lightboxOverlay || (target instanceof Element && target.closest(".photo-lightbox__close"))) {
+          closeLightbox();
+        }
+      },
+      { signal }
+    );
 
-  lightbox.addEventListener("close", () => {
-    resetZoomButtons();
-    lightboxImage.removeAttribute("src");
-    lightboxImage.alt = "";
+    // Закрытие по Escape и управление фокусом через Tab
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (!lightboxOverlay.classList.contains("active")) {
+          return;
+        }
 
-    const trigger = activeZoomButton;
-    activeZoomButton = null;
-    trigger?.focus();
-  });
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeLightbox();
+          return;
+        }
+
+        if (event.key !== "Tab") {
+          return;
+        }
+
+        const focusable = Array.from(lightboxOverlay.querySelectorAll("a[href], button:not([disabled])")).filter(
+          (element) => element.getClientRects().length
+        );
+
+        if (!focusable.length) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      },
+      { signal }
+    );
+  }
 }
-
 
 function initHome() {
   const hero = document.querySelector(".home-hero");
@@ -534,10 +552,7 @@ function initHome() {
       return value.trim().endsWith("ms") ? delay : delay * 1000;
     });
 
-    return Math.max(
-      0,
-      ...durations.map((duration, index) => duration + (delays[index % delays.length] || 0))
-    );
+    return Math.max(0, ...durations.map((duration, index) => duration + (delays[index % delays.length] || 0)));
   };
 
   const scrollHomeAgroItem = (item, body) => {
@@ -556,14 +571,18 @@ function initHome() {
 
       item.scrollIntoView({
         behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start"
+        block: "start",
       });
     }, getTransitionDuration(body) + 50);
   };
 
-  signal?.addEventListener("abort", () => {
-    window.clearTimeout(homeAgroScrollTimeout);
-  }, { once: true });
+  signal?.addEventListener(
+    "abort",
+    () => {
+      window.clearTimeout(homeAgroScrollTimeout);
+    },
+    { once: true }
+  );
 
   page.querySelectorAll(".home-agro .accordion__btn").forEach((btn) => {
     if (btn.dataset.initialized === "true") return;
