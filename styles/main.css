@@ -8256,6 +8256,13 @@ body.mob-filter-open {
     }
 }
 
+@media screen and (max-width: 850px) {
+    .service-card__button.btn {
+        padding-right: 1.3333rem;
+        padding-left: 1.3333rem;
+    }
+}
+
 @media screen and (max-width: 800px) {
     .services-list__grid {
         grid-template-columns: minmax(0, 1fr);
