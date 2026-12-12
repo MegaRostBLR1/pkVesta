@@ -273,7 +273,21 @@ function loadStylesheet(url) {
   const existingLink = document.querySelector(`link[data-page-style="${url}"]`);
 
   if (existingLink) {
-    return Promise.resolve();
+    if (existingLink.sheet) {
+      loadedStylesheets.set(url, Promise.resolve());
+      return Promise.resolve();
+    }
+
+    const existingPromise = new Promise((resolve, reject) => {
+      existingLink.addEventListener('load', resolve, { once: true });
+      existingLink.addEventListener('error', () => {
+        loadedStylesheets.delete(url);
+        reject(new Error(`Не удалось загрузить таблицу стилей: ${url}`));
+      }, { once: true });
+    });
+
+    loadedStylesheets.set(url, existingPromise);
+    return existingPromise;
   }
 
   const link = document.createElement('link');
@@ -331,12 +345,14 @@ async function loadComponent(target, component) {
     return;
   }
 
-  target.innerHTML = await loadHtml(component.html);
-
-  await Promise.all([
-    loadStylesheet(component.css),
-    loadScript(component.js)
+  const [html] = await Promise.all([
+    loadHtml(component.html),
+    loadStylesheet(component.css)
   ]);
+
+  target.innerHTML = html;
+
+  await loadScript(component.js);
 }
 
 function getBuildingsTabName() {
@@ -435,7 +451,10 @@ async function renderPage(pageName) {
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
   try {
-    let html = await loadHtml(page.html);
+    const [html] = await Promise.all([
+      loadHtml(page.html),
+      loadStylesheet(page.css)
+    ]);
 
     if (requestId !== renderRequestId) {
       return;
@@ -452,7 +471,6 @@ async function renderPage(pageName) {
     const hasDocumentsSection = Boolean(main.querySelector(".documents-section"));
 
     await Promise.all([
-      loadStylesheet(page.css),
       loadScript(page.js),
       hasCompletedProjects
         ? loadScript("./components/shared/completed-projects.js")
@@ -573,9 +591,14 @@ async function initApp() {
     { target: document.querySelector('#app-callback-modal'), config: APP_CONFIG.callbackModal }
   ];
 
-  const results = await Promise.allSettled(
-    components.map(({ target, config }) => loadComponent(target, config))
+  const componentPromises = components.map(({ target, config }) =>
+    loadComponent(target, config)
   );
+
+  // Страница начинает загружаться одновременно с общими компонентами.
+  const pagePromise = renderPage(getPageName());
+
+  const results = await Promise.allSettled(componentPromises);
 
   results.forEach((result) => {
     if (result.status === 'rejected') {
@@ -588,7 +611,7 @@ async function initApp() {
   });
 
   initNavigationRouting();
-  await renderPage(getPageName());
+  await pagePromise;
 }
 
 window.addEventListener('hashchange', () => {
