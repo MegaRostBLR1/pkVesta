@@ -8765,19 +8765,6 @@ body.mob-filter-open {
 }
 
 
-.listing-header__breadcrumb-link {
-  color: inherit;
-}
-
-.listing-header__breadcrumb-link:hover {
-  color: #324c88;
-}
-
-.listing-header__breadcrumb-separator {
-  flex: 0 0 auto;
-  font-size: 1.1111rem;
-}
-
 .listing-header__breadcrumbs {
   display: flex;
   align-items: center;
