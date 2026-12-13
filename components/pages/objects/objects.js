@@ -452,7 +452,6 @@ function initObjects() {
         });
     });
 
-
     const drawingsSection = pageContainer?.querySelector('.objects-drawings');
     if (drawingsSection) {
         const dots = Array.from(drawingsSection.querySelectorAll('.objects-drawings__dot'));
