@@ -461,17 +461,39 @@ function initObjects() {
         const previous = drawingsSection.querySelector('.objects-drawings__arrow--previous');
         const next = drawingsSection.querySelector('.objects-drawings__arrow--next');
         const pagination = drawingsSection.querySelector('.objects-drawings__pagination');
+        let slideStarts = [];
         let activeDrawing = 0;
 
-        const selectDrawing = (index) => {
-            if (!track || !viewport || !cards.length || !dots.length) return;
+        const updateSlideStarts = () => {
+            if (!track || !viewport || !cards.length) return;
 
-            activeDrawing = Math.max(0, Math.min(cards.length - 1, index));
-            const offset = Math.min(
-                cards[activeDrawing].offsetLeft,
-                track.scrollWidth - viewport.clientWidth
-            );
-            track.style.transform = `translateX(-${Math.max(0, offset)}px)`;
+            const maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+            slideStarts = [];
+
+            cards.forEach((card, index) => {
+                const offset = Math.min(
+                    Math.max(0, card.offsetLeft - cards[0].offsetLeft),
+                    maxOffset
+                );
+
+                if (!slideStarts.length || offset > slideStarts[slideStarts.length - 1].offset + 1) {
+                    slideStarts.push({ index, offset });
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.hidden = index >= slideStarts.length;
+            });
+
+            activeDrawing = Math.min(activeDrawing, slideStarts.length - 1);
+        };
+
+        const selectDrawing = (index) => {
+            if (!track || !viewport || !cards.length || !slideStarts.length) return;
+
+            activeDrawing = Math.max(0, Math.min(slideStarts.length - 1, index));
+            const { offset } = slideStarts[activeDrawing];
+            track.style.transform = `translateX(-${offset}px)`;
 
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeDrawing;
@@ -481,17 +503,22 @@ function initObjects() {
                 else dot.removeAttribute('aria-current');
             });
 
-            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeDrawing + 1} из ${cards.length}`);
+            if (pagination) pagination.setAttribute('aria-label', `Положение ${activeDrawing + 1} из ${slideStarts.length}`);
             if (previous) previous.disabled = activeDrawing === 0;
-            if (next) next.disabled = activeDrawing === cards.length - 1;
+            if (next) next.disabled = activeDrawing === slideStarts.length - 1;
+        };
+
+        const updateDrawingsSlider = () => {
+            updateSlideStarts();
+            selectDrawing(activeDrawing);
         };
 
         dots.forEach((dot, index) => dot.addEventListener('click', () => selectDrawing(index)));
         if (previous) previous.addEventListener('click', () => selectDrawing(activeDrawing - 1));
         if (next) next.addEventListener('click', () => selectDrawing(activeDrawing + 1));
 
-        window.addEventListener('resize', () => selectDrawing(activeDrawing));
-        selectDrawing(0);
+        window.addEventListener('resize', updateDrawingsSlider);
+        updateDrawingsSlider();
     }
 
     const videoSection = pageContainer?.querySelector('.objects-video');
