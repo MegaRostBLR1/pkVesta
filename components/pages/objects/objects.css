@@ -1257,8 +1257,21 @@
     width: 100%;
 }
 
+.objects-video__viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.objects-video__track {
+    display: flex;
+    width: 100%;
+    transition: transform .6s ease;
+}
+
 .objects-video__feature {
     position: relative;
+    flex: 0 0 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2061,6 +2074,12 @@
     }
 
 
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .objects-video__track {
+        transition: none;
+    }
 }
 
 @media screen and (max-width: 680px) {

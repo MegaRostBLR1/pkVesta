@@ -487,13 +487,29 @@ function initObjects() {
 
     const videoSection = pageContainer?.querySelector('.objects-video');
     if (videoSection) {
+        const track = videoSection.querySelector('.objects-video__track');
+        const slides = Array.from(videoSection.querySelectorAll('.objects-video__feature'));
         const dots = Array.from(videoSection.querySelectorAll('.objects-video__dot'));
         const previous = videoSection.querySelector('.objects-video__arrow--previous');
         const next = videoSection.querySelector('.objects-video__arrow--next');
         const pagination = videoSection.querySelector('.objects-video__pagination');
         let activeSlide = 0;
+
         const selectSlide = (index) => {
-            activeSlide = Math.max(0, Math.min(dots.length - 1, index));
+            if (!slides.length) return;
+
+            activeSlide = Math.max(0, Math.min(slides.length - 1, index));
+
+            if (track) {
+                track.style.transform = `translateX(-${activeSlide * 100}%)`;
+            }
+
+            slides.forEach((slide, slideIndex) => {
+                const active = slideIndex === activeSlide;
+                slide.inert = !active;
+                slide.setAttribute('aria-hidden', String(!active));
+            });
+
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeSlide;
                 dot.classList.toggle('is-active', active);
@@ -501,12 +517,16 @@ function initObjects() {
                 if (active) dot.setAttribute('aria-current', 'true');
                 else dot.removeAttribute('aria-current');
             });
-            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeSlide + 1} из ${dots.length}`);
+
+            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeSlide + 1} из ${slides.length}`);
             if (previous) previous.disabled = activeSlide === 0;
-            if (next) next.disabled = activeSlide === dots.length - 1;
+            if (next) next.disabled = activeSlide === slides.length - 1;
         };
+
         dots.forEach((dot, index) => dot.addEventListener('click', () => selectSlide(index)));
         if (previous) previous.addEventListener('click', () => selectSlide(activeSlide - 1));
         if (next) next.addEventListener('click', () => selectSlide(activeSlide + 1));
+
+        selectSlide(0);
     }
 }
