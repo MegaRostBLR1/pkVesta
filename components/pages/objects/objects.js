@@ -466,6 +466,7 @@ function initObjects() {
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeDrawing;
                 dot.classList.toggle('is-active', active);
+                dot.classList.toggle('slider-controls__dot--active', active);
                 if (active) dot.setAttribute('aria-current', 'true');
                 else dot.removeAttribute('aria-current');
             });
@@ -496,6 +497,7 @@ function initObjects() {
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeSlide;
                 dot.classList.toggle('is-active', active);
+                dot.classList.toggle('slider-controls__dot--active', active);
                 if (active) dot.setAttribute('aria-current', 'true');
                 else dot.removeAttribute('aria-current');
             });
