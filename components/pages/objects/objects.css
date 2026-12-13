@@ -2038,6 +2038,7 @@
     }
 
     .objects-map.is-cards-view .objects-map__filters-heading {
+        min-height: 52px;
         padding-bottom: 12px;
         border-bottom: 1px solid #4D4D4D33;
     }
@@ -2350,6 +2351,10 @@
         width: 100%;
         min-height: 38px;
         padding: 14px;
+    }
+
+    .objects-map.is-cards-view .objects-map__filters-heading {
+        min-height: 40px;
     }
 
     .objects-map__filters-title {
