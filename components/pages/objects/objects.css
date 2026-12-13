@@ -2661,7 +2661,7 @@
 
     .objects-map__filters.is-expanded .objects-map__extra-filters-heading {
         min-height: 54px;
-        padding-bottom: 12px;
+        padding: 0px;
     }
 
     .objects-map__filters.is-expanded .objects-map__extra-filters-close,
