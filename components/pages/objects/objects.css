@@ -473,6 +473,10 @@
     margin-bottom: 24px;
 }
 
+.objects-map__choice-filter legend {
+    margin-bottom: 24px;
+}
+
 .objects-map__range-values {
     display: flex;
     align-items: center;
