@@ -1313,7 +1313,7 @@
     overflow-wrap: anywhere;
 }
 
-.objects-video__navigation {
+.objects-video .slider-controls {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1473,7 +1473,7 @@
     filter: brightness(0.96);
 }
 
-.objects-drawings__navigation {
+.objects-drawings .slider-controls {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2219,7 +2219,7 @@
     }
 
 
-    .objects-video__navigation {
+    .objects-video .slider-controls {
         gap: 24px;
         min-height: 67.882px;
     }
@@ -2285,7 +2285,7 @@
         line-height: 1.4;
     }
 
-    .objects-drawings__navigation {
+    .objects-drawings .slider-controls {
         gap: 24px;
         min-height: 67.882px;
     }
