@@ -454,6 +454,9 @@ function initObjects() {
 
     const drawingsSection = pageContainer?.querySelector('.objects-drawings');
     if (drawingsSection) {
+        const track = drawingsSection.querySelector('.objects-drawings__grid');
+        const viewport = drawingsSection.querySelector('.objects-drawings__viewport');
+        const cards = Array.from(drawingsSection.querySelectorAll('.objects-drawings__card'));
         const dots = Array.from(drawingsSection.querySelectorAll('.objects-drawings__dot'));
         const previous = drawingsSection.querySelector('.objects-drawings__arrow--previous');
         const next = drawingsSection.querySelector('.objects-drawings__arrow--next');
@@ -461,8 +464,15 @@ function initObjects() {
         let activeDrawing = 0;
 
         const selectDrawing = (index) => {
-            if (!dots.length) return;
-            activeDrawing = Math.max(0, Math.min(dots.length - 1, index));
+            if (!track || !viewport || !cards.length || !dots.length) return;
+
+            activeDrawing = Math.max(0, Math.min(cards.length - 1, index));
+            const offset = Math.min(
+                cards[activeDrawing].offsetLeft,
+                track.scrollWidth - viewport.clientWidth
+            );
+            track.style.transform = `translateX(-${Math.max(0, offset)}px)`;
+
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeDrawing;
                 dot.classList.toggle('is-active', active);
@@ -470,19 +480,18 @@ function initObjects() {
                 if (active) dot.setAttribute('aria-current', 'true');
                 else dot.removeAttribute('aria-current');
             });
-            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeDrawing + 1} из ${dots.length}`);
-            const cards = Array.from(drawingsSection.querySelectorAll('.objects-drawings__card'));
-            const track = drawingsSection.querySelector('.objects-drawings__grid');
-            if (track && cards[activeDrawing]) {
-                track.scrollLeft = cards[activeDrawing].offsetLeft - track.offsetLeft;
-            }
+
+            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeDrawing + 1} из ${cards.length}`);
             if (previous) previous.disabled = activeDrawing === 0;
-            if (next) next.disabled = activeDrawing === dots.length - 1;
+            if (next) next.disabled = activeDrawing === cards.length - 1;
         };
 
         dots.forEach((dot, index) => dot.addEventListener('click', () => selectDrawing(index)));
         if (previous) previous.addEventListener('click', () => selectDrawing(activeDrawing - 1));
         if (next) next.addEventListener('click', () => selectDrawing(activeDrawing + 1));
+
+        window.addEventListener('resize', () => selectDrawing(activeDrawing));
+        selectDrawing(0);
     }
 
     const videoSection = pageContainer?.querySelector('.objects-video');
