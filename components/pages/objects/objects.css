@@ -1573,6 +1573,10 @@
     cursor: pointer;
 }
 
+.objects-drawings__dot[hidden] {
+    display: none;
+}
+
 .objects-drawings__dot.is-active {
     background: #324C88;
 }
