@@ -758,6 +758,12 @@
   }
 }
 
+@media screen and (max-width: 800px) {
+  .object-detail__review-content {
+    column-gap: 20px;
+  }
+}
+
 @media screen and (max-width: 680px) {
   .object-detail__review {
     margin-top: 10px;
