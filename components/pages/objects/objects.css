@@ -258,7 +258,7 @@
     width: 470px;
     max-width: 100%;
     margin: 0;
-    padding: 25px;
+    padding: 24px;
     border-radius: 10px;
     background: #FFFFFF;
     color: #272629;
@@ -366,7 +366,7 @@
     gap: 20px;
     width: 100%;
     margin: 0;
-    padding: 25px;
+    padding: 24px;
     overflow: hidden;
     border-radius: 10px;
     background: #FFFFFF;
@@ -1839,7 +1839,7 @@
         gap: 24px 20px;
         width: 100%;
         max-width: none;
-        padding: 25px;
+        padding: 24px;
     }
 
     .objects-map__filters-heading,
@@ -1894,7 +1894,7 @@
 
     .objects-map__extra-filters {
         gap: 24px 20px;
-        padding: 25px;
+        padding: 24px;
     }
 
     .objects-map__extra-filters-heading {
