@@ -7,6 +7,8 @@ function initObjects() {
 
     root.dataset.initialized = 'true';
 
+    const pageContainer = root.parentElement;
+
     const searchForm = root.querySelector('.objects__search-group');
     const viewControls = Array.from(root.querySelectorAll('[data-objects-view]'));
 
@@ -451,7 +453,7 @@ function initObjects() {
     });
 
 
-    const drawingsSection = root.querySelector('.objects-drawings');
+    const drawingsSection = pageContainer?.querySelector('.objects-drawings');
     if (drawingsSection) {
         const dots = Array.from(drawingsSection.querySelectorAll('.objects-drawings__dot'));
         const previous = drawingsSection.querySelector('.objects-drawings__arrow--previous');
@@ -483,7 +485,7 @@ function initObjects() {
         if (next) next.addEventListener('click', () => selectDrawing(activeDrawing + 1));
     }
 
-    const videoSection = root.querySelector('.objects-video');
+    const videoSection = pageContainer?.querySelector('.objects-video');
     if (videoSection) {
         const dots = Array.from(videoSection.querySelectorAll('.objects-video__dot'));
         const previous = videoSection.querySelector('.objects-video__arrow--previous');

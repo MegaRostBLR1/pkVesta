@@ -283,6 +283,7 @@
     flex-direction: column;
     gap: 20px;
     min-width: 0;
+    position: relative;
 }
 
 .objects-map__filter-label {
@@ -809,9 +810,6 @@
     text-transform: uppercase;
 }
 
-.objects-map__filter {
-    position: relative;
-}
 
 .objects-map__native-select {
     position: absolute;
@@ -1536,7 +1534,9 @@
 }
 
 /* Адаптивная сетка панели объектов: desktop → tablet → mobile. */
+
 @media screen and (max-width: 1600px) {
+
     .objects__title {
         font-size: 2.6667rem;
         line-height: 3.1111rem;
@@ -1546,9 +1546,8 @@
         font-size: 2.6667rem;
         line-height: 3.1111rem;
     }
-}
 
-@media screen and (max-width: 1600px) {
+
     .objects-drawings__grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1556,10 +1555,8 @@
     .objects-drawings__card--fourth {
         display: none;
     }
-}
 
-/* Objects map and catalog responsive breakpoints — desktop to mobile. */
-@media screen and (max-width: 1600px) {
+
     .objects-map__card {
         top: 50%;
         left: 56.2%;
@@ -1636,9 +1633,11 @@
         grid-row: 1;
     }
 
+
 }
 
 @media screen and (max-width: 1100px) {
+
     .objects__panel {
         gap: 18px;
         padding: 40px 40px 20px;
@@ -1742,10 +1741,8 @@
     .objects__view-control.is-active .objects__view-icon {
         border-radius: 4px;
     }
-}
 
-/* Figma 1857:31537 — tablet layout at 1024 px. */
-@media screen and (max-width: 1100px) {
+
     .objects-video {
         gap: 30px;
         padding: 40px;
@@ -1784,9 +1781,8 @@
         line-height: 32px;
     }
 
-}
 
-@media screen and (max-width: 1100px) {
+
     .objects-drawings {
         gap: 30px;
         padding: 40px;
@@ -1806,9 +1802,8 @@
     .objects-drawings__card--fourth {
         display: none;
     }
-}
 
-@media screen and (max-width: 1100px) {
+
     .objects-map__select-options {
         top: auto;
         bottom: calc(100% + 8px);
@@ -2045,9 +2040,11 @@
         display: none;
     }
 
+
 }
 
 @media screen and (max-width: 680px) {
+
     .objects__panel {
         padding: 20px 14px;
     }
@@ -2154,10 +2151,8 @@
         font-size: 14px;
         line-height: normal;
     }
-}
 
-/* Figma 1857:31747 — mobile layout at 360 px. */
-@media screen and (max-width: 680px) {
+
     .objects-video {
         gap: 30px;
         padding: 20px 10px;
@@ -2227,9 +2222,8 @@
         width: 30px;
         height: 30px;
     }
-}
 
-@media screen and (max-width: 680px) {
+
     .objects-drawings {
         gap: 18px;
         padding: 20px 14px;
@@ -2294,9 +2288,8 @@
         width: 30px;
         height: 30px;
     }
-}
 
-@media screen and (max-width: 680px) {
+
     .objects-map {
         display: block;
         position: relative;
@@ -3141,5 +3134,6 @@
     .objects-map.is-cards-view .objects-map__submit {
         display: flex;
     }
+
 
 }
