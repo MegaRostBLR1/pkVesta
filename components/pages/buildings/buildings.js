@@ -430,57 +430,6 @@ function initBuildingsBase() {
     updateAdvantagesArrows();
   }
 
-  const gallery = document.querySelector(".buildings-gallery");
-  const galleryPhotos = gallery ? Array.from(gallery.querySelectorAll(".buildings-gallery__photos img")) : [];
-  const galleryPrev = gallery?.querySelector("[data-gallery-prev]");
-  const galleryNext = gallery?.querySelector("[data-gallery-next]");
-
-  if (galleryPhotos.length && galleryPrev && galleryNext && gallery.dataset.initialized !== "true") {
-    gallery.dataset.initialized = "true";
-
-    // Три места на экране: слева, по центру, справа
-    const slideImages = Array.from(gallery.querySelectorAll("[data-gallery-slide] > img"));
-    const pagination = gallery.querySelector(".slider-controls__pagination");
-    const zoom = gallery.querySelector(".buildings-gallery__zoom");
-    let activeIndex = 0;
-
-    // Точек столько же, сколько фото
-    pagination.innerHTML = galleryPhotos
-      .map(() => '<span class="slider-controls__dot" aria-hidden="true"></span>')
-      .join("");
-
-    const renderGallery = () => {
-      // Слева предыдущее фото, по центру текущее, справа следующее
-      [-1, 0, 1].forEach((shift, slideIndex) => {
-        const photo = galleryPhotos[(activeIndex + shift + galleryPhotos.length) % galleryPhotos.length];
-
-        copyPhoto(photo, slideImages[slideIndex]);
-      });
-
-      pagination.setAttribute("aria-label", `Слайд ${activeIndex + 1} из ${galleryPhotos.length}`);
-      Array.from(pagination.children).forEach((dot, dotIndex) => {
-        dot.classList.toggle("slider-controls__dot--active", dotIndex === activeIndex);
-      });
-    };
-
-    // По кругу: после последнего фото — первое, перед первым — последнее
-    const move = (direction) => {
-      activeIndex = (activeIndex + direction + galleryPhotos.length) % galleryPhotos.length;
-      renderGallery();
-    };
-
-    galleryPrev.disabled = galleryPhotos.length < 2;
-    galleryNext.disabled = galleryPhotos.length < 2;
-    galleryPrev.addEventListener("click", () => move(-1));
-    galleryNext.addEventListener("click", () => move(1));
-
-    // Лупа открывает тот же лайтбокс, что и в «Описании», с текущим фото
-    if (zoom && lightboxOverlay) {
-      zoom.addEventListener("click", () => openLightbox(slideImages[1], zoom));
-    }
-
-    renderGallery();
-  }
 
   let buildingsDescriptionScrollTimeout = null;
 

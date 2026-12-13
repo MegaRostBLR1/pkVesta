@@ -291,68 +291,86 @@
         </div>
     </section>
 
-    <section class="buildings-gallery" aria-labelledby="buildings-gallery-title">
-        <div class="buildings-gallery__inner">
-            <div class="buildings-gallery__content">
-                <h2 class="buildings-gallery__title" id="buildings-gallery-title">Фотогалерея</h2>
-                <div class="buildings-gallery__carousel" aria-label="Фотографии зданий">
-                    <figure class="buildings-gallery__slide buildings-gallery__slide--side" data-gallery-slide>
-                        <img src="../../../../static/images/oil-workshop.png"
-                             alt="Фотография быстровозводимого здания" width="470" height="440" loading="lazy">
-                    </figure>
-                    <figure class="buildings-gallery__slide buildings-gallery__slide--active" data-gallery-slide>
-                        <img src="../../../../static/images/oil-workshop.png"
-                             alt="Фотография быстровозводимого здания" width="839" height="580" loading="lazy">
-                        <button class="buildings-gallery__zoom" type="button" aria-label="Увеличить фотографию здания"
-                                aria-haspopup="dialog">
-                            <img
-                                src="https://www.figma.com/api/mcp/asset/79f3c992-ed3d-467e-859b-28ac3c73b07b/675d8.svg"
-                                alt="" aria-hidden="true" width="24" height="24">
-                        </button>
-                    </figure>
-                    <figure class="buildings-gallery__slide buildings-gallery__slide--side" data-gallery-slide>
-                        <img src="../../../../static/images/oil-workshop.png"
-                             alt="Фотография быстровозводимого здания" width="470" height="440" loading="lazy">
-                    </figure>
-                </div>
-            </div>
-            <nav class="slider-controls slider-controls--dark" aria-label="Навигация по слайдам">
-                <button
-                        class="slider-controls__arrow slider-controls__arrow--prev"
-                        type="button"
-                        aria-label="Предыдущий слайд"
-                        disabled>
-                    <svg viewBox="0 0 40 40" aria-hidden="true">
-                        <path d="M24 8 12 20l12 12"></path>
-                    </svg>
-                </button>
-                <div class="slider-controls__pagination" aria-label="Слайд 1 из 4">
-                    <span class="slider-controls__dot slider-controls__dot--active" aria-hidden="true"></span>
-                    <span class="slider-controls__dot" aria-hidden="true"></span>
-                    <span class="slider-controls__dot" aria-hidden="true"></span>
-                    <span class="slider-controls__dot" aria-hidden="true"></span>
-                </div>
-                <button
-                        class="slider-controls__arrow slider-controls__arrow--next"
-                        type="button"
-                        aria-label="Следующий слайд"
-                        disabled>
-                    <svg viewBox="0 0 40 40" aria-hidden="true">
-                        <path d="m16 8 12 12-12 12"></path>
-                    </svg>
-                </button>
-            </nav>
-        </div>
-        <dialog class="buildings-gallery__lightbox" aria-label="Фотография здания в увеличенном размере">
-            <form method="dialog" class="buildings-gallery__lightbox-controls">
-                <button class="buildings-gallery__lightbox-close" type="submit" aria-label="Закрыть фотографию">×
-                </button>
-            </form>
-            <img class="buildings-gallery__lightbox-image"
-                 src="../../../../static/images/oil-workshop.png"
-                 alt="Фотография быстровозводимого здания">
-        </dialog>
-    </section>
+    <section class="objects-gallery" aria-labelledby="objects-gallery-title">
+  <div class="objects-gallery__inner">
+    <div class="objects-gallery__content">
+      <h2 class="objects-gallery__title" id="objects-gallery-title">Фотогалерея</h2>
+      <div class="objects-gallery__carousel" role="group" aria-label="Фотографии зданий">
+        <figure class="objects-gallery__slide" data-gallery-slide>
+          <img
+            src="./static/images/bildings/industry-3.jpg"
+            alt="Промышленное здание из металлоконструкций"
+            width="470"
+            height="440"
+            loading="lazy" />
+        </figure>
+        <figure class="objects-gallery__slide objects-gallery__slide--active" data-gallery-slide>
+          <img
+            src="./static/images/bildings/gallery.jpg"
+            alt="Быстровозводимое здание из металлоконструкций"
+            width="839"
+            height="580"
+            loading="lazy" />
+          <button
+            class="zoom-button objects-gallery__zoom"
+            type="button"
+            aria-label="Увеличить фотографию здания"
+            aria-haspopup="dialog">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
+                fill-rule="evenodd"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+        </figure>
+        <figure class="objects-gallery__slide" data-gallery-slide>
+          <img
+            src="./static/images/bildings/full-img-accordion.jpg"
+            alt="Стальной каркас быстровозводимого здания"
+            width="470"
+            height="440"
+            loading="lazy" />
+        </figure>
+      </div>
+      <div class="objects-gallery__photos" hidden>
+        <img src="./static/images/bildings/gallery.jpg" alt="Быстровозводимое здание из металлоконструкций" loading="lazy" />
+        <img src="./static/images/bildings/full-img-accordion.jpg" alt="Стальной каркас быстровозводимого здания" loading="lazy" />
+        <img src="./static/images/bildings/industry-1.jpg" alt="Промышленное здание из металлоконструкций" loading="lazy" />
+        <img src="./static/images/bildings/industry-2.jpg" alt="Производственный корпус из металлоконструкций" loading="lazy" />
+        <img src="./static/images/bildings/industry-3.jpg" alt="Промышленный объект из металлоконструкций" loading="lazy" />
+      </div>
+    </div>
+    <nav class="slider-controls slider-controls--dark" aria-label="Навигация по слайдам">
+      <button
+        class="slider-controls__arrow slider-controls__arrow--prev"
+        type="button"
+        aria-label="Предыдущий слайд"
+        data-gallery-prev>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M24 8 12 20l12 12"></path>
+        </svg>
+      </button>
+      <div class="slider-controls__pagination" aria-label="Слайд 1 из 5"></div>
+      <button
+        class="slider-controls__arrow slider-controls__arrow--next"
+        type="button"
+        aria-label="Следующий слайд"
+        data-gallery-next>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="m16 8 12 12-12 12"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <dialog class="objects-gallery__lightbox" aria-label="Фотография здания в увеличенном размере">
+    <form method="dialog" class="objects-gallery__lightbox-controls">
+      <button class="objects-gallery__lightbox-close" type="submit" aria-label="Закрыть фотографию">×</button>
+    </form>
+    <img class="objects-gallery__lightbox-image" src="./static/images/bildings/gallery.jpg" alt="Быстровозводимое здание из металлоконструкций">
+  </dialog>
+</section>
 
     <section class="free-calculation" aria-labelledby="free-calculation-title">
         <div class="free-calculation__inner">

@@ -2525,12 +2525,12 @@
   </div>
 </section>
 
-<section class="buildings-gallery" aria-labelledby="buildings-gallery-title">
-  <div class="buildings-gallery__inner">
-    <div class="buildings-gallery__content">
-      <h2 class="buildings-gallery__title" id="buildings-gallery-title">Фотогалерея</h2>
-      <div class="buildings-gallery__carousel" role="group" aria-label="Фотографии зданий">
-        <figure class="buildings-gallery__slide" data-gallery-slide>
+<section class="objects-gallery" aria-labelledby="objects-gallery-title">
+  <div class="objects-gallery__inner">
+    <div class="objects-gallery__content">
+      <h2 class="objects-gallery__title" id="objects-gallery-title">Фотогалерея</h2>
+      <div class="objects-gallery__carousel" role="group" aria-label="Фотографии зданий">
+        <figure class="objects-gallery__slide" data-gallery-slide>
           <img
             src="./static/images/bildings/industry-3.jpg"
             alt="Промышленное здание из металлоконструкций"
@@ -2538,7 +2538,7 @@
             height="440"
             loading="lazy" />
         </figure>
-        <figure class="buildings-gallery__slide buildings-gallery__slide--active" data-gallery-slide>
+        <figure class="objects-gallery__slide objects-gallery__slide--active" data-gallery-slide>
           <img
             src="./static/images/bildings/gallery.jpg"
             alt="Быстровозводимое здание из металлоконструкций"
@@ -2546,7 +2546,7 @@
             height="580"
             loading="lazy" />
           <button
-            class="zoom-button buildings-gallery__zoom"
+            class="zoom-button objects-gallery__zoom"
             type="button"
             aria-label="Увеличить фотографию здания"
             aria-haspopup="dialog">
@@ -2558,7 +2558,7 @@
             </svg>
           </button>
         </figure>
-        <figure class="buildings-gallery__slide" data-gallery-slide>
+        <figure class="objects-gallery__slide" data-gallery-slide>
           <img
             src="./static/images/bildings/full-img-accordion.jpg"
             alt="Стальной каркас быстровозводимого здания"
@@ -2567,7 +2567,7 @@
             loading="lazy" />
         </figure>
       </div>
-      <div class="buildings-gallery__photos" hidden>
+      <div class="objects-gallery__photos" hidden>
         <img src="./static/images/bildings/gallery.jpg" alt="Быстровозводимое здание из металлоконструкций" loading="lazy" />
         <img src="./static/images/bildings/full-img-accordion.jpg" alt="Стальной каркас быстровозводимого здания" loading="lazy" />
         <img src="./static/images/bildings/industry-1.jpg" alt="Промышленное здание из металлоконструкций" loading="lazy" />
@@ -2597,6 +2597,13 @@
       </button>
     </nav>
   </div>
+
+  <dialog class="objects-gallery__lightbox" aria-label="Фотография здания в увеличенном размере">
+    <form method="dialog" class="objects-gallery__lightbox-controls">
+      <button class="objects-gallery__lightbox-close" type="submit" aria-label="Закрыть фотографию">×</button>
+    </form>
+    <img class="objects-gallery__lightbox-image" src="./static/images/bildings/gallery.jpg" alt="Быстровозводимое здание из металлоконструкций">
+  </dialog>
 </section>
 
 <section class="buildings-production" aria-labelledby="buildings-production-title">
