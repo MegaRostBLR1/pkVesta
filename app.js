@@ -289,9 +289,9 @@ const PAGE_SHARED_MODULES = [
     init: 'initDocumentsSection'
   },
   {
-    selector: '.objects-gallery',
-    js: './components/shared/objects-gallery.js',
-    init: 'initObjectsGallery'
+    selector: '.photo-gallery',
+    js: './components/shared/photo-gallery.js',
+    init: 'initPhotoGallery'
   }
 ];
 
