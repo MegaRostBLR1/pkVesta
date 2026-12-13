@@ -1133,7 +1133,7 @@
     background: #38528B;
 }
 
-.objects-catalog__feature-icon img {
+.objects-catalog__feature-icon svg {
     display: block;
     width: 18px;
     height: 18px;
@@ -2810,7 +2810,7 @@
         border-radius: 8px
     }
 
-    .objects-catalog__feature-icon img {
+    .objects-catalog__feature-icon svg {
         width: 16px;
         height: 16px
     }
@@ -2872,7 +2872,7 @@
         border-radius: 10px;
     }
 
-    .objects-map.is-cards-view .objects-catalog__feature-icon img {
+    .objects-map.is-cards-view .objects-catalog__feature-icon svg {
         width: 18px;
         height: 18px;
     }
