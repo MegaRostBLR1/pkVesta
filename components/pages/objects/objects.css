@@ -1315,6 +1315,7 @@
 
 .objects-video .slider-controls {
     display: flex;
+    padding: 0;
     align-items: center;
     justify-content: center;
     gap: 24px;
@@ -1475,6 +1476,7 @@
 
 .objects-drawings .slider-controls {
     display: flex;
+    padding: 0;
     align-items: center;
     justify-content: center;
     gap: 24px;
