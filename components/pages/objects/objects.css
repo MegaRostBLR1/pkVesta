@@ -2350,7 +2350,7 @@
         justify-content: space-between;
         width: 100%;
         min-height: 38px;
-        padding: 14px;
+        padding: 16px 14px;
     }
 
     .objects-map.is-cards-view .objects-map__filters-heading {
