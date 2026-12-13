@@ -2677,7 +2677,7 @@
 
     .objects-map__filters.is-expanded .objects-map__extra-filters-content {
         gap: 24px;
-        padding: 12px 2px;
+        padding: 12px 14px;
     }
 
     .objects-map__filters.is-expanded .objects-map__range-filter,
