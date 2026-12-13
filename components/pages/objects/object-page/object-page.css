@@ -27,7 +27,6 @@
 }
 
 .object-detail__breadcrumb-link:focus-visible,
-.object-detail__video-link:focus-visible,
 .object-detail__project-id:focus-visible {
   outline: 2px solid #324C88;
   outline-offset: 4px;
@@ -124,143 +123,6 @@
   font-weight: 500;
   line-height: 26px;
   white-space: nowrap;
-}
-
-.object-detail__video-link {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 282.843px;
-  height: 282.843px;
-  color: #FFFFFF;
-  text-align: center;
-}
-
-.object-detail__video-diamond {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 200px;
-  height: 200px;
-  border-radius: 10px;
-  background: #FFFFFF1A;
-  transform: rotate(45deg);
-}
-
-.object-detail__video-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  transform: rotate(-45deg);
-}
-
-.object-detail__video-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 20px;
-  color: #324C88;
-  background: #FFFFFF;
-}
-
-.object-detail__video-icon svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-.object-detail__video-label {
-  color: #FFFFFF;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 26px;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-/* Tablet — Figma 1857:105325 (1024 px). */
-@media screen and (max-width: 1100px) {
-  .object-detail__breadcrumbs {
-    font-size: 16px;
-  }
-
-  .object-detail__intro {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .object-detail__title {
-    font-size: 48px;
-    line-height: 64px;
-  }
-}
-
-/* Mobile — Figma 1857:107339 (360 px). */
-@media screen and (max-width: 680px) {
-  .object-detail__breadcrumbs {
-    gap: 10px;
-    min-height: 0;
-    padding: 24px 8px;
-    font-size: 14px;
-    line-height: normal;
-  }
-
-  .object-detail__hero {
-    min-height: 480px;
-    padding: 40px 20px;
-  }
-
-  .object-detail__intro {
-    gap: 24px;
-  }
-
-  .object-detail__title {
-    font-family: "Onest-Medium", sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 36px;
-  }
-
-  .object-detail__project-id-value {
-    font-size: 14px;
-  }
-
-  .object-detail__video-link {
-    width: 198px;
-    height: 198px;
-  }
-
-  .object-detail__video-diamond {
-    width: 140px;
-    height: 140px;
-  }
-
-  .object-detail__video-content {
-    gap: 12px;
-  }
-
-  .object-detail__video-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-  }
-
-  .object-detail__video-label {
-    font-size: 12px;
-  }
-}
-
-@media screen and (prefers-reduced-motion: reduce) {
-  .object-detail__breadcrumb-link {
-    transition: none;
-  }
 }
 
 /* Object overview — Figma node 1857:104495 */
@@ -389,165 +251,6 @@
   text-align: center;
 }
 
-/* Desktop — Figma 1857:104669 (1440 px). */
-@media screen and (max-width: 1600px) {
-  .object-detail__overview {
-    padding: 40px;
-  }
-
-  .object-detail__overview-inner {
-    gap: 30px;
-    padding: 0 12px;
-  }
-
-  .object-detail__facts {
-    justify-content: center;
-    gap: 18px;
-  }
-
-  .object-detail__fact {
-    gap: 20px;
-    padding: 18px 20px;
-  }
-
-  .object-detail__fact-label {
-    font-size: 20px;
-    line-height: 26px;
-  }
-
-  .object-detail__fact-value {
-    font-size: 18px;
-    line-height: 26px;
-  }
-
-  .object-detail__description {
-    gap: 30px;
-  }
-
-  .object-detail__description-text,
-  .object-detail__read-more {
-    font-size: 22px;
-  }
-}
-
-/* Tablet — Figma 1857:105359 (1024 px). */
-@media screen and (max-width: 1100px) {
-  .object-detail__overview {
-    padding: 20px;
-  }
-
-  .object-detail__overview-inner {
-    gap: 30px;
-    padding: 0 28px;
-  }
-
-  .object-detail__facts {
-    grid-template-columns: 200px 231px 200px 200px;
-    justify-content: center;
-    gap: 18px;
-    width: 100%;
-  }
-
-  .object-detail__fact {
-    gap: 20px;
-    padding: 18px 20px;
-  }
-
-  .object-detail__fact-label {
-    font-size: 18px;
-    line-height: 26px;
-  }
-
-  .object-detail__fact-value {
-    font-size: 16px;
-    line-height: 26px;
-    white-space: nowrap;
-  }
-
-  .object-detail__description {
-    gap: 30px;
-  }
-
-  .object-detail__description-text {
-    max-width: 852px;
-    font-size: 20px;
-    line-height: 30px;
-  }
-
-  .object-detail__read-more {
-    font-size: 22px;
-    line-height: 31px;
-  }
-}
-
-/* Mobile — Figma 1857:107373 (360 px). */
-@media screen and (max-width: 680px) {
-  .object-detail__overview {
-    margin-top: 0;
-    padding: 20px 14px;
-    border-radius: 10px;
-  }
-
-  .object-detail__overview-inner {
-    gap: 30px;
-    padding: 0;
-  }
-
-  .object-detail__facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .object-detail__fact {
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 20px;
-    min-width: 0;
-    padding: 18px 8px;
-    text-align: center;
-  }
-
-  .object-detail__fact-label {
-    flex: 0 1 auto;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    font-size: 16px;
-    line-height: 24px;
-    text-align: center;
-  }
-
-  .object-detail__fact-icon {
-    flex-basis: 48px;
-    width: 48px;
-    height: 48px;
-  }
-
-  .object-detail__fact-value {
-    flex: 0 1 auto;
-    font-size: 14px;
-    line-height: 22px;
-    text-align: center;
-  }
-
-  .object-detail__description {
-    gap: 30px;
-  }
-
-  .object-detail__description-text {
-    max-width: none;
-    font-size: 14px;
-    line-height: 22px;
-    text-align: center;
-  }
-
-  .object-detail__read-more {
-    font-size: 16px;
-    line-height: 22px;
-  }
-}
-
 /* Customer review — Figma node 1857:104551 */
 .object-detail__review {
   border-radius: 0.5556rem;
@@ -672,8 +375,7 @@
   cursor: pointer;
 }
 
-.object-detail__review-more:focus-visible,
-.object-detail__review-arrow:focus-visible {
+.object-detail__review-more:focus-visible {
   outline: 0.1111rem solid #324C88;
   outline-offset: 0.2222rem;
 }
@@ -707,9 +409,48 @@
   justify-content: flex-start;
 }
 
-/* Figma 1857:104725 — shared review layout for 1920px and 1440px frames. */
+/* Responsive styles — grouped by breakpoint. */
 @media screen and (max-width: 1600px) {
-  .object-detail__review-inner {
+/* Overview and review — desktop. */
+.object-detail__overview {
+    padding: 40px;
+  }
+
+  .object-detail__overview-inner {
+    gap: 30px;
+    padding: 0 12px;
+  }
+
+  .object-detail__facts {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .object-detail__fact {
+    gap: 20px;
+    padding: 18px 20px;
+  }
+
+  .object-detail__fact-label {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .object-detail__fact-value {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .object-detail__description {
+    gap: 30px;
+  }
+
+  .object-detail__description-text,
+  .object-detail__read-more {
+    font-size: 22px;
+  }
+
+.object-detail__review-inner {
     padding: 3.5556rem 2.2222rem;
   }
 
@@ -734,15 +475,73 @@
     max-width: 100%;
   }
 
-  .object-detail__review-navigation {
-    max-width: 100%;
-  }
+  
 }
 
-/* Figma 1857:105417 — customer review at 1024px.
-   The desktop rules remain unchanged; this override restores the tablet frame geometry. */
 @media screen and (max-width: 1100px) {
-  .object-detail__review {
+/* Breadcrumbs, hero, overview and review — tablet. */
+.object-detail__breadcrumbs {
+    font-size: 16px;
+  }
+
+  .object-detail__intro {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .object-detail__title {
+    font-size: 48px;
+    line-height: 64px;
+  }
+
+.object-detail__overview {
+    padding: 20px;
+  }
+
+  .object-detail__overview-inner {
+    gap: 30px;
+    padding: 0 28px;
+  }
+
+  .object-detail__facts {
+    grid-template-columns: 200px 231px 200px 200px;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .object-detail__fact {
+    gap: 20px;
+    padding: 18px 20px;
+  }
+
+  .object-detail__fact-label {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .object-detail__fact-value {
+    font-size: 16px;
+    line-height: 26px;
+    white-space: nowrap;
+  }
+
+  .object-detail__description {
+    gap: 30px;
+  }
+
+  .object-detail__description-text {
+    max-width: 852px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .object-detail__read-more {
+    font-size: 22px;
+    line-height: 31px;
+  }
+
+.object-detail__review {
     margin-top: 10px;
     padding: 10px;
     border-radius: 10px;
@@ -847,56 +646,105 @@
     line-height: 1.4;
   }
 
-  .object-detail__review-navigation {
-    justify-content: flex-start;
+            
+}
+
+@media screen and (max-width: 680px) {
+/* Breadcrumbs, hero, overview and review — mobile. */
+.object-detail__breadcrumbs {
+    gap: 10px;
+    min-height: 0;
+    padding: 24px 8px;
+    font-size: 14px;
+    line-height: normal;
+  }
+
+  .object-detail__hero {
+    min-height: 480px;
+    padding: 40px 20px;
+  }
+
+  .object-detail__intro {
     gap: 24px;
-    width: auto;
-    max-width: 100%;
   }
 
-  .object-detail__review-arrow {
-    position: relative;
-    display: flex;
-    flex: 0 0 90.51px;
-    align-items: center;
-    justify-content: center;
-    width: 90.51px;
-    height: 90.51px;
-    border: 0;
-    border-radius: 0;
-    opacity: 1;
-    overflow: visible;
+  .object-detail__title {
+    font-family: "Onest-Medium", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 36px;
   }
 
-  .object-detail__review-arrow::before {
-    position: absolute;
-    width: 64px;
-    height: 64px;
-    border: 1px solid rgba(77, 77, 77, 0.2);
-    border-radius: 20px;
-    content: "";
-    transform: rotate(45deg);
+  .object-detail__project-id-value {
+    font-size: 14px;
   }
 
-  .object-detail__review-arrow svg {
-    position: relative;
-    width: 40px;
-    height: 40px;
+          .object-detail__overview {
+    margin-top: 0;
+    padding: 20px 14px;
+    border-radius: 10px;
   }
 
-  .object-detail__review-pagination {
+  .object-detail__overview-inner {
+    gap: 30px;
+    padding: 0;
+  }
+
+  .object-detail__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
   }
 
-  .object-detail__review-pagination span {
-    width: 10px;
-    height: 10px;
+  .object-detail__fact {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+    min-width: 0;
+    padding: 18px 8px;
+    text-align: center;
   }
-}
 
-/* Figma 1857:107455 — mobile customer review (360px). */
-@media screen and (max-width: 680px) {
-  .object-detail__review {
+  .object-detail__fact-label {
+    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .object-detail__fact-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .object-detail__fact-value {
+    flex: 0 1 auto;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .object-detail__description {
+    gap: 30px;
+  }
+
+  .object-detail__description-text {
+    max-width: none;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .object-detail__read-more {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+.object-detail__review {
     margin-top: 10px;
     padding: 0 5px 5px;
     border-radius: 10px;
@@ -1007,47 +855,12 @@
     line-height: 25px;
   }
 
-  .object-detail__review-navigation {
-    justify-content: flex-start;
-    gap: 24px;
-    width: 100%;
-  }
+            
+}
 
-  .object-detail__review-arrow {
-    position: relative;
-    flex: 0 0 67.882px;
-    width: 67.882px;
-    height: 67.882px;
-    border: 0;
-    border-radius: 0;
-    opacity: 1;
-    overflow: visible;
-  }
-
-  .object-detail__review-arrow::before {
-    position: absolute;
-    width: 48px;
-    height: 48px;
-    border: 1px solid rgba(77, 77, 77, 0.2);
-    border-radius: 20px;
-    content: "";
-    transform: rotate(45deg);
-  }
-
-  .object-detail__review-arrow svg {
-    position: relative;
-    width: 30px;
-    height: 30px;
-  }
-
-  .object-detail__review-pagination {
-    flex: 0 0 auto;
-    gap: 4px;
-  }
-
-  .object-detail__review-pagination span {
-    width: 10px;
-    height: 10px;
+@media screen and (prefers-reduced-motion: reduce) {
+.object-detail__breadcrumb-link {
+    transition: none;
   }
 }
 
