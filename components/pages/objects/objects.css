@@ -265,6 +265,7 @@
 }
 
 .objects-map__filters-heading {
+    min-height: 65px;
     padding-bottom: 16px;
     border-bottom: 1px solid #4D4D4D33;
 }
@@ -1853,6 +1854,7 @@
     }
 
     .objects-map__filters-heading {
+        min-height: 48px;
         padding-bottom: 16px;
     }
 
@@ -2346,6 +2348,7 @@
         align-items: center;
         justify-content: space-between;
         width: 100%;
+        min-height: 38px;
         padding: 14px;
     }
 
