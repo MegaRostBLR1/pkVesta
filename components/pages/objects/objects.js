@@ -7,6 +7,8 @@ function initObjects() {
 
     root.dataset.initialized = 'true';
 
+    const pageContainer = root.parentElement;
+
     const searchForm = root.querySelector('.objects__search-group');
     const viewControls = Array.from(root.querySelectorAll('[data-objects-view]'));
 
@@ -450,60 +452,117 @@ function initObjects() {
         });
     });
 
-
-    const drawingsSection = root.querySelector('.objects-drawings');
+    const drawingsSection = pageContainer?.querySelector('.objects-drawings');
     if (drawingsSection) {
+        const track = drawingsSection.querySelector('.objects-drawings__grid');
+        const viewport = drawingsSection.querySelector('.objects-drawings__viewport');
+        const cards = Array.from(drawingsSection.querySelectorAll('.objects-drawings__card'));
         const dots = Array.from(drawingsSection.querySelectorAll('.objects-drawings__dot'));
         const previous = drawingsSection.querySelector('.objects-drawings__arrow--previous');
         const next = drawingsSection.querySelector('.objects-drawings__arrow--next');
         const pagination = drawingsSection.querySelector('.objects-drawings__pagination');
+        let slideStarts = [];
         let activeDrawing = 0;
 
+        const updateSlideStarts = () => {
+            if (!track || !viewport || !cards.length) return;
+
+            const maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+            slideStarts = [];
+
+            cards.forEach((card, index) => {
+                const offset = Math.min(
+                    Math.max(0, card.offsetLeft - cards[0].offsetLeft),
+                    maxOffset
+                );
+
+                if (!slideStarts.length || offset > slideStarts[slideStarts.length - 1].offset + 1) {
+                    slideStarts.push({ index, offset });
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.hidden = index >= slideStarts.length;
+            });
+
+            activeDrawing = Math.min(activeDrawing, slideStarts.length - 1);
+        };
+
         const selectDrawing = (index) => {
-            if (!dots.length) return;
-            activeDrawing = Math.max(0, Math.min(dots.length - 1, index));
+            if (!track || !viewport || !cards.length || !slideStarts.length) return;
+
+            activeDrawing = Math.max(0, Math.min(slideStarts.length - 1, index));
+            const { offset } = slideStarts[activeDrawing];
+            track.style.transform = `translateX(-${offset}px)`;
+
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeDrawing;
                 dot.classList.toggle('is-active', active);
+                dot.classList.toggle('slider-controls__dot--active', active);
                 if (active) dot.setAttribute('aria-current', 'true');
                 else dot.removeAttribute('aria-current');
             });
-            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeDrawing + 1} из ${dots.length}`);
-            const cards = Array.from(drawingsSection.querySelectorAll('.objects-drawings__card'));
-            const track = drawingsSection.querySelector('.objects-drawings__grid');
-            if (track && cards[activeDrawing]) {
-                track.scrollLeft = cards[activeDrawing].offsetLeft - track.offsetLeft;
-            }
+
+            if (pagination) pagination.setAttribute('aria-label', `Положение ${activeDrawing + 1} из ${slideStarts.length}`);
             if (previous) previous.disabled = activeDrawing === 0;
-            if (next) next.disabled = activeDrawing === dots.length - 1;
+            if (next) next.disabled = activeDrawing === slideStarts.length - 1;
+        };
+
+        const updateDrawingsSlider = () => {
+            updateSlideStarts();
+            selectDrawing(activeDrawing);
         };
 
         dots.forEach((dot, index) => dot.addEventListener('click', () => selectDrawing(index)));
         if (previous) previous.addEventListener('click', () => selectDrawing(activeDrawing - 1));
         if (next) next.addEventListener('click', () => selectDrawing(activeDrawing + 1));
+
+        window.addEventListener('resize', updateDrawingsSlider);
+        updateDrawingsSlider();
     }
 
-    const videoSection = root.querySelector('.objects-video');
+    const videoSection = pageContainer?.querySelector('.objects-video');
     if (videoSection) {
+        const track = videoSection.querySelector('.objects-video__track');
+        const slides = Array.from(videoSection.querySelectorAll('.objects-video__feature'));
         const dots = Array.from(videoSection.querySelectorAll('.objects-video__dot'));
         const previous = videoSection.querySelector('.objects-video__arrow--previous');
         const next = videoSection.querySelector('.objects-video__arrow--next');
         const pagination = videoSection.querySelector('.objects-video__pagination');
         let activeSlide = 0;
+
         const selectSlide = (index) => {
-            activeSlide = Math.max(0, Math.min(dots.length - 1, index));
+            if (!slides.length) return;
+
+            activeSlide = Math.max(0, Math.min(slides.length - 1, index));
+
+            if (track) {
+                track.style.transform = `translateX(-${activeSlide * 100}%)`;
+            }
+
+            slides.forEach((slide, slideIndex) => {
+                const active = slideIndex === activeSlide;
+                slide.inert = !active;
+                slide.setAttribute('aria-hidden', String(!active));
+            });
+
             dots.forEach((dot, dotIndex) => {
                 const active = dotIndex === activeSlide;
                 dot.classList.toggle('is-active', active);
+                dot.classList.toggle('slider-controls__dot--active', active);
                 if (active) dot.setAttribute('aria-current', 'true');
                 else dot.removeAttribute('aria-current');
             });
-            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeSlide + 1} из ${dots.length}`);
+
+            if (pagination) pagination.setAttribute('aria-label', `Слайд ${activeSlide + 1} из ${slides.length}`);
             if (previous) previous.disabled = activeSlide === 0;
-            if (next) next.disabled = activeSlide === dots.length - 1;
+            if (next) next.disabled = activeSlide === slides.length - 1;
         };
+
         dots.forEach((dot, index) => dot.addEventListener('click', () => selectSlide(index)));
         if (previous) previous.addEventListener('click', () => selectSlide(activeSlide - 1));
         if (next) next.addEventListener('click', () => selectSlide(activeSlide + 1));
+
+        selectSlide(0);
     }
 }
