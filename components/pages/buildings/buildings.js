@@ -21,7 +21,7 @@ function initBuildingsBase() {
 
   // Попапы страницы: окно «Подробнее» и увеличенное фото.
   // Открытые попапы лежат стопкой: Esc, «Закрыть» и клик по затемнению закрывают верхний
-  const lightboxOverlay = document.querySelector(".photo-lightbox-overlay");
+  const lightboxOverlay = document.querySelector(".buildings-description-lightbox");
   const openedPopups = [];
 
   // Переносит фото вместе с большой картинкой и подписью
