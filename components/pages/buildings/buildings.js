@@ -1080,7 +1080,7 @@ function initBuildingsWhyPkVesta() {
 
   // Увеличение фотографий в секции «Почему PK Vesta»
   const zoomButtons = whyVesta?.querySelectorAll(".zoom-button");
-  const lightboxOverlay = document.querySelector(".photo-lightbox-overlay");
+  const lightboxOverlay = document.querySelector(".buildings-description-lightbox");
   const lightboxImage = lightboxOverlay?.querySelector(".photo-lightbox__image");
   const lightboxCaption = lightboxOverlay?.querySelector(".photo-lightbox__caption");
 
