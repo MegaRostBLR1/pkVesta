@@ -7,7 +7,6 @@ function initNews() {
   const backButton = overlay?.querySelector(".mob-filter-overlay__back"); // ←
   const showMoreButtons = overlay?.querySelectorAll("[data-expand-list]");
   let previousFocus = null;
-  const selected = { months: "", years: "" };
 
   document.querySelectorAll(".press-news__card").forEach((card) => {
     card.addEventListener("click", (event) => {
@@ -51,7 +50,6 @@ function initNews() {
           item.classList.toggle("is-selected", active);
           item.setAttribute("aria-selected", String(active));
         });
-        selected[type] = value;
         syncDesktopLabel(type, value);
         closeMenus();
       });
@@ -102,7 +100,6 @@ function initNews() {
           item.classList.toggle("is-selected", active);
           item.setAttribute("aria-pressed", String(active));
         });
-        selected[type] = value;
         syncDesktopLabel(type, value);
       });
     });
