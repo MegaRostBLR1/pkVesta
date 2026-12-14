@@ -287,6 +287,11 @@ const PAGE_SHARED_MODULES = [
     css: './components/shared/documents-section.css',
     js: './components/shared/documents-section.js',
     init: 'initDocumentsSection'
+  },
+  {
+    selector: '.photo-gallery',
+    js: './components/shared/photo-gallery.js',
+    init: 'initPhotoGallery'
   }
 ];
 

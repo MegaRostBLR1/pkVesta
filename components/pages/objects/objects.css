@@ -257,13 +257,15 @@
     gap: 20px;
     width: 470px;
     max-width: 100%;
-    padding: 25px;
+    margin: 0;
+    padding: 24px;
     border-radius: 10px;
     background: #FFFFFF;
     color: #272629;
 }
 
 .objects-map__filters-heading {
+    min-height: 65px;
     padding-bottom: 16px;
     border-bottom: 1px solid #4D4D4D33;
 }
@@ -283,6 +285,7 @@
     flex-direction: column;
     gap: 20px;
     min-width: 0;
+    position: relative;
 }
 
 .objects-map__filter-label {
@@ -361,9 +364,10 @@
     z-index: 4;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 20px;
     width: 100%;
-    padding: 25px;
+    margin: 0;
+    padding: 24px;
     overflow: hidden;
     border-radius: 10px;
     background: #FFFFFF;
@@ -380,7 +384,7 @@
     align-items: center;
     gap: 8px;
     min-height: 65px;
-    padding-bottom: 24px;
+    padding-bottom: 16px;
     border-bottom: 1px solid #4D4D4D33;
 }
 
@@ -464,6 +468,14 @@
     font-weight: 600;
     line-height: 1.6;
     text-transform: uppercase;
+}
+
+.objects-map__range-filter legend {
+    margin-bottom: 24px;
+}
+
+.objects-map__choice-filter legend {
+    margin-bottom: 24px;
 }
 
 .objects-map__range-values {
@@ -809,9 +821,6 @@
     text-transform: uppercase;
 }
 
-.objects-map__filter {
-    position: relative;
-}
 
 .objects-map__native-select {
     position: absolute;
@@ -1124,13 +1133,56 @@
     background: #38528B;
 }
 
-.objects-catalog__feature-icon img {
+.objects-catalog__feature-icon svg {
     display: block;
     width: 18px;
     height: 18px;
     object-fit: contain;
 }
 
+
+/* Desktop: фильтры слева, три карточки в ряд. */
+.objects-map.is-cards-view .objects-map__filters {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+}
+
+.objects-map.is-cards-view .objects-catalog {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.objects-map.is-cards-view .objects-catalog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.objects-map.is-cards-view .objects-catalog__card,
+.objects-map.is-cards-view .objects-catalog__content,
+.objects-map.is-cards-view .objects-catalog__features {
+    min-width: 0;
+}
+
+.objects-map.is-cards-view .objects-catalog__card {
+    width: 100%;
+}
+
+.objects-map.is-cards-view .objects-catalog__image-wrap {
+    width: 100%;
+    aspect-ratio: 460 / 265;
+}
+
+.objects-map.is-cards-view .objects-catalog__title {
+    overflow-wrap: anywhere;
+}
+
+.objects-map.is-cards-view .objects-catalog__features li {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
 
 /* Figma 1857:30550 — video section. */
 .objects-video {
@@ -1205,8 +1257,21 @@
     width: 100%;
 }
 
+.objects-video__viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.objects-video__track {
+    display: flex;
+    width: 100%;
+    transition: transform .6s ease;
+}
+
 .objects-video__feature {
     position: relative;
+    flex: 0 0 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1261,8 +1326,9 @@
     overflow-wrap: anywhere;
 }
 
-.objects-video__navigation {
+.objects-video .slider-controls {
     display: flex;
+    padding: 0;
     align-items: center;
     justify-content: center;
     gap: 24px;
@@ -1363,13 +1429,31 @@
     background: rgba(77, 77, 77, 0.2);
 }
 
+.objects-drawings__slider {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    min-width: 0;
+}
+
+.objects-drawings__viewport {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
 .objects-drawings__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     align-items: stretch;
     gap: 10px;
     width: 100%;
     min-width: 0;
+    transition: transform .6s ease;
+}
+
+.objects-drawings__card {
+    flex: 0 0 calc((100% - 30px) / 4);
 }
 
 .objects-drawings__card {
@@ -1421,8 +1505,9 @@
     filter: brightness(0.96);
 }
 
-.objects-drawings__navigation {
+.objects-drawings .slider-controls {
     display: flex;
+    padding: 0;
     align-items: center;
     justify-content: center;
     gap: 24px;
@@ -1488,55 +1573,18 @@
     cursor: pointer;
 }
 
+.objects-drawings__dot[hidden] {
+    display: none;
+}
+
 .objects-drawings__dot.is-active {
     background: #324C88;
 }
 
-/* Desktop: фильтры слева, три карточки в ряд. */
-.objects-map.is-cards-view .objects-map__filters {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-}
-
-.objects-map.is-cards-view .objects-catalog {
-    grid-column: 2;
-    grid-row: 1;
-}
-
-.objects-map.is-cards-view .objects-catalog__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.objects-map.is-cards-view .objects-catalog__card,
-.objects-map.is-cards-view .objects-catalog__content,
-.objects-map.is-cards-view .objects-catalog__features {
-    min-width: 0;
-}
-
-.objects-map.is-cards-view .objects-catalog__card {
-    width: 100%;
-}
-
-.objects-map.is-cards-view .objects-catalog__image-wrap {
-    width: 100%;
-    aspect-ratio: 460 / 265;
-}
-
-.objects-map.is-cards-view .objects-catalog__title {
-    overflow-wrap: anywhere;
-}
-
-.objects-map.is-cards-view .objects-catalog__features li {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
 /* Адаптивная сетка панели объектов: desktop → tablet → mobile. */
+
 @media screen and (max-width: 1600px) {
+
     .objects__title {
         font-size: 2.6667rem;
         line-height: 3.1111rem;
@@ -1546,20 +1594,13 @@
         font-size: 2.6667rem;
         line-height: 3.1111rem;
     }
-}
 
-@media screen and (max-width: 1600px) {
-    .objects-drawings__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    .objects-drawings__card {
+        flex-basis: calc((100% - 20px) / 3);
     }
 
-    .objects-drawings__card--fourth {
-        display: none;
-    }
-}
 
-/* Objects map and catalog responsive breakpoints — desktop to mobile. */
-@media screen and (max-width: 1600px) {
     .objects-map__card {
         top: 50%;
         left: 56.2%;
@@ -1636,9 +1677,11 @@
         grid-row: 1;
     }
 
+
 }
 
 @media screen and (max-width: 1100px) {
+
     .objects__panel {
         gap: 18px;
         padding: 40px 40px 20px;
@@ -1742,10 +1785,8 @@
     .objects__view-control.is-active .objects__view-icon {
         border-radius: 4px;
     }
-}
 
-/* Figma 1857:31537 — tablet layout at 1024 px. */
-@media screen and (max-width: 1100px) {
+
     .objects-video {
         gap: 30px;
         padding: 40px;
@@ -1784,9 +1825,8 @@
         line-height: 32px;
     }
 
-}
 
-@media screen and (max-width: 1100px) {
+
     .objects-drawings {
         gap: 30px;
         padding: 40px;
@@ -1797,18 +1837,11 @@
         line-height: 32px;
     }
 
-    .objects-drawings__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+    .objects-drawings__card {
+        flex-basis: calc((100% - 10px) / 2);
     }
 
-    .objects-drawings__card--third,
-    .objects-drawings__card--fourth {
-        display: none;
-    }
-}
 
-@media screen and (max-width: 1100px) {
     .objects-map__select-options {
         top: auto;
         bottom: calc(100% + 8px);
@@ -1838,7 +1871,7 @@
         gap: 24px 20px;
         width: 100%;
         max-width: none;
-        padding: 25px;
+        padding: 24px;
     }
 
     .objects-map__filters-heading,
@@ -1848,7 +1881,8 @@
     }
 
     .objects-map__filters-heading {
-        padding-bottom: 16px;
+        min-height: 48px;
+        padding: 8px 0 16px;
     }
 
     .objects-map__filters-title {
@@ -1892,8 +1926,8 @@
     }
 
     .objects-map__extra-filters {
-        gap: 24px;
-        padding: 20px;
+        gap: 24px 20px;
+        padding: 24px;
     }
 
     .objects-map__extra-filters-heading {
@@ -1911,7 +1945,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-content: start;
         gap: 24px 20px;
-        padding: 14px;
     }
 
     .objects-map__range-filter,
@@ -2025,7 +2058,13 @@
         padding: 14px;
     }
 
+    .objects-map.is-cards-view .objects-map__extra-filters {
+        gap: 14px;
+        padding: 14px;
+    }
+
     .objects-map.is-cards-view .objects-map__filters-heading {
+        min-height: 52px;
         padding-bottom: 12px;
         border-bottom: 1px solid #4D4D4D33;
     }
@@ -2045,9 +2084,26 @@
         display: none;
     }
 
+
+}
+
+/* До 800px: две карточки в ряд в режиме каталога. */
+@media screen and (max-width: 800px) {
+    .objects-map.is-cards-view .objects-catalog__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .objects-video__track,
+    .objects-drawings__grid {
+        transition: none;
+    }
 }
 
 @media screen and (max-width: 680px) {
+
     .objects__panel {
         padding: 20px 14px;
     }
@@ -2154,10 +2210,8 @@
         font-size: 14px;
         line-height: normal;
     }
-}
 
-/* Figma 1857:31747 — mobile layout at 360 px. */
-@media screen and (max-width: 680px) {
+
     .objects-video {
         gap: 30px;
         padding: 20px 10px;
@@ -2206,7 +2260,7 @@
     }
 
 
-    .objects-video__navigation {
+    .objects-video .slider-controls {
         gap: 24px;
         min-height: 67.882px;
     }
@@ -2227,9 +2281,8 @@
         width: 30px;
         height: 30px;
     }
-}
 
-@media screen and (max-width: 680px) {
+
     .objects-drawings {
         gap: 18px;
         padding: 20px 14px;
@@ -2241,15 +2294,12 @@
         line-height: 32px;
     }
 
-    .objects-drawings__grid {
-        display: flex;
-        gap: 10px;
-        overflow: hidden;
-        width: 100%;
+    .objects-drawings__slider {
+        gap: 18px;
     }
 
-    .objects-drawings__card--third {
-        display: flex;
+    .objects-drawings__grid {
+        gap: 10px;
     }
 
     .objects-drawings__card {
@@ -2273,7 +2323,7 @@
         line-height: 1.4;
     }
 
-    .objects-drawings__navigation {
+    .objects-drawings .slider-controls {
         gap: 24px;
         min-height: 67.882px;
     }
@@ -2294,9 +2344,8 @@
         width: 30px;
         height: 30px;
     }
-}
 
-@media screen and (max-width: 680px) {
+
     .objects-map {
         display: block;
         position: relative;
@@ -2338,7 +2387,12 @@
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        padding: 14px;
+        min-height: 38px;
+        padding: 16px 14px;
+    }
+
+    .objects-map.is-cards-view .objects-map__filters-heading {
+        min-height: 40px;
     }
 
     .objects-map__filters-title {
@@ -2584,7 +2638,7 @@
         z-index: 1002;
         width: 100%;
         max-height: 100%;
-        padding: 8px 14px 14px;
+        padding: 2px 4px 4px;
         border-radius: 0;
         box-shadow: none;
     }
@@ -2645,7 +2699,7 @@
 
     .objects-map__filters.is-expanded .objects-map__extra-filters-heading {
         min-height: 54px;
-        padding-bottom: 12px;
+        padding: 0px;
     }
 
     .objects-map__filters.is-expanded .objects-map__extra-filters-close,
@@ -2661,7 +2715,7 @@
 
     .objects-map__filters.is-expanded .objects-map__extra-filters-content {
         gap: 24px;
-        padding: 12px 2px;
+        padding: 12px 14px;
     }
 
     .objects-map__filters.is-expanded .objects-map__range-filter,
@@ -2794,7 +2848,7 @@
         border-radius: 8px
     }
 
-    .objects-catalog__feature-icon img {
+    .objects-catalog__feature-icon svg {
         width: 16px;
         height: 16px
     }
@@ -2856,7 +2910,7 @@
         border-radius: 10px;
     }
 
-    .objects-map.is-cards-view .objects-catalog__feature-icon img {
+    .objects-map.is-cards-view .objects-catalog__feature-icon svg {
         width: 18px;
         height: 18px;
     }
@@ -3141,5 +3195,6 @@
     .objects-map.is-cards-view .objects-map__submit {
         display: flex;
     }
+
 
 }

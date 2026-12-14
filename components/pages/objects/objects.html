@@ -1,389 +1,817 @@
 <section class="objects" aria-labelledby="objects-title">
-  <div class="objects__panel">
-    <nav class="objects__breadcrumbs" aria-label="Хлебные крошки">
-      <a class="objects__breadcrumb-link" href="#/">Главная</a>
-      <span class="objects__breadcrumb-separator" aria-hidden="true">-</span>
-      <span aria-current="page">Каталог зданий</span>
-    </nav>
+    <div class="objects__panel">
+        <nav class="objects__breadcrumbs" aria-label="Хлебные крошки">
+            <a class="objects__breadcrumb-link" href="#/">Главная</a>
+            <span class="objects__breadcrumb-separator" aria-hidden="true">-</span>
+            <span aria-current="page">Каталог зданий</span>
+        </nav>
 
-    <h1 class="objects__title" id="objects-title">
-      <span>Наши обьекты</span>
-      <span class="objects__count">(9)</span>
-    </h1>
+        <h1 class="objects__title" id="objects-title">
+            <span>Наши обьекты</span>
+            <span class="objects__count">(9)</span>
+        </h1>
 
-    <div class="objects__toolbar">
-      <form class="objects__search-group" role="search">
-        <label class="objects__label" for="objects-project-id">Поиск:</label>
-        <div class="objects__search-field">
-          <svg class="objects__search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-          <input
-                  class="objects__search-input"
-                  id="objects-project-id"
-                  name="project-id"
-                  type="search"
-                  placeholder="Введите ID проекта"
-                  autocomplete="off"
-          >
+        <div class="objects__toolbar">
+            <form class="objects__search-group" role="search">
+                <label class="objects__label" for="objects-project-id">Поиск:</label>
+                <div class="objects__search-field">
+                    <svg class="objects__search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input class="objects__search-input" id="objects-project-id" name="project-id" type="search"
+                           placeholder="Введите ID проекта" autocomplete="off">
+                </div>
+            </form>
+
+            <div class="objects__view-group">
+                <span class="objects__label">Отображение:</span>
+                <div class="objects__view-options" role="group" aria-label="Способ отображения объектов">
+                    <div class="objects__view-option">
+                        <span class="objects__view-name">Карточки</span>
+                        <button class="objects__view-control" type="button" data-objects-view="cards"
+                                aria-label="Показать объекты карточками" aria-pressed="false">
+                            <svg class="objects__view-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="objects__view-option">
+                        <span class="objects__view-name">На карте</span>
+                        <button class="objects__view-control is-active" type="button" data-objects-view="map"
+                                aria-label="Показать объекты на карте" aria-pressed="true">
+                            <svg class="objects__view-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"></path>
+                                <path d="M9 3v15M15 6v15"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
-      </form>
-
-      <div class="objects__view-group">
-        <span class="objects__label">Отображение:</span>
-        <div class="objects__view-options" role="group" aria-label="Способ отображения объектов">
-          <div class="objects__view-option">
-            <span class="objects__view-name">Карточки</span>
-            <button class="objects__view-control" type="button" data-objects-view="cards" aria-label="Показать объекты карточками" aria-pressed="false">
-              <svg class="objects__view-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              </svg>
-            </button>
-          </div>
-
-          <div class="objects__view-option">
-            <span class="objects__view-name">На карте</span>
-            <button class="objects__view-control is-active" type="button" data-objects-view="map" aria-label="Показать объекты на карте" aria-pressed="true">
-              <svg class="objects__view-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"></path>
-                <path d="M9 3v15M15 6v15"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 
-  <section class="objects-map" aria-label="Карта объектов">
-    <div class="objects-catalog" aria-label="Объекты карточками" hidden><div class="objects-catalog__grid"><article class="objects-catalog__card">
-      <div class="objects-catalog__image-wrap"><img class="objects-catalog__image" src="../../../static/images/copter.png" alt="Быстровозводимый цех по ремонту вагонных колес" loading="lazy"><span class="objects-catalog__project-id">ID проекта: 34345334</span><span class="objects-catalog__area">72 м<sup>2</sup></span></div>
-      <div class="objects-catalog__content"><h3 class="objects-catalog__title">Быстровозводимый цех по ремонту вагонных колес</h3><div class="objects-catalog__divider"></div><ul class="objects-catalog__features">
-        <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/b5d07.svg" alt=""></span><span>24ш х 62д х 6в</span></li>
-        <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/88733.svg" alt=""></span><span>ЛСТК</span></li>
-        <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/242f3.svg" alt=""></span><span>2019</span></li>
-        <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/94bc0.svg" alt=""></span><span>г. Венев, Россия</span></li>
-      </ul></div></article>
-      <article class="objects-catalog__card">
-        <div class="objects-catalog__image-wrap"><img class="objects-catalog__image" src="../../../static/images/copter.png" alt="Быстровозводимый склад из ЛСТК" loading="lazy"><span class="objects-catalog__project-id">ID проекта: 34345335</span><span class="objects-catalog__area">72 м<sup>2</sup></span></div>
-        <div class="objects-catalog__content"><h3 class="objects-catalog__title">Быстровозводимый склад из ЛСТК</h3><div class="objects-catalog__divider"></div><ul class="objects-catalog__features">
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/b5d07.svg" alt=""></span><span>18ш х 42д х 5.5в</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/88733.svg" alt=""></span><span>ЛСТК</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/242f3.svg" alt=""></span><span>2022</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/94bc0.svg" alt=""></span><span>г. Лосино-Петровский, Россия</span></li>
-        </ul></div></article>
-      <article class="objects-catalog__card">
-        <div class="objects-catalog__image-wrap"><img class="objects-catalog__image" src="../../../static/images/copter.png" alt="Производственный корпус" loading="lazy"><span class="objects-catalog__project-id">ID проекта: 34345336</span><span class="objects-catalog__area">72 м<sup>2</sup></span></div>
-        <div class="objects-catalog__content"><h3 class="objects-catalog__title">Производственный корпус</h3><div class="objects-catalog__divider"></div><ul class="objects-catalog__features">
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/b5d07.svg" alt=""></span><span>24ш х 62д х 6в</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/88733.svg" alt=""></span><span>Металлоконструкции</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/242f3.svg" alt=""></span><span>2021</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/94bc0.svg" alt=""></span><span>Казахстан</span></li>
-        </ul></div></article>
-      <article class="objects-catalog__card">
-        <div class="objects-catalog__image-wrap"><img class="objects-catalog__image" src="../../../static/images/copter.png" alt="Производственный цех из ЛСТК" loading="lazy"><span class="objects-catalog__project-id">ID проекта: 34345337</span><span class="objects-catalog__area">72 м<sup>2</sup></span></div>
-        <div class="objects-catalog__content"><h3 class="objects-catalog__title">Быстровозводимый цех по ремонту вагонных колес</h3><div class="objects-catalog__divider"></div><ul class="objects-catalog__features">
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/b5d07.svg" alt=""></span><span>24ш х 62д х 6в</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/88733.svg" alt=""></span><span>ЛСТК</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/242f3.svg" alt=""></span><span>2019</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/94bc0.svg" alt=""></span><span>г. Венев, Россия</span></li>
-        </ul></div></article>
-      <article class="objects-catalog__card">
-        <div class="objects-catalog__image-wrap"><img class="objects-catalog__image" src="../../../static/images/copter.png" alt="Складской комплекс из ЛСТК" loading="lazy"><span class="objects-catalog__project-id">ID проекта: 34345338</span><span class="objects-catalog__area">72 м<sup>2</sup></span></div>
-        <div class="objects-catalog__content"><h3 class="objects-catalog__title">Быстровозводимый склад из ЛСТК</h3><div class="objects-catalog__divider"></div><ul class="objects-catalog__features">
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/b5d07.svg" alt=""></span><span>18ш х 42д х 5.5в</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/88733.svg" alt=""></span><span>ЛСТК</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/242f3.svg" alt=""></span><span>2022</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/94bc0.svg" alt=""></span><span>г. Лосино-Петровский, Россия</span></li>
-        </ul></div></article>
-      <article class="objects-catalog__card">
-        <div class="objects-catalog__image-wrap"><img class="objects-catalog__image" src="../../../static/images/copter.png" alt="Промышленное здание из металлоконструкций" loading="lazy"><span class="objects-catalog__project-id">ID проекта: 34345339</span><span class="objects-catalog__area">72 м<sup>2</sup></span></div>
-        <div class="objects-catalog__content"><h3 class="objects-catalog__title">Производственный корпус</h3><div class="objects-catalog__divider"></div><ul class="objects-catalog__features">
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/b5d07.svg" alt=""></span><span>24ш х 62д х 6в</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/88733.svg" alt=""></span><span>Металлоконструкции</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/242f3.svg" alt=""></span><span>2021</span></li>
-          <li><span class="objects-catalog__feature-icon"><img src="https://www.figma.com/api/mcp/asset/313474ec-e6ce-4027-861c-a576e684950a/94bc0.svg" alt=""></span><span>Казахстан</span></li>
-        </ul></div></article></div></div>
-    <iframe
-            class="objects-map__frame"
-            title="Расположение объектов на Яндекс Картах"
-            src="https://yandex.ru/map-widget/v1/?ll=75.3229%2C51.7237&z=12&pt=75.3229%2C51.7237%2Cpm2rdm"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-    ></iframe>
+    <div class="objects-map">
+        <div class="objects-catalog" aria-label="Объекты карточками" hidden>
+            <div class="objects-catalog__grid">
+                <article class="objects-catalog__card">
+                    <div class="objects-catalog__image-wrap"><img class="objects-catalog__image"
+                                                                  src="../../../static/images/copter.png"
+                                                                  alt="Быстровозводимый цех по ремонту вагонных колес"
+                                                                  loading="lazy"><span
+                            class="objects-catalog__project-id">ID проекта: 34345334</span><span
+                            class="objects-catalog__area">72 м<sup>2</sup></span></div>
+                    <div class="objects-catalog__content">
+                        <h3 class="objects-catalog__title">Быстровозводимый цех по ремонту вагонных колес</h3>
+                        <div class="objects-catalog__divider"></div>
+                        <ul class="objects-catalog__features">
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M2 6.75C2 6.02065 2.28973 5.32118 2.80546 4.80546C3.32118 4.28973 4.02065 4 4.75 4H19.25C19.9793 4 20.6788 4.28973 21.1945 4.80546C21.7103 5.32118 22 6.02065 22 6.75V17.25C22 17.6111 21.9289 17.9687 21.7907 18.3024C21.6525 18.636 21.4499 18.9392 21.1945 19.1945C20.9392 19.4499 20.636 19.6525 20.3024 19.7907C19.9687 19.9289 19.6111 20 19.25 20H4.75C4.38886 20 4.03127 19.9289 3.69762 19.7907C3.36398 19.6525 3.06082 19.4499 2.80546 19.1945C2.5501 18.9392 2.34753 18.636 2.20933 18.3024C2.07113 17.9687 2 17.6111 2 17.25V6.75ZM16.78 7.22C16.6395 7.07931 16.4488 7.00017 16.25 7H13.75C13.5511 7 13.3603 7.07902 13.2197 7.21967C13.079 7.36032 13 7.55109 13 7.75C13 7.94891 13.079 8.13968 13.2197 8.28033C13.3603 8.42098 13.5511 8.5 13.75 8.5H14.44L12.72 10.219C12.6463 10.2877 12.5872 10.3705 12.5462 10.4625C12.5052 10.5545 12.4832 10.6538 12.4814 10.7545C12.4796 10.8552 12.4982 10.9552 12.5359 11.0486C12.5736 11.142 12.6297 11.2268 12.701 11.298C12.7722 11.3693 12.857 11.4254 12.9504 11.4631C13.0438 11.5008 13.1438 11.5194 13.2445 11.5176C13.3452 11.5158 13.4445 11.4938 13.5365 11.4528C13.6285 11.4118 13.7113 11.3527 13.78 11.279L15.5 9.56V10.25C15.5 10.4489 15.579 10.6397 15.7197 10.7803C15.8603 10.921 16.0511 11 16.25 11C16.4489 11 16.6397 10.921 16.7803 10.7803C16.921 10.6397 17 10.4489 17 10.25V7.75C16.9998 7.55115 16.9207 7.36052 16.78 7.22ZM7.75 17H10.251C10.4499 17 10.6407 16.921 10.7813 16.7803C10.922 16.6397 11.001 16.4489 11.001 16.25C11.001 16.0511 10.922 15.8603 10.7813 15.7197C10.6407 15.579 10.4499 15.5 10.251 15.5H9.561L11.281 13.78C11.4176 13.6385 11.4931 13.449 11.4913 13.2523C11.4895 13.0557 11.4105 12.8676 11.2714 12.7286C11.1322 12.5896 10.9441 12.5109 10.7475 12.5092C10.5508 12.5076 10.3614 12.5833 10.22 12.72L8.5 14.438V13.748C8.5 13.5491 8.42098 13.3583 8.28033 13.2177C8.13968 13.077 7.94891 12.998 7.75 12.998C7.55109 12.998 7.36032 13.077 7.21967 13.2177C7.07902 13.3583 7 13.5491 7 13.748V16.248C7 16.4469 7.07902 16.6377 7.21967 16.7783C7.36032 16.919 7.55109 16.998 7.75 16.998"
+                            fill="white"/>
+                  </svg></span><span>24ш х 62д х 6в</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M6.66667 1.66699V5.00032M13.3333 1.66699V5.00032M2.5 8.33366H17.5M6.66667 11.667H6.675M10 11.667H10.0083M13.3333 11.667H13.3417M6.66667 15.0003H6.675M10 15.0003H10.0083M13.3333 15.0003H13.3417M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00032V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00032C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                  </svg>
 
-    <form class="objects-map__filters" aria-label="Фильтры объектов">
-      <div class="objects-map__filters-heading">
-        <h2 class="objects-map__filters-title">Фильтры:</h2>
-        <button class="objects-map__filters-close" type="button" aria-label="Закрыть фильтры">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="m18 6-12 12M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
+                </span><span>ЛСТК</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M7.74913 2.5C7.74913 2.30109 7.67011 2.11032 7.52946 1.96967C7.3888 1.82902 7.19804 1.75 6.99913 1.75C6.80021 1.75 6.60945 1.82902 6.46879 1.96967C6.32814 2.11032 6.24913 2.30109 6.24913 2.5V4.08C4.80912 4.195 3.86512 4.477 3.17112 5.172C2.47612 5.866 2.19412 6.811 2.07812 8.25H21.9201C21.8041 6.81 21.5221 5.866 20.8271 5.172C20.1331 4.477 19.1881 4.195 17.7491 4.079V2.5C17.7491 2.30109 17.6701 2.11032 17.5295 1.96967C17.3888 1.82902 17.198 1.75 16.9991 1.75C16.8002 1.75 16.6094 1.82902 16.4688 1.96967C16.3281 2.11032 16.2491 2.30109 16.2491 2.5V4.013C15.5841 4 14.8381 4 13.9991 4H9.99913C9.16012 4 8.41412 4 7.74913 4.013V2.5Z"
+                            fill="white"/>
+                    <path
+                            d="M2 12C2 11.161 2 10.415 2.013 9.75H21.987C22 10.415 22 11.161 22 12V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V12ZM17 14C17.2652 14 17.5196 13.8946 17.7071 13.7071C17.8946 13.5196 18 13.2652 18 13C18 12.7348 17.8946 12.4804 17.7071 12.2929C17.5196 12.1054 17.2652 12 17 12C16.7348 12 16.4804 12.1054 16.2929 12.2929C16.1054 12.4804 16 12.7348 16 13C16 13.2652 16.1054 13.5196 16.2929 13.7071C16.4804 13.8946 16.7348 14 17 14ZM17 18C17.2652 18 17.5196 17.8946 17.7071 17.7071C17.8946 17.5196 18 17.2652 18 17C18 16.7348 17.8946 16.4804 17.7071 16.2929C17.5196 16.1054 17.2652 16 17 16C16.7348 16 16.4804 16.1054 16.2929 16.2929C16.1054 16.4804 16 16.7348 16 17C16 17.2652 16.1054 17.5196 16.2929 17.7071C16.4804 17.8946 16.7348 18 17 18ZM13 13C13 13.2652 12.8946 13.5196 12.7071 13.7071C12.5196 13.8946 12.2652 14 12 14C11.7348 14 11.4804 13.8946 11.2929 13.7071C11.1054 13.5196 11 13.2652 11 13C11 12.7348 11.1054 12.4804 11.2929 12.2929C11.4804 12.1054 11.7348 12 12 12C12.2652 12 12.5196 12.1054 12.7071 12.2929C12.8946 12.4804 13 12.7348 13 13ZM13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17ZM7 14C7.26522 14 7.51957 13.8946 7.70711 13.7071C7.89464 13.5196 8 13.2652 8 13C8 12.7348 7.89464 12.4804 7.70711 12.2929C7.51957 12.1054 7.26522 12 7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14ZM7 18C7.26522 18 7.51957 17.8946 7.70711 17.7071C7.89464 17.5196 8 17.2652 8 17C8 16.7348 7.89464 16.4804 7.70711 16.2929C7.51957 16.1054 7.26522 16 7 16C6.73478 16 6.48043 16.1054 6.29289 16.2929C6.10536 16.4804 6 16.7348 6 17C6 17.2652 6.10536 17.5196 6.29289 17.7071C6.48043 17.8946 6.73478 18 7 18Z"
+                            fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  </svg></span><span>2019</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M18.3641 4.63606C20.0164 6.28819 20.9614 8.51817 20.9993 10.8545C21.0372 13.1908 20.1649 15.4502 18.5671 17.1551L18.3641 17.3651L14.1211 21.6071C13.5827 22.1451 12.8599 22.4584 12.0992 22.4834C11.3385 22.5085 10.5967 22.2435 10.0241 21.7421L9.88006 21.6071L5.63606 17.3641C3.94822 15.6762 3 13.387 3 11.0001C3 8.61309 3.94822 6.32389 5.63606 4.63606C7.32389 2.94822 9.61309 2 12.0001 2C14.387 2 16.6762 2.94822 18.3641 4.63606ZM12.0001 8.00006C11.6061 8.00006 11.216 8.07765 10.852 8.22842C10.488 8.37918 10.1573 8.60016 9.87873 8.87873C9.60016 9.15731 9.37918 9.48803 9.22842 9.85201C9.07765 10.216 9.00006 10.6061 9.00006 11.0001C9.00006 11.394 9.07765 11.7841 9.22842 12.1481C9.37918 12.5121 9.60016 12.8428 9.87873 13.1214C10.1573 13.4 10.488 13.6209 10.852 13.7717C11.216 13.9225 11.6061 14.0001 12.0001 14.0001C12.7957 14.0001 13.5588 13.684 14.1214 13.1214C14.684 12.5588 15.0001 11.7957 15.0001 11.0001C15.0001 10.2044 14.684 9.44134 14.1214 8.87873C13.5588 8.31613 12.7957 8.00006 12.0001 8.00006Z"
+                            fill="white"/>
+                  </svg></span><span>г. Венев, Россия</span></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="objects-catalog__card">
+                    <div class="objects-catalog__image-wrap"><img class="objects-catalog__image"
+                                                                  src="../../../static/images/copter.png"
+                                                                  alt="Быстровозводимый склад из ЛСТК"
+                                                                  loading="lazy"><span
+                            class="objects-catalog__project-id">ID проекта: 34345335</span><span
+                            class="objects-catalog__area">72
+              м<sup>2</sup></span></div>
+                    <div class="objects-catalog__content">
+                        <h3 class="objects-catalog__title">Быстровозводимый склад из ЛСТК</h3>
+                        <div class="objects-catalog__divider"></div>
+                        <ul class="objects-catalog__features">
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M2 6.75C2 6.02065 2.28973 5.32118 2.80546 4.80546C3.32118 4.28973 4.02065 4 4.75 4H19.25C19.9793 4 20.6788 4.28973 21.1945 4.80546C21.7103 5.32118 22 6.02065 22 6.75V17.25C22 17.6111 21.9289 17.9687 21.7907 18.3024C21.6525 18.636 21.4499 18.9392 21.1945 19.1945C20.9392 19.4499 20.636 19.6525 20.3024 19.7907C19.9687 19.9289 19.6111 20 19.25 20H4.75C4.38886 20 4.03127 19.9289 3.69762 19.7907C3.36398 19.6525 3.06082 19.4499 2.80546 19.1945C2.5501 18.9392 2.34753 18.636 2.20933 18.3024C2.07113 17.9687 2 17.6111 2 17.25V6.75ZM16.78 7.22C16.6395 7.07931 16.4488 7.00017 16.25 7H13.75C13.5511 7 13.3603 7.07902 13.2197 7.21967C13.079 7.36032 13 7.55109 13 7.75C13 7.94891 13.079 8.13968 13.2197 8.28033C13.3603 8.42098 13.5511 8.5 13.75 8.5H14.44L12.72 10.219C12.6463 10.2877 12.5872 10.3705 12.5462 10.4625C12.5052 10.5545 12.4832 10.6538 12.4814 10.7545C12.4796 10.8552 12.4982 10.9552 12.5359 11.0486C12.5736 11.142 12.6297 11.2268 12.701 11.298C12.7722 11.3693 12.857 11.4254 12.9504 11.4631C13.0438 11.5008 13.1438 11.5194 13.2445 11.5176C13.3452 11.5158 13.4445 11.4938 13.5365 11.4528C13.6285 11.4118 13.7113 11.3527 13.78 11.279L15.5 9.56V10.25C15.5 10.4489 15.579 10.6397 15.7197 10.7803C15.8603 10.921 16.0511 11 16.25 11C16.4489 11 16.6397 10.921 16.7803 10.7803C16.921 10.6397 17 10.4489 17 10.25V7.75C16.9998 7.55115 16.9207 7.36052 16.78 7.22ZM7.75 17H10.251C10.4499 17 10.6407 16.921 10.7813 16.7803C10.922 16.6397 11.001 16.4489 11.001 16.25C11.001 16.0511 10.922 15.8603 10.7813 15.7197C10.6407 15.579 10.4499 15.5 10.251 15.5H9.561L11.281 13.78C11.4176 13.6385 11.4931 13.449 11.4913 13.2523C11.4895 13.0557 11.4105 12.8676 11.2714 12.7286C11.1322 12.5896 10.9441 12.5109 10.7475 12.5092C10.5508 12.5076 10.3614 12.5833 10.22 12.72L8.5 14.438V13.748C8.5 13.5491 8.42098 13.3583 8.28033 13.2177C8.13968 13.077 7.94891 12.998 7.75 12.998C7.55109 12.998 7.36032 13.077 7.21967 13.2177C7.07902 13.3583 7 13.5491 7 13.748V16.248C7 16.4469 7.07902 16.6377 7.21967 16.7783C7.36032 16.919 7.55109 16.998 7.75 16.998"
+                            fill="white"/>
+                  </svg></span><span>18ш х 42д х 5.5в</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="20"
+                                                                                                    height="20"
+                                                                                                    viewBox="0 0 20 20"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M6.66667 1.66699V5.00032M13.3333 1.66699V5.00032M2.5 8.33366H17.5M6.66667 11.667H6.675M10 11.667H10.0083M13.3333 11.667H13.3417M6.66667 15.0003H6.675M10 15.0003H10.0083M13.3333 15.0003H13.3417M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00032V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00032C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                  </svg>
+                </span><span>ЛСТК</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M7.74913 2.5C7.74913 2.30109 7.67011 2.11032 7.52946 1.96967C7.3888 1.82902 7.19804 1.75 6.99913 1.75C6.80021 1.75 6.60945 1.82902 6.46879 1.96967C6.32814 2.11032 6.24913 2.30109 6.24913 2.5V4.08C4.80912 4.195 3.86512 4.477 3.17112 5.172C2.47612 5.866 2.19412 6.811 2.07812 8.25H21.9201C21.8041 6.81 21.5221 5.866 20.8271 5.172C20.1331 4.477 19.1881 4.195 17.7491 4.079V2.5C17.7491 2.30109 17.6701 2.11032 17.5295 1.96967C17.3888 1.82902 17.198 1.75 16.9991 1.75C16.8002 1.75 16.6094 1.82902 16.4688 1.96967C16.3281 2.11032 16.2491 2.30109 16.2491 2.5V4.013C15.5841 4 14.8381 4 13.9991 4H9.99913C9.16012 4 8.41412 4 7.74913 4.013V2.5Z"
+                            fill="white"/>
+                    <path
+                            d="M2 12C2 11.161 2 10.415 2.013 9.75H21.987C22 10.415 22 11.161 22 12V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V12ZM17 14C17.2652 14 17.5196 13.8946 17.7071 13.7071C17.8946 13.5196 18 13.2652 18 13C18 12.7348 17.8946 12.4804 17.7071 12.2929C17.5196 12.1054 17.2652 12 17 12C16.7348 12 16.4804 12.1054 16.2929 12.2929C16.1054 12.4804 16 12.7348 16 13C16 13.2652 16.1054 13.5196 16.2929 13.7071C16.4804 13.8946 16.7348 14 17 14ZM17 18C17.2652 18 17.5196 17.8946 17.7071 17.7071C17.8946 17.5196 18 17.2652 18 17C18 16.7348 17.8946 16.4804 17.7071 16.2929C17.5196 16.1054 17.2652 16 17 16C16.7348 16 16.4804 16.1054 16.2929 16.2929C16.1054 16.4804 16 16.7348 16 17C16 17.2652 16.1054 17.5196 16.2929 17.7071C16.4804 17.8946 16.7348 18 17 18ZM13 13C13 13.2652 12.8946 13.5196 12.7071 13.7071C12.5196 13.8946 12.2652 14 12 14C11.7348 14 11.4804 13.8946 11.2929 13.7071C11.1054 13.5196 11 13.2652 11 13C11 12.7348 11.1054 12.4804 11.2929 12.2929C11.4804 12.1054 11.7348 12 12 12C12.2652 12 12.5196 12.1054 12.7071 12.2929C12.8946 12.4804 13 12.7348 13 13ZM13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17ZM7 14C7.26522 14 7.51957 13.8946 7.70711 13.7071C7.89464 13.5196 8 13.2652 8 13C8 12.7348 7.89464 12.4804 7.70711 12.2929C7.51957 12.1054 7.26522 12 7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14ZM7 18C7.26522 18 7.51957 17.8946 7.70711 17.7071C7.89464 17.5196 8 17.2652 8 17C8 16.7348 7.89464 16.4804 7.70711 16.2929C7.51957 16.1054 7.26522 16 7 16C6.73478 16 6.48043 16.1054 6.29289 16.2929C6.10536 16.4804 6 16.7348 6 17C6 17.2652 6.10536 17.5196 6.29289 17.7071C6.48043 17.8946 6.73478 18 7 18Z"
+                            fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  </svg></span><span>2022</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M18.3641 4.63606C20.0164 6.28819 20.9614 8.51817 20.9993 10.8545C21.0372 13.1908 20.1649 15.4502 18.5671 17.1551L18.3641 17.3651L14.1211 21.6071C13.5827 22.1451 12.8599 22.4584 12.0992 22.4834C11.3385 22.5085 10.5967 22.2435 10.0241 21.7421L9.88006 21.6071L5.63606 17.3641C3.94822 15.6762 3 13.387 3 11.0001C3 8.61309 3.94822 6.32389 5.63606 4.63606C7.32389 2.94822 9.61309 2 12.0001 2C14.387 2 16.6762 2.94822 18.3641 4.63606ZM12.0001 8.00006C11.6061 8.00006 11.216 8.07765 10.852 8.22842C10.488 8.37918 10.1573 8.60016 9.87873 8.87873C9.60016 9.15731 9.37918 9.48803 9.22842 9.85201C9.07765 10.216 9.00006 10.6061 9.00006 11.0001C9.00006 11.394 9.07765 11.7841 9.22842 12.1481C9.37918 12.5121 9.60016 12.8428 9.87873 13.1214C10.1573 13.4 10.488 13.6209 10.852 13.7717C11.216 13.9225 11.6061 14.0001 12.0001 14.0001C12.7957 14.0001 13.5588 13.684 14.1214 13.1214C14.684 12.5588 15.0001 11.7957 15.0001 11.0001C15.0001 10.2044 14.684 9.44134 14.1214 8.87873C13.5588 8.31613 12.7957 8.00006 12.0001 8.00006Z"
+                            fill="white"/>
+                  </svg></span><span>г. Лосино-Петровский, Россия</span></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="objects-catalog__card">
+                    <div class="objects-catalog__image-wrap"><img class="objects-catalog__image"
+                                                                  src="../../../static/images/copter.png"
+                                                                  alt="Производственный корпус" loading="lazy"><span
+                            class="objects-catalog__project-id">ID проекта: 34345336</span><span
+                            class="objects-catalog__area">72
+              м<sup>2</sup></span></div>
+                    <div class="objects-catalog__content">
+                        <h3 class="objects-catalog__title">Производственный корпус</h3>
+                        <div class="objects-catalog__divider"></div>
+                        <ul class="objects-catalog__features">
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M2 6.75C2 6.02065 2.28973 5.32118 2.80546 4.80546C3.32118 4.28973 4.02065 4 4.75 4H19.25C19.9793 4 20.6788 4.28973 21.1945 4.80546C21.7103 5.32118 22 6.02065 22 6.75V17.25C22 17.6111 21.9289 17.9687 21.7907 18.3024C21.6525 18.636 21.4499 18.9392 21.1945 19.1945C20.9392 19.4499 20.636 19.6525 20.3024 19.7907C19.9687 19.9289 19.6111 20 19.25 20H4.75C4.38886 20 4.03127 19.9289 3.69762 19.7907C3.36398 19.6525 3.06082 19.4499 2.80546 19.1945C2.5501 18.9392 2.34753 18.636 2.20933 18.3024C2.07113 17.9687 2 17.6111 2 17.25V6.75ZM16.78 7.22C16.6395 7.07931 16.4488 7.00017 16.25 7H13.75C13.5511 7 13.3603 7.07902 13.2197 7.21967C13.079 7.36032 13 7.55109 13 7.75C13 7.94891 13.079 8.13968 13.2197 8.28033C13.3603 8.42098 13.5511 8.5 13.75 8.5H14.44L12.72 10.219C12.6463 10.2877 12.5872 10.3705 12.5462 10.4625C12.5052 10.5545 12.4832 10.6538 12.4814 10.7545C12.4796 10.8552 12.4982 10.9552 12.5359 11.0486C12.5736 11.142 12.6297 11.2268 12.701 11.298C12.7722 11.3693 12.857 11.4254 12.9504 11.4631C13.0438 11.5008 13.1438 11.5194 13.2445 11.5176C13.3452 11.5158 13.4445 11.4938 13.5365 11.4528C13.6285 11.4118 13.7113 11.3527 13.78 11.279L15.5 9.56V10.25C15.5 10.4489 15.579 10.6397 15.7197 10.7803C15.8603 10.921 16.0511 11 16.25 11C16.4489 11 16.6397 10.921 16.7803 10.7803C16.921 10.6397 17 10.4489 17 10.25V7.75C16.9998 7.55115 16.9207 7.36052 16.78 7.22ZM7.75 17H10.251C10.4499 17 10.6407 16.921 10.7813 16.7803C10.922 16.6397 11.001 16.4489 11.001 16.25C11.001 16.0511 10.922 15.8603 10.7813 15.7197C10.6407 15.579 10.4499 15.5 10.251 15.5H9.561L11.281 13.78C11.4176 13.6385 11.4931 13.449 11.4913 13.2523C11.4895 13.0557 11.4105 12.8676 11.2714 12.7286C11.1322 12.5896 10.9441 12.5109 10.7475 12.5092C10.5508 12.5076 10.3614 12.5833 10.22 12.72L8.5 14.438V13.748C8.5 13.5491 8.42098 13.3583 8.28033 13.2177C8.13968 13.077 7.94891 12.998 7.75 12.998C7.55109 12.998 7.36032 13.077 7.21967 13.2177C7.07902 13.3583 7 13.5491 7 13.748V16.248C7 16.4469 7.07902 16.6377 7.21967 16.7783C7.36032 16.919 7.55109 16.998 7.75 16.998"
+                            fill="white"/>
+                  </svg></span><span>24ш х 62д х 6в</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="20"
+                                                                                                    height="20"
+                                                                                                    viewBox="0 0 20 20"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M6.66667 1.66699V5.00032M13.3333 1.66699V5.00032M2.5 8.33366H17.5M6.66667 11.667H6.675M10 11.667H10.0083M13.3333 11.667H13.3417M6.66667 15.0003H6.675M10 15.0003H10.0083M13.3333 15.0003H13.3417M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00032V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00032C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                  </svg>
+                </span><span>Металлоконструкции</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M7.74913 2.5C7.74913 2.30109 7.67011 2.11032 7.52946 1.96967C7.3888 1.82902 7.19804 1.75 6.99913 1.75C6.80021 1.75 6.60945 1.82902 6.46879 1.96967C6.32814 2.11032 6.24913 2.30109 6.24913 2.5V4.08C4.80912 4.195 3.86512 4.477 3.17112 5.172C2.47612 5.866 2.19412 6.811 2.07812 8.25H21.9201C21.8041 6.81 21.5221 5.866 20.8271 5.172C20.1331 4.477 19.1881 4.195 17.7491 4.079V2.5C17.7491 2.30109 17.6701 2.11032 17.5295 1.96967C17.3888 1.82902 17.198 1.75 16.9991 1.75C16.8002 1.75 16.6094 1.82902 16.4688 1.96967C16.3281 2.11032 16.2491 2.30109 16.2491 2.5V4.013C15.5841 4 14.8381 4 13.9991 4H9.99913C9.16012 4 8.41412 4 7.74913 4.013V2.5Z"
+                            fill="white"/>
+                    <path
+                            d="M2 12C2 11.161 2 10.415 2.013 9.75H21.987C22 10.415 22 11.161 22 12V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V12ZM17 14C17.2652 14 17.5196 13.8946 17.7071 13.7071C17.8946 13.5196 18 13.2652 18 13C18 12.7348 17.8946 12.4804 17.7071 12.2929C17.5196 12.1054 17.2652 12 17 12C16.7348 12 16.4804 12.1054 16.2929 12.2929C16.1054 12.4804 16 12.7348 16 13C16 13.2652 16.1054 13.5196 16.2929 13.7071C16.4804 13.8946 16.7348 14 17 14ZM17 18C17.2652 18 17.5196 17.8946 17.7071 17.7071C17.8946 17.5196 18 17.2652 18 17C18 16.7348 17.8946 16.4804 17.7071 16.2929C17.5196 16.1054 17.2652 16 17 16C16.7348 16 16.4804 16.1054 16.2929 16.2929C16.1054 16.4804 16 16.7348 16 17C16 17.2652 16.1054 17.5196 16.2929 17.7071C16.4804 17.8946 16.7348 18 17 18ZM13 13C13 13.2652 12.8946 13.5196 12.7071 13.7071C12.5196 13.8946 12.2652 14 12 14C11.7348 14 11.4804 13.8946 11.2929 13.7071C11.1054 13.5196 11 13.2652 11 13C11 12.7348 11.1054 12.4804 11.2929 12.2929C11.4804 12.1054 11.7348 12 12 12C12.2652 12 12.5196 12.1054 12.7071 12.2929C12.8946 12.4804 13 12.7348 13 13ZM13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17ZM7 14C7.26522 14 7.51957 13.8946 7.70711 13.7071C7.89464 13.5196 8 13.2652 8 13C8 12.7348 7.89464 12.4804 7.70711 12.2929C7.51957 12.1054 7.26522 12 7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14ZM7 18C7.26522 18 7.51957 17.8946 7.70711 17.7071C7.89464 17.5196 8 17.2652 8 17C8 16.7348 7.89464 16.4804 7.70711 16.2929C7.51957 16.1054 7.26522 16 7 16C6.73478 16 6.48043 16.1054 6.29289 16.2929C6.10536 16.4804 6 16.7348 6 17C6 17.2652 6.10536 17.5196 6.29289 17.7071C6.48043 17.8946 6.73478 18 7 18Z"
+                            fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  </svg></span><span>2021</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M18.3641 4.63606C20.0164 6.28819 20.9614 8.51817 20.9993 10.8545C21.0372 13.1908 20.1649 15.4502 18.5671 17.1551L18.3641 17.3651L14.1211 21.6071C13.5827 22.1451 12.8599 22.4584 12.0992 22.4834C11.3385 22.5085 10.5967 22.2435 10.0241 21.7421L9.88006 21.6071L5.63606 17.3641C3.94822 15.6762 3 13.387 3 11.0001C3 8.61309 3.94822 6.32389 5.63606 4.63606C7.32389 2.94822 9.61309 2 12.0001 2C14.387 2 16.6762 2.94822 18.3641 4.63606ZM12.0001 8.00006C11.6061 8.00006 11.216 8.07765 10.852 8.22842C10.488 8.37918 10.1573 8.60016 9.87873 8.87873C9.60016 9.15731 9.37918 9.48803 9.22842 9.85201C9.07765 10.216 9.00006 10.6061 9.00006 11.0001C9.00006 11.394 9.07765 11.7841 9.22842 12.1481C9.37918 12.5121 9.60016 12.8428 9.87873 13.1214C10.1573 13.4 10.488 13.6209 10.852 13.7717C11.216 13.9225 11.6061 14.0001 12.0001 14.0001C12.7957 14.0001 13.5588 13.684 14.1214 13.1214C14.684 12.5588 15.0001 11.7957 15.0001 11.0001C15.0001 10.2044 14.684 9.44134 14.1214 8.87873C13.5588 8.31613 12.7957 8.00006 12.0001 8.00006Z"
+                            fill="white"/>
+                  </svg></span><span>Казахстан</span></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="objects-catalog__card">
+                    <div class="objects-catalog__image-wrap"><img class="objects-catalog__image"
+                                                                  src="../../../static/images/copter.png"
+                                                                  alt="Производственный цех из ЛСТК"
+                                                                  loading="lazy"><span
+                            class="objects-catalog__project-id">ID проекта: 34345337</span><span
+                            class="objects-catalog__area">72
+              м<sup>2</sup></span></div>
+                    <div class="objects-catalog__content">
+                        <h3 class="objects-catalog__title">Быстровозводимый цех по ремонту вагонных колес</h3>
+                        <div class="objects-catalog__divider"></div>
+                        <ul class="objects-catalog__features">
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M2 6.75C2 6.02065 2.28973 5.32118 2.80546 4.80546C3.32118 4.28973 4.02065 4 4.75 4H19.25C19.9793 4 20.6788 4.28973 21.1945 4.80546C21.7103 5.32118 22 6.02065 22 6.75V17.25C22 17.6111 21.9289 17.9687 21.7907 18.3024C21.6525 18.636 21.4499 18.9392 21.1945 19.1945C20.9392 19.4499 20.636 19.6525 20.3024 19.7907C19.9687 19.9289 19.6111 20 19.25 20H4.75C4.38886 20 4.03127 19.9289 3.69762 19.7907C3.36398 19.6525 3.06082 19.4499 2.80546 19.1945C2.5501 18.9392 2.34753 18.636 2.20933 18.3024C2.07113 17.9687 2 17.6111 2 17.25V6.75ZM16.78 7.22C16.6395 7.07931 16.4488 7.00017 16.25 7H13.75C13.5511 7 13.3603 7.07902 13.2197 7.21967C13.079 7.36032 13 7.55109 13 7.75C13 7.94891 13.079 8.13968 13.2197 8.28033C13.3603 8.42098 13.5511 8.5 13.75 8.5H14.44L12.72 10.219C12.6463 10.2877 12.5872 10.3705 12.5462 10.4625C12.5052 10.5545 12.4832 10.6538 12.4814 10.7545C12.4796 10.8552 12.4982 10.9552 12.5359 11.0486C12.5736 11.142 12.6297 11.2268 12.701 11.298C12.7722 11.3693 12.857 11.4254 12.9504 11.4631C13.0438 11.5008 13.1438 11.5194 13.2445 11.5176C13.3452 11.5158 13.4445 11.4938 13.5365 11.4528C13.6285 11.4118 13.7113 11.3527 13.78 11.279L15.5 9.56V10.25C15.5 10.4489 15.579 10.6397 15.7197 10.7803C15.8603 10.921 16.0511 11 16.25 11C16.4489 11 16.6397 10.921 16.7803 10.7803C16.921 10.6397 17 10.4489 17 10.25V7.75C16.9998 7.55115 16.9207 7.36052 16.78 7.22ZM7.75 17H10.251C10.4499 17 10.6407 16.921 10.7813 16.7803C10.922 16.6397 11.001 16.4489 11.001 16.25C11.001 16.0511 10.922 15.8603 10.7813 15.7197C10.6407 15.579 10.4499 15.5 10.251 15.5H9.561L11.281 13.78C11.4176 13.6385 11.4931 13.449 11.4913 13.2523C11.4895 13.0557 11.4105 12.8676 11.2714 12.7286C11.1322 12.5896 10.9441 12.5109 10.7475 12.5092C10.5508 12.5076 10.3614 12.5833 10.22 12.72L8.5 14.438V13.748C8.5 13.5491 8.42098 13.3583 8.28033 13.2177C8.13968 13.077 7.94891 12.998 7.75 12.998C7.55109 12.998 7.36032 13.077 7.21967 13.2177C7.07902 13.3583 7 13.5491 7 13.748V16.248C7 16.4469 7.07902 16.6377 7.21967 16.7783C7.36032 16.919 7.55109 16.998 7.75 16.998"
+                            fill="white"/>
+                  </svg></span><span>24ш х 62д х 6в</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M6.66667 1.66699V5.00032M13.3333 1.66699V5.00032M2.5 8.33366H17.5M6.66667 11.667H6.675M10 11.667H10.0083M13.3333 11.667H13.3417M6.66667 15.0003H6.675M10 15.0003H10.0083M13.3333 15.0003H13.3417M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00032V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00032C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                  </svg>
 
-      <button class="objects-map__mobile-toggle" type="button" aria-expanded="false" aria-controls="objects-map-filter-fields">
-        <span>Фильтры</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
-      </button>
-
-      <div class="objects-map__filter-fields" id="objects-map-filter-fields">
-        <label class="objects-map__filter">
-          <span class="objects-map__filter-label">Год:</span>
-          <select name="year">
-            <option value="">Все</option>
-            <option value="2025">2025</option>
-            <option value="2024">2024</option>
-            <option value="2023">2023</option>
-          </select>
-        </label>
-
-        <label class="objects-map__filter">
-          <span class="objects-map__filter-label">Страна:</span>
-          <select name="country">
-            <option value="">Все</option>
-            <option value="Казахстан">Казахстан</option>
-            <option value="Россия">Россия</option>
-          </select>
-        </label>
-
-        <label class="objects-map__filter">
-          <span class="objects-map__filter-label">Регион:</span>
-          <select name="region">
-            <option value="">Все</option>
-            <option value="Павлодарская область">Павлодарская область</option>
-          </select>
-        </label>
-
-        <label class="objects-map__filter">
-          <span class="objects-map__filter-label">Сегменты:</span>
-          <select name="segment">
-            <option value="">Все</option>
-            <option value="Промышленность">Промышленность</option>
-            <option value="Транспорт">Транспорт</option>
-          </select>
-        </label>
-
-        <label class="objects-map__filter">
-          <span class="objects-map__filter-label">Технология:</span>
-          <select name="technology">
-            <option value="">Все</option>
-            <option value="Металлоконструкции">Металлоконструкции</option>
-          </select>
-        </label>
-
-        <button class="objects-map__more" type="button" aria-expanded="false" aria-controls="objects-map-extra-filters">
-          <span>Еще фильтры</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
-        </button>
-      </div>
-
-      <div class="objects-map__extra-filters" id="objects-map-extra-filters" hidden>
-        <div class="objects-map__extra-filters-heading">
-          <button class="objects-map__extra-filters-close" type="button" aria-label="Вернуться к основным фильтрам">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
-          </button>
-          <h3 class="objects-map__extra-filters-title">Дополнительные фильтры:</h3>
+                </span><span>ЛСТК</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M7.74913 2.5C7.74913 2.30109 7.67011 2.11032 7.52946 1.96967C7.3888 1.82902 7.19804 1.75 6.99913 1.75C6.80021 1.75 6.60945 1.82902 6.46879 1.96967C6.32814 2.11032 6.24913 2.30109 6.24913 2.5V4.08C4.80912 4.195 3.86512 4.477 3.17112 5.172C2.47612 5.866 2.19412 6.811 2.07812 8.25H21.9201C21.8041 6.81 21.5221 5.866 20.8271 5.172C20.1331 4.477 19.1881 4.195 17.7491 4.079V2.5C17.7491 2.30109 17.6701 2.11032 17.5295 1.96967C17.3888 1.82902 17.198 1.75 16.9991 1.75C16.8002 1.75 16.6094 1.82902 16.4688 1.96967C16.3281 2.11032 16.2491 2.30109 16.2491 2.5V4.013C15.5841 4 14.8381 4 13.9991 4H9.99913C9.16012 4 8.41412 4 7.74913 4.013V2.5Z"
+                            fill="white"/>
+                    <path
+                            d="M2 12C2 11.161 2 10.415 2.013 9.75H21.987C22 10.415 22 11.161 22 12V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V12ZM17 14C17.2652 14 17.5196 13.8946 17.7071 13.7071C17.8946 13.5196 18 13.2652 18 13C18 12.7348 17.8946 12.4804 17.7071 12.2929C17.5196 12.1054 17.2652 12 17 12C16.7348 12 16.4804 12.1054 16.2929 12.2929C16.1054 12.4804 16 12.7348 16 13C16 13.2652 16.1054 13.5196 16.2929 13.7071C16.4804 13.8946 16.7348 14 17 14ZM17 18C17.2652 18 17.5196 17.8946 17.7071 17.7071C17.8946 17.5196 18 17.2652 18 17C18 16.7348 17.8946 16.4804 17.7071 16.2929C17.5196 16.1054 17.2652 16 17 16C16.7348 16 16.4804 16.1054 16.2929 16.2929C16.1054 16.4804 16 16.7348 16 17C16 17.2652 16.1054 17.5196 16.2929 17.7071C16.4804 17.8946 16.7348 18 17 18ZM13 13C13 13.2652 12.8946 13.5196 12.7071 13.7071C12.5196 13.8946 12.2652 14 12 14C11.7348 14 11.4804 13.8946 11.2929 13.7071C11.1054 13.5196 11 13.2652 11 13C11 12.7348 11.1054 12.4804 11.2929 12.2929C11.4804 12.1054 11.7348 12 12 12C12.2652 12 12.5196 12.1054 12.7071 12.2929C12.8946 12.4804 13 12.7348 13 13ZM13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17ZM7 14C7.26522 14 7.51957 13.8946 7.70711 13.7071C7.89464 13.5196 8 13.2652 8 13C8 12.7348 7.89464 12.4804 7.70711 12.2929C7.51957 12.1054 7.26522 12 7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14ZM7 18C7.26522 18 7.51957 17.8946 7.70711 17.7071C7.89464 17.5196 8 17.2652 8 17C8 16.7348 7.89464 16.4804 7.70711 16.2929C7.51957 16.1054 7.26522 16 7 16C6.73478 16 6.48043 16.1054 6.29289 16.2929C6.10536 16.4804 6 16.7348 6 17C6 17.2652 6.10536 17.5196 6.29289 17.7071C6.48043 17.8946 6.73478 18 7 18Z"
+                            fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  </svg></span><span>2019</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M18.3641 4.63606C20.0164 6.28819 20.9614 8.51817 20.9993 10.8545C21.0372 13.1908 20.1649 15.4502 18.5671 17.1551L18.3641 17.3651L14.1211 21.6071C13.5827 22.1451 12.8599 22.4584 12.0992 22.4834C11.3385 22.5085 10.5967 22.2435 10.0241 21.7421L9.88006 21.6071L5.63606 17.3641C3.94822 15.6762 3 13.387 3 11.0001C3 8.61309 3.94822 6.32389 5.63606 4.63606C7.32389 2.94822 9.61309 2 12.0001 2C14.387 2 16.6762 2.94822 18.3641 4.63606ZM12.0001 8.00006C11.6061 8.00006 11.216 8.07765 10.852 8.22842C10.488 8.37918 10.1573 8.60016 9.87873 8.87873C9.60016 9.15731 9.37918 9.48803 9.22842 9.85201C9.07765 10.216 9.00006 10.6061 9.00006 11.0001C9.00006 11.394 9.07765 11.7841 9.22842 12.1481C9.37918 12.5121 9.60016 12.8428 9.87873 13.1214C10.1573 13.4 10.488 13.6209 10.852 13.7717C11.216 13.9225 11.6061 14.0001 12.0001 14.0001C12.7957 14.0001 13.5588 13.684 14.1214 13.1214C14.684 12.5588 15.0001 11.7957 15.0001 11.0001C15.0001 10.2044 14.684 9.44134 14.1214 8.87873C13.5588 8.31613 12.7957 8.00006 12.0001 8.00006Z"
+                            fill="white"/>
+                  </svg></span><span>г. Венев, Россия</span></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="objects-catalog__card">
+                    <div class="objects-catalog__image-wrap"><img class="objects-catalog__image"
+                                                                  src="../../../static/images/copter.png"
+                                                                  alt="Складской комплекс из ЛСТК" loading="lazy"><span
+                            class="objects-catalog__project-id">ID проекта: 34345338</span><span
+                            class="objects-catalog__area">72
+              м<sup>2</sup></span></div>
+                    <div class="objects-catalog__content">
+                        <h3 class="objects-catalog__title">Быстровозводимый склад из ЛСТК</h3>
+                        <div class="objects-catalog__divider"></div>
+                        <ul class="objects-catalog__features">
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M2 6.75C2 6.02065 2.28973 5.32118 2.80546 4.80546C3.32118 4.28973 4.02065 4 4.75 4H19.25C19.9793 4 20.6788 4.28973 21.1945 4.80546C21.7103 5.32118 22 6.02065 22 6.75V17.25C22 17.6111 21.9289 17.9687 21.7907 18.3024C21.6525 18.636 21.4499 18.9392 21.1945 19.1945C20.9392 19.4499 20.636 19.6525 20.3024 19.7907C19.9687 19.9289 19.6111 20 19.25 20H4.75C4.38886 20 4.03127 19.9289 3.69762 19.7907C3.36398 19.6525 3.06082 19.4499 2.80546 19.1945C2.5501 18.9392 2.34753 18.636 2.20933 18.3024C2.07113 17.9687 2 17.6111 2 17.25V6.75ZM16.78 7.22C16.6395 7.07931 16.4488 7.00017 16.25 7H13.75C13.5511 7 13.3603 7.07902 13.2197 7.21967C13.079 7.36032 13 7.55109 13 7.75C13 7.94891 13.079 8.13968 13.2197 8.28033C13.3603 8.42098 13.5511 8.5 13.75 8.5H14.44L12.72 10.219C12.6463 10.2877 12.5872 10.3705 12.5462 10.4625C12.5052 10.5545 12.4832 10.6538 12.4814 10.7545C12.4796 10.8552 12.4982 10.9552 12.5359 11.0486C12.5736 11.142 12.6297 11.2268 12.701 11.298C12.7722 11.3693 12.857 11.4254 12.9504 11.4631C13.0438 11.5008 13.1438 11.5194 13.2445 11.5176C13.3452 11.5158 13.4445 11.4938 13.5365 11.4528C13.6285 11.4118 13.7113 11.3527 13.78 11.279L15.5 9.56V10.25C15.5 10.4489 15.579 10.6397 15.7197 10.7803C15.8603 10.921 16.0511 11 16.25 11C16.4489 11 16.6397 10.921 16.7803 10.7803C16.921 10.6397 17 10.4489 17 10.25V7.75C16.9998 7.55115 16.9207 7.36052 16.78 7.22ZM7.75 17H10.251C10.4499 17 10.6407 16.921 10.7813 16.7803C10.922 16.6397 11.001 16.4489 11.001 16.25C11.001 16.0511 10.922 15.8603 10.7813 15.7197C10.6407 15.579 10.4499 15.5 10.251 15.5H9.561L11.281 13.78C11.4176 13.6385 11.4931 13.449 11.4913 13.2523C11.4895 13.0557 11.4105 12.8676 11.2714 12.7286C11.1322 12.5896 10.9441 12.5109 10.7475 12.5092C10.5508 12.5076 10.3614 12.5833 10.22 12.72L8.5 14.438V13.748C8.5 13.5491 8.42098 13.3583 8.28033 13.2177C8.13968 13.077 7.94891 12.998 7.75 12.998C7.55109 12.998 7.36032 13.077 7.21967 13.2177C7.07902 13.3583 7 13.5491 7 13.748V16.248C7 16.4469 7.07902 16.6377 7.21967 16.7783C7.36032 16.919 7.55109 16.998 7.75 16.998"
+                            fill="white"/>
+                  </svg></span><span>18ш х 42д х 5.5в</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="20"
+                                                                                                    height="20"
+                                                                                                    viewBox="0 0 20 20"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M6.66667 1.66699V5.00032M13.3333 1.66699V5.00032M2.5 8.33366H17.5M6.66667 11.667H6.675M10 11.667H10.0083M13.3333 11.667H13.3417M6.66667 15.0003H6.675M10 15.0003H10.0083M13.3333 15.0003H13.3417M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00032V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00032C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                  </svg>
+                </span><span>ЛСТК</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M7.74913 2.5C7.74913 2.30109 7.67011 2.11032 7.52946 1.96967C7.3888 1.82902 7.19804 1.75 6.99913 1.75C6.80021 1.75 6.60945 1.82902 6.46879 1.96967C6.32814 2.11032 6.24913 2.30109 6.24913 2.5V4.08C4.80912 4.195 3.86512 4.477 3.17112 5.172C2.47612 5.866 2.19412 6.811 2.07812 8.25H21.9201C21.8041 6.81 21.5221 5.866 20.8271 5.172C20.1331 4.477 19.1881 4.195 17.7491 4.079V2.5C17.7491 2.30109 17.6701 2.11032 17.5295 1.96967C17.3888 1.82902 17.198 1.75 16.9991 1.75C16.8002 1.75 16.6094 1.82902 16.4688 1.96967C16.3281 2.11032 16.2491 2.30109 16.2491 2.5V4.013C15.5841 4 14.8381 4 13.9991 4H9.99913C9.16012 4 8.41412 4 7.74913 4.013V2.5Z"
+                            fill="white"/>
+                    <path
+                            d="M2 12C2 11.161 2 10.415 2.013 9.75H21.987C22 10.415 22 11.161 22 12V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V12ZM17 14C17.2652 14 17.5196 13.8946 17.7071 13.7071C17.8946 13.5196 18 13.2652 18 13C18 12.7348 17.8946 12.4804 17.7071 12.2929C17.5196 12.1054 17.2652 12 17 12C16.7348 12 16.4804 12.1054 16.2929 12.2929C16.1054 12.4804 16 12.7348 16 13C16 13.2652 16.1054 13.5196 16.2929 13.7071C16.4804 13.8946 16.7348 14 17 14ZM17 18C17.2652 18 17.5196 17.8946 17.7071 17.7071C17.8946 17.5196 18 17.2652 18 17C18 16.7348 17.8946 16.4804 17.7071 16.2929C17.5196 16.1054 17.2652 16 17 16C16.7348 16 16.4804 16.1054 16.2929 16.2929C16.1054 16.4804 16 16.7348 16 17C16 17.2652 16.1054 17.5196 16.2929 17.7071C16.4804 17.8946 16.7348 18 17 18ZM13 13C13 13.2652 12.8946 13.5196 12.7071 13.7071C12.5196 13.8946 12.2652 14 12 14C11.7348 14 11.4804 13.8946 11.2929 13.7071C11.1054 13.5196 11 13.2652 11 13C11 12.7348 11.1054 12.4804 11.2929 12.2929C11.4804 12.1054 11.7348 12 12 12C12.2652 12 12.5196 12.1054 12.7071 12.2929C12.8946 12.4804 13 12.7348 13 13ZM13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17ZM7 14C7.26522 14 7.51957 13.8946 7.70711 13.7071C7.89464 13.5196 8 13.2652 8 13C8 12.7348 7.89464 12.4804 7.70711 12.2929C7.51957 12.1054 7.26522 12 7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14ZM7 18C7.26522 18 7.51957 17.8946 7.70711 17.7071C7.89464 17.5196 8 17.2652 8 17C8 16.7348 7.89464 16.4804 7.70711 16.2929C7.51957 16.1054 7.26522 16 7 16C6.73478 16 6.48043 16.1054 6.29289 16.2929C6.10536 16.4804 6 16.7348 6 17C6 17.2652 6.10536 17.5196 6.29289 17.7071C6.48043 17.8946 6.73478 18 7 18Z"
+                            fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  </svg></span><span>2022</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M18.3641 4.63606C20.0164 6.28819 20.9614 8.51817 20.9993 10.8545C21.0372 13.1908 20.1649 15.4502 18.5671 17.1551L18.3641 17.3651L14.1211 21.6071C13.5827 22.1451 12.8599 22.4584 12.0992 22.4834C11.3385 22.5085 10.5967 22.2435 10.0241 21.7421L9.88006 21.6071L5.63606 17.3641C3.94822 15.6762 3 13.387 3 11.0001C3 8.61309 3.94822 6.32389 5.63606 4.63606C7.32389 2.94822 9.61309 2 12.0001 2C14.387 2 16.6762 2.94822 18.3641 4.63606ZM12.0001 8.00006C11.6061 8.00006 11.216 8.07765 10.852 8.22842C10.488 8.37918 10.1573 8.60016 9.87873 8.87873C9.60016 9.15731 9.37918 9.48803 9.22842 9.85201C9.07765 10.216 9.00006 10.6061 9.00006 11.0001C9.00006 11.394 9.07765 11.7841 9.22842 12.1481C9.37918 12.5121 9.60016 12.8428 9.87873 13.1214C10.1573 13.4 10.488 13.6209 10.852 13.7717C11.216 13.9225 11.6061 14.0001 12.0001 14.0001C12.7957 14.0001 13.5588 13.684 14.1214 13.1214C14.684 12.5588 15.0001 11.7957 15.0001 11.0001C15.0001 10.2044 14.684 9.44134 14.1214 8.87873C13.5588 8.31613 12.7957 8.00006 12.0001 8.00006Z"
+                            fill="white"/>
+                  </svg></span><span>г. Лосино-Петровский, Россия</span></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="objects-catalog__card">
+                    <div class="objects-catalog__image-wrap"><img class="objects-catalog__image"
+                                                                  src="../../../static/images/copter.png"
+                                                                  alt="Промышленное здание из металлоконструкций"
+                                                                  loading="lazy"><span
+                            class="objects-catalog__project-id">ID проекта: 34345339</span><span
+                            class="objects-catalog__area">72 м<sup>2</sup></span></div>
+                    <div class="objects-catalog__content">
+                        <h3 class="objects-catalog__title">Производственный корпус</h3>
+                        <div class="objects-catalog__divider"></div>
+                        <ul class="objects-catalog__features">
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M2 6.75C2 6.02065 2.28973 5.32118 2.80546 4.80546C3.32118 4.28973 4.02065 4 4.75 4H19.25C19.9793 4 20.6788 4.28973 21.1945 4.80546C21.7103 5.32118 22 6.02065 22 6.75V17.25C22 17.6111 21.9289 17.9687 21.7907 18.3024C21.6525 18.636 21.4499 18.9392 21.1945 19.1945C20.9392 19.4499 20.636 19.6525 20.3024 19.7907C19.9687 19.9289 19.6111 20 19.25 20H4.75C4.38886 20 4.03127 19.9289 3.69762 19.7907C3.36398 19.6525 3.06082 19.4499 2.80546 19.1945C2.5501 18.9392 2.34753 18.636 2.20933 18.3024C2.07113 17.9687 2 17.6111 2 17.25V6.75ZM16.78 7.22C16.6395 7.07931 16.4488 7.00017 16.25 7H13.75C13.5511 7 13.3603 7.07902 13.2197 7.21967C13.079 7.36032 13 7.55109 13 7.75C13 7.94891 13.079 8.13968 13.2197 8.28033C13.3603 8.42098 13.5511 8.5 13.75 8.5H14.44L12.72 10.219C12.6463 10.2877 12.5872 10.3705 12.5462 10.4625C12.5052 10.5545 12.4832 10.6538 12.4814 10.7545C12.4796 10.8552 12.4982 10.9552 12.5359 11.0486C12.5736 11.142 12.6297 11.2268 12.701 11.298C12.7722 11.3693 12.857 11.4254 12.9504 11.4631C13.0438 11.5008 13.1438 11.5194 13.2445 11.5176C13.3452 11.5158 13.4445 11.4938 13.5365 11.4528C13.6285 11.4118 13.7113 11.3527 13.78 11.279L15.5 9.56V10.25C15.5 10.4489 15.579 10.6397 15.7197 10.7803C15.8603 10.921 16.0511 11 16.25 11C16.4489 11 16.6397 10.921 16.7803 10.7803C16.921 10.6397 17 10.4489 17 10.25V7.75C16.9998 7.55115 16.9207 7.36052 16.78 7.22ZM7.75 17H10.251C10.4499 17 10.6407 16.921 10.7813 16.7803C10.922 16.6397 11.001 16.4489 11.001 16.25C11.001 16.0511 10.922 15.8603 10.7813 15.7197C10.6407 15.579 10.4499 15.5 10.251 15.5H9.561L11.281 13.78C11.4176 13.6385 11.4931 13.449 11.4913 13.2523C11.4895 13.0557 11.4105 12.8676 11.2714 12.7286C11.1322 12.5896 10.9441 12.5109 10.7475 12.5092C10.5508 12.5076 10.3614 12.5833 10.22 12.72L8.5 14.438V13.748C8.5 13.5491 8.42098 13.3583 8.28033 13.2177C8.13968 13.077 7.94891 12.998 7.75 12.998C7.55109 12.998 7.36032 13.077 7.21967 13.2177C7.07902 13.3583 7 13.5491 7 13.748V16.248C7 16.4469 7.07902 16.6377 7.21967 16.7783C7.36032 16.919 7.55109 16.998 7.75 16.998"
+                            fill="white"/>
+                  </svg></span><span>24ш х 62д х 6в</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="20"
+                                                                                                    height="20"
+                                                                                                    viewBox="0 0 20 20"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M6.66667 1.66699V5.00032M13.3333 1.66699V5.00032M2.5 8.33366H17.5M6.66667 11.667H6.675M10 11.667H10.0083M13.3333 11.667H13.3417M6.66667 15.0003H6.675M10 15.0003H10.0083M13.3333 15.0003H13.3417M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00032V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00032C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                  </svg>
+                </span><span>Металлоконструкции</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M7.74913 2.5C7.74913 2.30109 7.67011 2.11032 7.52946 1.96967C7.3888 1.82902 7.19804 1.75 6.99913 1.75C6.80021 1.75 6.60945 1.82902 6.46879 1.96967C6.32814 2.11032 6.24913 2.30109 6.24913 2.5V4.08C4.80912 4.195 3.86512 4.477 3.17112 5.172C2.47612 5.866 2.19412 6.811 2.07812 8.25H21.9201C21.8041 6.81 21.5221 5.866 20.8271 5.172C20.1331 4.477 19.1881 4.195 17.7491 4.079V2.5C17.7491 2.30109 17.6701 2.11032 17.5295 1.96967C17.3888 1.82902 17.198 1.75 16.9991 1.75C16.8002 1.75 16.6094 1.82902 16.4688 1.96967C16.3281 2.11032 16.2491 2.30109 16.2491 2.5V4.013C15.5841 4 14.8381 4 13.9991 4H9.99913C9.16012 4 8.41412 4 7.74913 4.013V2.5Z"
+                            fill="white"/>
+                    <path
+                            d="M2 12C2 11.161 2 10.415 2.013 9.75H21.987C22 10.415 22 11.161 22 12V14C22 17.771 22 19.657 20.828 20.828C19.656 21.999 17.771 22 14 22H10C6.229 22 4.343 22 3.172 20.828C2.001 19.656 2 17.771 2 14V12ZM17 14C17.2652 14 17.5196 13.8946 17.7071 13.7071C17.8946 13.5196 18 13.2652 18 13C18 12.7348 17.8946 12.4804 17.7071 12.2929C17.5196 12.1054 17.2652 12 17 12C16.7348 12 16.4804 12.1054 16.2929 12.2929C16.1054 12.4804 16 12.7348 16 13C16 13.2652 16.1054 13.5196 16.2929 13.7071C16.4804 13.8946 16.7348 14 17 14ZM17 18C17.2652 18 17.5196 17.8946 17.7071 17.7071C17.8946 17.5196 18 17.2652 18 17C18 16.7348 17.8946 16.4804 17.7071 16.2929C17.5196 16.1054 17.2652 16 17 16C16.7348 16 16.4804 16.1054 16.2929 16.2929C16.1054 16.4804 16 16.7348 16 17C16 17.2652 16.1054 17.5196 16.2929 17.7071C16.4804 17.8946 16.7348 18 17 18ZM13 13C13 13.2652 12.8946 13.5196 12.7071 13.7071C12.5196 13.8946 12.2652 14 12 14C11.7348 14 11.4804 13.8946 11.2929 13.7071C11.1054 13.5196 11 13.2652 11 13C11 12.7348 11.1054 12.4804 11.2929 12.2929C11.4804 12.1054 11.7348 12 12 12C12.2652 12 12.5196 12.1054 12.7071 12.2929C12.8946 12.4804 13 12.7348 13 13ZM13 17C13 17.2652 12.8946 17.5196 12.7071 17.7071C12.5196 17.8946 12.2652 18 12 18C11.7348 18 11.4804 17.8946 11.2929 17.7071C11.1054 17.5196 11 17.2652 11 17C11 16.7348 11.1054 16.4804 11.2929 16.2929C11.4804 16.1054 11.7348 16 12 16C12.2652 16 12.5196 16.1054 12.7071 16.2929C12.8946 16.4804 13 16.7348 13 17ZM7 14C7.26522 14 7.51957 13.8946 7.70711 13.7071C7.89464 13.5196 8 13.2652 8 13C8 12.7348 7.89464 12.4804 7.70711 12.2929C7.51957 12.1054 7.26522 12 7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14ZM7 18C7.26522 18 7.51957 17.8946 7.70711 17.7071C7.89464 17.5196 8 17.2652 8 17C8 16.7348 7.89464 16.4804 7.70711 16.2929C7.51957 16.1054 7.26522 16 7 16C6.73478 16 6.48043 16.1054 6.29289 16.2929C6.10536 16.4804 6 16.7348 6 17C6 17.2652 6.10536 17.5196 6.29289 17.7071C6.48043 17.8946 6.73478 18 7 18Z"
+                            fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  </svg></span><span>2021</span></li>
+                            <li><span class="objects-catalog__feature-icon" aria-hidden="true"><svg width="24"
+                                                                                                    height="24"
+                                                                                                    viewBox="0 0 24 24"
+                                                                                                    fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                            d="M18.3641 4.63606C20.0164 6.28819 20.9614 8.51817 20.9993 10.8545C21.0372 13.1908 20.1649 15.4502 18.5671 17.1551L18.3641 17.3651L14.1211 21.6071C13.5827 22.1451 12.8599 22.4584 12.0992 22.4834C11.3385 22.5085 10.5967 22.2435 10.0241 21.7421L9.88006 21.6071L5.63606 17.3641C3.94822 15.6762 3 13.387 3 11.0001C3 8.61309 3.94822 6.32389 5.63606 4.63606C7.32389 2.94822 9.61309 2 12.0001 2C14.387 2 16.6762 2.94822 18.3641 4.63606ZM12.0001 8.00006C11.6061 8.00006 11.216 8.07765 10.852 8.22842C10.488 8.37918 10.1573 8.60016 9.87873 8.87873C9.60016 9.15731 9.37918 9.48803 9.22842 9.85201C9.07765 10.216 9.00006 10.6061 9.00006 11.0001C9.00006 11.394 9.07765 11.7841 9.22842 12.1481C9.37918 12.5121 9.60016 12.8428 9.87873 13.1214C10.1573 13.4 10.488 13.6209 10.852 13.7717C11.216 13.9225 11.6061 14.0001 12.0001 14.0001C12.7957 14.0001 13.5588 13.684 14.1214 13.1214C14.684 12.5588 15.0001 11.7957 15.0001 11.0001C15.0001 10.2044 14.684 9.44134 14.1214 8.87873C13.5588 8.31613 12.7957 8.00006 12.0001 8.00006Z"
+                            fill="white"/>
+                  </svg></span><span>Казахстан</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
         </div>
+        <iframe class="objects-map__frame" title="Расположение объектов на Яндекс Картах"
+                src="https://yandex.ru/map-widget/v1/?ll=75.3229%2C51.7237&z=12&pt=75.3229%2C51.7237%2Cpm2rdm"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-        <div class="objects-map__extra-filters-content">
-          <fieldset class="objects-map__range-filter" data-range-filter>
-            <legend>Ширина, м</legend>
-            <div class="objects-map__range-values">
-              <label class="objects-map__range-value">от <input type="number" name="width-min" value="200" min="0" max="1000" data-range-number="min" aria-label="Минимальная ширина"></label>
-              <span class="objects-map__range-separator" aria-hidden="true"></span>
-              <label class="objects-map__range-value">до <input type="number" name="width-max" value="400" min="0" max="1000" data-range-number="max" aria-label="Максимальная ширина"></label>
+        <form class="objects-map__filters" aria-label="Фильтры объектов">
+            <div class="objects-map__filters-heading">
+                <h2 class="objects-map__filters-title">Фильтры:</h2>
+                <button class="objects-map__filters-close" type="button" aria-label="Закрыть фильтры">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m18 6-12 12M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
-            <div class="objects-map__range-slider">
-              <div class="objects-map__range-track"></div>
-              <input type="range" min="0" max="1000" value="200" data-range-min aria-label="Минимальная ширина">
-              <input type="range" min="0" max="1000" value="400" data-range-max aria-label="Максимальная ширина">
+
+            <button class="objects-map__mobile-toggle" type="button" aria-expanded="false"
+                    aria-controls="objects-map-filter-fields">
+                <span>Фильтры</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6"></path>
+                </svg>
+            </button>
+
+            <div class="objects-map__filter-fields" id="objects-map-filter-fields">
+                <label class="objects-map__filter">
+                    <span class="objects-map__filter-label">Год:</span>
+                    <select name="year">
+                        <option value="">Все</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                </label>
+
+                <label class="objects-map__filter">
+                    <span class="objects-map__filter-label">Страна:</span>
+                    <select name="country">
+                        <option value="">Все</option>
+                        <option value="Казахстан">Казахстан</option>
+                        <option value="Россия">Россия</option>
+                    </select>
+                </label>
+
+                <label class="objects-map__filter">
+                    <span class="objects-map__filter-label">Регион:</span>
+                    <select name="region">
+                        <option value="">Все</option>
+                        <option value="Павлодарская область">Павлодарская область</option>
+                    </select>
+                </label>
+
+                <label class="objects-map__filter">
+                    <span class="objects-map__filter-label">Сегменты:</span>
+                    <select name="segment">
+                        <option value="">Все</option>
+                        <option value="Промышленность">Промышленность</option>
+                        <option value="Транспорт">Транспорт</option>
+                    </select>
+                </label>
+
+                <label class="objects-map__filter">
+                    <span class="objects-map__filter-label">Технология:</span>
+                    <select name="technology">
+                        <option value="">Все</option>
+                        <option value="Металлоконструкции">Металлоконструкции</option>
+                    </select>
+                </label>
+
+                <button class="objects-map__more" type="button" aria-expanded="false"
+                        aria-controls="objects-map-extra-filters">
+                    <span>Еще фильтры</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                </button>
             </div>
-          </fieldset>
 
-          <fieldset class="objects-map__range-filter" data-range-filter>
-            <legend>Длина, м</legend>
-            <div class="objects-map__range-values">
-              <label class="objects-map__range-value">от <input type="number" name="length-min" value="200" min="0" max="1000" data-range-number="min" aria-label="Минимальная длина"></label>
-              <span class="objects-map__range-separator" aria-hidden="true"></span>
-              <label class="objects-map__range-value">до <input type="number" name="length-max" value="400" min="0" max="1000" data-range-number="max" aria-label="Максимальная длина"></label>
+            <div class="objects-map__extra-filters" id="objects-map-extra-filters" hidden>
+                <div class="objects-map__extra-filters-heading">
+                    <button class="objects-map__extra-filters-close" type="button"
+                            aria-label="Вернуться к основным фильтрам">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </button>
+                    <h3 class="objects-map__extra-filters-title">Дополнительные фильтры:</h3>
+                </div>
+
+                <div class="objects-map__extra-filters-content">
+                    <fieldset class="objects-map__range-filter" data-range-filter>
+                        <legend>Ширина, м</legend>
+                        <div class="objects-map__range-values">
+                            <label class="objects-map__range-value">от <input type="number" name="width-min" value="200"
+                                                                              min="0"
+                                                                              max="1000" data-range-number="min"
+                                                                              aria-label="Минимальная ширина"></label>
+                            <span class="objects-map__range-separator" aria-hidden="true"></span>
+                            <label class="objects-map__range-value">до <input type="number" name="width-max" value="400"
+                                                                              min="0"
+                                                                              max="1000" data-range-number="max"
+                                                                              aria-label="Максимальная ширина"></label>
+                        </div>
+                        <div class="objects-map__range-slider">
+                            <div class="objects-map__range-track"></div>
+                            <input type="range" min="0" max="1000" value="200" data-range-min
+                                   aria-label="Минимальная ширина">
+                            <input type="range" min="0" max="1000" value="400" data-range-max
+                                   aria-label="Максимальная ширина">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="objects-map__range-filter" data-range-filter>
+                        <legend>Длина, м</legend>
+                        <div class="objects-map__range-values">
+                            <label class="objects-map__range-value">от <input type="number" name="length-min"
+                                                                              value="200" min="0"
+                                                                              max="1000" data-range-number="min"
+                                                                              aria-label="Минимальная длина"></label>
+                            <span class="objects-map__range-separator" aria-hidden="true"></span>
+                            <label class="objects-map__range-value">до <input type="number" name="length-max"
+                                                                              value="400" min="0"
+                                                                              max="1000" data-range-number="max"
+                                                                              aria-label="Максимальная длина"></label>
+                        </div>
+                        <div class="objects-map__range-slider">
+                            <div class="objects-map__range-track"></div>
+                            <input type="range" min="0" max="1000" value="200" data-range-min
+                                   aria-label="Минимальная длина">
+                            <input type="range" min="0" max="1000" value="400" data-range-max
+                                   aria-label="Максимальная длина">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="objects-map__range-filter" data-range-filter>
+                        <legend>Высота, м</legend>
+                        <div class="objects-map__range-values">
+                            <label class="objects-map__range-value">от <input type="number" name="height-min"
+                                                                              value="200" min="0"
+                                                                              max="1000" data-range-number="min"
+                                                                              aria-label="Минимальная высота"></label>
+                            <span class="objects-map__range-separator" aria-hidden="true"></span>
+                            <label class="objects-map__range-value">до <input type="number" name="height-max"
+                                                                              value="400" min="0"
+                                                                              max="1000" data-range-number="max"
+                                                                              aria-label="Максимальная высота"></label>
+                        </div>
+                        <div class="objects-map__range-slider">
+                            <div class="objects-map__range-track"></div>
+                            <input type="range" min="0" max="1000" value="200" data-range-min
+                                   aria-label="Минимальная высота">
+                            <input type="range" min="0" max="1000" value="400" data-range-max
+                                   aria-label="Максимальная высота">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="objects-map__range-filter" data-range-filter>
+                        <legend>Площадь, кв. м.</legend>
+                        <div class="objects-map__range-values">
+                            <label class="objects-map__range-value">от <input type="number" name="area-min" value="200"
+                                                                              min="0"
+                                                                              max="1000" data-range-number="min"
+                                                                              aria-label="Минимальная площадь"></label>
+                            <span class="objects-map__range-separator" aria-hidden="true"></span>
+                            <label class="objects-map__range-value">до <input type="number" name="area-max" value="400"
+                                                                              min="0"
+                                                                              max="1000" data-range-number="max"
+                                                                              aria-label="Максимальная площадь"></label>
+                        </div>
+                        <div class="objects-map__range-slider">
+                            <div class="objects-map__range-track"></div>
+                            <input type="range" min="0" max="1000" value="200" data-range-min
+                                   aria-label="Минимальная площадь">
+                            <input type="range" min="0" max="1000" value="400" data-range-max
+                                   aria-label="Максимальная площадь">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="objects-map__choice-filter">
+                        <legend>Этажность</legend>
+                        <div class="objects-map__choice-options">
+                            <label><input type="radio" name="storeys" value="1"><span>1</span></label>
+                            <label><input type="radio" name="storeys" value="2"><span>2</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="objects-map__choice-filter">
+                        <legend>Утепление</legend>
+                        <div class="objects-map__choice-options">
+                            <label><input type="radio" name="insulation" value="cold"><span>Холодный</span></label>
+                            <label><input type="radio" name="insulation" value="warm"><span>Теплый</span></label>
+                        </div>
+                    </fieldset>
+
+                    <label class="objects-map__extra-filter-input">
+                        <span>Номер проекта</span>
+                        <input type="search" name="project-number" placeholder="Введите номер проекта">
+                    </label>
+
+                    <fieldset class="objects-map__choice-filter">
+                        <legend>Тип кровли</legend>
+                        <div class="objects-map__choice-options">
+                            <label><input type="radio" name="roof-type" value="one-slope"><span>1</span></label>
+                            <label><input type="radio" name="roof-type" value="two-slopes"><span>2 ската</span></label>
+                            <label><input type="radio" name="roof-type" value="flat"><span>Плоская кровля</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="objects-map__choice-filter">
+                        <legend>Кран-балка</legend>
+                        <div class="objects-map__choice-options">
+                            <label><input type="radio" name="crane-beam" value="yes"><span>Есть</span></label>
+                            <label><input type="radio" name="crane-beam" value="no"><span>Нет</span></label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="objects-map__extra-filters-footer">
+                    <button class="objects-map__extra-filters-submit" type="button">Показать</button>
+                </div>
             </div>
-            <div class="objects-map__range-slider">
-              <div class="objects-map__range-track"></div>
-              <input type="range" min="0" max="1000" value="200" data-range-min aria-label="Минимальная длина">
-              <input type="range" min="0" max="1000" value="400" data-range-max aria-label="Максимальная длина">
+
+            <button class="objects-map__submit" type="submit">Показать</button>
+        </form>
+
+        <article class="objects-map__card" aria-label="Информация об объекте">
+            <div class="objects-map__card-image" role="img" aria-label="Промышленный объект"></div>
+            <div class="objects-map__card-content">
+                <div class="objects-map__card-heading">
+                    <h3 class="objects-map__card-title">Быстровозводимый цех для ремонта вагонных колес</h3>
+                    <button class="objects-map__card-close" type="button" aria-label="Скрыть карточку объекта">×
+                    </button>
+                </div>
+                <dl class="objects-map__details">
+                    <div>
+                        <dt>Размеры</dt>
+                        <dd>10Ш × 54Д × 6.5В</dd>
+                    </div>
+                    <div>
+                        <dt>Локация</dt>
+                        <dd>г. Экибастуз, Казахстан</dd>
+                    </div>
+                </dl>
+                <a class="objects-map__details-link" href="#/object-detail">Подробнее</a>
             </div>
-          </fieldset>
+        </article>
+    </div>
 
-          <fieldset class="objects-map__range-filter" data-range-filter>
-            <legend>Высота, м</legend>
-            <div class="objects-map__range-values">
-              <label class="objects-map__range-value">от <input type="number" name="height-min" value="200" min="0" max="1000" data-range-number="min" aria-label="Минимальная высота"></label>
-              <span class="objects-map__range-separator" aria-hidden="true"></span>
-              <label class="objects-map__range-value">до <input type="number" name="height-max" value="400" min="0" max="1000" data-range-number="max" aria-label="Максимальная высота"></label>
-            </div>
-            <div class="objects-map__range-slider">
-              <div class="objects-map__range-track"></div>
-              <input type="range" min="0" max="1000" value="200" data-range-min aria-label="Минимальная высота">
-              <input type="range" min="0" max="1000" value="400" data-range-max aria-label="Максимальная высота">
-            </div>
-          </fieldset>
+</section>
 
-          <fieldset class="objects-map__range-filter" data-range-filter>
-            <legend>Площадь, кв. м.</legend>
-            <div class="objects-map__range-values">
-              <label class="objects-map__range-value">от <input type="number" name="area-min" value="200" min="0" max="1000" data-range-number="min" aria-label="Минимальная площадь"></label>
-              <span class="objects-map__range-separator" aria-hidden="true"></span>
-              <label class="objects-map__range-value">до <input type="number" name="area-max" value="400" min="0" max="1000" data-range-number="max" aria-label="Максимальная площадь"></label>
-            </div>
-            <div class="objects-map__range-slider">
-              <div class="objects-map__range-track"></div>
-              <input type="range" min="0" max="1000" value="200" data-range-min aria-label="Минимальная площадь">
-              <input type="range" min="0" max="1000" value="400" data-range-max aria-label="Максимальная площадь">
-            </div>
-          </fieldset>
-
-          <fieldset class="objects-map__choice-filter">
-            <legend>Этажность</legend>
-            <div class="objects-map__choice-options">
-              <label><input type="radio" name="storeys" value="1"><span>1</span></label>
-              <label><input type="radio" name="storeys" value="2"><span>2</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="objects-map__choice-filter">
-            <legend>Утепление</legend>
-            <div class="objects-map__choice-options">
-              <label><input type="radio" name="insulation" value="cold"><span>Холодный</span></label>
-              <label><input type="radio" name="insulation" value="warm"><span>Теплый</span></label>
-            </div>
-          </fieldset>
-
-          <label class="objects-map__extra-filter-input">
-            <span>Номер проекта</span>
-            <input type="search" name="project-number" placeholder="Введите номер проекта">
-          </label>
-
-          <fieldset class="objects-map__choice-filter">
-            <legend>Тип кровли</legend>
-            <div class="objects-map__choice-options">
-              <label><input type="radio" name="roof-type" value="one-slope"><span>1</span></label>
-              <label><input type="radio" name="roof-type" value="two-slopes"><span>2 ската</span></label>
-              <label><input type="radio" name="roof-type" value="flat"><span>Плоская кровля</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="objects-map__choice-filter">
-            <legend>Кран-балка</legend>
-            <div class="objects-map__choice-options">
-              <label><input type="radio" name="crane-beam" value="yes"><span>Есть</span></label>
-              <label><input type="radio" name="crane-beam" value="no"><span>Нет</span></label>
-            </div>
-          </fieldset>
-        </div>
-
-        <div class="objects-map__extra-filters-footer">
-          <button class="objects-map__extra-filters-submit" type="button">Показать</button>
-        </div>
-      </div>
-
-      <button class="objects-map__submit" type="submit">Показать</button>
-    </form>
-
-    <article class="objects-map__card" aria-label="Информация об объекте">
-      <div class="objects-map__card-image" role="img" aria-label="Промышленный объект"></div>
-      <div class="objects-map__card-content">
-        <div class="objects-map__card-heading">
-          <h3 class="objects-map__card-title">Быстровозводимый цех для ремонта вагонных колес</h3>
-          <button class="objects-map__card-close" type="button" aria-label="Скрыть карточку объекта">×</button>
-        </div>
-        <dl class="objects-map__details">
-          <div>
-            <dt>Размеры</dt>
-            <dd>10Ш × 54Д × 6.5В</dd>
-          </div>
-          <div>
-            <dt>Локация</dt>
-            <dd>г. Экибастуз, Казахстан</dd>
-          </div>
-        </dl>
-        <a class="objects-map__details-link" href="#/object-detail">Подробнее</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="objects-video" aria-labelledby="objects-video-title" data-node-id="1857:30736">
+<section class="objects-video" aria-labelledby="objects-video-title" data-node-id="1857:30736">
     <div class="objects-video__heading">
-      <h2 class="objects-video__title" id="objects-video-title">Видео</h2>
-      <a class="objects-video__all" href="#/videos">Все видео</a>
+        <h2 class="objects-video__title" id="objects-video-title">Видео</h2>
+        <a class="objects-video__all" href="#/videos">Все видео</a>
     </div>
     <div class="objects-video__divider" aria-hidden="true"></div>
     <div class="objects-video__content">
-      <a class="objects-video__feature" href="#/videos/warehouse-losino-petrovsky" aria-label="Смотреть видео: Быстровозводимый склад 18Ш х 42Д х 5.5В из ЛСТК в г. Лосино-Петровский, Россия">
-        <img class="objects-video__image" src="../../../static/images/angar.png" alt="" loading="lazy">
-        <span class="objects-video__shade" aria-hidden="true"></span>
-        <span class="objects-video__feature-content">
-          <span class="objects-video__feature-title">Быстровозводимый склад 18Ш х 42Д х 5.5В из ЛСТК в г. Лосино-Петровский, Россия</span>
-          <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
-            <span class="video-trigger__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="m9 6 10 6-10 6V6Z" />
-              </svg>
-            </span>
-            <span class="video-trigger__label">Смотреть видео</span>
-          </button>
-        </span>
-      </a>
-      <div class="objects-video__navigation" aria-label="Навигация по видео">
-        <button class="objects-video__arrow objects-video__arrow--previous" type="button" aria-label="Предыдущее видео" disabled><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="m23 9-11 11 11 11"></path></svg></button>
-        <div class="objects-video__pagination" aria-label="Слайд 1 из 4">
-          <button class="objects-video__dot is-active" type="button" aria-label="Видео 1" aria-current="true"></button>
-          <button class="objects-video__dot" type="button" aria-label="Видео 2"></button>
-          <button class="objects-video__dot" type="button" aria-label="Видео 3"></button>
-          <button class="objects-video__dot" type="button" aria-label="Видео 4"></button>
+        <div class="objects-video__viewport">
+            <div class="objects-video__track">
+            <a class="objects-video__feature" href="#/videos/warehouse-losino-petrovsky"
+               aria-label="Смотреть видео: Быстровозводимый склад 18Ш х 42Д х 5.5В из ЛСТК в г. Лосино-Петровский, Россия">
+                <img class="objects-video__image" src="../../../static/images/angar.png" alt="" loading="lazy">
+                <span class="objects-video__shade" aria-hidden="true"></span>
+                <span class="objects-video__feature-content">
+                    <span class="objects-video__feature-title">Быстровозводимый склад 18Ш х 42Д х 5.5В из ЛСТК в г. Лосино-Петровский, Россия</span>
+                    <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
+                        <span class="video-trigger__play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m9 6 10 6-10 6V6Z"/>
+                            </svg>
+                        </span>
+                        <span class="video-trigger__label">Смотреть видео</span>
+                    </button>
+                </span>
+            </a>
+            <a class="objects-video__feature" href="#/videos/warehouse-losino-petrovsky"
+               aria-label="Смотреть видео: Производственный цех из металлоконструкций" aria-hidden="true" inert>
+                <img class="objects-video__image" src="../../../static/images/ceh.png" alt="" loading="lazy">
+                <span class="objects-video__shade" aria-hidden="true"></span>
+                <span class="objects-video__feature-content">
+                    <span class="objects-video__feature-title">Производственный цех из металлоконструкций</span>
+                    <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
+                        <span class="video-trigger__play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m9 6 10 6-10 6V6Z"/>
+                            </svg>
+                        </span>
+                        <span class="video-trigger__label">Смотреть видео</span>
+                    </button>
+                </span>
+            </a>
+            <a class="objects-video__feature" href="#/videos/warehouse-losino-petrovsky"
+               aria-label="Смотреть видео: Быстровозводимый ангар для хранения техники" aria-hidden="true" inert>
+                <img class="objects-video__image" src="../../../static/images/copter.png" alt="" loading="lazy">
+                <span class="objects-video__shade" aria-hidden="true"></span>
+                <span class="objects-video__feature-content">
+                    <span class="objects-video__feature-title">Быстровозводимый ангар для хранения техники</span>
+                    <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
+                        <span class="video-trigger__play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m9 6 10 6-10 6V6Z"/>
+                            </svg>
+                        </span>
+                        <span class="video-trigger__label">Смотреть видео</span>
+                    </button>
+                </span>
+            </a>
+            <a class="objects-video__feature" href="#/videos/warehouse-losino-petrovsky"
+               aria-label="Смотреть видео: Производственный корпус для нефтегазовой отрасли" aria-hidden="true" inert>
+                <img class="objects-video__image" src="../../../static/images/oil-workshop.png" alt="" loading="lazy">
+                <span class="objects-video__shade" aria-hidden="true"></span>
+                <span class="objects-video__feature-content">
+                    <span class="objects-video__feature-title">Производственный корпус для нефтегазовой отрасли</span>
+                    <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
+                        <span class="video-trigger__play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m9 6 10 6-10 6V6Z"/>
+                            </svg>
+                        </span>
+                        <span class="video-trigger__label">Смотреть видео</span>
+                    </button>
+                </span>
+            </a>
+            </div>
         </div>
-        <button class="objects-video__arrow objects-video__arrow--next" type="button" aria-label="Следующее видео"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="m17 9 11 11-11 11"></path></svg></button>
-      </div>
+        <div class="slider-controls slider-controls--dark" aria-label="Навигация по видео">
+            <button class="slider-controls__arrow objects-video__arrow objects-video__arrow--previous" type="button"
+                    aria-label="Предыдущее видео" disabled>
+                <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <path d="m23 9-11 11 11 11"></path>
+                </svg>
+            </button>
+            <div class="slider-controls__pagination objects-video__pagination" aria-label="Слайд 1 из 4">
+                <button class="slider-controls__dot slider-controls__dot--active objects-video__dot is-active" type="button" aria-label="Видео 1"
+                        aria-current="true"></button>
+                <button class="slider-controls__dot objects-video__dot" type="button" aria-label="Видео 2"></button>
+                <button class="slider-controls__dot objects-video__dot" type="button" aria-label="Видео 3"></button>
+                <button class="slider-controls__dot objects-video__dot" type="button" aria-label="Видео 4"></button>
+            </div>
+            <button class="slider-controls__arrow objects-video__arrow objects-video__arrow--next" type="button"
+                    aria-label="Следующее видео">
+                <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <path d="m17 9 11 11-11 11"></path>
+                </svg>
+            </button>
+        </div>
     </div>
-  </section>
+</section>
 
-
-  <section class="objects-drawings" aria-labelledby="objects-drawings-title" data-node-id="1857:30594">
+<section class="objects-drawings" aria-labelledby="objects-drawings-title" data-node-id="1857:30594">
     <h2 class="objects-drawings__title" id="objects-drawings-title">Чертежи</h2>
     <div class="objects-drawings__divider" aria-hidden="true"></div>
-    <div class="objects-drawings__grid">
-      <a class="objects-drawings__card objects-drawings__card--first" href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/b848f.png" target="_blank" rel="noopener noreferrer">
-        <img class="objects-drawings__image" src="../../../static/images/plan_1.png" alt="Чертёж расположения обшивки на здании" loading="lazy">
-        <span class="objects-drawings__caption">Расположение обшивки на здании</span>
-      </a>
-      <a class="objects-drawings__card objects-drawings__card--second" href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/bf9f7.png" target="_blank" rel="noopener noreferrer">
-        <img class="objects-drawings__image" src="../../../static/images/plan_2.png" alt="3D-модель в чертежах с сэндвич-панелями" loading="lazy">
-        <span class="objects-drawings__caption">3D модель в чертежах с сэндвич панелями</span>
-      </a>
-      <a class="objects-drawings__card objects-drawings__card--third" href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/b848f.png" target="_blank" rel="noopener noreferrer">
-        <img class="objects-drawings__image" src="../../../static/images/plan_3.png" alt="Чертёж расположения обшивки на здании" loading="lazy">
-        <span class="objects-drawings__caption">Расположение обшивки на здании</span>
-      </a>
-      <a class="objects-drawings__card objects-drawings__card--fourth" href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/bf9f7.png" target="_blank" rel="noopener noreferrer">
-        <img class="objects-drawings__image" src="../../../static/images/plan_4.png" alt="3D-модель в чертежах с сэндвич-панелями" loading="lazy">
-        <span class="objects-drawings__caption">3D модель в чертежах с сэндвич панелями</span>
-      </a>
+    <div class="objects-drawings__slider">
+        <div class="objects-drawings__viewport">
+            <div class="objects-drawings__grid">
+                <a class="objects-drawings__card"
+                   href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/b848f.png" target="_blank"
+                   rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/plan_1.png"
+                         alt="Чертёж расположения обшивки на здании" loading="lazy">
+                    <span class="objects-drawings__caption">Расположение обшивки на здании</span>
+                </a>
+                <a class="objects-drawings__card"
+                   href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/bf9f7.png" target="_blank"
+                   rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/plan_2.png"
+                         alt="3D-модель в чертежах с сэндвич-панелями" loading="lazy">
+                    <span class="objects-drawings__caption">3D модель в чертежах с сэндвич панелями</span>
+                </a>
+                <a class="objects-drawings__card"
+                   href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/b848f.png" target="_blank"
+                   rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/plan_3.png"
+                         alt="Чертёж расположения обшивки на здании" loading="lazy">
+                    <span class="objects-drawings__caption">Расположение обшивки на здании</span>
+                </a>
+                <a class="objects-drawings__card"
+                   href="https://www.figma.com/api/mcp/asset/ca91a887-a3da-430a-b64c-97ecff670794/bf9f7.png" target="_blank" rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/plan_4.png"
+                         alt="3D-модель в чертежах с сэндвич-панелями" loading="lazy">
+                    <span class="objects-drawings__caption">3D модель в чертежах с сэндвич панелями</span>
+                </a>
+                <a class="objects-drawings__card objects-drawings__card--placeholder"
+                   href="../../../static/images/copter.png" target="_blank" rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/copter.png"
+                         alt="Временное изображение-заглушка для чертежа 5" loading="lazy">
+                    <span class="objects-drawings__caption">Чертёж промышленного объекта — заглушка</span>
+                </a>
+                <a class="objects-drawings__card objects-drawings__card--placeholder"
+                   href="../../../static/images/angar.png" target="_blank" rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/angar.png"
+                         alt="Временное изображение-заглушка для чертежа 6" loading="lazy">
+                    <span class="objects-drawings__caption">Схема быстровозводимого ангара — заглушка</span>
+                </a>
+                <a class="objects-drawings__card objects-drawings__card--placeholder"
+                   href="../../../static/images/ceh.png" target="_blank" rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/ceh.png"
+                         alt="Временное изображение-заглушка для чертежа 7" loading="lazy">
+                    <span class="objects-drawings__caption">Чертёж производственного цеха — заглушка</span>
+                </a>
+                <a class="objects-drawings__card objects-drawings__card--placeholder"
+                   href="../../../static/images/oil-workshop.png" target="_blank" rel="noopener noreferrer">
+                    <img class="objects-drawings__image" src="../../../static/images/oil-workshop.png"
+                         alt="Временное изображение-заглушка для чертежа 8" loading="lazy">
+                    <span class="objects-drawings__caption">Схема промышленного корпуса — заглушка</span>
+                </a>
+            </div>
+        </div>
+        <div class="slider-controls slider-controls--dark" aria-label="Навигация по чертежам">
+            <button class="slider-controls__arrow objects-drawings__arrow objects-drawings__arrow--previous" type="button"
+                    aria-label="Предыдущий чертёж" disabled>
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="m23 9-11 11 11 11"></path>
+                </svg>
+            </button>
+            <div class="slider-controls__pagination objects-drawings__pagination" aria-label="Слайд 1 из 8">
+                <button class="slider-controls__dot slider-controls__dot--active objects-drawings__dot is-active" type="button" aria-label="Чертёж 1" aria-current="true"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 2"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 3"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 4"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 5"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 6"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 7"></button>
+                <button class="slider-controls__dot objects-drawings__dot" type="button" aria-label="Чертёж 8"></button>
+            </div>
+            <button class="slider-controls__arrow objects-drawings__arrow objects-drawings__arrow--next" type="button"
+                    aria-label="Следующий чертёж">
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="m17 9 11 11-11 11"></path>
+                </svg>
+            </button>
+        </div>
     </div>
-    <div class="objects-drawings__navigation" aria-label="Навигация по чертежам">
-      <button class="objects-drawings__arrow objects-drawings__arrow--previous" type="button" aria-label="Предыдущие чертежи" disabled><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m23 9-11 11 11 11"></path></svg></button>
-      <div class="objects-drawings__pagination" aria-label="Слайд 1 из 4">
-        <button class="objects-drawings__dot is-active" type="button" aria-label="Чертежи 1" aria-current="true"></button>
-        <button class="objects-drawings__dot" type="button" aria-label="Чертежи 2"></button>
-        <button class="objects-drawings__dot" type="button" aria-label="Чертежи 3"></button>
-        <button class="objects-drawings__dot" type="button" aria-label="Чертежи 4"></button>
-      </div>
-      <button class="objects-drawings__arrow objects-drawings__arrow--next" type="button" aria-label="Следующие чертежи"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m17 9 11 11-11 11"></path></svg></button>
-    </div>
-  </section>
-
 </section>
