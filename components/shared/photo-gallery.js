@@ -104,7 +104,7 @@ function initPhotoGallery(scope = document) {
       lightboxImage.alt = activePhoto.alt;
 
       if (lightboxCaption) {
-        lightboxCaption.textContent = activePhoto.dataset.caption || activePhoto.alt;
+        lightboxCaption.textContent = activePhoto.dataset.caption || "";
         lightboxCaption.hidden = !lightboxCaption.textContent;
       }
 
