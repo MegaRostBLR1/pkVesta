@@ -1882,7 +1882,7 @@
 
     .objects-map__filters-heading {
         min-height: 48px;
-        padding-bottom: 16px;
+        padding: 8px 0 16px;
     }
 
     .objects-map__filters-title {
@@ -1945,7 +1945,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-content: start;
         gap: 24px 20px;
-        padding: 14px;
     }
 
     .objects-map__range-filter,
