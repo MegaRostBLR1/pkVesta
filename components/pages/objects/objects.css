@@ -2087,6 +2087,14 @@
 
 }
 
+/* До 800px: две карточки в ряд в режиме каталога. */
+@media screen and (max-width: 800px) {
+    .objects-map.is-cards-view .objects-catalog__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .objects-video__track,
     .objects-drawings__grid {
