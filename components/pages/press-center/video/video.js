@@ -1,7 +1,5 @@
 function initVideo() {
   const filterButtons = document.querySelectorAll(".filter-dropdown__button[data-filter-type]");
-  const selected = {};
-
   const closeMenus = (exceptButton = null) => {
     filterButtons.forEach((button) => {
       if (button === exceptButton) return;
@@ -19,7 +17,6 @@ function initVideo() {
   };
 
   filterButtons.forEach((button) => {
-    const type = button.dataset.filterType;
     const menu = document.getElementById(button.getAttribute("aria-controls"));
     const prefix = button.dataset.label ?? (button.querySelector("span")?.textContent.trim() || "");
 
@@ -38,7 +35,6 @@ function initVideo() {
           item.classList.toggle("is-selected", active);
           item.setAttribute("aria-selected", String(active));
         });
-        selected[type] = value;
         syncLabel(button, prefix, value);
         closeMenus();
       });
@@ -78,14 +74,6 @@ function initVideo() {
     checkButtonVisibility();
     window.addEventListener("resize", checkButtonVisibility);
   }
-
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".filter-dropdown")) closeMenus();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenus();
-  });
 
   const mobileFilterButton = document.querySelector(".mob-filter-button");
   const mobileFilterOverlay = document.querySelector("#video-mobile-filter");

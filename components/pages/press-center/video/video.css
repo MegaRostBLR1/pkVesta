@@ -1,3 +1,5 @@
+@import "../press-center.css";
+
 .video-page {
   margin-top: 5px;
 }
@@ -150,13 +152,6 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
-  }
-
-  .video-page__filter-button {
-    min-height: 64px;
-    padding: 18px 24px;
-    border-radius: 20px;
-    font-size: 20px;
   }
 
   .video-page__grid {
