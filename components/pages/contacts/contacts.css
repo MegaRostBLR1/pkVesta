@@ -845,12 +845,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-
-    .contacts-representations__grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-
     /* Restore the regular <=1000px layout after the 1024px-specific rules. */
     .contacts__office-data {
         display: flex;
