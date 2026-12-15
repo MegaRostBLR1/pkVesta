@@ -369,28 +369,18 @@
   }
 
   .contacts__breadcrumbs {
-    justify-content: center;
-    gap: 1.1111rem;
     font-size: 0.7778rem;
     line-height: 1.4444;
   }
 
   .contacts__title {
-    align-self: center;
     font-size: 1.3333rem;
     line-height: 1.3333;
-  }
-
-  .contacts__layout {
-    gap: 0.2222rem;
-    padding: 0.2222rem;
-    border-radius: 0.7778rem;
   }
 
   .contacts__panel {
     gap: 1.1111rem;
     padding: 1rem;
-    border-radius: 1rem;
   }
 
   .contacts__panel-title {
@@ -420,7 +410,6 @@
 
   .contacts__value {
     font-size: 0.7778rem;
-    line-height: 1.5;
   }
 
   .contacts__phone-number {
@@ -533,12 +522,6 @@
   border-radius: 0.5556rem;
   background: #ffffff;
 }
-.contacts-links__social-link img {
-  display: block;
-  width: 1.1111rem;
-  height: 1.1111rem;
-  object-fit: contain;
-}
 @media screen and (max-width: 1600px) {
   .contacts-links__title {
     font-size: 2rem;
@@ -566,8 +549,6 @@
     align-items: stretch;
     gap: 1rem;
     padding: 1.1111rem 0.7778rem;
-    border-radius: 0.5556rem;
-    background: #ffffff;
   }
 
   .contacts-links__title {
@@ -578,22 +559,9 @@
     white-space: nowrap;
   }
 
-  .contacts-links__frame {
-    padding: 0.2222rem;
-    border-radius: 0.7778rem;
-  }
-
   .contacts-links__cards {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.2778rem;
     padding: 0.7778rem;
-    border-radius: 1rem;
-  }
-
-  .contacts-links__card {
-    gap: 0.5556rem;
-    padding: 1.1111rem;
-    border-radius: 0.7778rem;
   }
 
   .contacts-links__label,
@@ -606,18 +574,6 @@
     font-size: 1rem;
   }
 
-  .contacts-links__socials {
-    gap: 0.5556rem;
-  }
-
-  .contacts-links__social-link {
-    padding: 0.3333rem 0.4444rem;
-  }
-
-  .contacts-links__social-link img {
-    width: 1.1111rem;
-    height: 1.1111rem;
-  }
 }
 
 .contacts-representations {
@@ -873,7 +829,6 @@
   }
 
   .contacts-representations__contacts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px;
   }
 
@@ -913,18 +868,9 @@
   }
 }
 
-@media screen and (max-width: 1300px) {
-  .contacts-representations__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+
 
 @media screen and (max-width: 1100px) {
-  .contacts-representations {
-    gap: 30px;
-    padding: 40px;
-    border-radius: 20px;
-  }
 
   .contacts-representations__title {
     font-size: 24px;
@@ -933,8 +879,6 @@
 
   .contacts-representations__filter {
     min-height: 54px;
-    padding: 14px 18px;
-    border-radius: 14px;
     font-size: 16px;
     line-height: 25.6px;
   }
@@ -943,98 +887,16 @@
     font-size: 18px;
     line-height: 1.5;
     white-space: normal;
-    text-align: center;
-  }
-
-  .contacts-representations__frame {
-    padding: 4px;
-    border-radius: 14px;
-  }
-
-  .contacts-representations__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    padding: 14px;
-    border-radius: 18px;
-  }
-
-  .contacts-representations__card {
-    gap: 20px;
-    padding: 20px;
-    border-radius: 14px;
-  }
-
-  .contacts-representations__card-title {
-    font-size: 18px;
-    line-height: 27px;
-  }
-
-  .contacts-representations__address {
-    font-size: 15px;
-    line-height: 22.5px;
-  }
-
-  .contacts-representations__contacts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-  }
-
-  .contacts-representations__contact {
-    gap: 4px;
-    padding: 14px 18px;
-    border-radius: 14px;
-    font-size: 14px;
-    line-height: 22.4px;
-  }
-
-  .contacts-representations__contact strong {
-    font-size: 14px;
-  }
-
-  .contacts-representations__contact span {
-    font-size: 12px;
   }
 
   .contacts-representations__more {
-    gap: 14px;
     font-size: 20px;
     line-height: 28px;
   }
 
-  .contacts-representations__more svg {
-    width: 24px;
-    height: 24px;
-  }
 }
 
 @media screen and (max-width: 1000px) {
-  .contacts-representations {
-    gap: 30px;
-    padding: 40px;
-    border-radius: 20px;
-  }
-
-  .contacts-representations__title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .contacts-representations__filter {
-    min-height: 54px;
-    padding: 14px 18px;
-    border-radius: 14px;
-    font-size: 16px;
-    line-height: 25.6px;
-  }
-
-  .contacts-representations__hotline {
-    font-size: 18px;
-  }
-
-  .contacts-representations__frame {
-    padding: 4px;
-    border-radius: 14px;
-  }
 
   .contacts-representations__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1060,7 +922,6 @@
   }
 
   .contacts-representations__contacts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.2778rem;
   }
 
@@ -1080,12 +941,6 @@
     font-size: 0.6667rem;
   }
 
-  .contacts-representations__more {
-    gap: 14px;
-    font-size: 20px;
-    line-height: 28px;
-  }
-
   .contacts-representations__more svg {
     width: 1.3333rem;
     height: 1.3333rem;
@@ -1095,21 +950,15 @@
 @media screen and (max-width: 680px) {
   .contacts-representations {
     margin-top: 1rem;
-    align-items: center;
     gap: 18px;
     padding: 20px 14px;
-    border-radius: 20px;
   }
 
   .contacts-representations__title {
     width: 100%;
-    font-size: 24px;
-    line-height: 32px;
-    text-align: center;
   }
 
   .contacts-representations__filters {
-    display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-self: stretch;
@@ -1124,7 +973,6 @@
     flex: 0 0 auto;
     min-height: 0;
     padding: 12px 18px;
-    border-radius: 14px;
     font-size: 14px;
     line-height: 22.4px;
     white-space: nowrap;
@@ -1139,8 +987,6 @@
 
   .contacts-representations__frame {
     align-self: stretch;
-    padding: 4px;
-    border-radius: 14px;
   }
 
   .contacts-representations__grid {
@@ -1173,7 +1019,6 @@
   }
 
   .contacts-representations__contact {
-    justify-content: center;
     gap: 4px;
     min-height: 48px;
     padding: 14px 11px;
@@ -1193,7 +1038,6 @@
   }
 
   .contacts-representations__more {
-    gap: 14px;
     font-size: 18px;
     line-height: 25.2px;
   }
