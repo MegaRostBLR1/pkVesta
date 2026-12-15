@@ -1,3 +1,11 @@
+/* ========================================
+   CONTACTS PAGE — STYLES GROUPED BY SECTION
+======================================== */
+
+/* ========================================
+   CONTACTS
+======================================== */
+
 .contacts {
     padding: 2.2222rem;
     border-radius: 1.1111rem;
@@ -257,6 +265,204 @@
     border: 0;
 }
 
+/* Responsive rules are ordered from the widest breakpoint to the narrowest. */
+
+/* Responsive: wide desktop and intermediate layouts. */
+@media screen and (max-width: 1500px) {
+
+    .contacts__requisites {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contacts__download {
+        min-height: 6rem;
+    }
+
+    .contacts__phone-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contacts__phone-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Figma tablet layouts: 1024px references. */
+@media screen and (max-width: 1100px) {
+
+    .contacts__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contacts__office-data {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 0.2778rem;
+    }
+
+    .contacts__requisite .contacts__label {
+        font-size: 1rem;
+    }
+
+    .contacts__requisite .contacts__value {
+        font-size: 0.8889rem;
+    }
+
+    .contacts__phone-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .contacts__phone-card:last-child {
+        grid-column: auto;
+    }
+
+    .contacts__visual {
+        min-height: 33.3333rem;
+    }
+
+    .contacts__map {
+        min-height: 33.3333rem;
+    }
+}
+
+/* Responsive: <=1000px overrides for tablet and smaller screens. */
+@media screen and (max-width: 1000px) {
+
+    .contacts {
+        padding: 1.3333rem;
+    }
+
+    .contacts__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts__visual {
+        min-height: 24rem;
+    }
+
+    .contacts__map {
+        min-height: 24rem;
+    }
+
+    .contacts__phone-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Restore the regular <=1000px layout after the 1024px-specific rules. */
+    .contacts__office-data {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6667rem;
+    }
+
+    .contacts__phone-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Figma 1857:104076 — compact contact layout. */
+@media screen and (max-width: 680px) {
+
+
+    .contacts {
+        padding: 2.2222rem 0.5556rem;
+    }
+
+    .contacts__container {
+        gap: 1rem;
+    }
+
+    .contacts__breadcrumbs {
+        justify-content: center;
+        gap: 1.1111rem;
+        font-size: 0.7778rem;
+        line-height: 1.4444;
+    }
+
+    .contacts__title {
+        align-self: center;
+        font-size: 1.3333rem;
+        line-height: 1.3333;
+    }
+
+    .contacts__layout {
+        gap: 0.2222rem;
+        padding: 0.2222rem;
+        border-radius: 0.7778rem;
+    }
+
+    .contacts__panel {
+        gap: 1.1111rem;
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .contacts__panel-title {
+        font-size: 0.8889rem;
+        line-height: 1.5556;
+    }
+
+    .contacts__office-data {
+        gap: 0.2778rem;
+    }
+
+    .contacts__address-card,
+    .contacts__requisite,
+    .contacts__phone-card {
+        padding: 1.1111rem;
+    }
+
+    .contacts__requisites,
+    .contacts__phone-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2778rem;
+    }
+
+    .contacts__label {
+        font-size: 0.8889rem;
+    }
+
+    .contacts__value {
+        font-size: 0.7778rem;
+        line-height: 1.5;
+    }
+
+    .contacts__phone-number {
+        font-size: 0.8889rem;
+    }
+
+    .contacts__phones {
+        gap: 1.1111rem;
+    }
+
+    .contacts__visual {
+        min-height: 33.3333rem;
+    }
+
+    .contacts__map {
+        min-height: 33.3333rem;
+    }
+
+    .contacts__phone-card:last-child {
+        grid-column: auto;
+    }
+}
+
+/* Responsive: narrow mobile adjustments. */
+@media screen and (max-width: 480px) {
+
+    .contacts__phone-card {
+        padding: 1.1111rem;
+    }
+}
+
+/* ========================================
+   CONTACTS LINKS
+======================================== */
+
+
+
 .contacts-links {
     display: flex;
     flex-direction: column;
@@ -343,6 +549,133 @@
     height: 1.1111rem;
     object-fit: contain;
 }
+
+/* Figma 1857:103685 — 1440px representations layout. */
+@media screen and (max-width: 1440px) {
+
+    .contacts-links__title {
+        font-size: 2rem;
+        line-height: 2.4444rem;
+    }
+
+    .contacts-links__value {
+        font-size: 1rem;
+    }
+}
+
+/* Responsive: <=1300px layouts. */
+@media screen and (max-width: 1300px) {
+
+
+    .contacts-links {
+        gap: 1.3333rem;
+    }
+
+    .contacts-links__title {
+        font-size: 2rem;
+        line-height: 2.4444rem;
+    }
+
+    .contacts-links__cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Figma tablet layouts: 1024px references. */
+@media screen and (max-width: 1100px) {
+
+
+    .contacts-links {
+        gap: 1.6667rem;
+        padding: 2.2222rem;
+        border-radius: 1.1111rem;
+    }
+
+    .contacts-links__title {
+        font-size: 1.3333rem;
+        line-height: 1.7778rem;
+    }
+
+    .contacts-links__cards {
+        gap: 0.2778rem;
+        padding: 1.8333rem 1.3333rem;
+    }
+
+    .contacts-links__card {
+        padding: 1.1111rem;
+    }
+}
+
+/* Figma 1857:104076 — compact contact layout. */
+@media screen and (max-width: 680px) {
+    .contacts-links {
+        margin-top: 1rem;
+    }
+
+
+    .contacts-links {
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1.1111rem 0.7778rem;
+        border-radius: 0.5556rem;
+        background: #FFFFFF;
+    }
+
+    .contacts-links__title {
+        align-self: center;
+        max-width: 100%;
+        font-size: 1.1111rem;
+        line-height: 1.5556rem;
+        white-space: nowrap;
+    }
+
+    .contacts-links__frame {
+        padding: 0.2222rem;
+        border-radius: 0.7778rem;
+    }
+
+    .contacts-links__cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2778rem;
+        padding: 0.7778rem;
+        border-radius: 1rem;
+    }
+
+    .contacts-links__card {
+        gap: 0.5556rem;
+        padding: 1.1111rem;
+        border-radius: 0.7778rem;
+    }
+
+    .contacts-links__label,
+    .contacts-links__value {
+        font-size: 0.8889rem;
+        line-height: 1.5;
+    }
+
+    .contacts-links__card--social .contacts-links__label {
+        font-size: 1rem;
+    }
+
+    .contacts-links__socials {
+        gap: 0.5556rem;
+    }
+
+    .contacts-links__social-link {
+        padding: 0.3333rem 0.4444rem;
+    }
+
+    .contacts-links__social-link img {
+        width: 1.1111rem;
+        height: 1.1111rem;
+    }
+}
+
+/* ========================================
+   CONTACTS REPRESENTATIONS
+======================================== */
+
+
 
 .contacts-representations {
     display: flex;
@@ -539,37 +872,9 @@
     display: none;
 }
 
-/* Responsive rules are ordered from the widest breakpoint to the narrowest. */
-
-/* Responsive: wide desktop and intermediate layouts. */
-@media screen and (max-width: 1500px) {
-    .contacts__requisites {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .contacts__download {
-        min-height: 6rem;
-    }
-
-    .contacts__phone-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .contacts__phone-card:last-child {
-        grid-column: 1 / -1;
-    }
-}
-
 /* Figma 1857:103685 — 1440px representations layout. */
 @media screen and (max-width: 1440px) {
-    .contacts-links__title {
-        font-size: 2rem;
-        line-height: 2.4444rem;
-    }
 
-    .contacts-links__value {
-        font-size: 1rem;
-    }
     .contacts-representations {
         gap: 30px;
         padding: 40px;
@@ -661,60 +966,15 @@
 
 /* Responsive: <=1300px layouts. */
 @media screen and (max-width: 1300px) {
+
     .contacts-representations__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .contacts-links {
-        gap: 1.3333rem;
-    }
-
-    .contacts-links__title {
-        font-size: 2rem;
-        line-height: 2.4444rem;
-    }
-
-    .contacts-links__cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 /* Figma tablet layouts: 1024px references. */
 @media screen and (max-width: 1100px) {
-    .contacts__layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
 
-    .contacts__office-data {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-        gap: 0.2778rem;
-    }
-
-    .contacts__requisite .contacts__label {
-        font-size: 1rem;
-    }
-
-    .contacts__requisite .contacts__value {
-        font-size: 0.8889rem;
-    }
-
-    .contacts__phone-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .contacts__phone-card:last-child {
-        grid-column: auto;
-    }
-
-    .contacts__visual {
-        min-height: 33.3333rem;
-    }
-
-    .contacts__map {
-        min-height: 33.3333rem;
-    }
 
     .contacts-representations {
         gap: 30px;
@@ -801,60 +1061,11 @@
         width: 24px;
         height: 24px;
     }
-
-    .contacts-links {
-        gap: 1.6667rem;
-        padding: 2.2222rem;
-        border-radius: 1.1111rem;
-    }
-
-    .contacts-links__title {
-        font-size: 1.3333rem;
-        line-height: 1.7778rem;
-    }
-
-    .contacts-links__cards {
-        gap: 0.2778rem;
-        padding: 1.8333rem 1.3333rem;
-    }
-
-    .contacts-links__card {
-        padding: 1.1111rem;
-    }
 }
 
 /* Responsive: <=1000px overrides for tablet and smaller screens. */
 @media screen and (max-width: 1000px) {
-    .contacts {
-        padding: 1.3333rem;
-    }
 
-    .contacts__layout {
-        grid-template-columns: 1fr;
-    }
-
-    .contacts__visual {
-        min-height: 24rem;
-    }
-
-    .contacts__map {
-        min-height: 24rem;
-    }
-
-    .contacts__phone-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Restore the regular <=1000px layout after the 1024px-specific rules. */
-    .contacts__office-data {
-        display: flex;
-        flex-direction: column;
-        gap: 1.6667rem;
-    }
-
-    .contacts__phone-card:last-child {
-        grid-column: 1 / -1;
-    }
 
     .contacts-representations {
         gap: 30px;
@@ -938,160 +1149,18 @@
         width: 1.3333rem;
         height: 1.3333rem;
     }
-
 }
 
 /* Figma 1857:104076 — compact contact layout. */
 @media screen and (max-width: 680px) {
-    .contacts-links,
     .contacts-representations {
         margin-top: 1rem;
-    }
-
-    .contacts {
-        padding: 2.2222rem 0.5556rem;
-    }
-
-    .contacts__container {
-        gap: 1rem;
-    }
-
-    .contacts__breadcrumbs {
-        justify-content: center;
-        gap: 1.1111rem;
-        font-size: 0.7778rem;
-        line-height: 1.4444;
-    }
-
-    .contacts__title {
-        align-self: center;
-        font-size: 1.3333rem;
-        line-height: 1.3333;
-    }
-
-    .contacts__layout {
-        gap: 0.2222rem;
-        padding: 0.2222rem;
-        border-radius: 0.7778rem;
-    }
-
-    .contacts__panel {
-        gap: 1.1111rem;
-        padding: 1rem;
-        border-radius: 1rem;
-    }
-
-    .contacts__panel-title {
-        font-size: 0.8889rem;
-        line-height: 1.5556;
-    }
-
-    .contacts__office-data {
-        gap: 0.2778rem;
-    }
-
-    .contacts__address-card,
-    .contacts__requisite,
-    .contacts__phone-card {
-        padding: 1.1111rem;
-    }
-
-    .contacts__requisites,
-    .contacts__phone-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.2778rem;
-    }
-
-    .contacts__label {
-        font-size: 0.8889rem;
-    }
-
-    .contacts__value {
-        font-size: 0.7778rem;
-        line-height: 1.5;
-    }
-
-    .contacts__phone-number {
-        font-size: 0.8889rem;
-    }
-
-    .contacts__phones {
-        gap: 1.1111rem;
-    }
-
-    .contacts__visual {
-        min-height: 33.3333rem;
-    }
-
-    .contacts__map {
-        min-height: 33.3333rem;
-    }
-
-    .contacts__phone-card:last-child {
-        grid-column: auto;
-    }
-
-
-    .contacts-links {
-        align-items: stretch;
-        gap: 1rem;
-        padding: 1.1111rem 0.7778rem;
-        border-radius: 0.5556rem;
-        background: #FFFFFF;
-    }
-
-    .contacts-links__title {
-        align-self: center;
-        max-width: 100%;
-        font-size: 1.1111rem;
-        line-height: 1.5556rem;
-        white-space: nowrap;
-    }
-
-    .contacts-links__frame {
-        padding: 0.2222rem;
-        border-radius: 0.7778rem;
-    }
-
-    .contacts-links__cards {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.2778rem;
-        padding: 0.7778rem;
-        border-radius: 1rem;
-    }
-
-    .contacts-links__card {
-        gap: 0.5556rem;
-        padding: 1.1111rem;
-        border-radius: 0.7778rem;
-    }
-
-    .contacts-links__label,
-    .contacts-links__value {
-        font-size: 0.8889rem;
-        line-height: 1.5;
-    }
-
-    .contacts-links__card--social .contacts-links__label {
-        font-size: 1rem;
-    }
-
-    .contacts-links__socials {
-        gap: 0.5556rem;
-    }
-
-    .contacts-links__social-link {
-        padding: 0.3333rem 0.4444rem;
-    }
-
-    .contacts-links__social-link img {
-        width: 1.1111rem;
-        height: 1.1111rem;
     }
 }
 
 /* Figma 1857:104198 — mobile representations layout. */
 @media screen and (max-width: 600px) {
+
     .contacts-representations {
         align-items: center;
         gap: 18px;
@@ -1199,12 +1268,5 @@
     .contacts-representations__more svg {
         width: 24px;
         height: 24px;
-    }
-}
-
-/* Responsive: narrow mobile adjustments. */
-@media screen and (max-width: 480px) {
-    .contacts__phone-card {
-        padding: 1.1111rem;
     }
 }
