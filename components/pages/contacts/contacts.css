@@ -775,24 +775,31 @@
   transition: transform 0.2s ease;
 }
 
-.contacts-representations__more.is-expanded svg {
+.contacts-representations__more[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 
+/* Карточки другой страны (фильтр выставляет атрибут hidden) */
 .contacts-representations__card[hidden] {
   display: none;
 }
 
-.contacts-representations__more[hidden] {
+/*
+ * Лимит карточек в свернутом виде: десктоп — 6, планшет (≤1440px) — 4, мобилка (≤680px) — 2.
+ * "of ...:not([hidden])" считает только карточки, оставшиеся после фильтра,
+ * поэтому лимит всегда относится к текущему табу.
+ * Кнопка "Показать еще" показывается, только если есть карточка сверх лимита.
+ */
+.contacts-representations:not(.is-expanded)
+  .contacts-representations__card:nth-child(n + 7 of .contacts-representations__card:not([hidden])) {
   display: none;
 }
 
-.contacts-representations:has(.contacts-representations__card.is-overflow) .contacts-representations__more {
+.contacts-representations:has(
+    .contacts-representations__card:nth-child(n + 7 of .contacts-representations__card:not([hidden]))
+  )
+  .contacts-representations__more {
   display: inline-flex;
-}
-
-.contacts-representations:not(.is-expanded) .contacts-representations__card.is-overflow {
-  display: none;
 }
 
 @media screen and (max-width: 1600px) {
@@ -819,12 +826,16 @@
     line-height: 1.7222rem;
   }
 
-  .contacts-representations:has(.contacts-representations__card.is-overflow-compact) .contacts-representations__more {
-    display: inline-flex;
+  .contacts-representations:not(.is-expanded)
+    .contacts-representations__card:nth-child(n + 5 of .contacts-representations__card:not([hidden])) {
+    display: none;
   }
 
-  .contacts-representations:not(.is-expanded) .contacts-representations__card.is-overflow-compact {
-    display: none;
+  .contacts-representations:has(
+      .contacts-representations__card:nth-child(n + 5 of .contacts-representations__card:not([hidden]))
+    )
+    .contacts-representations__more {
+    display: inline-flex;
   }
 }
 
@@ -872,9 +883,12 @@
   .contacts-representations__filters {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    align-self: stretch;
-    width: 100%;
+    max-width: 100%;
     min-width: 0;
+    scrollbar-width: none;
+  }
+  .contacts-representations__filters::-webkit-scrollbar {
+    display: none;
   }
 
   .contacts-representations__filter {
@@ -927,5 +941,17 @@
   .contacts-representations__more {
     font-size: 1rem;
     line-height: 1.4rem;
+  }
+
+  .contacts-representations:not(.is-expanded)
+    .contacts-representations__card:nth-child(n + 3 of .contacts-representations__card:not([hidden])) {
+    display: none;
+  }
+
+  .contacts-representations:has(
+      .contacts-representations__card:nth-child(n + 3 of .contacts-representations__card:not([hidden]))
+    )
+    .contacts-representations__more {
+    display: inline-flex;
   }
 }
