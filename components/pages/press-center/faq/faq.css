@@ -327,8 +327,8 @@
   }
 }
 
-@media screen and (max-width: 680px) {
-.press-faq {
+  @media screen and (max-width: 680px) {
+  .press-faq {
     padding: 20px 10px;
     border-radius: 0 0 30px 30px;
   }
@@ -362,7 +362,7 @@
     line-height: 22px;
   }
 
-.press-faq-content {
+  .press-faq-content {
     padding: 20px 14px;
   }
 
@@ -412,7 +412,7 @@
   .press-faq-item__text {
     gap: 14px;
   }
-}
+  }
 
 @media (prefers-reduced-motion: reduce) {
   .press-faq__category {
