@@ -57,6 +57,33 @@ const PRESS_CENTER_FILTER_LABELS = {
   segments: "Сегменты:",
   technology: "Технология:"
 };
+const PRESS_NEWS_FILTER_OPTIONS = {
+  months: [
+    { value: "Январь", label: "Январь (29)" },
+    { value: "Февраль", label: "Февраль (29)" },
+    { value: "Март", label: "Март (29)" },
+    { value: "Апрель", label: "Апрель (29)" },
+    { value: "Май", label: "Май (29)" },
+    { value: "Июнь", label: "Июнь (29)" },
+    { value: "Июль", label: "Июль (29)" },
+    { value: "Август", label: "Август (29)" },
+    { value: "Сентябрь", label: "Сентябрь (29)" }
+  ],
+  years: ["2026", "2025", "2024", "2023"]
+};
+const PRESS_NEWS_MOBILE_FILTER_OPTIONS = {
+  months: [
+    ...PRESS_NEWS_FILTER_OPTIONS.months,
+    { value: "Октябрь", label: "Октябрь (29)" },
+    { value: "Ноябрь", label: "Ноябрь (29)" },
+    { value: "Декабрь", label: "Декабрь (29)" }
+  ],
+  years: Array.from({ length: 24 }, (_, index) => String(2003 + index))
+};
+const PRESS_NEWS_FILTER_LABELS = {
+  months: "По месяцам:",
+  years: "По годам:"
+};
 
 function initPressCenterFilters() {
   const root = document.querySelector("[data-press-center-filters]");
@@ -64,8 +91,17 @@ function initPressCenterFilters() {
   root.dataset.initialized = "true";
 
   const page = root.dataset.page || "press-center";
+  const isNewsPage = page === "news";
+  const filterOptions = isNewsPage ? PRESS_NEWS_FILTER_OPTIONS : PRESS_CENTER_FILTER_OPTIONS;
+  const mobileFilterOptions = isNewsPage ? PRESS_NEWS_MOBILE_FILTER_OPTIONS : filterOptions;
+  const filterLabels = isNewsPage ? PRESS_NEWS_FILTER_LABELS : PRESS_CENTER_FILTER_LABELS;
+  const mobileGroupLabels = isNewsPage
+    ? { months: "Месяц:", years: "По годам:" }
+    : filterLabels;
   const overlayId = page + "-mobile-filter";
-  const selected = Object.fromEntries(Object.keys(PRESS_CENTER_FILTER_OPTIONS).map((type) => [type, ""]));
+  const selected = Object.fromEntries(
+    Object.keys(filterOptions).map((type) => [type, isNewsPage ? (type === "months" ? "Январь" : "2026") : ""])
+  );
   let previousFocus = null;
 
   const make = (tag, className, text) => {
@@ -86,8 +122,12 @@ function initPressCenterFilters() {
     return svg;
   };
 
-  const makeOption = (value, mobile = false, active = false) => {
-    const option = make("button", mobile ? "mob-filter-dialog__option" : "filter-dropdown__option", value);
+  const getOptionValue = (option) => (typeof option === "string" ? option : option.value);
+  const getOptionLabel = (option) => (typeof option === "string" ? option : option.label);
+
+  const makeOption = (item, mobile = false, active = false) => {
+    const value = getOptionValue(item);
+    const option = make("button", mobile ? "mob-filter-dialog__option" : "filter-dropdown__option", getOptionLabel(item));
     option.type = "button";
     option.dataset.filterValue = value;
     if (mobile) option.setAttribute("aria-pressed", String(active));
@@ -112,22 +152,25 @@ function initPressCenterFilters() {
   bar.append(mobileButton);
 
   const controls = make("div", "press-center-filters__controls");
-  Object.entries(PRESS_CENTER_FILTER_OPTIONS).forEach(([type, options]) => {
+  Object.entries(filterOptions).forEach(([type, options]) => {
     const dropdown = make("div", "filter-dropdown");
     const button = make("button", "filter-dropdown__button");
     button.type = "button";
     button.dataset.filterType = type;
-    button.dataset.label = PRESS_CENTER_FILTER_LABELS[type];
+    button.dataset.label = filterLabels[type];
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-controls", page + "-filter-" + type);
-    button.append(make("span", "", PRESS_CENTER_FILTER_LABELS[type]), makeIcon());
+    button.append(make("span", "", filterLabels[type]), makeIcon());
 
     const menu = make("div", "filter-dropdown__menu");
     menu.id = page + "-filter-" + type;
     menu.setAttribute("role", "listbox");
-    menu.setAttribute("aria-label", "Выберите " + PRESS_CENTER_FILTER_LABELS[type].replace(":", "").toLowerCase());
+    menu.setAttribute("aria-label", "Выберите " + filterLabels[type].replace(":", "").toLowerCase());
     menu.hidden = true;
-    ["Все", ...options].forEach((value) => menu.append(makeOption(value, false, value === "Все")));
+    ["Все", ...options].forEach((item) => {
+      const value = getOptionValue(item);
+      menu.append(makeOption(item, false, value === (selected[type] || "Все")));
+    });
     dropdown.append(button, menu);
     controls.append(dropdown);
   });
@@ -144,7 +187,7 @@ function initPressCenterFilters() {
   dialog.tabIndex = -1;
 
   const header = make("div", "mob-filter-dialog__header");
-  header.append(make("div", "mob-filter-dialog__title", "Фильтр"));
+  header.append(make("div", "mob-filter-dialog__title", isNewsPage ? "Показывать:" : "Фильтр"));
   const closeButton = make("button", "mob-filter-dialog__close");
   closeButton.type = "button";
   closeButton.setAttribute("aria-label", "Закрыть фильтр");
@@ -153,16 +196,16 @@ function initPressCenterFilters() {
   dialog.append(header);
 
   const content = make("div", "mob-filter-dialog__content");
-  Object.entries(PRESS_CENTER_FILTER_OPTIONS).forEach(([type, options]) => {
+  Object.entries(mobileFilterOptions).forEach(([type, options]) => {
     const group = make("div", "mob-filter-dialog__group");
-    const title = make("div", "mob-filter-dialog__group-title", PRESS_CENTER_FILTER_LABELS[type]);
+    const title = make("div", "mob-filter-dialog__group-title", mobileGroupLabels[type]);
     title.id = page + "-mobile-" + type + "-title";
     group.setAttribute("role", "group");
     group.setAttribute("aria-labelledby", title.id);
 
     const list = make("div", "mob-filter-dialog__list");
     list.dataset.filterList = type;
-    options.forEach((value) => list.append(makeOption(value, true)));
+    options.forEach((item) => list.append(makeOption(item, true, getOptionValue(item) === selected[type])));
 
     const more = make("button", "mob-filter-dialog__show-more");
     more.type = "button";
@@ -185,7 +228,7 @@ function initPressCenterFilters() {
     const value = selected[type];
     const button = root.querySelector('.filter-dropdown__button[data-filter-type="' + type + '"]');
     const label = button?.querySelector("span");
-    if (label) label.textContent = PRESS_CENTER_FILTER_LABELS[type] + (value ? " " + value : "");
+    if (label) label.textContent = filterLabels[type] + (value ? " " + value : "");
 
     button?.nextElementSibling?.querySelectorAll(".filter-dropdown__option").forEach((option) => {
       const active = option.dataset.filterValue === (value || "Все");
