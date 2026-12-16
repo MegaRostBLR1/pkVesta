@@ -38,6 +38,18 @@ function initFaq() {
 
     accordionButton.addEventListener("click", () => {
       const isExpanded = accordionButton.getAttribute("aria-expanded") === "true";
+
+      if (!isExpanded) {
+        faqContent.querySelectorAll(".accordion__btn").forEach((itemButton) => {
+          if (itemButton === accordionButton) return;
+
+          itemButton.setAttribute("aria-expanded", "false");
+
+          const itemBody = document.getElementById(itemButton.getAttribute("aria-controls"));
+          if (itemBody) itemBody.hidden = true;
+        });
+      }
+
       accordionButton.setAttribute("aria-expanded", String(!isExpanded));
       accordionBody.hidden = isExpanded;
     });
