@@ -2,7 +2,7 @@
   padding: 2.2222rem;
   border-radius: 1.1111rem;
   background: #ffffff;
-  margin: 0 0.2778rem 0.2778rem;
+  margin: 0 5px 5px;
 }
 
 .contacts__container {
@@ -566,7 +566,7 @@
   align-items: center;
   gap: 1.6667rem;
   min-width: 0;
-  margin: 0 5px 5px;
+  margin: 0 0.2778rem 0.2778rem;
   padding: 2.2222rem;
   border-radius: 1.1111rem;
   background: #ffffff;
