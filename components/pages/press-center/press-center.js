@@ -167,7 +167,8 @@ function initPressCenterFilters() {
     menu.setAttribute("role", "listbox");
     menu.setAttribute("aria-label", "Выберите " + filterLabels[type].replace(":", "").toLowerCase());
     menu.hidden = true;
-    ["Все", ...options].forEach((item) => {
+    const desktopOptions = isNewsPage ? options : ["Все", ...options];
+    desktopOptions.forEach((item) => {
       const value = getOptionValue(item);
       menu.append(makeOption(item, false, value === (selected[type] || "Все")));
     });
