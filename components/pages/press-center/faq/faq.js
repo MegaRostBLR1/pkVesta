@@ -15,8 +15,8 @@ function initFaq() {
     .filter((panel) => panel !== allPanel)
     .flatMap((panel) => Array.from(panel.querySelectorAll(".press-faq-group")))
     .sort((first, second) => {
-      const firstIsCompany = first.id === "press-faq-group-factory";
-      const secondIsCompany = second.id === "press-faq-group-factory";
+      const firstIsCompany = first.classList.contains("press-company-faq-group");
+      const secondIsCompany = second.classList.contains("press-company-faq-group");
       return Number(firstIsCompany) - Number(secondIsCompany);
     });
 
