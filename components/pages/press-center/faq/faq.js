@@ -1,69 +1,102 @@
 function initFaq() {
   const faq = document.querySelector(".press-faq");
-  const faqContent = document.querySelector(".press-faq-content");
-
-  if (!faq || !faqContent || faqContent.dataset.initialized === "true") return;
-  faqContent.dataset.initialized = "true";
+  if (!faq || faq.dataset.initialized === "true") return;
+  faq.dataset.initialized = "true";
 
   const categories = faq.querySelectorAll(".press-faq__category");
-  const groups = faqContent.querySelectorAll(".press-faq-group");
-  const items = faqContent.querySelectorAll(".press-faq-item");
+  const panels = document.querySelectorAll(".press-faq-content");
+  const allPanel = document.querySelector('.press-faq-content[data-category="all"]');
+
+  if (!allPanel) return;
+
+  const allContent = allPanel.querySelector(".press-faq-content__inner");
+
+  panels.forEach((panel) => {
+    if (panel === allPanel) return;
+
+    panel.querySelectorAll(".press-faq-group").forEach((group, groupIndex) => {
+      const clone = group.cloneNode(true);
+      const idMap = new Map();
+
+      clone.querySelectorAll("[id]").forEach((element) => {
+        const newId = `all-${element.id}-${groupIndex}`;
+        idMap.set(element.id, newId);
+        element.id = newId;
+      });
+
+      clone.querySelectorAll("[aria-controls], [aria-labelledby]").forEach((element) => {
+        ["aria-controls", "aria-labelledby"].forEach((attribute) => {
+          const value = element.getAttribute(attribute);
+          if (!value) return;
+
+          const updatedValue = value
+            .split(/\s+/)
+            .map((id) => idMap.get(id) || id)
+            .join(" ");
+
+          element.setAttribute(attribute, updatedValue);
+        });
+      });
+
+      allContent.append(clone);
+    });
+  });
+
+  function closeAllAnswers(exceptButton = null) {
+    document.querySelectorAll(".press-faq-content .accordion__btn").forEach((button) => {
+      if (button === exceptButton) return;
+
+      button.setAttribute("aria-expanded", "false");
+      const answer = document.getElementById(button.getAttribute("aria-controls"));
+      if (answer) answer.hidden = true;
+    });
+  }
 
   categories.forEach((category) => {
     category.addEventListener("click", () => {
+      const selectedCategory = category.dataset.category;
+
       categories.forEach((item) => {
         const isActive = item === category;
         item.classList.toggle("is-active", isActive);
         item.setAttribute("aria-pressed", String(isActive));
       });
 
-      const selectedCategory = category.dataset.category;
-      items.forEach((item) => {
-        const itemCategories = (item.dataset.categories || "").split(/\s+/);
-        item.hidden = selectedCategory !== "all" && !itemCategories.includes(selectedCategory);
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.category !== selectedCategory;
       });
 
-      groups.forEach((group) => {
-        group.hidden = !group.querySelector(".press-faq-item:not([hidden])");
-      });
+      closeAllAnswers();
     });
   });
 
-  faqContent.querySelectorAll(".accordion__btn").forEach((accordionButton) => {
-    if (accordionButton.dataset.initialized === "true") return;
-    accordionButton.dataset.initialized = "true";
+  panels.forEach((panel) => {
+    panel.addEventListener("click", (event) => {
+      const accordionButton = event.target.closest(".accordion__btn");
 
-    const accordionBody = document.getElementById(accordionButton.getAttribute("aria-controls"));
-    if (!accordionBody) return;
+      if (accordionButton && panel.contains(accordionButton)) {
+        const isExpanded = accordionButton.getAttribute("aria-expanded") === "true";
 
-    accordionButton.addEventListener("click", () => {
-      const isExpanded = accordionButton.getAttribute("aria-expanded") === "true";
+        if (!isExpanded) closeAllAnswers(accordionButton);
 
-      if (!isExpanded) {
-        faqContent.querySelectorAll(".accordion__btn").forEach((itemButton) => {
-          if (itemButton === accordionButton) return;
-
-          itemButton.setAttribute("aria-expanded", "false");
-
-          const itemBody = document.getElementById(itemButton.getAttribute("aria-controls"));
-          if (itemBody) itemBody.hidden = true;
-        });
+        accordionButton.setAttribute("aria-expanded", String(!isExpanded));
+        const answer = document.getElementById(accordionButton.getAttribute("aria-controls"));
+        if (answer) answer.hidden = isExpanded;
+        return;
       }
 
-      accordionButton.setAttribute("aria-expanded", String(!isExpanded));
-      accordionBody.hidden = isExpanded;
-    });
-  });
+      const showMoreButton = event.target.closest(".press-faq-item__show-more");
 
-  faqContent.querySelectorAll(".press-faq-item__show-more").forEach((button) => {
-    button.addEventListener("click", () => {
-      const item = button.closest(".press-faq-item");
-      if (!item) return;
+      if (showMoreButton && panel.contains(showMoreButton)) {
+        const item = showMoreButton.closest(".press-faq-item");
+        if (!item) return;
 
-      const isExpanded = item.classList.toggle("press-faq-item--show-all");
-      button.setAttribute("aria-expanded", String(isExpanded));
-      const label = button.querySelector("span");
-      if (label) label.textContent = isExpanded ? "Скрыть" : "Показать еще";
+        const isExpanded = item.classList.toggle("press-faq-item--show-all");
+        showMoreButton.setAttribute("aria-expanded", String(isExpanded));
+
+        const label = showMoreButton.querySelector("span");
+        if (label) label.textContent = isExpanded ? "Скрыть" : "Показать еще";
+      }
     });
   });
 }
