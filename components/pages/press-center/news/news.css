@@ -29,7 +29,7 @@
   flex-direction: column;
   min-width: 0;
   cursor: pointer;
-  padding: 10px 4px 4px;
+  padding: 4px 4px 20px;
   border-radius: 10px;
   background: rgb(255 255 255 / 4%);
 }
@@ -60,7 +60,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 20px;
 }
 
 .press-news__card-tag {
@@ -81,7 +81,7 @@
 .press-news__card-copy {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
   width: 100%;
 }
 
@@ -135,6 +135,7 @@
 
   .press-news__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .press-news__card-meta {
@@ -211,7 +212,7 @@
   }
 
   .press-news__card-copy {
-    gap: 4px;
+    gap: 8px;
   }
 
   .press-news__card-title {
