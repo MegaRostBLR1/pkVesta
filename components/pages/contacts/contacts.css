@@ -336,14 +336,6 @@
     grid-template-columns: 1fr;
   }
 
-  .contacts__visual {
-    min-height: 24rem;
-  }
-
-  .contacts__map {
-    min-height: 24rem;
-  }
-
   .contacts__phone-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -418,14 +410,6 @@
 
   .contacts__phones {
     gap: 1.1111rem;
-  }
-
-  .contacts__visual {
-    min-height: 33.3333rem;
-  }
-
-  .contacts__map {
-    min-height: 33.3333rem;
   }
 
   .contacts__phone-card:last-child {
