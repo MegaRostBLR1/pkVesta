@@ -100,7 +100,7 @@ function initPressCenterFilters() {
     : filterLabels;
   const overlayId = page + "-mobile-filter";
   const selected = Object.fromEntries(
-    Object.keys(filterOptions).map((type) => [type, isNewsPage ? (type === "months" ? "Январь" : "2026") : ""])
+    Object.keys(filterOptions).map((type) => [type, ""])
   );
   let previousFocus = null;
 
@@ -244,6 +244,58 @@ function initPressCenterFilters() {
     });
   };
 
+  const cardsContainer = root.parentElement?.querySelector(".press-news__grid, .video-page__grid");
+  const loadMoreButton = root.parentElement?.querySelector(".press-center__load-more");
+  const emptyState = make("p", "press-center-filters__empty", "По выбранным параметрам ничего не найдено.");
+  emptyState.setAttribute("aria-live", "polite");
+  emptyState.hidden = true;
+  cardsContainer?.after(emptyState);
+  let isExpanded = false;
+
+  const getPageSize = () => {
+    if (window.matchMedia("(max-width: 680px)").matches) return 1;
+    if (window.matchMedia("(max-width: 1300px)").matches) return 4;
+    return 6;
+  };
+
+  const applyFilters = () => {
+    if (!cardsContainer) return;
+
+    const cards = [...cardsContainer.children].filter((card) =>
+      card.matches(isNewsPage ? ".press-news__card" : ".video-page__card")
+    );
+    const matchingCards = cards.filter((card) =>
+      Object.entries(selected).every(([type, value]) => {
+        if (!value) return true;
+        const attribute = type === "months" ? "month" : type === "years" ? "year" : type;
+        return card.dataset[attribute] === value;
+      })
+    );
+    const pageSize = getPageSize();
+
+    matchingCards.forEach((card, index) => {
+      const visible = isExpanded || index < pageSize;
+      card.style.display = visible ? (isNewsPage ? "flex" : "block") : "none";
+    });
+    cards.forEach((card) => {
+      if (!matchingCards.includes(card)) card.style.display = "none";
+    });
+
+    emptyState.hidden = matchingCards.length > 0;
+    if (loadMoreButton) {
+      loadMoreButton.hidden = matchingCards.length <= pageSize;
+      loadMoreButton.setAttribute("aria-expanded", String(isExpanded));
+      loadMoreButton.textContent = isExpanded ? "Скрыть" : "Показать еще";
+    }
+  };
+
+  loadMoreButton?.addEventListener("click", () => {
+    isExpanded = !isExpanded;
+    applyFilters();
+  });
+
+  window.addEventListener("resize", applyFilters);
+
   const closeMenus = (except = null) => {
     root.querySelectorAll(".filter-dropdown__button[data-filter-type]").forEach((button) => {
       if (button === except) return;
@@ -290,8 +342,11 @@ function initPressCenterFilters() {
     if (desktopOption && root.contains(desktopOption)) {
       const type = desktopOption.closest(".filter-dropdown")?.querySelector(".filter-dropdown__button")?.dataset.filterType;
       if (!type) return;
-      selected[type] = desktopOption.dataset.filterValue === "Все" ? "" : desktopOption.dataset.filterValue;
+      const value = desktopOption.dataset.filterValue === "Все" ? "" : desktopOption.dataset.filterValue;
+      selected[type] = selected[type] === value ? "" : value;
+      isExpanded = false;
       renderType(type);
+      applyFilters();
       closeMenus();
       return;
     }
@@ -302,7 +357,9 @@ function initPressCenterFilters() {
       if (!type) return;
       const value = mobileOption.dataset.filterValue || "";
       selected[type] = selected[type] === value ? "" : value;
+      isExpanded = false;
       renderType(type);
+      applyFilters();
       return;
     }
 
@@ -356,4 +413,5 @@ function initPressCenterFilters() {
   });
 
   Object.keys(selected).forEach(renderType);
+  applyFilters();
 }
