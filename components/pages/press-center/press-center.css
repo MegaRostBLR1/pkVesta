@@ -401,6 +401,35 @@
   display: block;
 }
 
+
+/* Общие фильтры пресс-центра */
+.press-center-filters__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6667rem;
+  width: 100%;
+}
+
+.press-center-filters__label {
+  flex: 0 0 auto;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 1.5556rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+.press-center-filters__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.7778rem;
+}
+
+.press-center-filters .mob-filter-button {
+  display: none;
+}
+
 @media screen and (max-width: 1599px) {
   .press-center__card-media {
     height: 260px;
@@ -493,6 +522,23 @@
   .press-center__cards.is-expanded .press-center__card {
     display: block;
   }
+
+  .press-center-filters__bar {
+    flex-wrap: wrap;
+    gap: 18px 30px;
+  }
+
+  .press-center-filters__label {
+    font-size: 22px;
+    line-height: 36px;
+  }
+
+  .press-center-filters__controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
@@ -624,4 +670,25 @@
   .press-center__cards.is-expanded .press-center__card {
     display: block;
   }
+
+  .press-center-filters__bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5556rem;
+  }
+
+  .press-center-filters__label {
+    align-self: center;
+    font-size: 1.1111rem;
+    line-height: 1.5556rem;
+  }
+
+  .press-center-filters__controls {
+    display: none;
+  }
+
+  .press-center-filters .mob-filter-button {
+    display: flex;
+  }
+
 }
