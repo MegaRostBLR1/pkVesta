@@ -568,13 +568,9 @@
   .press-center__categories {
     justify-content: flex-start;
     flex-wrap: nowrap;
-    width: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-  }
-  .press-center__categories::-webkit-scrollbar {
-    display: none;
   }
   .press-center__category {
     flex: 0 0 auto;
