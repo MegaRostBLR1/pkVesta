@@ -6,6 +6,7 @@ function initFaq() {
   const categories = faq.querySelectorAll(".press-faq__category");
   const panels = document.querySelectorAll(".press-faq-content");
   const allPanel = document.querySelector('.press-faq-content[data-category="all"]');
+  const companyGroup = document.querySelector(".press-company-faq-group");
 
   if (!allPanel) return;
 
@@ -13,12 +14,7 @@ function initFaq() {
 
   const groups = Array.from(panels)
     .filter((panel) => panel !== allPanel)
-    .flatMap((panel) => Array.from(panel.querySelectorAll(".press-faq-group")))
-    .sort((first, second) => {
-      const firstIsCompany = first.classList.contains("press-company-faq-group");
-      const secondIsCompany = second.classList.contains("press-company-faq-group");
-      return Number(firstIsCompany) - Number(secondIsCompany);
-    });
+    .flatMap((panel) => Array.from(panel.querySelectorAll(".press-faq-group")));
 
   groups.forEach((group, groupIndex) => {
     const clone = group.cloneNode(true);
@@ -48,7 +44,7 @@ function initFaq() {
   });
 
   function closeAllAnswers(exceptButton = null) {
-    document.querySelectorAll(".press-faq-content .accordion__btn").forEach((button) => {
+    document.querySelectorAll(".press-faq-content .accordion__btn, .press-company-faq-group .accordion__btn").forEach((button) => {
       if (button === exceptButton) return;
 
       button.setAttribute("aria-expanded", "false");
@@ -75,7 +71,7 @@ function initFaq() {
     });
   });
 
-  panels.forEach((panel) => {
+  [...panels, companyGroup].filter(Boolean).forEach((panel) => {
     panel.addEventListener("click", (event) => {
       const accordionButton = event.target.closest(".accordion__btn");
 
