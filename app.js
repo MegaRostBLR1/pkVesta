@@ -254,7 +254,6 @@ const NAVIGATION_ROUTES = {
 const PAGE_SHARED_MODULES = [
   {
     selector: '[data-press-center-filters]',
-    css: './components/pages/press-center/press-center.css',
     js: './components/pages/press-center/press-center.js',
     init: 'initPressCenterFilters'
   },
