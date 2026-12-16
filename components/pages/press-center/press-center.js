@@ -364,6 +364,7 @@ function initPressCenterFilters() {
       const value = desktopOption.dataset.filterValue === "Все" ? "" : desktopOption.dataset.filterValue;
       selected[type] = selected[type] === value ? "" : value;
       isExpanded = false;
+      visibleCount = getPageSize();
       renderType(type);
       applyFilters();
       closeMenus();
@@ -377,6 +378,7 @@ function initPressCenterFilters() {
       const value = mobileOption.dataset.filterValue || "";
       selected[type] = selected[type] === value ? "" : value;
       isExpanded = false;
+      visibleCount = getPageSize();
       renderType(type);
       applyFilters();
       return;
