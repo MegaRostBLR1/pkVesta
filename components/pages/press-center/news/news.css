@@ -123,6 +123,10 @@
 }
 
 @media screen and (max-width: 1600px) {
+  .press-news__grid {
+    column-gap: 20px;
+  }
+
   .press-news__card-media {
     height: 260px;
   }
