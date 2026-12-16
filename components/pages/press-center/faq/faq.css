@@ -99,6 +99,11 @@
   gap: 48px;
 }
 
+.press-faq-content > .press-faq-group {
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
 .press-faq-group {
   display: flex;
   flex-direction: column;
