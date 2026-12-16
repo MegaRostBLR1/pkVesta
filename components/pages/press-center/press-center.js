@@ -42,3 +42,274 @@ function initPressCenter() {
     window.addEventListener("resize", checkButtonVisibility);
   }
 }
+
+const PRESS_CENTER_FILTER_OPTIONS = {
+  years: ["2026", "2025", "2024", "2023"],
+  countries: ["Россия", "Беларусь", "Узбекистан", "Казахстан", "Украина"],
+  regions: ["Аксай", "Алупка", "Астана", "Дагестанские огни", "Домодедово", "Егорьевск", "Тульская область"],
+  segments: ["Промышленные здания"],
+  technology: ["ГИБРИД", "ЛМК", "ЛСТК"]
+};
+const PRESS_CENTER_FILTER_LABELS = {
+  years: "Год:",
+  countries: "Страна:",
+  regions: "Регион:",
+  segments: "Сегменты:",
+  technology: "Технология:"
+};
+
+function initPressCenterFilters() {
+  const root = document.querySelector("[data-press-center-filters]");
+  if (!root || root.dataset.initialized === "true") return;
+  root.dataset.initialized = "true";
+
+  const page = root.dataset.page || "press-center";
+  const overlayId = page + "-mobile-filter";
+  const selected = Object.fromEntries(Object.keys(PRESS_CENTER_FILTER_OPTIONS).map((type) => [type, ""]));
+  let previousFocus = null;
+
+  const make = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+
+  const makeIcon = () => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 48 48");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z");
+    svg.append(path);
+    return svg;
+  };
+
+  const makeOption = (value, mobile = false, active = false) => {
+    const option = make("button", mobile ? "mob-filter-dialog__option" : "filter-dropdown__option", value);
+    option.type = "button";
+    option.dataset.filterValue = value;
+    if (mobile) option.setAttribute("aria-pressed", String(active));
+    else {
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(active));
+      option.classList.toggle("is-selected", active);
+    }
+    return option;
+  };
+
+  const bar = make("div", "press-center-filters__bar");
+  bar.setAttribute("aria-label", "Фильтры");
+  bar.append(make("span", "press-center-filters__label", "Показывать:"));
+
+  const mobileButton = make("button", "mob-filter-button");
+  mobileButton.type = "button";
+  mobileButton.setAttribute("aria-haspopup", "dialog");
+  mobileButton.setAttribute("aria-expanded", "false");
+  mobileButton.setAttribute("aria-controls", overlayId);
+  mobileButton.innerHTML = '<span>Фильтр</span><img src="./static/images/news/settings-ic.svg" alt="" aria-hidden="true">';
+  bar.append(mobileButton);
+
+  const controls = make("div", "press-center-filters__controls");
+  Object.entries(PRESS_CENTER_FILTER_OPTIONS).forEach(([type, options]) => {
+    const dropdown = make("div", "filter-dropdown");
+    const button = make("button", "filter-dropdown__button");
+    button.type = "button";
+    button.dataset.filterType = type;
+    button.dataset.label = PRESS_CENTER_FILTER_LABELS[type];
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", page + "-filter-" + type);
+    button.append(make("span", "", PRESS_CENTER_FILTER_LABELS[type]), makeIcon());
+
+    const menu = make("div", "filter-dropdown__menu");
+    menu.id = page + "-filter-" + type;
+    menu.setAttribute("role", "listbox");
+    menu.setAttribute("aria-label", "Выберите " + PRESS_CENTER_FILTER_LABELS[type].replace(":", "").toLowerCase());
+    menu.hidden = true;
+    ["Все", ...options].forEach((value) => menu.append(makeOption(value, false, value === "Все")));
+    dropdown.append(button, menu);
+    controls.append(dropdown);
+  });
+  bar.append(controls);
+
+  const overlay = make("div", "mob-filter-overlay");
+  overlay.id = overlayId;
+  overlay.hidden = true;
+
+  const dialog = make("div", "mob-filter-dialog");
+  dialog.setAttribute("role", "dialog");
+  dialog.setAttribute("aria-modal", "true");
+  dialog.setAttribute("aria-labelledby", page + "-mobile-filter-title");
+  dialog.tabIndex = -1;
+
+  const header = make("div", "mob-filter-dialog__header");
+  header.append(make("div", "mob-filter-dialog__title", "Фильтр"));
+  const closeButton = make("button", "mob-filter-dialog__close");
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", "Закрыть фильтр");
+  closeButton.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 6L6 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" /><path d="M6 6L18 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" /></svg>';
+  header.append(closeButton);
+  dialog.append(header);
+
+  const content = make("div", "mob-filter-dialog__content");
+  Object.entries(PRESS_CENTER_FILTER_OPTIONS).forEach(([type, options]) => {
+    const group = make("div", "mob-filter-dialog__group");
+    const title = make("div", "mob-filter-dialog__group-title", PRESS_CENTER_FILTER_LABELS[type]);
+    title.id = page + "-mobile-" + type + "-title";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", title.id);
+
+    const list = make("div", "mob-filter-dialog__list");
+    list.dataset.filterList = type;
+    options.forEach((value) => list.append(makeOption(value, true)));
+
+    const more = make("button", "mob-filter-dialog__show-more");
+    more.type = "button";
+    more.dataset.expandList = type;
+    more.setAttribute("aria-expanded", "false");
+    more.innerHTML = '<span>Показать еще</span><svg class="mob-filter-dialog__show-more-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" /></svg>';
+    group.append(title, list, more);
+    content.append(group);
+  });
+  dialog.append(content);
+
+  const backWrapper = make("div", "mob-filter-overlay__back-wrapper");
+  const backButton = make("button", "mob-filter-overlay__back", "Назад");
+  backButton.type = "button";
+  backWrapper.append(backButton);
+  overlay.append(dialog, backWrapper);
+  root.replaceChildren(bar, overlay);
+
+  const renderType = (type) => {
+    const value = selected[type];
+    const button = root.querySelector('.filter-dropdown__button[data-filter-type="' + type + '"]');
+    const label = button?.querySelector("span");
+    if (label) label.textContent = PRESS_CENTER_FILTER_LABELS[type] + (value ? " " + value : "");
+
+    button?.nextElementSibling?.querySelectorAll(".filter-dropdown__option").forEach((option) => {
+      const active = option.dataset.filterValue === (value || "Все");
+      option.classList.toggle("is-selected", active);
+      option.setAttribute("aria-selected", String(active));
+    });
+
+    root.querySelector('[data-filter-list="' + type + '"]')?.querySelectorAll(".mob-filter-dialog__option").forEach((option) => {
+      const active = option.dataset.filterValue === value;
+      option.classList.toggle("is-selected", active);
+      option.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  const closeMenus = (except = null) => {
+    root.querySelectorAll(".filter-dropdown__button[data-filter-type]").forEach((button) => {
+      if (button === except) return;
+      button.setAttribute("aria-expanded", "false");
+      button.nextElementSibling.hidden = true;
+    });
+  };
+
+  const updateShowMore = () => {
+    root.querySelectorAll("[data-expand-list]").forEach((button) => {
+      const list = root.querySelector('[data-filter-list="' + button.dataset.expandList + '"]');
+      if (!list) return;
+      button.hidden = button.getAttribute("aria-expanded") !== "true" && list.scrollHeight <= list.clientHeight;
+    });
+  };
+
+  const openDialog = () => {
+    previousFocus = document.activeElement;
+    overlay.hidden = false;
+    mobileButton.setAttribute("aria-expanded", "true");
+    document.body.classList.add("mob-filter-open");
+    updateShowMore();
+    closeButton.focus();
+  };
+
+  const closeDialog = () => {
+    overlay.hidden = true;
+    mobileButton.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("mob-filter-open");
+    if (previousFocus instanceof HTMLElement) previousFocus.focus();
+  };
+
+  root.addEventListener("click", (event) => {
+    const dropdownButton = event.target.closest(".filter-dropdown__button[data-filter-type]");
+    if (dropdownButton && root.contains(dropdownButton)) {
+      const open = dropdownButton.getAttribute("aria-expanded") !== "true";
+      closeMenus(dropdownButton);
+      dropdownButton.setAttribute("aria-expanded", String(open));
+      dropdownButton.nextElementSibling.hidden = !open;
+      return;
+    }
+
+    const desktopOption = event.target.closest(".filter-dropdown__option");
+    if (desktopOption && root.contains(desktopOption)) {
+      const type = desktopOption.closest(".filter-dropdown")?.querySelector(".filter-dropdown__button")?.dataset.filterType;
+      if (!type) return;
+      selected[type] = desktopOption.dataset.filterValue === "Все" ? "" : desktopOption.dataset.filterValue;
+      renderType(type);
+      closeMenus();
+      return;
+    }
+
+    const mobileOption = event.target.closest(".mob-filter-dialog__option");
+    if (mobileOption && root.contains(mobileOption)) {
+      const type = mobileOption.closest("[data-filter-list]")?.dataset.filterList;
+      if (!type) return;
+      const value = mobileOption.dataset.filterValue || "";
+      selected[type] = selected[type] === value ? "" : value;
+      renderType(type);
+      return;
+    }
+
+    const moreButton = event.target.closest("[data-expand-list]");
+    if (moreButton && root.contains(moreButton)) {
+      const list = root.querySelector('[data-filter-list="' + moreButton.dataset.expandList + '"]');
+      const expanded = moreButton.getAttribute("aria-expanded") !== "true";
+      moreButton.setAttribute("aria-expanded", String(expanded));
+      list?.classList.toggle("is-expanded", expanded);
+      const text = moreButton.querySelector("span");
+      if (text) text.textContent = expanded ? "Скрыть" : "Показать еще";
+      return;
+    }
+
+    if (!event.target.closest(".filter-dropdown")) closeMenus();
+  });
+
+  root.parentElement?.addEventListener("click", (event) => {
+    if (!root.contains(event.target)) closeMenus();
+  });
+
+  mobileButton.addEventListener("click", openDialog);
+  closeButton.addEventListener("click", closeDialog);
+  backButton.addEventListener("click", closeDialog);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) closeDialog();
+  });
+
+  window.matchMedia("(min-width: 681px)").addEventListener("change", (event) => {
+    if (event.matches && !overlay.hidden) closeDialog();
+  });
+
+  overlay.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeDialog();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = [...dialog.querySelectorAll('button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter((element) => element.getClientRects().length > 0);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  Object.keys(selected).forEach(renderType);
+}
