@@ -11,35 +11,40 @@ function initFaq() {
 
   const allContent = allPanel.querySelector(".press-faq-content__inner");
 
-  panels.forEach((panel) => {
-    if (panel === allPanel) return;
-
-    panel.querySelectorAll(".press-faq-group").forEach((group, groupIndex) => {
-      const clone = group.cloneNode(true);
-      const idMap = new Map();
-
-      clone.querySelectorAll("[id]").forEach((element) => {
-        const newId = `all-${element.id}-${groupIndex}`;
-        idMap.set(element.id, newId);
-        element.id = newId;
-      });
-
-      clone.querySelectorAll("[aria-controls], [aria-labelledby]").forEach((element) => {
-        ["aria-controls", "aria-labelledby"].forEach((attribute) => {
-          const value = element.getAttribute(attribute);
-          if (!value) return;
-
-          const updatedValue = value
-            .split(/\s+/)
-            .map((id) => idMap.get(id) || id)
-            .join(" ");
-
-          element.setAttribute(attribute, updatedValue);
-        });
-      });
-
-      allContent.append(clone);
+  const groups = Array.from(panels)
+    .filter((panel) => panel !== allPanel)
+    .flatMap((panel) => Array.from(panel.querySelectorAll(".press-faq-group")))
+    .sort((first, second) => {
+      const firstIsCompany = first.id === "press-faq-group-factory";
+      const secondIsCompany = second.id === "press-faq-group-factory";
+      return Number(firstIsCompany) - Number(secondIsCompany);
     });
+
+  groups.forEach((group, groupIndex) => {
+    const clone = group.cloneNode(true);
+    const idMap = new Map();
+
+    clone.querySelectorAll("[id]").forEach((element) => {
+      const newId = `all-${element.id}-${groupIndex}`;
+      idMap.set(element.id, newId);
+      element.id = newId;
+    });
+
+    clone.querySelectorAll("[aria-controls], [aria-labelledby]").forEach((element) => {
+      ["aria-controls", "aria-labelledby"].forEach((attribute) => {
+        const value = element.getAttribute(attribute);
+        if (!value) return;
+
+        const updatedValue = value
+          .split(/\\s+/)
+          .map((id) => idMap.get(id) || id)
+          .join(" ");
+
+        element.setAttribute(attribute, updatedValue);
+      });
+    });
+
+    allContent.append(clone);
   });
 
   function closeAllAnswers(exceptButton = null) {
