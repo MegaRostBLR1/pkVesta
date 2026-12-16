@@ -86,85 +86,6 @@
   outline-offset: 0.1667rem;
 }
 
-@media screen and (max-width: 1300px) {
-  .press-faq__inner {
-    gap: 24px;
-  }
-
-  .press-faq__breadcrumbs {
-    font-size: 16px;
-  }
-
-  .press-faq__title {
-    font-size: 40px;
-    line-height: 48px;
-  }
-
-  .press-faq__categories {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    gap: 4px;
-    width: 100%;
-    padding: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-
-  .press-faq__categories::-webkit-scrollbar {
-    display: none;
-  }
-
-  .press-faq__category {
-    min-height: 54px;
-    padding: 14px 18px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .press-faq {
-    padding: 20px 10px;
-    border-radius: 0 0 30px 30px;
-  }
-
-  .press-faq__inner {
-    gap: 20px;
-  }
-
-  .press-faq__breadcrumbs {
-    align-items: center;
-    font-size: 14px;
-  }
-
-  .press-faq__breadcrumb {
-    line-height: 18px;
-  }
-
-  .press-faq__separator {
-    font-size: 20px;
-  }
-
-  .press-faq__title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .press-faq__category {
-    min-height: 42px;
-    padding: 10px 14px;
-    font-size: 14px;
-    line-height: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .press-faq__category {
-    transition: none;
-  }
-}
-
 .press-faq-content {
   padding: 50px 84px;
   background: #f5f8f7;
@@ -272,6 +193,10 @@
   line-height: 24px;
 }
 
+.press-faq-item__show-more {
+  display: none;
+}
+
 .press-faq-item__media {
   position: relative;
   flex: 1 1 0;
@@ -301,8 +226,43 @@
   height: 100%;
 }
 
-.press-faq-item__show-more {
-  display: none;
+
+
+@media screen and (max-width: 1300px) {
+  .press-faq__inner {
+    gap: 24px;
+  }
+
+  .press-faq__breadcrumbs {
+    font-size: 16px;
+  }
+
+  .press-faq__title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .press-faq__categories {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .press-faq__categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .press-faq__category {
+    min-height: 54px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
 }
 
 @media screen and (max-width: 1200px) {
@@ -368,7 +328,41 @@
 }
 
 @media screen and (max-width: 680px) {
-  .press-faq-content {
+.press-faq {
+    padding: 20px 10px;
+    border-radius: 0 0 30px 30px;
+  }
+
+  .press-faq__inner {
+    gap: 20px;
+  }
+
+  .press-faq__breadcrumbs {
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .press-faq__breadcrumb {
+    line-height: 18px;
+  }
+
+  .press-faq__separator {
+    font-size: 20px;
+  }
+
+  .press-faq__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .press-faq__category {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+.press-faq-content {
     padding: 20px 14px;
   }
 
@@ -417,5 +411,11 @@
 
   .press-faq-item__text {
     gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-faq__category {
+    transition: none;
   }
 }

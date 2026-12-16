@@ -1,10 +1,11 @@
 function initFaq() {
+  const faq = document.querySelector(".press-faq");
   const faqContent = document.querySelector(".press-faq-content");
 
-  if (!faqContent || faqContent.dataset.initialized === "true") return;
+  if (!faq || !faqContent || faqContent.dataset.initialized === "true") return;
   faqContent.dataset.initialized = "true";
 
-  const categories = document.querySelectorAll(".press-faq__category");
+  const categories = faq.querySelectorAll(".press-faq__category");
   const groups = faqContent.querySelectorAll(".press-faq-group");
   const items = faqContent.querySelectorAll(".press-faq-item");
 
@@ -28,7 +29,7 @@ function initFaq() {
     });
   });
 
-  document.querySelectorAll(".accordion__btn").forEach((accordionButton) => {
+  faqContent.querySelectorAll(".accordion__btn").forEach((accordionButton) => {
     if (accordionButton.dataset.initialized === "true") return;
     accordionButton.dataset.initialized = "true";
 
