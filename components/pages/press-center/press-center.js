@@ -284,6 +284,7 @@ function initPressCenterFilters() {
     emptyState.hidden = matchingCards.length > 0;
     if (loadMoreButton) {
       loadMoreButton.hidden = matchingCards.length <= pageSize;
+      loadMoreButton.style.display = loadMoreButton.hidden ? "none" : "flex";
       loadMoreButton.setAttribute("aria-expanded", String(isExpanded));
       loadMoreButton.textContent = isExpanded ? "Скрыть" : "Показать еще";
     }
