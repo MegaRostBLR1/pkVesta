@@ -250,13 +250,15 @@ function initPressCenterFilters() {
   emptyState.setAttribute("aria-live", "polite");
   emptyState.hidden = true;
   cardsContainer?.after(emptyState);
-  let isExpanded = false;
-
   const getPageSize = () => {
-    if (window.matchMedia("(max-width: 680px)").matches) return 1;
+    if (window.matchMedia("(max-width: 680px)").matches) return 3;
     if (window.matchMedia("(max-width: 1300px)").matches) return 4;
     return 6;
   };
+
+  let currentPageSize = getPageSize();
+  let visibleCount = currentPageSize;
+  let isExpanded = false;
 
   const applyFilters = () => {
     if (!cardsContainer) return;
@@ -274,7 +276,7 @@ function initPressCenterFilters() {
     const pageSize = getPageSize();
 
     matchingCards.forEach((card, index) => {
-      const visible = isExpanded || index < pageSize;
+      const visible = isExpanded || index < visibleCount;
       card.style.display = visible ? (isNewsPage ? "flex" : "block") : "none";
     });
     cards.forEach((card) => {
@@ -283,7 +285,10 @@ function initPressCenterFilters() {
 
     emptyState.hidden = matchingCards.length > 0;
     if (loadMoreButton) {
-      loadMoreButton.hidden = matchingCards.length <= pageSize;
+      const isMobile = window.matchMedia("(max-width: 680px)").matches;
+      loadMoreButton.hidden = isMobile
+        ? matchingCards.length <= visibleCount
+        : matchingCards.length <= pageSize;
       loadMoreButton.style.display = loadMoreButton.hidden ? "none" : "flex";
       loadMoreButton.setAttribute("aria-expanded", String(isExpanded));
       loadMoreButton.textContent = isExpanded ? "Скрыть" : "Показать еще";
@@ -291,11 +296,24 @@ function initPressCenterFilters() {
   };
 
   loadMoreButton?.addEventListener("click", () => {
-    isExpanded = !isExpanded;
+    if (window.matchMedia("(max-width: 680px)").matches) {
+      visibleCount += 3;
+    } else {
+      isExpanded = !isExpanded;
+      if (!isExpanded) visibleCount = getPageSize();
+    }
     applyFilters();
   });
 
-  window.addEventListener("resize", applyFilters);
+  window.addEventListener("resize", () => {
+    const nextPageSize = getPageSize();
+    if (nextPageSize !== currentPageSize) {
+      currentPageSize = nextPageSize;
+      visibleCount = nextPageSize;
+      isExpanded = false;
+    }
+    applyFilters();
+  });
 
   const closeMenus = (except = null) => {
     root.querySelectorAll(".filter-dropdown__button[data-filter-type]").forEach((button) => {
