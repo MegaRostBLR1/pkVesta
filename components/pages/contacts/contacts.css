@@ -2,7 +2,7 @@
   padding: 2.2222rem;
   border-radius: 1.1111rem;
   background: #ffffff;
-  margin: 0 5px 5px;
+  margin: 0 0.2778rem 0.2778rem;
 }
 
 .contacts__container {
@@ -89,7 +89,7 @@
 .contacts__office-data {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0.2778rem;
   min-width: 0;
 }
 
@@ -152,7 +152,23 @@
 }
 
 .contacts__download:hover {
+  background: #324c881a;
+}
+.contacts__download:active {
   background: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .contacts__download:hover {
+    background: #324c881a;
+  }
+  .contacts__download:active {
+    background: #ffffff;
+  }
+}
+@media (hover: none) {
+  .contacts__download:active {
+    background: #324c881a;
+  }
 }
 
 .contacts__download:focus-visible,
@@ -207,7 +223,9 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-
+.contacts__phone-number:hover {
+  color: #324c88;
+}
 .contacts__languages {
   position: absolute;
   top: 0.2222rem;
@@ -426,7 +444,7 @@
   align-items: center;
   gap: 1.6667rem;
   min-width: 0;
-  margin: 0 5px 5px;
+  margin: 0 0.2778rem 0.2778rem;
   padding: 2.2222rem;
   border-radius: 0.5556rem;
   background: #ffffff;
@@ -557,7 +575,6 @@
   .contacts-links__card--social .contacts-links__label {
     font-size: 1rem;
   }
-
 }
 
 .contacts-representations {
@@ -611,9 +628,13 @@
   text-transform: uppercase;
   transition: background-color 0.15s ease;
 }
-
-.contacts-representations__filter.is-active {
+.contacts-representations__filter:hover {
+  background: #324c881a;
+}
+.contacts-representations__filter.is-active,
+.contacts-representations__filter.is-active:hover {
   background: #fff500;
+  color: #324c88;
 }
 
 .contacts-representations__hotline {
@@ -627,6 +648,13 @@
 
 .contacts-representations__hotline a {
   color: #324c88;
+}
+.contacts-representations__hotline a:hover {
+  color: #375393e9;
+}
+.contacts-representations__hotline a:active,
+.contacts-representations__hotline a:focus {
+  color: #1e3874;
 }
 
 .contacts-representations__frame {
@@ -704,6 +732,9 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
+.contacts-representations__contact:hover {
+  color: #324c88;
+}
 
 .contacts-representations__contact strong {
   font-size: 0.7778rem;
@@ -726,6 +757,12 @@
   font-weight: 500;
   line-height: 1.4;
 }
+.contacts-representations__more:hover {
+  color: #375393e9;
+}
+.contacts-representations__more:active {
+  color: #1e3874;
+}
 
 .contacts-representations__more svg {
   width: 1.3333rem;
@@ -735,12 +772,11 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.5;
-  transform: rotate(180deg);
   transition: transform 0.2s ease;
 }
 
 .contacts-representations__more.is-expanded svg {
-  transform: rotate(0);
+  transform: rotate(180deg);
 }
 
 .contacts-representations__card[hidden] {
@@ -758,6 +794,7 @@
 .contacts-representations:not(.is-expanded) .contacts-representations__card.is-overflow {
   display: none;
 }
+
 @media screen and (max-width: 1600px) {
   .contacts-representations__title {
     font-size: 2rem;
