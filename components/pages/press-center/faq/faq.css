@@ -165,6 +165,7 @@
   padding: 0 30px 30px 0;
 }
 
+.press-faq-content[hidden],
 .press-faq-group[hidden],
 .press-faq-item[hidden],
 .press-faq-item__answer[hidden] {
