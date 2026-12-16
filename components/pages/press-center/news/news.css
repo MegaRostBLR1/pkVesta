@@ -138,7 +138,11 @@
   }
 
   .press-news__card-meta {
-    margin-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .press-news__card-copy {
+    gap: 14px;
   }
 
   .press-news__card-media {
