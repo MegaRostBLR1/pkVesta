@@ -1,70 +1,70 @@
 function initContacts() {
-    const downloadLink = document.querySelector('.contacts__download');
+  function initRequisitesDownload() {
+    const downloadLink = document.querySelector(".contacts__download");
 
     if (!downloadLink) {
-        return;
+      return;
     }
 
     // Replace the temporary Figma reference with the official requisites PDF URL when it is available.
-    downloadLink.addEventListener('click', (event) => {
-        if (downloadLink.href.includes('figma.com/design/')) {
-            event.preventDefault();
-        }
+    downloadLink.addEventListener("click", (event) => {
+      if (downloadLink.href.includes("figma.com/design/")) {
+        event.preventDefault();
+      }
     });
+  }
 
-    const representations = document.querySelector('.contacts-representations');
-    if (representations) {
-        const filters = Array.from(representations.querySelectorAll('.contacts-representations__filter'));
-        const cards = Array.from(representations.querySelectorAll('.contacts-representations__card'));
+  function initRepresentations() {
+    const section = document.querySelector(".contacts-representations");
 
-        filters.forEach((filter) => {
-            filter.addEventListener('click', () => {
-                const selectedCountry = filter.dataset.country;
-                filters.forEach((item) => {
-                    const isActive = item === filter;
-                    item.classList.toggle('is-active', isActive);
-                    item.setAttribute('aria-pressed', String(isActive));
-                });
-                cards.forEach((card) => {
-                    card.hidden = selectedCountry !== 'all' && card.dataset.country !== selectedCountry;
-                });
-            });
+    if (!section) {
+      return;
+    }
+
+    const filters = section.querySelectorAll(".contacts-representations__filter");
+    const cards = section.querySelectorAll(".contacts-representations__card");
+    const moreButton = section.querySelector(".contacts-representations__more");
+    const moreButtonLabel = moreButton?.querySelector("span");
+
+    const setExpanded = (isExpanded) => {
+      section.classList.toggle("is-expanded", isExpanded);
+
+      if (!moreButton) {
+        return;
+      }
+
+      moreButton.setAttribute("aria-expanded", String(isExpanded));
+
+      if (moreButtonLabel) {
+        moreButtonLabel.textContent = isExpanded ? "Свернуть" : "Показать еще";
+      }
+    };
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        const selectedCountry = filter.dataset.country || "all";
+
+        filters.forEach((item) => {
+          const isActive = item === filter;
+          item.classList.toggle("is-active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
         });
 
-        const moreButton = representations.querySelector('.contacts-representations__more');
+        cards.forEach((card) => {
+          card.hidden = selectedCountry !== "all" && card.dataset.country !== selectedCountry;
+        });
 
-        if (moreButton && cards.length > 4) {
-            const moreButtonLabel = moreButton.querySelector('span');
-            let isExpanded = false;
+        setExpanded(false);
+      });
+    });
 
-            const hasExpandableCards = () => {
-                const firstExpandableIndex = window.matchMedia('(max-width: 1440px)').matches ? 4 : 6;
-                const selectedCountry = representations.querySelector(
-                  '.contacts-representations__filter.is-active'
-                )?.dataset.country || 'all';
+    moreButton?.addEventListener("click", () => {
+      setExpanded(!section.classList.contains("is-expanded"));
+    });
 
-                return cards.slice(firstExpandableIndex).some((card) => (
-                  selectedCountry === 'all' || card.dataset.country === selectedCountry
-                ));
-            };
+    setExpanded(false);
+  }
 
-            const updateMoreButton = () => {
-                moreButtonLabel.textContent = isExpanded ? 'Свернуть' : 'Показать еще';
-                moreButton.setAttribute('aria-expanded', String(isExpanded));
-                moreButton.classList.toggle('is-expanded', isExpanded);
-                representations.classList.toggle('is-expanded', isExpanded);
-            };
-
-            updateMoreButton();
-
-            moreButton.addEventListener('click', () => {
-                if (!hasExpandableCards()) {
-                    return;
-                }
-
-                isExpanded = !isExpanded;
-                updateMoreButton();
-            });
-        }
-    }
+  initRequisitesDownload();
+  initRepresentations();
 }
