@@ -10440,14 +10440,13 @@ body.mob-filter-open {
   transition: transform 0.3s ease;
 }
 
-.buildings-comparison .system-card {
+.system-card {
   text-align: center;
   width: 100%;
   padding: 20px;
   gap: 8px;
 }
-
-.buildings-comparison .system-card__name {
+.system-card__name {
   font-weight: 600;
   font-size: 24px;
   line-height: 36px;
@@ -10511,7 +10510,7 @@ body.mob-filter-open {
 
 /* Дополнительные строки скрыты, пока не нажата «Показать еще» */
 
-.buildings-comparison .row-content__title {
+.row-content__title {
   max-width: 489px;
   font-weight: 400;
   font-size: 24px;
@@ -10519,30 +10518,30 @@ body.mob-filter-open {
   color: #00000099;
 }
 
-.buildings-comparison .row-content__value {
+.row-content__value {
   justify-self: center;
   padding: 0 20px;
   text-align: center;
 }
 
-.buildings-comparison .value--text {
+.value--text {
   font-weight: 600;
   font-size: 18px;
   line-height: 24px;
 }
 
-.buildings-comparison .dot {
+.dot {
   display: inline-block;
   width: 18px;
   height: 18px;
   border-radius: 50%;
 }
 
-.buildings-comparison .dot--filled {
+.dot--filled {
   background-color: #324c88;
 }
 
-.buildings-comparison .dot--empty {
+.dot--empty {
   background-color: #324c881a;
 }
 
@@ -10555,13 +10554,13 @@ body.mob-filter-open {
   width: 100%;
 }
 
-.buildings-comparison .slider-controls__dots {
+.slider-controls__dots {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.buildings-comparison .slider-controls__dot {
+.comparison__slider-controls-mob .slider-controls__dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -10571,7 +10570,7 @@ body.mob-filter-open {
   transition: background-color 0.3s ease;
 }
 
-.buildings-comparison .slider-controls__dot--active {
+.comparison__slider-controls-mob .slider-controls__dot--active {
   background-color: #324c88;
 }
 
@@ -10581,7 +10580,7 @@ body.mob-filter-open {
     --comparison-col-width: 230px;
   }
 
-  .buildings-comparison .row-content__value {
+  .row-content__value {
     padding: 0 5px;
   }
 
@@ -10594,11 +10593,11 @@ body.mob-filter-open {
     height: 48px;
   }
 
-  .buildings-comparison .system-card {
+  .system-card {
     padding: 10px 5px;
   }
 
-  .buildings-comparison .system-card__name {
+ .system-card__name {
     font-size: 18px;
     line-height: 26px;
   }
@@ -10632,20 +10631,20 @@ body.mob-filter-open {
   }
 
   .comparison__row-title,
-  .buildings-comparison .row-content__title {
+  .row-content__title {
     font-size: 20px;
     line-height: 36px;
   }
 
-  .buildings-comparison .row-content__value {
+  .row-content__value {
     padding: 0;
   }
 
-  .buildings-comparison .value--text {
+  .value--text {
     font-size: 16px;
   }
 
-  .buildings-comparison .dot {
+  .dot {
     width: 14px;
     height: 14px;
   }
@@ -10659,7 +10658,7 @@ body.mob-filter-open {
     gap: 8px;
   }
 
-  .buildings-comparison .row-content__value-wrapper {
+  .row-content__value-wrapper {
     align-self: self-end;
   }
 }
@@ -10687,7 +10686,7 @@ body.mob-filter-open {
     padding: 0;
   }
 
-  .buildings-comparison .row-content__value-wrapper {
+  .row-content__value-wrapper {
     align-self: center;
     padding: 10px 0;
   }
@@ -10698,7 +10697,7 @@ body.mob-filter-open {
     --comparison-col-width: calc((100% - 15px) / 2);
   }
 
-  .buildings-comparison .system-card {
+  .system-card {
     padding: 0;
   }
 
@@ -10735,17 +10734,17 @@ body.mob-filter-open {
     line-height: 36px;
   }
 
-  .buildings-comparison .row-content__title {
+  .row-content__title {
     font-size: 14px;
     line-height: 22px;
   }
 
-  .buildings-comparison .value--text {
+  .value--text {
     font-size: 12px;
     line-height: 18px;
   }
 
-  .buildings-comparison .dot {
+  .dot {
     width: 12px;
     height: 12px;
   }
