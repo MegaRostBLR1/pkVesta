@@ -478,29 +478,29 @@
 /* calculator-popularity */
 
 .calculator-popularity {
-  margin: 0 10px;
-  padding-bottom: 10px;
-  border-radius: 20px;
+  margin: 0 0.5556rem;
+  padding-bottom: 0.5556rem;
+  border-radius: 1.1111rem;
   background: #fff;
   color: #5d5d5d;
 }
 
 .calculator-popularity .company-advantages__card {
-  padding: 65px 96px;
+  padding: 3.6111rem 5.3333rem;
 }
 
 @media screen and (max-width: 1200px) {
   .calculator-popularity .company-advantages__card {
-    padding: 64px 40px;
+    padding: 3.5556rem 2.2222rem;
   }
 }
 
 @media screen and (max-width: 680px) {
   .calculator-popularity {
-    margin: 0 5px;
+    margin: 0 0.2778rem;
   }
   .calculator-popularity .company-advantages__card {
-    padding: 18px;
+    padding: 1rem;
   }
 }
 
