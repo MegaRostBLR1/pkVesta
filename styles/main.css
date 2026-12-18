@@ -12103,29 +12103,24 @@ body.mob-filter-open {
 @media screen and (max-width: 850px) {
   .websteel-value__container {
     gap: 24px;
-  }
-
-  .websteel-value__image {
-    width: 30%;
-  }
-
-  .websteel-value__buttons .btn {
-    padding: 18px 26px;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .websteel-value {
-    padding: 10px;
-  }
-
-  .websteel-value__container {
     flex-direction: column;
   }
 
   .websteel-value__image {
     width: 200px;
     align-self: center;
+  }
+
+  .websteel-value__buttons {
+    justify-content: center;
+  }
+
+  .websteel-value__buttons .btn {
+    padding: 18px 26px;
+  }
+
+  .websteel-value {
+    padding: 10px;
   }
 }
 
