@@ -284,18 +284,18 @@
 
 /* CALCULATOR-STEPS */
 .calculator-steps {
-  margin: 0 5px 5px;
+  margin: 0 0.2778rem 0.2778rem;
   background-color: #ffffff;
-  border-radius: 10px;
+  border-radius: 0.5556rem;
 }
 
 .calculator-steps__container {
-  padding: 130px 40px;
-  gap: 48px;
+  padding: 7.2222rem 2.2222rem;
+  gap: 2.6667rem;
 }
 
 .calculator-steps__header {
-  gap: 30px;
+  gap: 1.6667rem;
 }
 
 .calculator-steps__title {
@@ -304,25 +304,25 @@
 }
 
 .calculator-steps__descr {
-  max-width: 900px;
-  font-size: 24px;
+  max-width: 50rem;
+  font-size: 1.3333rem;
   line-height: 160%;
   text-align: center;
 }
 
 .steps-container {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 320px));
-  gap: 25px;
+  grid-template-columns: repeat(5, minmax(0, 17.7778rem));
+  gap: 1.3889rem;
   position: relative;
 }
 .steps-container::before {
   content: "";
   position: absolute;
-  top: 35px;
+  top: 1.9444rem;
   left: 10%;
   right: 10%;
-  height: 2px;
+  height: 0.1111rem;
   background-color: #36508a1a;
   z-index: 1;
 }
@@ -333,8 +333,8 @@
 
 .step-card__icon-wrapper {
   position: relative;
-  margin-bottom: 24px;
-  width: 72px;
+  margin-bottom: 1.3333rem;
+  width: 4rem;
 }
 
 .step-card__icon-wrapper img {
@@ -343,66 +343,66 @@
 
 .step-card__badge {
   position: absolute;
-  top: -9.5px;
-  right: -17.5px;
-  width: 30px;
-  height: 30px;
+  top: -0.5278rem;
+  right: -0.9722rem;
+  width: 1.6667rem;
+  height: 1.6667rem;
   display: flex;
   justify-content: center;
   align-items: center;
   color: #36508a;
-  font-size: 12px;
+  font-size: 0.6667rem;
   font-weight: 600;
   background-color: #fff500;
   border-radius: 50%;
-  border: 1px solid #ffffff;
+  border: 0.0556rem solid #ffffff;
 }
 
 .step-card__content {
   text-align: center;
-  gap: 14px;
+  gap: 0.7778rem;
 }
 
 .step-card__title {
-  font-size: 24px;
+  font-size: 1.3333rem;
   font-weight: 600;
-  line-height: 31px;
+  line-height: 1.7222rem;
   color: #4d4d4d;
 }
 
 .step-card__desc {
-  font-size: 18px;
-  line-height: 23px;
+  font-size: 1rem;
+  line-height: 1.2778rem;
   color: #5d5d5d;
-  max-width: 300px;
+  max-width: 16.6667rem;
 }
 
 @media screen and (max-width: 1300px) {
   .calculator-steps__container {
-    padding: 40px 20px;
+    padding: 2.2222rem 1.1111rem;
   }
   .calculator-steps__descr {
-    font-size: 18px;
+    font-size: 1rem;
   }
   .steps-container {
-    gap: 20px;
+    gap: 1.1111rem;
   }
   .steps-container::before {
-    top: 23px;
+    top: 1.2778rem;
   }
   .step-card__icon-wrapper {
-    width: 48px;
+    width: 2.6667rem;
   }
   .step-card__content {
-    gap: 8px;
+    gap: 0.4444rem;
   }
   .step-card__title {
-    font-size: 20px;
-    line-height: 26px;
+    font-size: 1.1111rem;
+    line-height: 1.4444rem;
   }
   .step-card__desc {
-    font-size: 16px;
-    line-height: 22px;
+    font-size: 0.8889rem;
+    line-height: 1.2222rem;
   }
 }
 @media screen and (max-width: 840px) {
@@ -416,7 +416,7 @@
   }
 
   .step-card {
-    padding-bottom: 48px;
+    padding-bottom: 2.6667rem;
     flex-direction: row;
     align-items: flex-start;
     position: relative;
@@ -428,10 +428,10 @@
   .step-card::after {
     content: "";
     position: absolute;
-    top: 48px;
+    top: 2.6667rem;
     bottom: 0;
-    left: 23px;
-    width: 2px;
+    left: 1.2778rem;
+    width: 0.1111rem;
     background-color: #36508a1a;
     z-index: 1;
   }
@@ -441,7 +441,7 @@
 
   .step-card__icon-wrapper {
     margin-bottom: 0;
-    margin-right: 24px;
+    margin-right: 1.3333rem;
     flex-shrink: 0;
   }
 
@@ -456,22 +456,22 @@
 }
 @media screen and (max-width: 480px) {
   .calculator-steps__container {
-    padding: 20px 10px;
-    gap: 24px;
+    padding: 1.1111rem 0.5556rem;
+    gap: 1.3333rem;
   }
   .calculator-steps__header {
-    gap: 18px;
+    gap: 1rem;
   }
   .calculator-steps__title {
-    line-height: 32px;
+    line-height: 1.7778rem;
   }
   .calculator-steps__descr {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 0.8889rem;
+    line-height: 1.3333rem;
   }
   .step-card__title {
-    font-size: 18px;
-    line-height: 23px;
+    font-size: 1rem;
+    line-height: 1.2778rem;
   }
 }
 
