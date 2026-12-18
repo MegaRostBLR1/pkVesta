@@ -162,7 +162,7 @@
   border-radius: 1.1111rem;
 }
 
-@media screen and (max-width: 88.8889rem) {
+@media screen and (max-width: 1600px) {
   .calculator-hero__content {
     max-width: 61.5556rem;
   }
@@ -176,7 +176,7 @@
     font-size: 1.2222rem;
   }
 }
-@media screen and (max-width: 61.6667rem) {
+@media screen and (max-width: 1110px) {
   .calculator-hero {
     margin-bottom: 0.2778rem;
   }
@@ -207,13 +207,13 @@
     padding-right: 3.4444rem;
   }
 }
-@media screen and (max-width: 42.6667rem) {
+@media screen and (max-width: 768px) {
   .tooltip-demo__list {
     grid-template-columns: 1fr;
     gap: 0.7778rem;
   }
 }
-@media screen and (max-width: 26.6667rem) {
+@media screen and (max-width: 480px) {
   .calculator-hero {
     padding: 1.1111rem 0;
   }
