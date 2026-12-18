@@ -906,7 +906,7 @@
 
 .row-content__value {
   justify-self: center;
-  padding: 1.1111rem;
+  padding: 0 1.1111rem;
   text-align: center;
 }
 
