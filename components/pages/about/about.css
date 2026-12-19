@@ -993,6 +993,16 @@
     transform: rotate(45deg);
 }
 
+.about-timeline__arrow:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+.about-timeline__arrow:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 .about-timeline__image {
     flex: 0 1 801px;
     width: 44%;
@@ -1029,37 +1039,6 @@
 .about-timeline__years:focus-visible {
     outline: 2px solid #FFFFFF;
     outline-offset: 4px;
-}
-
-.about-timeline__scrollbar {
-    position: relative;
-    width: 100%;
-    height: 2px;
-    margin-top: -13px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: rgb(255 255 255 / 10%);
-}
-
-.about-timeline__scrollbar-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100%;
-    border-radius: 10px;
-    background: #FFFFFF;
-    cursor: grab;
-    touch-action: none;
-}
-
-.about-timeline__scrollbar-thumb:active {
-    cursor: grabbing;
-}
-
-.about-timeline__scrollbar-thumb:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 3px;
 }
 
 .about-timeline__milestone {
@@ -1136,14 +1115,30 @@
     background: #FFFFFF80;
 }
 
-.about-timeline__arrow:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 4px;
+.about-timeline__scrollbar {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    margin-top: -13px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 10%);
 }
 
-.about-timeline__arrow:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+.about-timeline__scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    background: #FFFFFF;
+    cursor: grab;
+    touch-action: none;
+}
+
+.about-timeline__scrollbar-thumb:active {
+    cursor: grabbing;
 }
 
 @media screen and (max-width: 1600px) {
