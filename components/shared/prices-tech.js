@@ -42,7 +42,7 @@
       body.classList.toggle("is-open", expanded);
     };
 
-    let activeItem = items.find(
+    const activeItem = items.find(
       (item) => item.button.getAttribute("aria-expanded") === "true"
     );
 
@@ -58,10 +58,8 @@
         });
 
         if (expanded) {
-          activeItem = item;
           syncItem(item, true);
         } else {
-          activeItem = null;
         }
       });
     });
