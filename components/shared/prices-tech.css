@@ -351,6 +351,12 @@
   }
 }
 
+@media (max-width: 360px) {
+  .prices-tech__subtitle {
+    max-width: 332px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .prices-tech__accordion-body,
   .prices-tech__accordion-body.is-open,
