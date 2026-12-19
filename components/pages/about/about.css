@@ -402,66 +402,6 @@
     padding-bottom: 111px;
 }
 
-.about-history__content {
-    grid-column: 1;
-    grid-row: 1;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    width: 100%;
-    min-width: 0;
-    padding: 60px;
-    border-radius: 20px;
-    background: #FFFFFF;
-}
-
-.about-history__heading {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.about-history__eyebrow {
-    margin: 0;
-    color: #4D4D4DE6;
-    font-family: "Onest-SemiBold", sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 31px;
-    text-transform: uppercase;
-}
-
-.about-history__title {
-    margin: 0;
-    color: #4D4D4D;
-    font-family: "Onest-SemiBold", sans-serif;
-    font-size: 48px;
-    font-weight: 600;
-    line-height: 64px;
-    text-transform: none;
-}
-
-.about-history__text {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    color: #4D4D4DE6;
-    font-family: "Onest-Regular", sans-serif;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 36px;
-}
-
-.about-history__text p {
-    margin: 0;
-}
-
-.about-history__text strong {
-    font-family: "Onest-SemiBold", sans-serif;
-    font-weight: 600;
-}
-
 .about-history__visual {
     grid-column: 2;
     grid-row: 1;
@@ -522,20 +462,16 @@
     transform: rotate(-45deg);
 }
 
-.about-history__tile--video {
-    background: rgb(255 255 255 / 92%);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-}
-
 .about-history__tile--download {
     grid-area: 3 / 2;
     color: #FFFFFF;
     background: #324C88;
 }
 
-.about-history__tile--video-35 {
-    grid-area: 1 / 2;
+.about-history__tile--video {
+    background: rgb(255 255 255 / 92%);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
 }
 
 .about-history__tile--video-30 {
@@ -544,6 +480,10 @@
 
 .about-history__tile--video-25 {
     grid-area: 2 / 1;
+}
+
+.about-history__tile--video-35 {
+    grid-area: 1 / 2;
 }
 
 .about-history__tile-icon {
@@ -589,6 +529,66 @@
 .about-history__tile:focus-visible {
     outline: 2px solid #324C88;
     outline-offset: 5px;
+}
+
+.about-history__content {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    padding: 60px;
+    border-radius: 20px;
+    background: #FFFFFF;
+}
+
+.about-history__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-history__eyebrow {
+    margin: 0;
+    color: #4D4D4DE6;
+    font-family: "Onest-SemiBold", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 31px;
+    text-transform: uppercase;
+}
+
+.about-history__title {
+    margin: 0;
+    color: #4D4D4D;
+    font-family: "Onest-SemiBold", sans-serif;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 64px;
+    text-transform: none;
+}
+
+.about-history__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #4D4D4DE6;
+    font-family: "Onest-Regular", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 36px;
+}
+
+.about-history__text p {
+    margin: 0;
+}
+
+.about-history__text strong {
+    font-family: "Onest-SemiBold", sans-serif;
+    font-weight: 600;
 }
 
 /* Figma: «Вместе с 1991 г.», desktop 1440 px. */
