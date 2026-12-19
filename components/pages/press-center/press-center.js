@@ -133,6 +133,7 @@ function initPressCenterFilters() {
     if (mobile) option.setAttribute("aria-pressed", String(active));
     else {
       option.setAttribute("role", "option");
+      option.tabIndex = -1;
       option.setAttribute("aria-selected", String(active));
       option.classList.toggle("is-selected", active);
     }
@@ -140,6 +141,7 @@ function initPressCenterFilters() {
   };
 
   const bar = make("div", "press-center-filters__bar");
+  bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Фильтры");
   bar.append(make("span", "press-center-filters__label", "Показывать:"));
 
@@ -159,12 +161,14 @@ function initPressCenterFilters() {
     button.dataset.filterType = type;
     button.dataset.label = filterLabels[type];
     button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-haspopup", "listbox");
     button.setAttribute("aria-controls", page + "-filter-" + type);
     button.append(make("span", "", filterLabels[type]), makeIcon());
 
     const menu = make("div", "filter-dropdown__menu");
     menu.id = page + "-filter-" + type;
     menu.setAttribute("role", "listbox");
+    menu.tabIndex = 0;
     menu.setAttribute("aria-label", "Выберите " + filterLabels[type].replace(":", "").toLowerCase());
     menu.hidden = true;
     const desktopOptions = isNewsPage ? options : ["Все", ...options];
@@ -188,7 +192,9 @@ function initPressCenterFilters() {
   dialog.tabIndex = -1;
 
   const header = make("div", "mob-filter-dialog__header");
-  header.append(make("div", "mob-filter-dialog__title", isNewsPage ? "Показывать:" : "Фильтр"));
+  const dialogTitle = make("div", "mob-filter-dialog__title", isNewsPage ? "Показывать:" : "Фильтр");
+  dialogTitle.id = page + "-mobile-filter-title";
+  header.append(dialogTitle);
   const closeButton = make("button", "mob-filter-dialog__close");
   closeButton.type = "button";
   closeButton.setAttribute("aria-label", "Закрыть фильтр");
@@ -354,12 +360,14 @@ function initPressCenterFilters() {
       closeMenus(dropdownButton);
       dropdownButton.setAttribute("aria-expanded", String(open));
       dropdownButton.nextElementSibling.hidden = !open;
+      if (open) dropdownButton.nextElementSibling.focus();
       return;
     }
 
     const desktopOption = event.target.closest(".filter-dropdown__option");
     if (desktopOption && root.contains(desktopOption)) {
-      const type = desktopOption.closest(".filter-dropdown")?.querySelector(".filter-dropdown__button")?.dataset.filterType;
+      const dropdownButton = desktopOption.closest(".filter-dropdown")?.querySelector(".filter-dropdown__button");
+      const type = dropdownButton?.dataset.filterType;
       if (!type) return;
       const value = desktopOption.dataset.filterValue === "Все" ? "" : desktopOption.dataset.filterValue;
       selected[type] = selected[type] === value ? "" : value;
@@ -368,6 +376,7 @@ function initPressCenterFilters() {
       renderType(type);
       applyFilters();
       closeMenus();
+      dropdownButton.focus();
       return;
     }
 
@@ -396,6 +405,53 @@ function initPressCenterFilters() {
     }
 
     if (!event.target.closest(".filter-dropdown")) closeMenus();
+  });
+
+
+  root.addEventListener("keydown", (event) => {
+    const menu = event.target.closest('.filter-dropdown__menu[role="listbox"]');
+    if (!menu || !root.contains(menu)) return;
+
+    const options = [...menu.querySelectorAll('[role="option"]')];
+    if (!options.length) return;
+
+    const currentIndex = options.indexOf(event.target.closest('[role="option"]'));
+    const selectedIndex = options.findIndex((option) => option.getAttribute("aria-selected") === "true");
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowDown":
+        nextIndex = currentIndex < 0 ? Math.max(selectedIndex, 0) : Math.min(currentIndex + 1, options.length - 1);
+        break;
+      case "ArrowUp":
+        nextIndex = currentIndex < 0 ? (selectedIndex < 0 ? options.length - 1 : selectedIndex) : Math.max(currentIndex - 1, 0);
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = options.length - 1;
+        break;
+      case "Enter":
+      case " ":
+        if (currentIndex >= 0) {
+          event.preventDefault();
+          options[currentIndex].click();
+        }
+        return;
+      case "Escape": {
+        event.preventDefault();
+        const dropdownButton = menu.previousElementSibling;
+        closeMenus();
+        dropdownButton?.focus();
+        return;
+      }
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    options[nextIndex].focus();
   });
 
   root.parentElement?.addEventListener("click", (event) => {
