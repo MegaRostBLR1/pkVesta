@@ -1825,7 +1825,6 @@
 .about-reasons__tab.is-active {
     color: #324c88;
     background: #fff500;
-    font-size: 20px;
 }
 
 .about-reasons__tab:focus-visible {
