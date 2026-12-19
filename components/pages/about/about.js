@@ -172,14 +172,4 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
         updateTimelineScrollbar();
     }
 
-    const advantageTabs = document.querySelectorAll('.company-advantages--about .company-advantages__tab');
-    advantageTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-            advantageTabs.forEach((item) => {
-                const active = item === tab;
-                item.classList.toggle('company-advantages__tab--active', active);
-                item.setAttribute('aria-pressed', String(active));
-            });
-        });
-    });
 }
