@@ -1485,7 +1485,7 @@
     transform: rotate(-45deg);
 }
 
-.about-team__arrow--previous img {
+.about-team__arrow img {
     position: relative;
     z-index: 1;
     display: block;
@@ -1495,7 +1495,7 @@
     max-width: none;
 }
 
-.about-team__arrow--previous:focus-visible {
+.about-team__arrow:focus-visible {
     outline: 2px solid #324C88;
     outline-offset: 5px;
     border-radius: 50%;
@@ -1527,26 +1527,9 @@
     transform: rotate(45deg);
 }
 
-.about-team__arrow--next img {
-    position: relative;
-    z-index: 1;
-    display: block;
-    flex: 0 0 auto;
-    width: auto;
-    height: auto;
-    max-width: none;
-}
 
-.about-team__arrow--next:focus-visible {
-    outline: 2px solid #324C88;
-    outline-offset: 5px;
-    border-radius: 50%;
-}
 
-.about-team__arrow span {
-    display: block;
-    transform: rotate(45deg);
-}
+
 
 .about-team__thumbnails {
     display: grid;
@@ -1671,21 +1654,6 @@
         background: #FFFFFF;
         content: "";
         transform: rotate(45deg);
-    }
-
-    .about-team__arrow span {
-        position: relative;
-        z-index: 1;
-        display: block;
-        color: #324C88;
-        font-family: "Onest-Regular", sans-serif;
-        font-size: 40px;
-        line-height: 1;
-        transform: none;
-    }
-
-    .about-team__arrow--previous span {
-        transform: rotate(180deg);
     }
 
     .about-team__arrow--previous::before {
