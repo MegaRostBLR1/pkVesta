@@ -363,9 +363,6 @@
         white-space: nowrap;
     }
 
-    .about__media-tab.is-active {
-        border-bottom: 1px solid #000;
-    }
 
     .about__media-frame {
         max-width: none;
