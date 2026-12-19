@@ -1790,24 +1790,25 @@
 }
 
 .about-reasons__tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(max-content, 1fr));
     align-items: center;
     gap: 4px;
-    width: 100%;
-    max-width: 1150px;
+    width: max-content;
+    max-width: min(1150px, 100%);
     min-height: 88px;
     margin: 0 auto 36px;
     padding: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
     border-radius: 30px;
     background: #f7f8fa;
 }
 
 .about-reasons__tab {
     display: flex;
-    flex: 1 1 0;
     align-items: center;
     justify-content: center;
-    min-width: 0;
     min-height: 80px;
     padding: 24px 18px;
     border-radius: 14px;
@@ -2007,11 +2008,6 @@
     }
 
     .about-reasons__tabs {
-        display: grid;
-        grid-template-columns: 164px 168px 89px 152px;
-        gap: 4px;
-        width: 593px;
-        max-width: 100%;
         min-height: 62px;
         margin-bottom: 36px;
         padding: 4px;
@@ -2020,7 +2016,6 @@
 
     .about-reasons__tab,
     .about-reasons__tab.is-active {
-        flex: initial;
         min-height: 54px;
         padding: 14px 18px;
         border-radius: 14px;
@@ -2115,11 +2110,6 @@
     }
 
     .about-reasons__tabs {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        gap: 4px;
-        width: 100%;
-        max-width: 100%;
         min-height: 50px;
         margin: 0 0 24px;
         padding: 4px;
@@ -2134,7 +2124,6 @@
 
     .about-reasons__tab,
     .about-reasons__tab.is-active {
-        flex: 0 0 auto;
         min-height: 42px;
         padding: 10px 14px;
         border-radius: 10px;
