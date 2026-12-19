@@ -8365,39 +8365,6 @@ body.mob-filter-open {
 
 /* ===== Технологии ===== */
 
-.prices-tech {
-  padding: 0 0.5556rem 0.5556rem;
-  background: #f5f8f7;
-  color: #4d4d4d;
-  font-family: "Onest-Regular", sans-serif;
-}
-
-.prices-tech__inner {
-  gap: 24px;
-  width: 100%;
-  padding: 3.5556rem 2.2222rem;
-}
-
-.prices-tech__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.3333rem;
-  text-align: center;
-}
-
-.prices-tech__title {
-  color: #4d4d4d;
-}
-
-.prices-tech__subtitle {
-  max-width: 100%;
-  margin: 0;
-  color: #5d5d5d;
-  font-size: 1.3333rem;
-  line-height: 1.6;
-}
-
 /* ===== Медиа-запросы: от широких условий к узким ===== */
 
 @media (max-width: 1660px) {
@@ -8627,34 +8594,6 @@ body.mob-filter-open {
     border-bottom-right-radius: 0.7778rem;
   }
 
-  .prices-tech__title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .prices-tech__header {
-    gap: 0.7778rem;
-  }
-
-  .prices-tech__subtitle {
-    max-width: 42.2222rem;
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 760px) {
-  .prices-tech {
-    padding: 35px 0.7778rem 0.5556rem;
-  }
-
-  .prices-tech__inner {
-    padding: 0;
-    gap: 1.5556rem;
-  }
-
-  .prices-tech__subtitle {
-    font-size: 0.8333rem;
-  }
 }
 
 @media (max-width: 680px) {
@@ -8745,11 +8684,6 @@ body.mob-filter-open {
   .prices-table__mobile-table-heading,
   .prices-table__mobile-table-row {
     grid-template-columns: 5.5556rem minmax(0, 1fr);
-  }
-
-  .prices-tech__title {
-    font-size: 20px;
-    line-height: 28px;
   }
 }
 
