@@ -1,4 +1,20 @@
-function initAbout() {    const tabs = document.querySelectorAll('.about-hero__media-tab');
+let aboutEventController = null;
+let aboutTimelineResizeObserver = null;
+
+function destroyAbout() {
+    aboutEventController?.abort();
+    aboutEventController = null;
+
+    aboutTimelineResizeObserver?.disconnect();
+    aboutTimelineResizeObserver = null;
+}
+
+function initAbout() {
+    destroyAbout();
+
+    aboutEventController = new AbortController();
+    const { signal } = aboutEventController;
+    const tabs = document.querySelectorAll('.about-hero__media-tab');
 
     const gallery = document.querySelector('.about-team__featured-row');
     const previousButton = document.querySelector('.about-team__arrow--previous');
@@ -7,11 +23,11 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
     if (gallery && previousButton && nextButton) {
         previousButton.addEventListener('click', () => {
             gallery.scrollBy({ left: -gallery.clientWidth * 0.7, behavior: 'smooth' });
-        });
+        }, { signal });
 
         nextButton.addEventListener('click', () => {
             gallery.scrollBy({ left: gallery.clientWidth * 0.7, behavior: 'smooth' });
-        });
+        }, { signal });
     }
 
     tabs.forEach((tab) => {
@@ -21,7 +37,7 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
                 item.classList.toggle('is-active', active);
                 item.setAttribute('aria-pressed', String(active));
             });
-        });
+        }, { signal });
     });
 
     const timelineYears = document.querySelector('.about-timeline__years');
@@ -90,16 +106,16 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
 
             markerButton?.addEventListener('click', () => {
                 setActiveMilestone(index);
-            });
+            }, { signal });
         });
 
         previousTimelineButton?.addEventListener('click', () => {
             setActiveMilestone(activeMilestoneIndex - 1, true);
-        });
+        }, { signal });
 
         nextTimelineButton?.addEventListener('click', () => {
             setActiveMilestone(activeMilestoneIndex + 1, true);
-        });
+        }, { signal });
 
         setActiveMilestone(activeMilestoneIndex);
     }
@@ -140,7 +156,7 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
             dragStartX = event.clientX;
             dragStartScroll = timelineYears.scrollLeft;
             timelineThumb.setPointerCapture(event.pointerId);
-        });
+        }, { signal });
 
         timelineThumb.addEventListener('pointermove', (event) => {
             if (!timelineThumb.hasPointerCapture(event.pointerId)) {
@@ -158,18 +174,20 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
 
             const scrollPerPixel = maxScroll / maxThumbOffset;
             timelineYears.scrollLeft = dragStartScroll + (event.clientX - dragStartX) * scrollPerPixel;
-        });
+        }, { signal });
 
-        timelineYears.addEventListener('scroll', updateTimelineScrollbar, { passive: true });
-        window.addEventListener('resize', updateTimelineScrollbar);
+        timelineYears.addEventListener('scroll', updateTimelineScrollbar, { passive: true, signal });
+        window.addEventListener('resize', updateTimelineScrollbar, { signal });
 
         if ('ResizeObserver' in window) {
-            const timelineResizeObserver = new ResizeObserver(updateTimelineScrollbar);
-            timelineResizeObserver.observe(timelineYears);
-            timelineResizeObserver.observe(timelineScrollbar);
+            aboutTimelineResizeObserver = new ResizeObserver(updateTimelineScrollbar);
+            aboutTimelineResizeObserver.observe(timelineYears);
+            aboutTimelineResizeObserver.observe(timelineScrollbar);
         }
 
         updateTimelineScrollbar();
     }
 
 }
+
+window.destroyAbout = destroyAbout;

@@ -498,6 +498,7 @@ async function renderPage(pageName) {
   window.destroyBuildings?.();
   window.destroySteelBuildingProcess?.(main);
   window.destroyDocumentsSection?.(main);
+  window.destroyAbout?.();
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
