@@ -289,6 +289,12 @@ const PAGE_SHARED_MODULES = [
     init: 'initPricesSection'
   },
   {
+    selector: '.prices-tech',
+    css: './components/shared/prices-tech.css',
+    js: './components/shared/prices-tech.js',
+    init: 'initPricesTech'
+  },
+  {
     selector: '.documents-section',
     css: './components/shared/documents-section.css',
     js: './components/shared/documents-section.js',
@@ -498,6 +504,7 @@ async function renderPage(pageName) {
   window.destroyBuildings?.();
   window.destroySteelBuildingProcess?.(main);
   window.destroyDocumentsSection?.(main);
+  window.destroyAbout?.();
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
