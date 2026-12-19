@@ -253,6 +253,12 @@ const NAVIGATION_ROUTES = {
 
 const PAGE_SHARED_MODULES = [
   {
+    selector: '[data-press-center-filters]',
+    js: './components/pages/press-center/press-center.js',
+    init: 'initPressCenterFilters'
+  },
+
+  {
     selector: '.completed-projects',
     js: './components/shared/completed-projects.js',
     init: 'initCompletedProjects'

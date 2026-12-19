@@ -1,3 +1,5 @@
+@import "../press-center.css";
+
 .video-page {
   margin-top: 5px;
 }
@@ -10,38 +12,15 @@
 .video-page__archive {
   display: flex;
   flex-direction: column;
-  gap: 1.6667rem;
+  gap: 30px;
   width: 100%;
-}
-
-.video-page__filter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6667rem;
-  width: 100%;
-}
-
-.video-page__filter-label {
-  flex: 0 0 auto;
-  color: #4d4d4d;
-  font-family: "Onest-Medium", sans-serif;
-  font-size: 1.5556rem;
-  font-weight: 500;
-  line-height: 2rem;
-}
-
-.video-page__filter-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.7778rem;
 }
 
 .video-page__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 1.6667rem;
+  gap: 30px;
   width: 100%;
 }
 
@@ -57,7 +36,7 @@
 
 .video-page__card-media {
   position: relative;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   height: 300px;
   border-radius: 14px;
   overflow: hidden;
@@ -90,8 +69,8 @@
 }
 
 .video-page__card-content {
-  gap: 19px;
-  padding: 0 10px;
+  gap: 20px;
+  padding: 0 5px;
 }
 
 .video-page__card-title {
@@ -136,27 +115,9 @@
 }
 
 @media screen and (max-width: 1300px) {
-  .video-page__filter {
-    flex-wrap: wrap;
-    gap: 18px 30px;
-  }
 
-  .video-page__filter-label {
-    font-size: 22px;
-    line-height: 36px;
-  }
-
-  .video-page__filter-controls {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-
-  .video-page__filter-button {
-    min-height: 64px;
-    padding: 18px 24px;
-    border-radius: 20px;
-    font-size: 20px;
+  .video-page__archive {
+    gap: 18px;
   }
 
   .video-page__grid {
@@ -202,7 +163,7 @@
   }
 
   .video-page__content .press-center__container {
-    padding-bottom: 10px;
+    padding: 10px;
   }
 
   .video-page .press-center__breadcrumbs {
@@ -213,34 +174,23 @@
     gap: 14px;
   }
 
-  .video-page__filter {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.5556rem;
-  }
-
-  .video-page__filter-label {
-    align-self: center;
-    font-size: 1.1111rem;
-    line-height: 1.5556rem;
-  }
-
-  .video-page__filter-controls {
-    display: none;
-  }
-
   .video-page__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.7778rem;
+    gap: 14px;
   }
 
   .video-page__card-media {
     height: 180px;
+    margin-bottom: 8px;
   }
 
   .video-page__play {
     width: 36px;
     height: 36px;
+  }
+
+  .video-page__card-content {
+    gap: 8px;
   }
 
   .video-page__card-title {
