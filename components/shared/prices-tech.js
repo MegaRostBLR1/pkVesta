@@ -6,6 +6,8 @@
   const BODY_SELECTOR = ".prices-tech__accordion-body";
   const CARD_GROUP_SELECTOR = ".prices-tech__cards";
   const CARD_TITLE_SELECTOR = ".prices-tech__card-title";
+  const DESKTOP_SLOT_SELECTOR = ".prices-tech__cards-desktop-slot";
+  const TABLET_SLOT_SELECTOR = ".prices-tech__cards-slot";
   const initializedRoots = new WeakSet();
 
   function syncCardTitleHeights(group) {
@@ -28,20 +30,22 @@
     });
   }
 
-  function initializeCardGroups(root) {
-    const groups = root.querySelectorAll(CARD_GROUP_SELECTOR);
-
-    if (!groups.length || typeof ResizeObserver === "undefined") {
+  function moveCards(root, cards, desktopSlot, items) {
+    if (root.clientWidth > 1100) {
+      desktopSlot.append(cards);
       return;
     }
 
-    const observer = new ResizeObserver((entries) => {
-      entries.forEach(({ target }) => {
-        syncCardTitleHeights(target);
-      });
-    });
+    const activeItem = items.find(
+      (item) => item.button.getAttribute("aria-expanded") === "true"
+    );
+    const tabletSlot = activeItem?.body.querySelector(TABLET_SLOT_SELECTOR);
 
-    groups.forEach((group) => observer.observe(group));
+    if (tabletSlot) {
+      tabletSlot.append(cards);
+    } else {
+      desktopSlot.append(cards);
+    }
   }
 
   function collectRoots(scope) {
@@ -61,7 +65,8 @@
       return;
     }
 
-    initializeCardGroups(root);
+    const cards = root.querySelector(CARD_GROUP_SELECTOR);
+    const desktopSlot = root.querySelector(DESKTOP_SLOT_SELECTOR);
 
     const items = Array.from(root.querySelectorAll(BUTTON_SELECTOR))
       .map((button) => {
@@ -73,7 +78,7 @@
       })
       .filter(Boolean);
 
-    if (!items.length) {
+    if (!items.length || !cards || !desktopSlot) {
       return;
     }
 
@@ -87,21 +92,39 @@
     );
 
     items.forEach((item) => {
-      const isActive = item === activeItem;
-      syncItem(item, isActive);
+      syncItem(item, item === activeItem);
 
       item.button.addEventListener("click", () => {
         const expanded = item.button.getAttribute("aria-expanded") !== "true";
 
-        items.forEach((currentItem) => {
-          syncItem(currentItem, false);
-        });
+        items.forEach((currentItem) => syncItem(currentItem, false));
 
         if (expanded) {
           syncItem(item, true);
         }
+
+        moveCards(root, cards, desktopSlot, items);
       });
     });
+
+    moveCards(root, cards, desktopSlot, items);
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver((entries) => {
+        entries.forEach(({ target }) => {
+          if (target === root) {
+            moveCards(root, cards, desktopSlot, items);
+          } else if (target === cards) {
+            syncCardTitleHeights(cards);
+          }
+        });
+      });
+
+      observer.observe(root);
+      observer.observe(cards);
+    } else {
+      syncCardTitleHeights(cards);
+    }
 
     initializedRoots.add(root);
   }
