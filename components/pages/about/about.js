@@ -1,4 +1,4 @@
-function initAbout() {    const tabs = document.querySelectorAll('.about__media-tab');
+function initAbout() {    const tabs = document.querySelectorAll('.about-hero__media-tab');
 
     const gallery = document.querySelector('.about-team__featured-row');
     const previousButton = document.querySelector('.about-team__arrow--previous');

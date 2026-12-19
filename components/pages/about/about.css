@@ -1,10 +1,10 @@
-.about {
+.about-hero {
     padding: 64px 8px;
     border-radius: 0 0 10px 10px;
     background: #fff;
 }
 
-.about__container {
+.about-hero__container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -13,7 +13,7 @@
     margin: 0 auto;
 }
 
-.about__intro {
+.about-hero__intro {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -22,7 +22,7 @@
     text-align: center;
 }
 
-.about__heading {
+.about-hero__heading {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -30,7 +30,7 @@
     width: 100%;
 }
 
-.about__title {
+.about-hero__title {
     width: 100%;
     max-width: 1338px;
     margin: 0;
@@ -43,7 +43,7 @@
     overflow-wrap: anywhere;
 }
 
-.about__description {
+.about-hero__description {
     width: 100%;
     max-width: 1052px;
     color: #4d4d4d;
@@ -53,14 +53,14 @@
     line-height: 1.5;
 }
 
-.about__actions {
+.about-hero__actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
 }
 
-.about__button.btn {
+.about-hero__button.btn {
     min-height: 88px;
     padding: 32px 40px;
     border-radius: 20px;
@@ -69,7 +69,7 @@
     text-align: center;
 }
 
-.about__media {
+.about-hero__media {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -77,7 +77,7 @@
     width: 100%;
 }
 
-.about__media-switch {
+.about-hero__media-switch {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -87,7 +87,7 @@
     border-radius: 10px;
 }
 
-.about__media-tab {
+.about-hero__media-tab {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -105,18 +105,18 @@
     white-space: nowrap;
 }
 
-.about__media-tab.is-active {
+.about-hero__media-tab.is-active {
     border-bottom-color: #000;
     color: #5d5d5d;
     background: transparent;
 }
 
-.about__media-tab:focus-visible {
+.about-hero__media-tab:focus-visible {
     outline: 2px solid #324c88;
     outline-offset: 4px;
 }
 
-.about__media-frame {
+.about-hero__media-frame {
     width: 100%;
     max-width: 1700px;
     aspect-ratio: 17 / 9;
@@ -124,7 +124,7 @@
     background: #e5e8ec;
 }
 
-.about__media-image {
+.about-hero__media-image {
     display: block;
     width: 100%;
     height: 100%;
@@ -134,33 +134,33 @@
 
 /* Figma: About, desktop frame 1440 px (1857:129646). */
 @media screen and (max-width: 1600px) {
-    .about {
+    .about-hero {
         padding: 64px 60px;
         border-radius: 0 0 30px 30px;
     }
 
-    .about__container {
+    .about-hero__container {
         gap: 36px;
         max-width: 1322px;
     }
 
-    .about__intro {
+    .about-hero__intro {
         gap: 36px;
     }
 
-    .about__title {
+    .about-hero__title {
         max-width: none;
         font-size: 54px;
         line-height: 1.5;
     }
 
-    .about__description {
+    .about-hero__description {
         max-width: 1108px;
         font-size: 22px;
         line-height: 1.5;
     }
 
-    .about__button.btn {
+    .about-hero__button.btn {
         min-height: 0;
         padding: 32px 40px;
         border-radius: 20px;
@@ -168,18 +168,18 @@
         line-height: 1.26;
     }
 
-    .about__media {
+    .about-hero__media {
         gap: 24px;
     }
 
-    .about__media-switch {
+    .about-hero__media-switch {
         flex: 0 0 auto;
         flex-wrap: nowrap;
         gap: 24px;
         padding: 4px;
     }
 
-    .about__media-tab {
+    .about-hero__media-tab {
         flex: 0 0 auto;
         padding: 14px 0;
         border: 0;
@@ -190,12 +190,12 @@
         line-height: 1.6;
     }
 
-    .about__media-tab.is-active {
+    .about-hero__media-tab.is-active {
         border-bottom: 1px solid #000;
         background: transparent;
     }
 
-    .about__media-frame {
+    .about-hero__media-frame {
         max-width: none;
         height: 750px;
         aspect-ratio: auto;
@@ -205,32 +205,32 @@
 
 /* Общая адаптация для ширины до 1300 px. */
 @media screen and (max-width: 1300px) {
-    .about {
+    .about-hero {
         padding: 48px 30px;
         border-radius: 0 0 10px 10px;
     }
 
-    .about__container {
+    .about-hero__container {
         max-width: none;
     }
 
-    .about__title {
+    .about-hero__title {
         max-width: 1338px;
         font-size: 48px;
         line-height: 1.3;
     }
 
-    .about__description {
+    .about-hero__description {
         max-width: 1052px;
         font-size: 20px;
     }
 
-    .about__button.btn {
+    .about-hero__button.btn {
         min-height: 76px;
         padding: 24px 28px;
     }
 
-    .about__media-frame {
+    .about-hero__media-frame {
         max-width: 1700px;
         height: auto;
         aspect-ratio: 16 / 9;
@@ -239,29 +239,29 @@
 
 /* Figma: About, responsive frame 1024 px (1857:133156). */
 @media screen and (max-width: 1100px) {
-    .about {
+    .about-hero {
         padding: 40px;
         border-radius: 0 0 10px 10px;
     }
 
-    .about__container,
-    .about__intro {
+    .about-hero__container,
+    .about-hero__intro {
         gap: 24px;
     }
 
-    .about__title {
+    .about-hero__title {
         max-width: 698px;
         font-size: 40px;
         line-height: 48px;
     }
 
-    .about__description {
+    .about-hero__description {
         max-width: 764px;
         font-size: 18px;
         line-height: 1.5;
     }
 
-    .about__button.btn {
+    .about-hero__button.btn {
         min-height: 0;
         padding: 26px 32px;
         border-radius: 20px;
@@ -269,20 +269,20 @@
         line-height: 1.26;
     }
 
-    .about__media-switch {
+    .about-hero__media-switch {
         flex: 0 0 auto;
         flex-wrap: nowrap;
         gap: 24px;
         padding: 4px;
     }
 
-    .about__media-tab {
+    .about-hero__media-tab {
         flex: 0 0 auto;
         padding: 14px 0;
         font-size: 16px;
     }
 
-    .about__media-frame {
+    .about-hero__media-frame {
         max-width: none;
         height: auto;
         aspect-ratio: 1220 / 600;
@@ -292,38 +292,38 @@
 
 /* Figma: About, mobile frame 360 px (1857:136675). */
 @media screen and (max-width: 680px) {
-    .about {
+    .about-hero {
         padding: 20px 10px;
         border-radius: 0 0 10px 10px;
     }
 
-    .about__container {
+    .about-hero__container {
         gap: 18px;
     }
 
-    .about__intro {
+    .about-hero__intro {
         gap: 14px;
     }
 
-    .about__heading {
+    .about-hero__heading {
         gap: 14px;
     }
 
-    .about__title {
+    .about-hero__title {
         width: 260px;
         max-width: 260px;
         font-size: 24px;
         line-height: 32px;
     }
 
-    .about__description {
+    .about-hero__description {
         width: 100%;
         max-width: none;
         font-size: 14px;
         line-height: 22px;
     }
 
-    .about__actions {
+    .about-hero__actions {
         flex-direction: column;
         align-items: stretch;
         gap: 14px;
@@ -331,7 +331,7 @@
         max-width: 100%;
     }
 
-    .about__button.btn {
+    .about-hero__button.btn {
         width: 100%;
         min-width: 0;
         min-height: 0;
@@ -341,11 +341,11 @@
         line-height: 1.26;
     }
 
-    .about__media {
+    .about-hero__media {
         gap: 18px;
     }
 
-    .about__media-switch {
+    .about-hero__media-switch {
         flex-wrap: nowrap;
         justify-content: center;
         gap: 14px;
@@ -354,7 +354,7 @@
         padding: 4px;
     }
 
-    .about__media-tab {
+    .about-hero__media-tab {
         flex: 0 0 auto;
         gap: 20px;
         padding: 14px 0;
@@ -364,7 +364,7 @@
     }
 
 
-    .about__media-frame {
+    .about-hero__media-frame {
         max-width: none;
         height: auto;
         aspect-ratio: 1220 / 600;
@@ -373,11 +373,11 @@
 }
 
 @media screen and (max-width: 360px) {
-    .about__media-switch {
+    .about-hero__media-switch {
         gap: 8px;
     }
 
-    .about__media-tab {
+    .about-hero__media-tab {
         font-size: 11px;
     }
 }
