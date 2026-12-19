@@ -8377,6 +8377,45 @@ body.mob-filter-open {
   line-height: 1.6;
 }
 
+/* Адаптивные стили prices-tech: от широких условий к узким. */
+@media (max-width: 1200px) {
+  .prices-tech__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .prices-tech__header {
+    gap: 0.7778rem;
+  }
+
+  .prices-tech__subtitle {
+    max-width: 42.2222rem;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .prices-tech {
+    padding: 35px 0.7778rem 0.5556rem;
+  }
+
+  .prices-tech__inner {
+    padding: 0;
+    gap: 1.5556rem;
+  }
+
+  .prices-tech__subtitle {
+    font-size: 0.8333rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .prices-tech__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
 /* ===== Медиа-запросы: от широких условий к узким ===== */
 
 @media (max-width: 1660px) {
@@ -8606,34 +8645,9 @@ body.mob-filter-open {
     border-bottom-right-radius: 0.7778rem;
   }
 
-  .prices-tech__title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .prices-tech__header {
-    gap: 0.7778rem;
-  }
-
-  .prices-tech__subtitle {
-    max-width: 42.2222rem;
-    font-size: 20px;
-  }
 }
 
 @media (max-width: 760px) {
-  .prices-tech {
-    padding: 35px 0.7778rem 0.5556rem;
-  }
-
-  .prices-tech__inner {
-    padding: 0;
-    gap: 1.5556rem;
-  }
-
-  .prices-tech__subtitle {
-    font-size: 0.8333rem;
-  }
 }
 
 @media (max-width: 680px) {
@@ -8726,10 +8740,6 @@ body.mob-filter-open {
     grid-template-columns: 5.5556rem minmax(0, 1fr);
   }
 
-  .prices-tech__title {
-    font-size: 20px;
-    line-height: 28px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
