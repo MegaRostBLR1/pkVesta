@@ -172,12 +172,12 @@ function initAbout() {    const tabs = document.querySelectorAll('.about-hero__m
         updateTimelineScrollbar();
     }
 
-    const reasonTabs = document.querySelectorAll('.about-reasons__tab');
-    reasonTabs.forEach((tab) => {
+    const advantageTabs = document.querySelectorAll('.company-advantages--about .company-advantages__tab');
+    advantageTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-            reasonTabs.forEach((item) => {
+            advantageTabs.forEach((item) => {
                 const active = item === tab;
-                item.classList.toggle('is-active', active);
+                item.classList.toggle('company-advantages__tab--active', active);
                 item.setAttribute('aria-pressed', String(active));
             });
         });
