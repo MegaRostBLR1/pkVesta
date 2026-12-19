@@ -570,6 +570,12 @@
   margin: 0.2778rem 0.5556rem 0;
 }
 
+.calculator-features__inner {
+  gap: 18px;
+  width: 100%;
+  padding: 3.5556rem 2.2222rem;
+}
+
 .calculator-features__tabs {
   display: flex;
   justify-content: center;
@@ -579,11 +585,16 @@
 
 .calculator-features__tabs-item {
   position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
   font-size: 1.1111rem;
   font-weight: 600;
   line-height: 160%;
   text-transform: uppercase;
   color: #5d5d5d4d;
+  cursor: pointer;
 }
 
 .calculator-features__tabs-item + .calculator-features__tabs-item::before {
@@ -610,9 +621,48 @@
   color: #5d5d5d;
 }
 
+.calculator-features__panel {
+  gap: 24px;
+}
+
+.calculator-features__panel[hidden] {
+  display: none;
+}
+
+.calculator-features__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3333rem;
+  text-align: center;
+}
+
+.calculator-features__title {
+  color: #4d4d4d;
+}
+
+.calculator-features__subtitle {
+  max-width: 100%;
+  margin: 0;
+  color: #5d5d5d;
+  font-size: 1.3333rem;
+  line-height: 1.6;
+}
+
 @media screen and (max-width: 1600px) {
   .calculator-features {
     margin-bottom: 0.2222rem;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .calculator-features__header {
+    gap: 0.7778rem;
+  }
+
+  .calculator-features__subtitle {
+    max-width: 42.2222rem;
+    font-size: 1.1111rem;
   }
 }
 
@@ -621,21 +671,28 @@
     margin-bottom: 0.5556rem;
   }
 
+  .calculator-features__inner {
+    padding: 2.2222rem;
+  }
+
   .calculator-features__tabs-item {
     font-size: 1rem;
   }
 
-  .calculator-features .prices-tech__inner {
-    padding: 2.2222rem;
-  }
 
-  .calculator-features .prices-tech__title {
+  .calculator-features__title {
     font-size: 1.6667rem;
     line-height: 2.1111rem;
   }
+}
 
-  .calculator-features .prices-tech__header {
-    gap: 1.0556rem;
+@media screen and (max-width: 760px) {
+  .calculator-features__panel {
+    gap: 1.5556rem;
+  }
+
+  .calculator-features__subtitle {
+    font-size: 0.8333rem;
   }
 }
 
@@ -644,12 +701,9 @@
     margin: 0;
   }
 
-  .calculator-features .prices-tech__inner {
+  .calculator-features__inner {
+    gap: 14px;
     padding: 1.1111rem 0.7778rem 0.5556rem;
-  }
-
-  .calculator-features .prices-tech__header {
-    gap: 0.7778rem;
   }
 
   .calculator-features__tabs-item {
@@ -657,7 +711,7 @@
     line-height: 1.6667rem;
   }
 
-  .calculator-features .prices-tech__title {
+  .calculator-features__title {
     font-size: 1rem;
     line-height: 1.4444rem;
   }

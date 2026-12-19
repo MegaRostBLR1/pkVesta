@@ -309,289 +309,668 @@
   </div>
 </section>
 
-<section class="calculator-features" aria-labelledby="prices-tech-title">
-  <div class="prices-tech__inner flex-col">
-    <header class="prices-tech__header">
-      <nav class="calculator-features__tabs">
-      <a
-          href="#"
-          class="calculator-features__tabs-item calculator-features__tabs--active"
-          role="tab"
-          aria-selected="true">
+<section class="calculator-features" aria-labelledby="calculator-features-title-clients">
+  <div class="calculator-features__inner flex-col">
+    <nav class="calculator-features__tabs" role="tablist" aria-label="Для кого">
+      <button
+        class="calculator-features__tabs-item calculator-features__tabs--active"
+        id="calculator-features-tab-clients"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="calculator-features-panel-clients">
         Для клиентов
-      </a>
-      <a href="#" class="calculator-features__tabs-item" role="tab" aria-selected="false">Для партнеров</a>
+      </button>
+      <button
+        class="calculator-features__tabs-item"
+        id="calculator-features-tab-partners"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="calculator-features-panel-partners"
+        tabindex="-1">
+        Для партнеров
+      </button>
     </nav>
-      <h2 class="prices-tech__title" id="prices-tech-title">
-        Вы проектируете.
-        <br />
-        Завод делает здание под заказ
-      </h2>
-      <p class="prices-tech__subtitle">
-        Применяются самые последние информационные технологии в визуализации и расчетной части системы
-      </p>
-    </header>
 
-    <div class="cards-accordion">
-      <div class="cards-accordion__list accodion--desk-visual">
-        <figure class="cards-accordion__item flex-col-ac">
-          <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-          <figcaption class="cards-accordion__descr flex-col-ac">
-            <span class="cards-accordion__title">склады</span>
-            <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-          </figcaption>
-        </figure>
-        <figure class="cards-accordion__item flex-col-ac">
-          <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-          <figcaption class="cards-accordion__descr flex-col-ac">
-            <span class="cards-accordion__title">склады</span>
-            <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-          </figcaption>
-        </figure>
-        <figure class="cards-accordion__item flex-col-ac">
-          <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-          <figcaption class="cards-accordion__descr flex-col-ac">
-            <span class="cards-accordion__title">склады</span>
-            <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-          </figcaption>
-        </figure>
-        <figure class="cards-accordion__item flex-col-ac">
-          <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-          <figcaption class="cards-accordion__descr flex-col-ac">
-            <span class="cards-accordion__title">склады</span>
-            <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-          </figcaption>
-        </figure>
-      </div>
+    <div
+      class="calculator-features__panel flex-col"
+      id="calculator-features-panel-clients"
+      role="tabpanel"
+      aria-labelledby="calculator-features-tab-clients">
+      <header class="calculator-features__header">
+        <h2 class="calculator-features__title" id="calculator-features-title-clients">
+          Вы проектируете.
+          <br />
+          Завод делает здание под заказ
+        </h2>
+        <p class="calculator-features__subtitle">
+          Применяются самые последние информационные технологии в визуализации и расчетной части системы
+        </p>
+      </header>
 
-      <div class="cards-accordion__accordion-list flex-col">
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="true"
-              aria-controls="home-agro__features">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Технология “SMART LOADS CHOICE” (SLC)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__features">
-            <div class="accordion__inner">
-              <div class="cards-accordion__accordion-inner">
-                <div class="cards-accordion__accordion-text flex-col">
-                  <p>
-                    В системе базовые районированные карты в Евразии, Африке и Ближнем Востоке оцифрованы на базе
-                    нормативных нагрузок (снег, ветер и сейсмика) для дальнейшего расчета металлоемкос.
-                  </p>
-                </div>
-                <div class="cards-accordion__list accordion--tablet-visual">
-                  <figure class="cards-accordion__item flex-col-ac">
-                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-                    <figcaption class="cards-accordion__descr flex-col-ac">
-                      <span class="cards-accordion__title">склады</span>
-                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-                    </figcaption>
-                  </figure>
-                  <figure class="cards-accordion__item flex-col-ac">
-                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-                    <figcaption class="cards-accordion__descr flex-col-ac">
-                      <span class="cards-accordion__title">склады</span>
-                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-                    </figcaption>
-                  </figure>
-                  <figure class="cards-accordion__item flex-col-ac">
-                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-                    <figcaption class="cards-accordion__descr flex-col-ac">
-                      <span class="cards-accordion__title">склады</span>
-                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-                    </figcaption>
-                  </figure>
-                  <figure class="cards-accordion__item flex-col-ac">
-                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
-                    <figcaption class="cards-accordion__descr flex-col-ac">
-                      <span class="cards-accordion__title">склады</span>
-                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
-                    </figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="cards-accordion">
+        <div class="cards-accordion__visual accodion--desk-visual" role="group" aria-label="Карточки выбранного пункта"></div>
 
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="home-agro__manufacturer">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Технология “SMART TECHNOLOGY CHOICE” (StC)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__manufacturer">
+        <div class="cards-accordion__accordion-list flex-col">
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="true"
+                aria-controls="calculator-clients-1">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART LOADS CHOICE” (SLC)</span>
+              </button>
+            </h3>
+            <div class="accordion__body is-open" id="calculator-clients-1">
               <div class="accordion__inner">
                 <div class="cards-accordion__accordion-inner">
                   <div class="cards-accordion__accordion-text flex-col">
-                    <p>Подбор технологических решений с учетом параметров здания и требований проекта.</p>
+                    <p>
+                      В системе базовые районированные карты в Евразии, Африке и Ближнем Востоке оцифрованы на базе
+                      нормативных нагрузок (снег, ветер и сейсмика) для дальнейшего расчета металлоемкос.
+                    </p>
                   </div>
                   <div class="cards-accordion__list accordion--tablet-visual">
                     <figure class="cards-accordion__item flex-col-ac">
                       <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
                       <figcaption class="cards-accordion__descr flex-col-ac">
-                        <span class="cards-accordion__title">склады</span>
+                        <span class="cards-accordion__title">Складские комплексы</span>
                         <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
                       </figcaption>
                     </figure>
                     <figure class="cards-accordion__item flex-col-ac">
                       <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
                       <figcaption class="cards-accordion__descr flex-col-ac">
-                        <span class="cards-accordion__title">склады</span>
+                        <span class="cards-accordion__title">Производственные цеха</span>
                         <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
                       </figcaption>
                     </figure>
                     <figure class="cards-accordion__item flex-col-ac">
                       <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
                       <figcaption class="cards-accordion__descr flex-col-ac">
-                        <span class="cards-accordion__title">склады</span>
+                        <span class="cards-accordion__title">Сельхозздания</span>
                         <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
                       </figcaption>
                     </figure>
                     <figure class="cards-accordion__item flex-col-ac">
                       <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
                       <figcaption class="cards-accordion__descr flex-col-ac">
-                        <span class="cards-accordion__title">склады</span>
+                        <span class="cards-accordion__title">Коммерческие объекты</span>
                         <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
                       </figcaption>
                     </figure>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-clients-2">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART TECHNOLOGY CHOICE” (StC)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-clients-2">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Подбор технологических решений с учетом параметров здания и требований проекта.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Ангары</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Логистические центры</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Торговые центры</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Офисные здания</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-clients-3">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART METAL CALCULATION” (SmC)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-clients-3">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Расчет металлоемкости каркаса на основе параметров здания и действующих нагрузок.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Холодильные склады</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Зернохранилища</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Овощехранилища</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Животноводческие фермы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-clients-4">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART INSTANT VISUALIZATION” (Siv)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-clients-4">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Визуализация проектных решений для наглядной оценки будущего здания.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Спортивные комплексы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Ледовые арены</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Выставочные павильоны</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Крытые рынки</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-clients-5">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART DOCUMENT GENERATION” (SDG)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-clients-5">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Формирование проектной документации на основе расчетных данных.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Автосервисы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Автомойки</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Гаражные комплексы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Ремонтные базы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-clients-6">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Концепция “SMART TECHNO DESIGN” (StD)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-clients-6">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Комплексный подход к разработке технологичного и экономически обоснованного проекта.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Пищевые производства</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Фармацевтические заводы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Цеха металлообработки</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Деревообрабатывающие цеха</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-clients-7">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “INSPIRING SMART SOLUTION” (ISS)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-clients-7">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Поиск рациональных решений для индивидуальных задач заказчика.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Теплицы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Птицефабрики</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Мастерские</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Магазины</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+            </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="home-agro__benefits">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Технология “SMART METAL CALCULATION” (SmC)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__benefits">
+    <div
+      class="calculator-features__panel flex-col"
+      id="calculator-features-panel-partners"
+      role="tabpanel"
+      aria-labelledby="calculator-features-tab-partners"
+      hidden>
+      <header class="calculator-features__header">
+        <h2 class="calculator-features__title">
+          Вы проектируете.
+          <br />
+          Завод делает здание под заказ
+        </h2>
+        <p class="calculator-features__subtitle">
+          Временное описание для партнеров
+        </p>
+      </header>
+
+      <div class="cards-accordion">
+        <div class="cards-accordion__visual accodion--desk-visual" role="group" aria-label="Карточки выбранного пункта"></div>
+
+        <div class="cards-accordion__accordion-list flex-col">
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="true"
+                aria-controls="calculator-partners-1">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART LOADS CHOICE” (SLC)</span>
+              </button>
+            </h3>
+            <div class="accordion__body is-open" id="calculator-partners-1">
               <div class="accordion__inner">
                 <div class="cards-accordion__accordion-inner">
                   <div class="cards-accordion__accordion-text flex-col">
-                    <p>Расчет металлоемкости каркаса на основе параметров здания и действующих нагрузок.</p>
+                    <p>
+                      В системе базовые районированные карты в Евразии, Африке и Ближнем Востоке оцифрованы на базе
+                      нормативных нагрузок (снег, ветер и сейсмика) для дальнейшего расчета металлоемкос.
+                    </p>
+                  </div>
+                  <div class="cards-accordion__list accordion--tablet-visual">
+                    <figure class="cards-accordion__item flex-col-ac">
+                      <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                      <figcaption class="cards-accordion__descr flex-col-ac">
+                        <span class="cards-accordion__title">Складские комплексы</span>
+                        <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                      </figcaption>
+                    </figure>
+                    <figure class="cards-accordion__item flex-col-ac">
+                      <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                      <figcaption class="cards-accordion__descr flex-col-ac">
+                        <span class="cards-accordion__title">Производственные цеха</span>
+                        <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                      </figcaption>
+                    </figure>
+                    <figure class="cards-accordion__item flex-col-ac">
+                      <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                      <figcaption class="cards-accordion__descr flex-col-ac">
+                        <span class="cards-accordion__title">Сельхозздания</span>
+                        <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                      </figcaption>
+                    </figure>
+                    <figure class="cards-accordion__item flex-col-ac">
+                      <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                      <figcaption class="cards-accordion__descr flex-col-ac">
+                        <span class="cards-accordion__title">Коммерческие объекты</span>
+                        <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                      </figcaption>
+                    </figure>
                   </div>
                 </div>
               </div>
+            </div>
           </div>
-        </div>
 
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="home-agro__benefits2">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Технология “SMART INSTANT VISUALIZATION” (Siv)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__benefits2">
-              <div class="accordion__inner">
-                <div class="cards-accordion__accordion-inner">
-                  <div class="cards-accordion__accordion-text flex-col">
-                    <p>Визуализация проектных решений для наглядной оценки будущего здания.</p>
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-partners-2">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART TECHNOLOGY CHOICE” (StC)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-partners-2">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Подбор технологических решений с учетом параметров здания и требований проекта.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Ангары</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Логистические центры</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Торговые центры</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Офисные здания</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
                   </div>
                 </div>
-              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="home-agro__benefits3">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Технология “SMART DOCUMENT GENERATION” (SDG)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__benefits3">
-              <div class="accordion__inner">
-                <div class="cards-accordion__accordion-inner">
-                  <div class="cards-accordion__accordion-text flex-col">
-                    <p>Формирование проектной документации на основе расчетных данных.</p>
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-partners-3">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART METAL CALCULATION” (SmC)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-partners-3">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Расчет металлоемкости каркаса на основе параметров здания и действующих нагрузок.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Холодильные склады</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Зернохранилища</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Овощехранилища</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Животноводческие фермы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
                   </div>
                 </div>
-              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="home-agro__benefits4">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Концепция “SMART TECHNO DESIGN” (StD)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__benefits4">
-              <div class="accordion__inner">
-                <div class="cards-accordion__accordion-inner">
-                  <div class="cards-accordion__accordion-text flex-col">
-                    <p>Комплексный подход к разработке технологичного и экономически обоснованного проекта.</p>
+          <div class="cards-accordion__accordion-item">
+            <h3 class="cards-accordion__accordion-heading">
+              <button
+                class="cards-accordion__accordion-toggle accordion__btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="calculator-partners-4">
+                <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
+                </span>
+                <span>Технология “SMART INSTANT VISUALIZATION” (Siv)</span>
+              </button>
+            </h3>
+            <div class="accordion__body" id="calculator-partners-4">
+                <div class="accordion__inner">
+                  <div class="cards-accordion__accordion-inner">
+                    <div class="cards-accordion__accordion-text flex-col">
+                      <p>Визуализация проектных решений для наглядной оценки будущего здания.</p>
+                    </div>
+                    <div class="cards-accordion__list accordion--tablet-visual">
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Спортивные комплексы</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Ледовые арены</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Выставочные павильоны</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                      <figure class="cards-accordion__item flex-col-ac">
+                        <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                        <figcaption class="cards-accordion__descr flex-col-ac">
+                          <span class="cards-accordion__title">Крытые рынки</span>
+                          <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
                   </div>
                 </div>
-              </div>
-          </div>
-        </div>
-
-        <div class="cards-accordion__accordion-item">
-          <h3 class="cards-accordion__accordion-heading">
-            <button
-              class="cards-accordion__accordion-toggle accordion__btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="home-agro__benefits5">
-              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true">
-              </span>
-              <span>Технология “INSPIRING SMART SOLUTION” (ISS)</span>
-            </button>
-          </h3>
-          <div class="accordion__body" id="home-agro__benefits5">
-              <div class="accordion__inner">
-                <div class="cards-accordion__accordion-inner">
-                  <div class="cards-accordion__accordion-text flex-col">
-                    <p>Поиск рациональных решений для индивидуальных задач заказчика.</p>
-                  </div>
-                </div>
-              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
 
 <section class="free-calculation" aria-labelledby="free-calculation-title">
   <div class="free-calculation__inner">
