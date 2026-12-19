@@ -59,7 +59,6 @@
 
         if (expanded) {
           syncItem(item, true);
-        } else {
         }
       });
     });
