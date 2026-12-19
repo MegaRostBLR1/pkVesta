@@ -4,7 +4,45 @@
   const ROOT_SELECTOR = ".prices-tech";
   const BUTTON_SELECTOR = ".prices-tech__accordion-toggle";
   const BODY_SELECTOR = ".prices-tech__accordion-body";
+  const CARD_GROUP_SELECTOR = ".prices-tech__cards";
+  const CARD_TITLE_SELECTOR = ".prices-tech__card-title";
   const initializedRoots = new WeakSet();
+
+  function syncCardTitleHeights(group) {
+    const titles = Array.from(group.querySelectorAll(CARD_TITLE_SELECTOR));
+
+    if (!titles.length || !group.clientWidth) {
+      return;
+    }
+
+    titles.forEach((title) => {
+      title.style.height = "";
+    });
+
+    const maxHeight = Math.max(
+      ...titles.map((title) => title.getBoundingClientRect().height)
+    );
+
+    titles.forEach((title) => {
+      title.style.height = `${maxHeight}px`;
+    });
+  }
+
+  function initializeCardGroups(root) {
+    const groups = root.querySelectorAll(CARD_GROUP_SELECTOR);
+
+    if (!groups.length || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      entries.forEach(({ target }) => {
+        syncCardTitleHeights(target);
+      });
+    });
+
+    groups.forEach((group) => observer.observe(group));
+  }
 
   function collectRoots(scope) {
     const roots = new Set();
@@ -22,6 +60,8 @@
     if (initializedRoots.has(root)) {
       return;
     }
+
+    initializeCardGroups(root);
 
     const items = Array.from(root.querySelectorAll(BUTTON_SELECTOR))
       .map((button) => {
