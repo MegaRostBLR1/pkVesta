@@ -1104,41 +1104,71 @@
     </header>
 
     <div class="company-advantages__content">
-      <div class="company-advantages__tabs" role="group" aria-label="Преимущества завода ПК Веста">
-        <button class="company-advantages__tab company-advantages__tab--active" type="button" aria-pressed="true">Вместе с 1991г</button>
-        <button class="company-advantages__tab" type="button" aria-pressed="false">Возможности</button>
-        <button class="company-advantages__tab" type="button" aria-pressed="false">Охват</button>
-        <button class="company-advantages__tab" type="button" aria-pressed="false">Надежность</button>
-      </div>
+      <ul class="company-advantages__tabs" role="tablist" aria-label="Преимущества завода ПК Веста">
+        <li class="company-advantages__tab company-advantages__tab--active" aria-selected="true" tabindex="0">Вместе с 1991г</li>
+        <li class="company-advantages__tab" aria-selected="false" tabindex="-1">Возможности</li>
+        <li class="company-advantages__tab" aria-selected="false" tabindex="-1">Охват</li>
+        <li class="company-advantages__tab" aria-selected="false" tabindex="-1">Надежность</li>
+      </ul>
 
       <article class="company-advantages__card">
         <div class="company-advantages__information">
           <span class="company-advantages__icon" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-              <path
-                d="M16.5 3L13.782 5.7195V7.125H16.5V11.106H11.106V16.5H7.125V13.782H5.7195L3 16.5L1.5 18L3 19.5L5.7195 22.2195H7.125V19.5H11.106V24.8955H16.5V28.875H13.782V30.282L16.5 33L18 34.5L19.5 33L22.2195 30.282V28.875H19.5V24.8955H24.894V19.5H28.875V22.2195H30.282L33 19.5L34.5 18L33 16.5L30.282 13.782H28.875V16.5H24.894V11.106H19.5V7.125H22.2195V5.7195L19.5 3L18 1.5L16.5 3Z"
-                fill-rule="evenodd" clip-rule="evenodd" fill="#324C88" />
-            </svg>
+            <img src="../../../static/images/home/home-advantages-icon.png" alt="" />
           </span>
-
           <div class="company-advantages__copy">
-            <p class="company-advantages__eyebrow">Скорость</p>
-            <h3 class="company-advantages__card-title">Скорость монтажа</h3>
-            <p class="company-advantages__description">В системе базовые районированные карты в Евразии, Африке и Ближнем
-              Востоке — оцифрованы на базе нормативных нагрузок (снег, ветер и сейсмика) для дальнейшего расчета
-              металлоемкости каркаса</p>
-            <a class="company-advantages__button" href="#/buildings?tab=why-pk-vesta">Подробнее</a>
+            <p class="company-advantages__eyebrow">Вместе с 1991г</p>
+            <h3 class="company-advantages__card-title">Более трёх десятилетий опыта в металлообработке</h3>
+            <p class="company-advantages__description">С 1991 года мы развиваем производственные технологии, накапливаем инженерную экспертизу и создаём решения для строительства. Опыт команды помогает учитывать особенности каждого проекта — от первых расчётов до готового здания.</p>
+            <a class="company-advantages__button" href="#/about">Подробнее</a>
           </div>
         </div>
+        <img class="company-advantages__image" src="../../../static/images/home/home-advantages-factory.png" alt="Производственный цех с металлообрабатывающим оборудованием" width="650" height="490" loading="lazy" decoding="async" />
+      </article>
 
-        <img
-          class="company-advantages__image"
-          src="../../../static/images/world.png"
-          alt=""
-          width="1047"
-          height="700"
-          loading="lazy"
-          decoding="async" />
+      <article class="company-advantages__card" hidden>
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
+            <img src="../../../static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">Возможности</p>
+            <h3 class="company-advantages__card-title">От инженерной идеи до готового решения</h3>
+            <p class="company-advantages__description">Объединяем проектирование, производство металлоконструкций и технологическую подготовку. Такой подход помогает адаптировать комплектацию здания под назначение объекта, требования площадки и задачи заказчика.</p>
+            <a class="company-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+        <img class="company-advantages__image" src="../../../static/images/home/home-about.png" alt="Специалист изучает проектную документацию на производстве" width="650" height="490" loading="lazy" decoding="async" />
+      </article>
+
+      <article class="company-advantages__card" hidden>
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
+            <img src="../../../static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">Охват</p>
+            <h3 class="company-advantages__card-title">Решения для проектов в разных регионах</h3>
+            <p class="company-advantages__description">При подготовке проекта учитываем климатические и нормативные условия региона строительства. Это позволяет подбирать конструктивные решения с учётом снеговых, ветровых и других расчётных нагрузок.</p>
+            <a class="company-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+        <img class="company-advantages__image" src="../../../static/images/world.png" alt="Карта регионов присутствия и работы компании" width="1047" height="700" loading="lazy" decoding="async" />
+      </article>
+
+      <article class="company-advantages__card" hidden>
+        <div class="company-advantages__information">
+          <span class="company-advantages__icon" aria-hidden="true">
+            <img src="../../../static/images/home/home-advantages-icon.png" alt="" />
+          </span>
+          <div class="company-advantages__copy">
+            <p class="company-advantages__eyebrow">Надежность</p>
+            <h3 class="company-advantages__card-title">Контроль качества на каждом этапе</h3>
+            <p class="company-advantages__description">Последовательная проверка проектных решений и производственных процессов помогает обеспечивать точность изготовления элементов и предсказуемость сборки. Мы уделяем внимание деталям, от которых зависит надёжность будущего объекта.</p>
+            <a class="company-advantages__button" href="#/about">Подробнее</a>
+          </div>
+        </div>
+        <img class="company-advantages__image" src="../../../static/images/fast-buildings-works/project.png" alt="Монтаж металлического каркаса здания на строительной площадке" width="650" height="490" loading="lazy" decoding="async" />
       </article>
     </div>
   </div>
