@@ -90,6 +90,8 @@
   font-weight: 600;
   line-height: 160%;
   text-transform: uppercase;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 .prices-tech__card-price {
