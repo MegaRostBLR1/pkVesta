@@ -42,12 +42,27 @@
       body.classList.toggle("is-open", expanded);
     };
 
+    let activeItem = items.find(
+      (item) => item.button.getAttribute("aria-expanded") === "true"
+    );
+
     items.forEach((item) => {
-      syncItem(item, item.button.getAttribute("aria-expanded") === "true");
+      const isActive = item === activeItem;
+      syncItem(item, isActive);
 
       item.button.addEventListener("click", () => {
         const expanded = item.button.getAttribute("aria-expanded") !== "true";
-        syncItem(item, expanded);
+
+        items.forEach((currentItem) => {
+          syncItem(currentItem, false);
+        });
+
+        if (expanded) {
+          activeItem = item;
+          syncItem(item, true);
+        } else {
+          activeItem = null;
+        }
       });
     });
 
