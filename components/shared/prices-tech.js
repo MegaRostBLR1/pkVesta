@@ -8,6 +8,50 @@
   const CARD_TITLE_SELECTOR = ".prices-tech__card-title";
   const DESKTOP_SLOT_SELECTOR = ".prices-tech__cards-desktop-slot";
   const TABLET_SLOT_SELECTOR = ".prices-tech__cards-slot";
+  const CARD_CONTENT = [
+    [
+      ["Снеговые нагрузки", "Региональные значения для площадки строительства"],
+      ["Ветровые нагрузки", "Расчет воздействия ветра на конструкцию"],
+      ["Сейсмика", "Учет сейсмических условий региона"],
+      ["Нормативная база", "Применимые стандарты и требования"],
+    ],
+    [
+      ["Назначение здания", "Решения под задачи будущего объекта"],
+      ["Технологический процесс", "Учет оборудования и рабочих зон"],
+      ["Условия эксплуатации", "Требования к температуре и среде"],
+      ["Параметры объекта", "Габариты, пролеты и высота здания"],
+    ],
+    [
+      ["Расчет каркаса", "Определение нагрузок и усилий в элементах"],
+      ["Подбор профилей", "Сечения под расчетные требования"],
+      ["Металлоемкость", "Точная оценка расхода стали"],
+      ["Оптимизация", "Баланс прочности и массы конструкции"],
+    ],
+    [
+      ["Объемная модель", "Наглядное представление будущего здания"],
+      ["Геометрия", "Проверка размеров и компоновки"],
+      ["Конструктивные узлы", "Визуальная оценка соединений"],
+      ["Варианты проекта", "Сравнение решений до реализации"],
+    ],
+    [
+      ["Рабочие чертежи", "Документация для изготовления и монтажа"],
+      ["Спецификации", "Состав элементов и материалов"],
+      ["Расчетные данные", "Параметры, использованные в проекте"],
+      ["Комплект проекта", "Структурированные материалы для работы"],
+    ],
+    [
+      ["Архитектурная часть", "Функциональная и рациональная планировка"],
+      ["Стальной каркас", "Конструктивная схема под задачи объекта"],
+      ["Инженерные решения", "Учет требований к эксплуатации здания"],
+      ["Экономика проекта", "Рациональное использование материалов"],
+    ],
+    [
+      ["Задача заказчика", "Анализ исходных требований и ограничений"],
+      ["Техническая оценка", "Проверка реализуемости проекта"],
+      ["Подбор решения", "Согласование технологии и конструкции"],
+      ["Практический результат", "Решение с учетом целей проекта"],
+    ],
+  ];
   const initializedRoots = new WeakSet();
 
   function syncCardTitleHeights(group) {
@@ -28,6 +72,29 @@
     titles.forEach((title) => {
       title.style.height = `${maxHeight}px`;
     });
+  }
+
+  function updateCardsContent(cards, itemIndex) {
+    const content = CARD_CONTENT[itemIndex];
+
+    if (!content) {
+      return;
+    }
+
+    const cardTitles = cards.querySelectorAll(CARD_TITLE_SELECTOR);
+    const cardDescriptions = cards.querySelectorAll(".prices-tech__card-price");
+
+    content.forEach(([title, description], index) => {
+      if (cardTitles[index]) {
+        cardTitles[index].textContent = title;
+      }
+
+      if (cardDescriptions[index]) {
+        cardDescriptions[index].textContent = description;
+      }
+    });
+
+    syncCardTitleHeights(cards);
   }
 
   function moveCards(root, cards, desktopSlot, items) {
@@ -95,6 +162,8 @@
       (item) => item.button.getAttribute("aria-expanded") === "true"
     );
 
+    updateCardsContent(cards, activeItem ? items.indexOf(activeItem) : 0);
+
     items.forEach((item) => {
       syncItem(item, item === activeItem);
 
@@ -105,6 +174,7 @@
 
         if (expanded) {
           syncItem(item, true);
+          updateCardsContent(cards, items.indexOf(item));
         }
 
         moveCards(root, cards, desktopSlot, items);
