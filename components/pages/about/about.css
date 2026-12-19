@@ -1150,18 +1150,9 @@
         gap: 72px;
     }
 
-    .about-timeline__header {
-        gap: 24px;
-    }
-
     .about-timeline__eyebrow {
         font-size: 24px;
         line-height: 31px;
-    }
-
-    .about-timeline__title {
-        font-size: 48px;
-        line-height: 64px;
     }
 
     .about-timeline__story {
@@ -1171,17 +1162,11 @@
 
     .about-timeline__story-content {
         flex: 1 1 707px;
-        gap: 48px;
     }
 
     .about-timeline__year {
         font-size: 120px;
         line-height: 1.275;
-    }
-
-    .about-timeline__story-title {
-        font-size: 36px;
-        line-height: 1.3;
     }
 
     .about-timeline__description p {
@@ -1195,34 +1180,11 @@
         aspect-ratio: 833 / 549;
     }
 
-    .about-timeline__years,
-    .about-timeline__milestone {
-        gap: 36px;
-    }
-
-    .about-timeline__milestone-mark {
-        flex-basis: 114px;
-        width: 114px;
-        height: 119px;
-    }
-
-    .about-timeline__milestone-mark span {
-        font-size: 24px;
-    }
 }
 
 @media screen and (max-width: 1300px) {
-    .about-timeline__panel {
-        padding: 40px;
-        border-radius: 21px;
-    }
-
     .about-timeline__container {
         gap: 20px;
-    }
-
-    .about-timeline__header {
-        gap: 24px;
     }
 
     .about-timeline__eyebrow {
@@ -1251,10 +1213,6 @@
         line-height: 1.2;
     }
 
-    .about-timeline__description {
-        gap: 24px;
-    }
-
     .about-timeline__story-title {
         font-size: 28px;
         line-height: 1.3;
@@ -1277,26 +1235,9 @@
     }
 
     .about-timeline__image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
         border-radius: 10px;
     }
 
-    .about-timeline__years,
-    .about-timeline__milestone {
-        gap: 36px;
-    }
-
-    .about-timeline__milestone-mark {
-        flex-basis: 114px;
-        width: 114px;
-        height: 119px;
-    }
-
-    .about-timeline__milestone-mark span {
-        font-size: 24px;
-    }
 }
 
 @media screen and (max-width: 1024px) {
@@ -1318,16 +1259,10 @@
 
 @media screen and (max-width: 680px) {
     .about-timeline__panel {
-        gap: 20px;
         padding: 20px;
-        border-radius: 21px;
     }
 
     .about-timeline__container {
-        gap: 24px;
-    }
-
-    .about-timeline__header {
         gap: 24px;
     }
 
@@ -1344,8 +1279,6 @@
     }
 
     .about-timeline__story {
-        flex-direction: column;
-        align-items: stretch;
         justify-content: flex-start;
         gap: 24px;
     }
@@ -1382,10 +1315,7 @@
     }
 
     .about-timeline__image {
-        flex: 0 0 auto;
-        width: 100%;
         height: auto;
-        aspect-ratio: auto;
         margin: 0;
         overflow: visible;
         border-radius: 0;
@@ -1393,8 +1323,6 @@
     }
 
     .about-timeline__image img {
-        display: block;
-        width: 100%;
         height: auto;
         object-fit: contain;
     }
