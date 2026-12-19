@@ -28,7 +28,8 @@
 }
 
 .prices-tech__subtitle {
-  max-width: 100%;
+  width: 100%;
+  max-width: 1236px;
   margin: 0;
   color: #5d5d5d;
   font-size: 1.3333rem;
@@ -54,11 +55,16 @@
   align-content: center;
   height: 691px;
   padding: 24px;
+  min-width: 0;
   border-radius: 30px;
   background-color: #ffffff;
 }
 
-.prices-tech__cards--tablet {
+.prices-tech__cards-desktop-slot {
+  min-width: 0;
+}
+
+.prices-tech__cards-slot {
   display: none;
 }
 
@@ -234,7 +240,7 @@
   }
 
   .prices-tech__subtitle {
-    max-width: 42.2222rem;
+    max-width: 924px;
     font-size: 20px;
   }
 
@@ -255,12 +261,12 @@
 }
 
 @media (max-width: 1100px) {
-  .prices-tech__cards--desktop {
+  .prices-tech__cards-desktop-slot {
     display: none;
   }
 
-  .prices-tech__cards--tablet {
-    display: grid;
+  .prices-tech__cards-slot {
+    display: block;
   }
 
   .prices-tech__layout {
@@ -342,6 +348,12 @@
 
   .prices-tech__accordion-text {
     font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .prices-tech__subtitle {
+    max-width: 332px;
   }
 }
 
