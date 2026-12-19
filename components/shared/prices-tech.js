@@ -31,7 +31,11 @@
   }
 
   function moveCards(root, cards, desktopSlot, items) {
-    if (root.clientWidth > 1100) {
+    const isTablet = window.matchMedia
+      ? window.matchMedia("(max-width: 1100px)").matches
+      : root.clientWidth <= 1100;
+
+    if (!isTablet) {
       desktopSlot.append(cards);
       return;
     }
