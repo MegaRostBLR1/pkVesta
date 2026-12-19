@@ -360,7 +360,10 @@ function initPressCenterFilters() {
       closeMenus(dropdownButton);
       dropdownButton.setAttribute("aria-expanded", String(open));
       dropdownButton.nextElementSibling.hidden = !open;
-      if (open) dropdownButton.nextElementSibling.focus();
+      if (open) {
+        const selectedOption = dropdownButton.nextElementSibling.querySelector('[role="option"][aria-selected="true"]');
+        (selectedOption || dropdownButton.nextElementSibling).focus();
+      }
       return;
     }
 
