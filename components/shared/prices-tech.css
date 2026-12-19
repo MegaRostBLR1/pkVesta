@@ -28,7 +28,8 @@
 }
 
 .prices-tech__subtitle {
-  max-width: 100%;
+  width: 100%;
+  max-width: 1236px;
   margin: 0;
   color: #5d5d5d;
   font-size: 1.3333rem;
@@ -239,7 +240,7 @@
   }
 
   .prices-tech__subtitle {
-    max-width: 42.2222rem;
+    max-width: 924px;
     font-size: 20px;
   }
 
