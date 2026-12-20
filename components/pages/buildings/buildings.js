@@ -19,9 +19,8 @@ function initBuildingsBase() {
     updateScrollTop();
   }
 
-  // Попапы страницы: окно «Подробнее» и увеличенное фото.
+  // Попап страницы: окно «Подробнее».
   // Открытые попапы лежат стопкой: Esc, «Закрыть» и клик по затемнению закрывают верхний
-  const lightboxOverlay = document.querySelector(".buildings-description-lightbox");
   const openedPopups = [];
 
   // Переносит фото вместе с большой картинкой и подписью
@@ -53,18 +52,6 @@ function initBuildingsBase() {
     }
 
     popup.opener.focus();
-  };
-
-  // Увеличенное фото: большая картинка из data-full-src, подпись из data-caption
-  const openLightbox = (image, opener) => {
-    const lightboxImage = lightboxOverlay.querySelector(".photo-lightbox__image");
-    const lightboxCaption = lightboxOverlay.querySelector(".photo-lightbox__caption");
-
-    lightboxImage.src = image.dataset.fullSrc || image.getAttribute("src");
-    lightboxImage.alt = image.alt;
-    lightboxCaption.textContent = image.dataset.caption || "";
-    lightboxCaption.hidden = !image.dataset.caption;
-    openPopup(lightboxOverlay, opener);
   };
 
   addBuildingsPageListener(document, "click", (event) => {
@@ -143,7 +130,7 @@ function initBuildingsBase() {
 
   const modalOverlay = description?.querySelector(".accordion-item__modal-overlay");
 
-  if (accordion && modalOverlay && lightboxOverlay && accordion.dataset.initialized !== "true") {
+  if (accordion && modalOverlay && accordion.dataset.initialized !== "true") {
     accordion.dataset.initialized = "true";
 
     const modalImage = modalOverlay.querySelector(".accordion-item__modal-image");
@@ -195,20 +182,10 @@ function initBuildingsBase() {
 
     description.addEventListener("click", (event) => {
       const more = event.target.closest(".buildings-description__more");
-      const zoom = event.target.closest(".zoom-button");
       const arrow = event.target.closest(".accordion-item__modal-slider .slider-controls__arrow");
 
       if (more) {
         openModal(more.closest(".buildings-description__item"), more);
-      }
-
-      if (zoom) {
-        const visual = zoom.closest(".buildings-description__accordion-media");
-        const image = visual?.querySelector(".buildings-description__image");
-
-        if (image) {
-          openLightbox(image, zoom);
-        }
       }
 
       if (arrow) {
@@ -539,112 +516,6 @@ function initBuildingsCharacteristics() {
   }
 }
 
-function initBuildingsWhyPkVesta() {
-  const whyVesta = document.querySelector(".why-vesta");
-
-  // Увеличение фотографий в секции «Почему PK Vesta»
-  const zoomButtons = whyVesta?.querySelectorAll(".zoom-button");
-  const lightboxOverlay = document.querySelector(".buildings-description-lightbox");
-  const lightboxImage = lightboxOverlay?.querySelector(".photo-lightbox__image");
-  const lightboxCaption = lightboxOverlay?.querySelector(".photo-lightbox__caption");
-
-  if (
-    zoomButtons?.length &&
-    lightboxOverlay &&
-    lightboxImage &&
-    lightboxCaption &&
-    whyVesta.dataset.lightboxInitialized !== "true"
-  ) {
-    whyVesta.dataset.lightboxInitialized = "true";
-
-    let activeZoomButton = null;
-
-    // Открытие увеличенного фото
-    const openLightbox = (image, button) => {
-      lightboxImage.src = image.dataset.fullSrc || image.getAttribute("src");
-      lightboxImage.alt = image.alt;
-
-      lightboxCaption.textContent = image.dataset.caption || "";
-      lightboxCaption.hidden = !image.dataset.caption;
-
-      activeZoomButton = button;
-
-      lightboxOverlay.classList.add("active");
-      document.body.style.overflow = "hidden";
-
-      lightboxOverlay.querySelector("[data-popup-close]")?.focus();
-    };
-
-    // Закрытие увеличенного фото
-    const closeLightbox = () => {
-      if (!lightboxOverlay.classList.contains("active")) {
-        return;
-      }
-
-      lightboxOverlay.classList.remove("active");
-      document.body.style.overflow = "";
-
-      const trigger = activeZoomButton;
-      activeZoomButton = null;
-
-      trigger?.focus();
-    };
-
-    // Обработка кнопок увеличения
-    zoomButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const visual = button.closest(".buildings-description__accordion-media");
-        const image = visual?.querySelector(".buildings-description__image");
-
-        if (!image) {
-          return;
-        }
-
-        openLightbox(image, button);
-      });
-    });
-
-    // Закрытие по кнопке или клику на затемнение
-    addBuildingsPageListener(document, "click", (event) => {
-      if (event.target === lightboxOverlay || event.target.closest(".photo-lightbox__close")) {
-        closeLightbox();
-      }
-    });
-
-    // Закрытие по Escape и управление фокусом через Tab
-    addBuildingsPageListener(document, "keydown", (event) => {
-      if (!lightboxOverlay.classList.contains("active")) {
-        return;
-      }
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeLightbox();
-        return;
-      }
-
-      if (event.key !== "Tab") {
-        return;
-      }
-
-      const focusable = Array.from(lightboxOverlay.querySelectorAll("a[href], button:not([disabled])")).filter(
-        (element) => element.getClientRects().length
-      );
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-  }
-}
-
 /*
  * Единый оркестратор раздела «Быстровозводимые здания».
  * Общие блоки инициализируются один раз, уникальные панели — при первом открытии.
@@ -661,7 +532,7 @@ const BUILDINGS_TAB_TITLES = {
 const BUILDINGS_TAB_INITIALIZERS = {
   description: null,
   characteristics: initBuildingsCharacteristics,
-  "why-pk-vesta": initBuildingsWhyPkVesta,
+  "why-pk-vesta": null,
   comparison: null,
   prices: null,
   faq: null,
