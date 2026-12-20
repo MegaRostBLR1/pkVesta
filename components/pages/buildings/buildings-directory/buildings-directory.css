@@ -228,6 +228,7 @@
 
   .buildings-directory__card {
     display: flex;
+    grid-row: auto;
     flex-direction: column;
     gap: 5px;
   }
