@@ -8,6 +8,7 @@ window.initMainModal = function() {
   const countryPopup = phoneWrapper?.querySelector('.main-modal__country-popup');
   const countryFlag = countryTrigger?.querySelector('.main-modal__flag');
   const countryCode = countryTrigger?.querySelector('.main-modal__country-code');
+  const phoneInput = phoneWrapper?.querySelector('.main-modal__input--phone');
   const countryOptions = Array.from(
     phoneWrapper?.querySelectorAll('.main-modal__country-option') || []
   );
@@ -39,6 +40,7 @@ window.initMainModal = function() {
     if (!code || !name || !image || !countryFlag || !countryCode || !countryTrigger) return;
 
     countryCode.textContent = code;
+    if (phoneInput) phoneInput.dataset.countryCode = code;
     countryFlag.src = image;
     countryFlag.alt = '';
     countryTrigger.setAttribute('aria-label', 'Код страны ' + name + ', ' + code);
