@@ -76,21 +76,22 @@
 }
 
 .laser-accordion__visual {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 710 / 691;
+}
+
+.laser-accordion__item-visual {
   position: relative;
   display: flex;
   align-items: stretch;
   justify-content: stretch;
   width: 100%;
-  aspect-ratio: 710 / 691;
   margin: 0;
   padding: 0.2222rem;
   overflow: hidden;
   border-radius: 1.6667rem;
   background: #ffffff;
-}
-
-.laser-accordion__visual--tablet {
-  display: none;
 }
 
 .laser-accordion__image {
@@ -99,6 +100,12 @@
   height: 100%;
   border-radius: 1.6667rem;
   object-fit: cover;
+}
+
+@media screen and (min-width: 1101px) {
+  .laser-accordion__item .laser-accordion__item-visual {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 1100px) {
@@ -135,15 +142,13 @@
     line-height: 22.4px;
   }
 
-  .laser-accordion__visual--desktop {
+  .laser-accordion__visual {
     display: none;
   }
 
-  .laser-accordion__visual--tablet {
-    display: flex;
+  .laser-accordion__item-visual {
     flex: 0 0 auto;
     height: 480px;
-    aspect-ratio: auto;
     padding: 4px;
     border-radius: 30px;
   }
@@ -194,24 +199,15 @@
     line-height: 22.4px;
   }
 
-  .laser-accordion__visual--desktop {
-    display: none;
-  }
-
-  .laser-accordion__visual--tablet {
-    display: flex;
-    flex: 0 0 auto;
-    width: 100%;
+  .laser-accordion__item-visual {
     height: 265px;
-    aspect-ratio: auto;
-    padding: 4px;
-    border-radius: 30px;
   }
 
   .laser-accordion__image {
     min-width: 0;
   }
 }
+
 
 /* Страница услуги: лазерная резка металла */
 .laser {
