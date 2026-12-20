@@ -3344,11 +3344,10 @@ body.mob-filter-open {
   background: #f5f8f7;
 }
 
-.free-calculation .free-calculation__inner {
+.free-calculation__inner {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.2222rem;
   min-height: 17.6667rem;
   padding: 2.2222rem 50px;
   overflow: hidden;
@@ -3357,7 +3356,7 @@ body.mob-filter-open {
   color: #ffffff;
 }
 
-.free-calculation .free-calculation__content {
+.free-calculation__content {
   position: relative;
   z-index: 1;
   display: flex;
@@ -3368,7 +3367,7 @@ body.mob-filter-open {
   min-width: 0;
 }
 
-.free-calculation .free-calculation__text {
+.free-calculation__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -3377,7 +3376,7 @@ body.mob-filter-open {
   max-width: 42.3333rem;
 }
 
-.free-calculation .free-calculation__title {
+.free-calculation__title {
   margin: 0;
   color: #ffffff;
   font-family: "Onest-SemiBold", sans-serif;
@@ -3387,7 +3386,7 @@ body.mob-filter-open {
   text-transform: uppercase;
 }
 
-.free-calculation .free-calculation__subtitle {
+.free-calculation__subtitle {
   margin: 0;
   color: #ffffff;
   font-family: "Onest-Medium", sans-serif;
@@ -3397,9 +3396,7 @@ body.mob-filter-open {
   text-transform: uppercase;
 }
 
-.free-calculation .free-calculation__button {
-  position: relative;
-  z-index: 1;
+.free-calculation__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3417,59 +3414,58 @@ body.mob-filter-open {
   transition: background-color 0.15s ease;
 }
 
-.free-calculation .free-calculation__button:hover {
+.free-calculation__button:hover {
   background: #f5eb0a;
 }
 
-.free-calculation .free-calculation__button:focus-visible {
+.free-calculation__button:focus-visible {
   outline: 0.1111rem solid #ffffff;
   outline-offset: 0.2222rem;
 }
 
-.free-calculation .free-calculation__image {
+.free-calculation__image {
   position: absolute;
   right: 2.5rem;
   bottom: 0;
   z-index: 0;
   display: block;
   width: min(52%, 45.1111rem);
-  max-width: 45.1111rem;
   height: stretch;
 }
 
 /* Адаптив секции free-calculation: от широких экранов к узким. */
 @media screen and (max-width: 1660px) {
-  .free-calculation .free-calculation__image {
+  .free-calculation__image {
     width: 44%;
     right: 2rem;
   }
 }
 
 @media screen and (max-width: 1200px) {
-  .free-calculation .free-calculation__inner {
+  .free-calculation__inner {
     min-height: 15.6667rem;
     padding: 2.2222rem;
   }
 
-  .free-calculation .free-calculation__text {
+  .free-calculation__text {
     gap: 0.7778rem;
   }
 
-  .free-calculation .free-calculation__title {
+  .free-calculation__title {
     font-size: 1.3333rem;
     line-height: 2.2222rem;
   }
 
-  .free-calculation .free-calculation__subtitle {
+  .free-calculation__subtitle {
     font-size: 1rem;
   }
 
-  .free-calculation .free-calculation__button {
+  .free-calculation__button {
     min-height: 4.2222rem;
     padding: 1.3333rem 2.6667rem;
   }
 
-  .free-calculation .free-calculation__image {
+  .free-calculation__image {
     right: 1.3333rem;
   }
 }
@@ -3479,7 +3475,7 @@ body.mob-filter-open {
     padding: 1.1111rem 0.7778rem;
   }
 
-  .free-calculation .free-calculation__inner {
+  .free-calculation__inner {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -3487,20 +3483,20 @@ body.mob-filter-open {
     padding: 1rem;
   }
 
-  .free-calculation .free-calculation__content {
+  .free-calculation__content {
     gap: 1.3333rem;
     width: 100%;
   }
 
-  .free-calculation .free-calculation__text {
+  .free-calculation__text {
     max-width: none;
   }
 
-  .free-calculation .free-calculation__subtitle {
+  .free-calculation__subtitle {
     line-height: 1.6667rem;
   }
 
-  .free-calculation .free-calculation__button {
+  .free-calculation__button {
     width: 100%;
     min-height: 3rem;
     padding: 0.7778rem 1.1111rem;
@@ -3508,7 +3504,7 @@ body.mob-filter-open {
     line-height: 1.4444rem;
   }
 
-  .free-calculation .free-calculation__image {
+  .free-calculation__image {
     display: none;
   }
 }
@@ -7015,7 +7011,7 @@ body.mob-filter-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .free-calculation .free-calculation__button {
+  .free-calculation__button {
     transition: none;
   }
 }
