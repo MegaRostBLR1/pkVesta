@@ -143,6 +143,7 @@
 
 .buildings-directory__show-more {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: center;
   min-height: 86px;
@@ -248,8 +249,6 @@
   }
 
   .buildings-directory__show-more {
-    width: 332px;
-    max-width: 100%;
     min-height: 49px;
     padding: 12px 24px;
     font-size: 14px;
