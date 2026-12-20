@@ -770,7 +770,7 @@
       id="laser-materials-panel-metal"
       role="tabpanel"
       aria-labelledby="laser-materials-tab-metal">
-      <div class="laser-accordion__layout">
+      <div class="laser-accordion__layout js-accordion-visual">
         <div class="laser-accordion__list">
           <article class="laser-accordion__item">
             <h3 class="laser-accordion__item-heading">
@@ -794,7 +794,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/face-company.png"
@@ -841,7 +841,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/angar.png"
@@ -887,7 +887,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/oil-workshop.png"
@@ -933,7 +933,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/team-pkvesta.png"
@@ -958,23 +958,7 @@
           </article>
         </div>
 
-        <figure class="laser-accordion__visual laser-accordion__visual--desktop">
-          <img
-            class="laser-accordion__image"
-            src="../../../../static/images/angar.png"
-            alt="Металлические детали после лазерной обработки"
-            width="710"
-            height="691"
-            loading="lazy" />
-          <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-              <path
-                d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
-                fill-rule="evenodd"
-                clip-rule="evenodd" />
-            </svg>
-          </button>
-        </figure>
+        <div class="laser-accordion__visual js-accordion-visual-target" role="group" aria-label="Изображение выбранного пункта"></div>
       </div>
     </div>
     <div
@@ -983,7 +967,7 @@
       role="tabpanel"
       aria-labelledby="laser-materials-tab-products"
       hidden>
-      <div class="laser-accordion__layout">
+      <div class="laser-accordion__layout js-accordion-visual">
         <div class="laser-accordion__list">
           <article class="laser-accordion__item">
             <h3 class="laser-accordion__item-heading">
@@ -1008,7 +992,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/face-company.png"
@@ -1054,7 +1038,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/angar.png"
@@ -1100,7 +1084,7 @@
                   <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
                 </div>
 
-                <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+                <figure class="laser-accordion__item-visual js-accordion-visual-item">
                   <img
                     class="laser-accordion__image"
                     src="../../../../static/images/oil-workshop.png"
@@ -1125,24 +1109,7 @@
           </article>
         </div>
 
-        <figure class="laser-accordion__visual laser-accordion__visual--desktop">
-          <img
-            class="laser-accordion__image"
-            src="../../../../static/images/team-pkvesta.png"
-            alt="Металлическая продукция"
-            data-caption="Металлическая продукция"
-            width="710"
-            height="691"
-            loading="lazy" />
-          <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-              <path
-                d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 19.5831 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.881 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
-                fill-rule="evenodd"
-                clip-rule="evenodd" />
-            </svg>
-          </button>
-        </figure>
+        <div class="laser-accordion__visual js-accordion-visual-target" role="group" aria-label="Изображение выбранного пункта"></div>
       </div>
     </div>
   </div>
@@ -1299,7 +1266,7 @@
       <h2 class="laser-cutting-advantages__title" id="laser-cutting-advantages__title">Преимущества лазерной резки</h2>
     </header>
 
-    <div class="laser-accordion__layout">
+    <div class="laser-accordion__layout js-accordion-visual">
       <div class="laser-accordion__list">
         <article class="laser-accordion__item">
           <h3 class="laser-accordion__item-heading">
@@ -1325,7 +1292,7 @@
                 <a class="laser-accordion__more btn main-btn" href="#/contacts">Подробнее</a>
               </div>
 
-              <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+              <figure class="laser-accordion__item-visual js-accordion-visual-item">
                 <img
                   class="laser-accordion__image"
                   src="../../../../static/images/oil-workshop.png"
@@ -1370,7 +1337,7 @@
                 </p>
               </div>
 
-              <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+              <figure class="laser-accordion__item-visual js-accordion-visual-item">
                 <img
                   class="laser-accordion__image"
                   src="../../../../static/images/angar.png"
@@ -1412,7 +1379,7 @@
                 <p>Контролируемая лазерная обработка обеспечивает точную геометрию деталей и аккуратную кромку реза.</p>
               </div>
 
-              <figure class="laser-accordion__visual laser-accordion__visual--tablet">
+              <figure class="laser-accordion__item-visual js-accordion-visual-item">
                 <img
                   class="laser-accordion__image"
                   src="../../../../static/images/face-company.png"
@@ -1437,23 +1404,7 @@
         </article>
       </div>
 
-      <figure class="laser-accordion__visual laser-accordion__visual--desktop">
-        <img
-          class="laser-accordion__image"
-          src="../../../../static/images/angar.png"
-          alt="Производственное здание из металлоконструкций"
-          width="710"
-          height="691"
-          loading="lazy" />
-        <button class="zoom-button" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
-          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-            <path
-              d="M4.875 16.5C4.875 13.4169 6.09977 10.46 8.27988 8.27988C10.46 6.09977 13.4169 4.875 16.5 4.875C19.5831 4.875 22.54 6.09977 24.7201 8.27988C26.9002 10.46 28.125 13.4169 28.125 16.5C28.125 19.5831 26.9002 22.54 24.7201 24.7201C22.54 26.9002 19.5831 28.125 16.5 28.125C13.4169 28.125 10.46 26.9002 8.27988 24.7201C6.09977 22.54 4.875 13.4169 4.875 16.5ZM16.5 1.125C8.01 1.125 1.125 8.01 1.125 16.5C1.125 24.99 8.01 31.875 16.5 31.875C20.07 31.875 23.355 30.6585 25.965 28.617L31.674 34.326L34.326 31.674L28.617 25.965C30.7336 23.2646 31.8811 19.9311 31.875 16.5C31.875 8.01 24.9915 1.125 16.5 1.125Z"
-              fill-rule="evenodd"
-              clip-rule="evenodd" />
-          </svg>
-        </button>
-      </figure>
+      <div class="laser-accordion__visual js-accordion-visual-target" role="group" aria-label="Изображение выбранного пункта"></div>
     </div>
   </div>
 </section>

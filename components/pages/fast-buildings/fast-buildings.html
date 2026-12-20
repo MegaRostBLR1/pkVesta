@@ -1535,150 +1535,179 @@
         рассчетной части системы</p>
     </header>
 
-    <div class="fast-buildings-comfort__layout">
-      <div class="fast-buildings-comfort__visual" role="group"
-        aria-label="Изображения выбранного раздела"></div>
+    <div class="cards-accordion js-accordion-visual">
+      <div class="cards-accordion__visual js-accordion-visual-target" role="group" aria-label="Карточки выбранного пункта"></div>
 
-      <div class="fast-buildings-comfort__list">
-        <article class="fast-buildings-comfort__item">
-          <h3 class="fast-buildings-comfort__item-heading">
-            <button type="button" aria-expanded="true" aria-controls="fast-buildings-comfort-description-1">
-              <span class="fast-buildings-comfort__icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5 12H19" stroke="#324C88" stroke-width="2" stroke-linecap="round" />
-                  <path class="fast-buildings-comfort__icon-vertical" d="M12 5V19" stroke="#324C88" stroke-width="2"
-                    stroke-linecap="round" />
-                </svg>
-              </span>
-              <span class="fast-buildings-comfort__item-title">Автоматизация для максимального комфорта</span>
+      <div class="cards-accordion__accordion-list flex-col">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
+            <button
+              class="cards-accordion__accordion-toggle accordion__btn"
+              type="button"
+              aria-expanded="true"
+              aria-controls="fast-buildings-comfort-description-1">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span>Автоматизация для максимального комфорта</span>
             </button>
           </h3>
-
-          <div class="fast-buildings-comfort__description" id="fast-buildings-comfort-description-1">
-            <p>В расчётной системе учитываются основные климатические воздействия региона строительства: снеговые и
-              ветровые нагрузки, а также сейсмические условия. Это помогает подобрать параметры каркаса и проработать
-              проектные решения с учётом площадки и назначения здания.</p>
-
-            <ul class="fast-buildings-comfort__buildings" aria-label="Примеры зданий для разных задач">
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Складские комплексы</h4>
-                <p>для хранения продукции и логистики</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Производственные цеха</h4>
-                <p>для размещения оборудования</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Сельхозздания</h4>
-                <p>для задач агропромышленности</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Коммерческие объекты</h4>
-                <p>для торговли и обслуживания</p>
-              </li>
-            </ul>
-
-            <a class="fast-buildings-comfort__button" href="#/contacts">Подробнее</a>
+          <div class="accordion__body is-open" id="fast-buildings-comfort-description-1">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
+                  <p>В расчётной системе учитываются основные климатические воздействия региона строительства: снеговые и
+                    ветровые нагрузки, а также сейсмические условия. Это помогает подобрать параметры каркаса и проработать
+                    проектные решения с учётом площадки и назначения здания.</p>
+                </div>
+                <a class="fast-buildings-comfort__button" href="#/contacts">Подробнее</a>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Складские комплексы</span>
+                      <span class="cards-accordion__price">для хранения продукции и логистики</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Производственные цеха</span>
+                      <span class="cards-accordion__price">для размещения оборудования</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Сельхозздания</span>
+                      <span class="cards-accordion__price">для задач агропромышленности</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Коммерческие объекты</span>
+                      <span class="cards-accordion__price">для торговли и обслуживания</span>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
 
-        <article class="fast-buildings-comfort__item">
-          <h3 class="fast-buildings-comfort__item-heading">
-            <button type="button" aria-expanded="false" aria-controls="fast-buildings-comfort-description-2">
-              <span class="fast-buildings-comfort__icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5 12H19" stroke="#324C88" stroke-width="2" stroke-linecap="round" />
-                  <path class="fast-buildings-comfort__icon-vertical" d="M12 5V19" stroke="#324C88" stroke-width="2"
-                    stroke-linecap="round" />
-                </svg>
-              </span>
-              <span class="fast-buildings-comfort__item-title">Звуко- и теплоизоляция</span>
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
+            <button
+              class="cards-accordion__accordion-toggle accordion__btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="fast-buildings-comfort-description-2">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span>Звуко- и теплоизоляция</span>
             </button>
           </h3>
-          <div class="fast-buildings-comfort__description" id="fast-buildings-comfort-description-2" hidden>
-            <p>Теплотехнические и акустические характеристики здания учитываются при выборе ограждающих конструкций.
-              В проекте можно предусмотреть подходящие стеновые и кровельные решения, утеплитель и дополнительные меры
-              по снижению шума от оборудования.</p>
-
-            <ul class="fast-buildings-comfort__buildings" aria-label="Решения для тепло- и звукоизоляции">
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Сэндвич-панели</h4>
-                <p>стены с утеплённым контуром</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Утеплённая кровля</h4>
-                <p>решения для снижения теплопотерь</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Минеральная вата</h4>
-                <p>вариант теплоизоляционного слоя</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Акустические решения</h4>
-                <p>для рабочих и производственных зон</p>
-              </li>
-            </ul>
-
-            <a class="fast-buildings-comfort__button" href="#/contacts">Подробнее</a>
+          <div class="accordion__body" id="fast-buildings-comfort-description-2">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
+                  <p>Теплотехнические и акустические характеристики здания учитываются при выборе ограждающих конструкций.
+                    В проекте можно предусмотреть подходящие стеновые и кровельные решения, утеплитель и дополнительные меры
+                    по снижению шума от оборудования.</p>
+                </div>
+                <a class="fast-buildings-comfort__button" href="#/contacts">Подробнее</a>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Сэндвич-панели</span>
+                      <span class="cards-accordion__price">стены с утеплённым контуром</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Утеплённая кровля</span>
+                      <span class="cards-accordion__price">решения для снижения теплопотерь</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Минеральная вата</span>
+                      <span class="cards-accordion__price">вариант теплоизоляционного слоя</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Акустические решения</span>
+                      <span class="cards-accordion__price">для рабочих и производственных зон</span>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
 
-        <article class="fast-buildings-comfort__item">
-          <h3 class="fast-buildings-comfort__item-heading">
-            <button type="button" aria-expanded="false" aria-controls="fast-buildings-comfort-description-3">
-              <span class="fast-buildings-comfort__icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5 12H19" stroke="#324C88" stroke-width="2" stroke-linecap="round" />
-                  <path class="fast-buildings-comfort__icon-vertical" d="M12 5V19" stroke="#324C88" stroke-width="2"
-                    stroke-linecap="round" />
-                </svg>
-              </span>
-              <span class="fast-buildings-comfort__item-title">Почему 100% свободная планировка внутри здания</span>
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
+            <button
+              class="cards-accordion__accordion-toggle accordion__btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="fast-buildings-comfort-description-3">
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
+              <span>Почему 100% свободная планировка внутри здания</span>
             </button>
           </h3>
-          <div class="fast-buildings-comfort__description" id="fast-buildings-comfort-description-3" hidden>
-            <p>Внутреннее пространство можно адаптировать под производственные процессы, складские зоны, оборудование
-              и маршруты перемещения. Конфигурация каркаса и расположение опор определяются назначением здания,
-              технологическим заданием и расчётными нагрузками.</p>
-
-            <ul class="fast-buildings-comfort__buildings" aria-label="Варианты организации внутреннего пространства">
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Открытые пролёты</h4>
-                <p>пространство под рабочие процессы</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Зоны хранения</h4>
-                <p>размещение стеллажей и продукции</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Производственные линии</h4>
-                <p>планирование рабочих участков</p>
-              </li>
-              <li class="fast-buildings-comfort__building">
-                <img src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy">
-                <h4>Логистические маршруты</h4>
-                <p>организация перемещения внутри здания</p>
-              </li>
-            </ul>
-
-            <a class="fast-buildings-comfort__button" href="#/contacts">Подробнее</a>
+          <div class="accordion__body" id="fast-buildings-comfort-description-3">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
+                  <p>Внутреннее пространство можно адаптировать под производственные процессы, складские зоны, оборудование
+                    и маршруты перемещения. Конфигурация каркаса и расположение опор определяются назначением здания,
+                    технологическим заданием и расчётными нагрузками.</p>
+                </div>
+                <a class="fast-buildings-comfort__button" href="#/contacts">Подробнее</a>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Открытые пролёты</span>
+                      <span class="cards-accordion__price">пространство под рабочие процессы</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Зоны хранения</span>
+                      <span class="cards-accordion__price">размещение стеллажей и продукции</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Производственные линии</span>
+                      <span class="cards-accordion__price">планирование рабочих участков</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/fast-buildings-comfort/building-isometric.png" alt="" width="200" height="133" loading="lazy" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Логистические маршруты</span>
+                      <span class="cards-accordion__price">организация перемещения внутри здания</span>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
 
 <section class="websteel-value section__container">
   <div class="websteel-value__container flex-center">

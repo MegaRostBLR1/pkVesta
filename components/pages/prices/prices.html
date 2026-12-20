@@ -37,175 +37,183 @@
       </aside>
 
       <div class="prices-table flex-col">
-      <form class="prices-table__filters" aria-label="Параметры здания">
-        <div class="prices-table__filter-group">
-          <fieldset class="prices-table__fieldset">
-            <legend>Регион:</legend>
-            <div class="prices-table__segmented" data-segmented="region">
-              <button class="prices-table__option is-active" type="button" aria-pressed="true" data-filter-value="Россия">
-                Россия
-              </button>
-              <button class="prices-table__option" type="button" aria-pressed="false" data-filter-value="СНГ">СНГ</button>
-              <button
-                class="prices-table__option"
-                type="button"
-                aria-pressed="false"
-                data-filter-value="Африка и Ближний Восток">
-                Африка и Ближний Восток
-              </button>
-            </div>
-          </fieldset>
-          <fieldset class="prices-table__fieldset">
-            <legend>Кровля:</legend>
-            <div class="prices-table__segmented" data-segmented="roof">
-              <button
-                class="prices-table__option is-active"
-                type="button"
-                aria-pressed="true"
-                data-filter-value="Двухскатная">
-                Двухскатная
-              </button>
-              <button class="prices-table__option" type="button" aria-pressed="false" data-filter-value="Плоская">
-                Плоская
-              </button>
-            </div>
-          </fieldset>
-        </div>
+        <form class="prices-table__filters" aria-label="Параметры здания">
+          <div class="prices-table__filter-group">
+            <fieldset class="prices-table__fieldset">
+              <legend>Регион:</legend>
+              <div class="prices-table__segmented" data-segmented="region">
+                <button
+                  class="prices-table__option is-active"
+                  type="button"
+                  aria-pressed="true"
+                  data-filter-value="Россия">
+                  Россия
+                </button>
+                <button class="prices-table__option" type="button" aria-pressed="false" data-filter-value="СНГ">
+                  СНГ
+                </button>
+                <button
+                  class="prices-table__option"
+                  type="button"
+                  aria-pressed="false"
+                  data-filter-value="Африка и Ближний Восток">
+                  Африка и Ближний Восток
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="prices-table__fieldset">
+              <legend>Кровля:</legend>
+              <div class="prices-table__segmented" data-segmented="roof">
+                <button
+                  class="prices-table__option is-active"
+                  type="button"
+                  aria-pressed="true"
+                  data-filter-value="Двухскатная">
+                  Двухскатная
+                </button>
+                <button class="prices-table__option" type="button" aria-pressed="false" data-filter-value="Плоская">
+                  Плоская
+                </button>
+              </div>
+            </fieldset>
+          </div>
 
-        <div class="prices-table__dimensions">
-          <div class="prices-table__dimension">
-            <span id="prices-table-width-label">Ширина:</span>
-            <div class="prices-table__dropdown">
-              <button
-                class="prices-table__dropdown-button"
-                type="button"
-                aria-expanded="false"
-                aria-controls="prices-table-width-options"
-                aria-labelledby="prices-table-width-label prices-table-width-value"
-                data-filter-type="width"
-                data-label="">
-                <span id="prices-table-width-value">12 м</span>
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path
-                    d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
-                </svg>
-              </button>
-              <div
-                class="prices-table__dropdown-menu"
-                id="prices-table-width-options"
-                role="listbox"
-                aria-label="Выберите ширину"
-                hidden>
+          <div class="prices-table__dimensions">
+            <div class="prices-table__dimension">
+              <span id="prices-table-width-label">Ширина:</span>
+              <div class="prices-table__dropdown">
                 <button
-                  class="prices-table__dropdown-option is-selected"
+                  class="prices-table__dropdown-button"
                   type="button"
-                  role="option"
-                  aria-selected="true"
-                  data-filter-value="12 м">
-                  12 м
+                  aria-expanded="false"
+                  aria-controls="prices-table-width-options"
+                  aria-labelledby="prices-table-width-label prices-table-width-value"
+                  data-filter-type="width"
+                  data-label="">
+                  <span id="prices-table-width-value">12 м</span>
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                      d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
+                  </svg>
                 </button>
+                <div
+                  class="prices-table__dropdown-menu"
+                  id="prices-table-width-options"
+                  role="listbox"
+                  aria-label="Выберите ширину"
+                  hidden>
+                  <button
+                    class="prices-table__dropdown-option is-selected"
+                    type="button"
+                    role="option"
+                    aria-selected="true"
+                    data-filter-value="12 м">
+                    12 м
+                  </button>
+                  <button
+                    class="prices-table__dropdown-option"
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    data-filter-value="18 м">
+                    18 м
+                  </button>
+                  <button
+                    class="prices-table__dropdown-option"
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    data-filter-value="24 м">
+                    24 м
+                  </button>
+                  <button
+                    class="prices-table__dropdown-option"
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    data-filter-value="30 м">
+                    30 м
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="prices-table__dimension">
+              <span id="prices-table-height-label">Высота:</span>
+              <div class="prices-table__dropdown">
                 <button
-                  class="prices-table__dropdown-option"
+                  class="prices-table__dropdown-button"
                   type="button"
-                  role="option"
-                  aria-selected="false"
-                  data-filter-value="18 м">
-                  18 м
+                  aria-expanded="false"
+                  aria-controls="prices-table-height-options"
+                  aria-labelledby="prices-table-height-label prices-table-height-value"
+                  data-filter-type="height"
+                  data-label="">
+                  <span id="prices-table-height-value">4 м</span>
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                      d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
+                  </svg>
                 </button>
-                <button
-                  class="prices-table__dropdown-option"
-                  type="button"
-                  role="option"
-                  aria-selected="false"
-                  data-filter-value="24 м">
-                  24 м
-                </button>
-                <button
-                  class="prices-table__dropdown-option"
-                  type="button"
-                  role="option"
-                  aria-selected="false"
-                  data-filter-value="30 м">
-                  30 м
-                </button>
+                <div
+                  class="prices-table__dropdown-menu"
+                  id="prices-table-height-options"
+                  role="listbox"
+                  aria-label="Выберите высоту"
+                  hidden>
+                  <button
+                    class="prices-table__dropdown-option is-selected"
+                    type="button"
+                    role="option"
+                    aria-selected="true"
+                    data-filter-value="4 м">
+                    4 м
+                  </button>
+                  <button
+                    class="prices-table__dropdown-option"
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    data-filter-value="5 м">
+                    5 м
+                  </button>
+                  <button
+                    class="prices-table__dropdown-option"
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    data-filter-value="6 м">
+                    6 м
+                  </button>
+                  <button
+                    class="prices-table__dropdown-option"
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    data-filter-value="7 м">
+                    7 м
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+        </form>
 
-          <div class="prices-table__dimension">
-            <span id="prices-table-height-label">Высота:</span>
-            <div class="prices-table__dropdown">
-              <button
-                class="prices-table__dropdown-button"
-                type="button"
-                aria-expanded="false"
-                aria-controls="prices-table-height-options"
-                aria-labelledby="prices-table-height-label prices-table-height-value"
-                data-filter-type="height"
-                data-label="">
-                <span id="prices-table-height-value">4 м</span>
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path
-                    d="M23.0577 31.5782C23.3077 31.8483 23.6466 32 24 32C24.3534 32 24.6923 31.8483 24.9423 31.5782L35.61 20.0386C35.8597 19.7682 36 19.4016 36 19.0193C36 18.6371 35.8597 18.2705 35.61 18L12.39 18C12.1403 18.2705 12 18.6371 12 19.0193C12 19.4016 12.1403 19.7682 12.39 20.0386L23.0577 31.5782Z" />
-                </svg>
-              </button>
-              <div
-                class="prices-table__dropdown-menu"
-                id="prices-table-height-options"
-                role="listbox"
-                aria-label="Выберите высоту"
-                hidden>
-                <button
-                  class="prices-table__dropdown-option is-selected"
-                  type="button"
-                  role="option"
-                  aria-selected="true"
-                  data-filter-value="4 м">
-                  4 м
-                </button>
-                <button
-                  class="prices-table__dropdown-option"
-                  type="button"
-                  role="option"
-                  aria-selected="false"
-                  data-filter-value="5 м">
-                  5 м
-                </button>
-                <button
-                  class="prices-table__dropdown-option"
-                  type="button"
-                  role="option"
-                  aria-selected="false"
-                  data-filter-value="6 м">
-                  6 м
-                </button>
-                <button
-                  class="prices-table__dropdown-option"
-                  type="button"
-                  role="option"
-                  aria-selected="false"
-                  data-filter-value="7 м">
-                  7 м
-                </button>
-              </div>
-            </div>
+        <div class="prices-table__mobile-summary">
+          <p class="prices-table__mobile-summary-title">С 22% НДС. Поставка — EXW.</p>
+          <div class="prices-table__mobile-summary-item">
+            <p>Сроки проектирования и изготовления, мес</p>
+            <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+          </div>
+          <div class="prices-table__mobile-summary-item">
+            <p>Несущий каркас, RUB</p>
+            <small data-prices-table-mobile-roof-note>
+              (Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)
+            </small>
           </div>
         </div>
-      </form>
 
-            <div class="prices-table__mobile-summary">
-        <p class="prices-table__mobile-summary-title">С 22% НДС. Поставка — EXW.</p>
-        <div class="prices-table__mobile-summary-item">
-          <p>Сроки проектирования и изготовления, мес</p>
-          <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-        </div>
-        <div class="prices-table__mobile-summary-item">
-          <p>Несущий каркас, RUB</p>
-          <small data-prices-table-mobile-roof-note>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
-        </div>
-      </div>
-
-      <button
+        <button
           class="mob-filter-button"
           type="button"
           aria-haspopup="dialog"
@@ -387,644 +395,649 @@
           </div>
         </div>
 
-      <div class="prices-table__table-panels" data-prices-table-panels>
-        <div
-          class="prices-table__table-wrap"
-          data-prices-table-panel
-          data-region="Россия"
-          data-roof="Двухскатная"
-          data-vat-label="С 22% НДС"
-          data-delivery="EXW"
-          data-roof-description="двухскатная"
-          role="region"
-          aria-label="Таблица цен: Россия, двухскатная кровля"
-          aria-hidden="false">
-          <table class="prices-table__table">
-            <colgroup>
-              <col class="prices-table__label-column" />
-              <col span="6" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">Виды работ</th>
-                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">С 22% НДС. Поставка — EXW.</th>
-              <td>30</td>
-              <td>36</td>
-              <td>42</td>
-              <td>48</td>
-              <td>54</td>
-              <td>60</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Сроки проектирования и изготовления, мес</span>
-                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-                </th>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Несущий каркас, RUB</span>
-                  <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
-                </th>
-              <td>891 588 RUB</td>
-              <td>1 133 396 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 447 108 RUB</td>
-              <td>1 603 964 RUB</td>
-              <td>1 760 820 RUB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Итого от:</th>
-              <td>891 588 RUB</td>
-              <td>1 133 396 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 447 108 RUB</td>
-              <td>1 603 964 RUB</td>
-              <td>1 760 820 RUB</td>
-              </tr>
-            </tfoot>
-          </table>
+        <div class="prices-table__table-panels" data-prices-table-panels>
+          <div
+            class="prices-table__table-wrap"
+            data-prices-table-panel
+            data-region="Россия"
+            data-roof="Двухскатная"
+            data-vat-label="С 22% НДС"
+            data-delivery="EXW"
+            data-roof-description="двухскатная"
+            role="region"
+            aria-label="Таблица цен: Россия, двухскатная кровля"
+            aria-hidden="false">
+            <table class="prices-table__table">
+              <colgroup>
+                <col class="prices-table__label-column" />
+                <col span="6" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Виды работ</th>
+                  <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">С 22% НДС. Поставка — EXW.</th>
+                  <td>30</td>
+                  <td>36</td>
+                  <td>42</td>
+                  <td>48</td>
+                  <td>54</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Сроки проектирования и изготовления, мес</span>
+                    <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                  </th>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Несущий каркас, RUB</span>
+                    <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+                  </th>
+                  <td>891 588 RUB</td>
+                  <td>1 133 396 RUB</td>
+                  <td>1 290 252 RUB</td>
+                  <td>1 447 108 RUB</td>
+                  <td>1 603 964 RUB</td>
+                  <td>1 760 820 RUB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Итого от:</th>
+                  <td>891 588 RUB</td>
+                  <td>1 133 396 RUB</td>
+                  <td>1 290 252 RUB</td>
+                  <td>1 447 108 RUB</td>
+                  <td>1 603 964 RUB</td>
+                  <td>1 760 820 RUB</td>
+                </tr>
+              </tfoot>
+            </table>
 
-          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="prices-table__mobile-table-heading" aria-hidden="true">
-              <span>Длина, м</span>
-              <span>Цена, RUB</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>30</span>
-              <span>891 588</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>36</span>
-              <span>1 133 396</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>42</span>
-              <span>1 290 252</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>48</span>
-              <span>1 447 108</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>54</span>
-              <span>1 603 964</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>60</span>
-              <span>1 760 820</span>
-            </div>
-            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
-              <span>Итого от:</span>
-              <span>891 588</span>
+            <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+              <div class="prices-table__mobile-table-heading" aria-hidden="true">
+                <span>Длина, м</span>
+                <span>Цена, RUB</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>30</span>
+                <span>891 588</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>36</span>
+                <span>1 133 396</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>42</span>
+                <span>1 290 252</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>48</span>
+                <span>1 447 108</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>54</span>
+                <span>1 603 964</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>60</span>
+                <span>1 760 820</span>
+              </div>
+              <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
+                <span>Итого от:</span>
+                <span>891 588</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div
-          class="prices-table__table-wrap"
-          data-prices-table-panel
-          data-region="Россия"
-          data-roof="Плоская"
-          data-vat-label="С 22% НДС"
-          data-delivery="EXW"
-          data-roof-description="плоская"
-          role="region"
-          aria-label="Таблица цен: Россия, плоская кровля"
-          aria-hidden="true" hidden>
-          <table class="prices-table__table">
-            <colgroup>
-              <col class="prices-table__label-column" />
-              <col span="6" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">Виды работ</th>
-                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">С 22% НДС. Поставка — EXW.</th>
-              <td>30</td>
-              <td>36</td>
-              <td>42</td>
-              <td>48</td>
-              <td>54</td>
-              <td>60</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Сроки проектирования и изготовления, мес</span>
-                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-                </th>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Несущий каркас, RUB</span>
-                  <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
-                </th>
-              <td>1 059 648 RUB</td>
-              <td>1 335 068 RUB</td>
-              <td>1 525 536 RUB</td>
-              <td>1 716 004 RUB</td>
-              <td>1 906 472 RUB</td>
-              <td>2 096 939 RUB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Итого от:</th>
-              <td>1 059 648 RUB</td>
-              <td>1 335 068 RUB</td>
-              <td>1 525 536 RUB</td>
-              <td>1 716 004 RUB</td>
-              <td>1 906 472 RUB</td>
-              <td>2 096 939 RUB</td>
-              </tr>
-            </tfoot>
-          </table>
+          <div
+            class="prices-table__table-wrap"
+            data-prices-table-panel
+            data-region="Россия"
+            data-roof="Плоская"
+            data-vat-label="С 22% НДС"
+            data-delivery="EXW"
+            data-roof-description="плоская"
+            role="region"
+            aria-label="Таблица цен: Россия, плоская кровля"
+            aria-hidden="true"
+            hidden>
+            <table class="prices-table__table">
+              <colgroup>
+                <col class="prices-table__label-column" />
+                <col span="6" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Виды работ</th>
+                  <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">С 22% НДС. Поставка — EXW.</th>
+                  <td>30</td>
+                  <td>36</td>
+                  <td>42</td>
+                  <td>48</td>
+                  <td>54</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Сроки проектирования и изготовления, мес</span>
+                    <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                  </th>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Несущий каркас, RUB</span>
+                    <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
+                  </th>
+                  <td>1 059 648 RUB</td>
+                  <td>1 335 068 RUB</td>
+                  <td>1 525 536 RUB</td>
+                  <td>1 716 004 RUB</td>
+                  <td>1 906 472 RUB</td>
+                  <td>2 096 939 RUB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Итого от:</th>
+                  <td>1 059 648 RUB</td>
+                  <td>1 335 068 RUB</td>
+                  <td>1 525 536 RUB</td>
+                  <td>1 716 004 RUB</td>
+                  <td>1 906 472 RUB</td>
+                  <td>2 096 939 RUB</td>
+                </tr>
+              </tfoot>
+            </table>
 
-          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="prices-table__mobile-table-heading" aria-hidden="true">
-              <span>Длина, м</span>
-              <span>Цена, RUB</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>30</span>
-              <span>1 059 648</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>36</span>
-              <span>1 335 068</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>42</span>
-              <span>1 525 536</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>48</span>
-              <span>1 716 004</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>54</span>
-              <span>1 906 472</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>60</span>
-              <span>2 096 939</span>
-            </div>
-            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
-              <span>Итого от:</span>
-              <span>1 059 648</span>
+            <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+              <div class="prices-table__mobile-table-heading" aria-hidden="true">
+                <span>Длина, м</span>
+                <span>Цена, RUB</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>30</span>
+                <span>1 059 648</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>36</span>
+                <span>1 335 068</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>42</span>
+                <span>1 525 536</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>48</span>
+                <span>1 716 004</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>54</span>
+                <span>1 906 472</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>60</span>
+                <span>2 096 939</span>
+              </div>
+              <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
+                <span>Итого от:</span>
+                <span>1 059 648</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div
-          class="prices-table__table-wrap"
-          data-prices-table-panel
-          data-region="СНГ"
-          data-roof="Двухскатная"
-          data-vat-label="С 22% НДС"
-          data-delivery="EXW"
-          data-roof-description="двухскатная"
-          role="region"
-          aria-label="Таблица цен: СНГ, двухскатная кровля"
-          aria-hidden="true" hidden>
-          <table class="prices-table__table">
-            <colgroup>
-              <col class="prices-table__label-column" />
-              <col span="6" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">Виды работ</th>
-                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">С 22% НДС. Поставка — EXW.</th>
-              <td>30</td>
-              <td>36</td>
-              <td>42</td>
-              <td>48</td>
-              <td>54</td>
-              <td>60</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Сроки проектирования и изготовления, мес</span>
-                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-                </th>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Несущий каркас, RUB</span>
-                  <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
-                </th>
-              <td>891 588 RUB</td>
-              <td>1 133 396 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 447 108 RUB</td>
-              <td>1 603 964 RUB</td>
-              <td>1 760 820 RUB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Итого от:</th>
-              <td>891 588 RUB</td>
-              <td>1 133 396 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 447 108 RUB</td>
-              <td>1 603 964 RUB</td>
-              <td>1 760 820 RUB</td>
-              </tr>
-            </tfoot>
-          </table>
+          <div
+            class="prices-table__table-wrap"
+            data-prices-table-panel
+            data-region="СНГ"
+            data-roof="Двухскатная"
+            data-vat-label="С 22% НДС"
+            data-delivery="EXW"
+            data-roof-description="двухскатная"
+            role="region"
+            aria-label="Таблица цен: СНГ, двухскатная кровля"
+            aria-hidden="true"
+            hidden>
+            <table class="prices-table__table">
+              <colgroup>
+                <col class="prices-table__label-column" />
+                <col span="6" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Виды работ</th>
+                  <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">С 22% НДС. Поставка — EXW.</th>
+                  <td>30</td>
+                  <td>36</td>
+                  <td>42</td>
+                  <td>48</td>
+                  <td>54</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Сроки проектирования и изготовления, мес</span>
+                    <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                  </th>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Несущий каркас, RUB</span>
+                    <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+                  </th>
+                  <td>891 588 RUB</td>
+                  <td>1 133 396 RUB</td>
+                  <td>1 290 252 RUB</td>
+                  <td>1 447 108 RUB</td>
+                  <td>1 603 964 RUB</td>
+                  <td>1 760 820 RUB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Итого от:</th>
+                  <td>891 588 RUB</td>
+                  <td>1 133 396 RUB</td>
+                  <td>1 290 252 RUB</td>
+                  <td>1 447 108 RUB</td>
+                  <td>1 603 964 RUB</td>
+                  <td>1 760 820 RUB</td>
+                </tr>
+              </tfoot>
+            </table>
 
-          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="prices-table__mobile-table-heading" aria-hidden="true">
-              <span>Длина, м</span>
-              <span>Цена, RUB</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>30</span>
-              <span>891 588</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>36</span>
-              <span>1 133 396</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>42</span>
-              <span>1 290 252</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>48</span>
-              <span>1 447 108</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>54</span>
-              <span>1 603 964</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>60</span>
-              <span>1 760 820</span>
-            </div>
-            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
-              <span>Итого от:</span>
-              <span>891 588</span>
+            <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+              <div class="prices-table__mobile-table-heading" aria-hidden="true">
+                <span>Длина, м</span>
+                <span>Цена, RUB</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>30</span>
+                <span>891 588</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>36</span>
+                <span>1 133 396</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>42</span>
+                <span>1 290 252</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>48</span>
+                <span>1 447 108</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>54</span>
+                <span>1 603 964</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>60</span>
+                <span>1 760 820</span>
+              </div>
+              <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
+                <span>Итого от:</span>
+                <span>891 588</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div
-          class="prices-table__table-wrap"
-          data-prices-table-panel
-          data-region="СНГ"
-          data-roof="Плоская"
-          data-vat-label="Без НДС"
-          data-delivery="EXW"
-          data-roof-description="плоская"
-          role="region"
-          aria-label="Таблица цен: СНГ, плоская кровля"
-          aria-hidden="true" hidden>
-          <table class="prices-table__table">
-            <colgroup>
-              <col class="prices-table__label-column" />
-              <col span="6" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">Виды работ</th>
-                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Без НДС. Поставка — EXW.</th>
-              <td>30</td>
-              <td>36</td>
-              <td>42</td>
-              <td>48</td>
-              <td>54</td>
-              <td>60</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Сроки проектирования и изготовления, мес</span>
-                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-                </th>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Несущий каркас, RUB</span>
-                  <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
-                </th>
-              <td>821 227 RUB</td>
-              <td>1 034 678 RUB</td>
-              <td>1 182 290 RUB</td>
-              <td>1 329 903 RUB</td>
-              <td>1 477 516 RUB</td>
-              <td>1 625 128 RUB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Итого от:</th>
-              <td>821 227 RUB</td>
-              <td>1 034 678 RUB</td>
-              <td>1 182 290 RUB</td>
-              <td>1 329 903 RUB</td>
-              <td>1 477 516 RUB</td>
-              <td>1 625 128 RUB</td>
-              </tr>
-            </tfoot>
-          </table>
+          <div
+            class="prices-table__table-wrap"
+            data-prices-table-panel
+            data-region="СНГ"
+            data-roof="Плоская"
+            data-vat-label="Без НДС"
+            data-delivery="EXW"
+            data-roof-description="плоская"
+            role="region"
+            aria-label="Таблица цен: СНГ, плоская кровля"
+            aria-hidden="true"
+            hidden>
+            <table class="prices-table__table">
+              <colgroup>
+                <col class="prices-table__label-column" />
+                <col span="6" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Виды работ</th>
+                  <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Без НДС. Поставка — EXW.</th>
+                  <td>30</td>
+                  <td>36</td>
+                  <td>42</td>
+                  <td>48</td>
+                  <td>54</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Сроки проектирования и изготовления, мес</span>
+                    <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                  </th>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Несущий каркас, RUB</span>
+                    <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
+                  </th>
+                  <td>821 227 RUB</td>
+                  <td>1 034 678 RUB</td>
+                  <td>1 182 290 RUB</td>
+                  <td>1 329 903 RUB</td>
+                  <td>1 477 516 RUB</td>
+                  <td>1 625 128 RUB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Итого от:</th>
+                  <td>821 227 RUB</td>
+                  <td>1 034 678 RUB</td>
+                  <td>1 182 290 RUB</td>
+                  <td>1 329 903 RUB</td>
+                  <td>1 477 516 RUB</td>
+                  <td>1 625 128 RUB</td>
+                </tr>
+              </tfoot>
+            </table>
 
-          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="prices-table__mobile-table-heading" aria-hidden="true">
-              <span>Длина, м</span>
-              <span>Цена, RUB</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>30</span>
-              <span>821 227</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>36</span>
-              <span>1 034 678</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>42</span>
-              <span>1 182 290</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>48</span>
-              <span>1 329 903</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>54</span>
-              <span>1 477 516</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>60</span>
-              <span>1 625 128</span>
-            </div>
-            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
-              <span>Итого от:</span>
-              <span>821 227</span>
+            <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+              <div class="prices-table__mobile-table-heading" aria-hidden="true">
+                <span>Длина, м</span>
+                <span>Цена, RUB</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>30</span>
+                <span>821 227</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>36</span>
+                <span>1 034 678</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>42</span>
+                <span>1 182 290</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>48</span>
+                <span>1 329 903</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>54</span>
+                <span>1 477 516</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>60</span>
+                <span>1 625 128</span>
+              </div>
+              <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
+                <span>Итого от:</span>
+                <span>821 227</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div
-          class="prices-table__table-wrap"
-          data-prices-table-panel
-          data-region="Африка и Ближний Восток"
-          data-roof="Двухскатная"
-          data-vat-label="С 22% НДС"
-          data-delivery="FOB"
-          data-roof-description="двухскатная"
-          role="region"
-          aria-label="Таблица цен: Африка и Ближний Восток, двухскатная кровля"
-          aria-hidden="true" hidden>
-          <table class="prices-table__table">
-            <colgroup>
-              <col class="prices-table__label-column" />
-              <col span="6" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">Виды работ</th>
-                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">С 22% НДС. Поставка — FOB.</th>
-              <td>30</td>
-              <td>36</td>
-              <td>42</td>
-              <td>48</td>
-              <td>54</td>
-              <td>60</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Сроки проектирования и изготовления, мес</span>
-                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-                </th>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Несущий каркас, RUB</span>
-                  <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
-                </th>
-              <td>891 588 RUB</td>
-              <td>1 133 396 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 447 108 RUB</td>
-              <td>1 603 964 RUB</td>
-              <td>1 760 820 RUB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Итого от:</th>
-              <td>891 588 RUB</td>
-              <td>1 133 396 RUB</td>
-              <td>1 290 252 RUB</td>
-              <td>1 447 108 RUB</td>
-              <td>1 603 964 RUB</td>
-              <td>1 760 820 RUB</td>
-              </tr>
-            </tfoot>
-          </table>
+          <div
+            class="prices-table__table-wrap"
+            data-prices-table-panel
+            data-region="Африка и Ближний Восток"
+            data-roof="Двухскатная"
+            data-vat-label="С 22% НДС"
+            data-delivery="FOB"
+            data-roof-description="двухскатная"
+            role="region"
+            aria-label="Таблица цен: Африка и Ближний Восток, двухскатная кровля"
+            aria-hidden="true"
+            hidden>
+            <table class="prices-table__table">
+              <colgroup>
+                <col class="prices-table__label-column" />
+                <col span="6" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Виды работ</th>
+                  <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">С 22% НДС. Поставка — FOB.</th>
+                  <td>30</td>
+                  <td>36</td>
+                  <td>42</td>
+                  <td>48</td>
+                  <td>54</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Сроки проектирования и изготовления, мес</span>
+                    <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                  </th>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Несущий каркас, RUB</span>
+                    <small>(Этаж-1, кран-балки — нет, тип конструкции — двухскатная с 1 пролётом)</small>
+                  </th>
+                  <td>891 588 RUB</td>
+                  <td>1 133 396 RUB</td>
+                  <td>1 290 252 RUB</td>
+                  <td>1 447 108 RUB</td>
+                  <td>1 603 964 RUB</td>
+                  <td>1 760 820 RUB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Итого от:</th>
+                  <td>891 588 RUB</td>
+                  <td>1 133 396 RUB</td>
+                  <td>1 290 252 RUB</td>
+                  <td>1 447 108 RUB</td>
+                  <td>1 603 964 RUB</td>
+                  <td>1 760 820 RUB</td>
+                </tr>
+              </tfoot>
+            </table>
 
-          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="prices-table__mobile-table-heading" aria-hidden="true">
-              <span>Длина, м</span>
-              <span>Цена, RUB</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>30</span>
-              <span>891 588</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>36</span>
-              <span>1 133 396</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>42</span>
-              <span>1 290 252</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>48</span>
-              <span>1 447 108</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>54</span>
-              <span>1 603 964</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>60</span>
-              <span>1 760 820</span>
-            </div>
-            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
-              <span>Итого от:</span>
-              <span>891 588</span>
+            <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+              <div class="prices-table__mobile-table-heading" aria-hidden="true">
+                <span>Длина, м</span>
+                <span>Цена, RUB</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>30</span>
+                <span>891 588</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>36</span>
+                <span>1 133 396</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>42</span>
+                <span>1 290 252</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>48</span>
+                <span>1 447 108</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>54</span>
+                <span>1 603 964</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>60</span>
+                <span>1 760 820</span>
+              </div>
+              <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
+                <span>Итого от:</span>
+                <span>891 588</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div
-          class="prices-table__table-wrap"
-          data-prices-table-panel
-          data-region="Африка и Ближний Восток"
-          data-roof="Плоская"
-          data-vat-label="Без НДС"
-          data-delivery="FOB"
-          data-roof-description="плоская"
-          role="region"
-          aria-label="Таблица цен: Африка и Ближний Восток, плоская кровля"
-          aria-hidden="true" hidden>
-          <table class="prices-table__table">
-            <colgroup>
-              <col class="prices-table__label-column" />
-              <col span="6" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">Виды работ</th>
-                <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Без НДС. Поставка — FOB.</th>
-              <td>30</td>
-              <td>36</td>
-              <td>42</td>
-              <td>48</td>
-              <td>54</td>
-              <td>60</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Сроки проектирования и изготовления, мес</span>
-                  <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
-                </th>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              <td>2.5</td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span>Несущий каркас, RUB</span>
-                  <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
-                </th>
-              <td>794 736 RUB</td>
-              <td>1 001 301 RUB</td>
-              <td>1 144 152 RUB</td>
-              <td>1 287 003 RUB</td>
-              <td>1 429 854 RUB</td>
-              <td>1 572 704 RUB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Итого от:</th>
-              <td>794 736 RUB</td>
-              <td>1 001 301 RUB</td>
-              <td>1 144 152 RUB</td>
-              <td>1 287 003 RUB</td>
-              <td>1 429 854 RUB</td>
-              <td>1 572 704 RUB</td>
-              </tr>
-            </tfoot>
-          </table>
+          <div
+            class="prices-table__table-wrap"
+            data-prices-table-panel
+            data-region="Африка и Ближний Восток"
+            data-roof="Плоская"
+            data-vat-label="Без НДС"
+            data-delivery="FOB"
+            data-roof-description="плоская"
+            role="region"
+            aria-label="Таблица цен: Африка и Ближний Восток, плоская кровля"
+            aria-hidden="true"
+            hidden>
+            <table class="prices-table__table">
+              <colgroup>
+                <col class="prices-table__label-column" />
+                <col span="6" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Виды работ</th>
+                  <th scope="colgroup" colspan="6">Длина, м / с шагом колонн 6 м</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Без НДС. Поставка — FOB.</th>
+                  <td>30</td>
+                  <td>36</td>
+                  <td>42</td>
+                  <td>48</td>
+                  <td>54</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Сроки проектирования и изготовления, мес</span>
+                    <small>(разделы проекта — КМ, ОК (стадия Р, монтажные схемы и технический паспорт)</small>
+                  </th>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                  <td>2.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span>Несущий каркас, RUB</span>
+                    <small>(Этаж-1, кран-балки — нет, тип конструкции — плоская с 1 пролётом)</small>
+                  </th>
+                  <td>794 736 RUB</td>
+                  <td>1 001 301 RUB</td>
+                  <td>1 144 152 RUB</td>
+                  <td>1 287 003 RUB</td>
+                  <td>1 429 854 RUB</td>
+                  <td>1 572 704 RUB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Итого от:</th>
+                  <td>794 736 RUB</td>
+                  <td>1 001 301 RUB</td>
+                  <td>1 144 152 RUB</td>
+                  <td>1 287 003 RUB</td>
+                  <td>1 429 854 RUB</td>
+                  <td>1 572 704 RUB</td>
+                </tr>
+              </tfoot>
+            </table>
 
-          <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
-            <div class="prices-table__mobile-table-heading" aria-hidden="true">
-              <span>Длина, м</span>
-              <span>Цена, RUB</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>30</span>
-              <span>794 736</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>36</span>
-              <span>1 001 301</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>42</span>
-              <span>1 144 152</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>48</span>
-              <span>1 287 003</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>54</span>
-              <span>1 429 854</span>
-            </div>
-            <div class="prices-table__mobile-table-row">
-              <span>60</span>
-              <span>1 572 704</span>
-            </div>
-            <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
-              <span>Итого от:</span>
-              <span>794 736</span>
+            <div class="prices-table__mobile-table" aria-label="Стоимость по длине здания">
+              <div class="prices-table__mobile-table-heading" aria-hidden="true">
+                <span>Длина, м</span>
+                <span>Цена, RUB</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>30</span>
+                <span>794 736</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>36</span>
+                <span>1 001 301</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>42</span>
+                <span>1 144 152</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>48</span>
+                <span>1 287 003</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>54</span>
+                <span>1 429 854</span>
+              </div>
+              <div class="prices-table__mobile-table-row">
+                <span>60</span>
+                <span>1 572 704</span>
+              </div>
+              <div class="prices-table__mobile-table-row prices-table__mobile-table-total">
+                <span>Итого от:</span>
+                <span>794 736</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
     </div>
   </div>
 </section>
@@ -1043,403 +1056,379 @@
     </header>
 
     <!-- Новый аккордеон -->
-    <div class="prices-tech__layout">
-      <div class="prices-tech__cards-desktop-slot">
-      
-      </div>
+    <div class="cards-accordion js-accordion-visual">
+      <div class="cards-accordion__visual js-accordion-visual-target" role="group" aria-label="Карточки выбранного пункта"></div>
 
-      <div class="prices-tech__accordion">
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+      <div class="cards-accordion__accordion-list flex-col">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="true"
               aria-controls="prices-tech-features">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Технология “SMART LOADS CHOICE” (SLC)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-features">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body is-open" id="prices-tech-features">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>
                     В системе базовые районированные карты в Евразии, Африке и Ближнем Востоке оцифрованы на базе
                     нормативных нагрузок (снег, ветер и сейсмика) для дальнейшего расчета металлоемкос.
                   </p>
                 </div>
-                
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Снеговые нагрузки</span>
-              <span class="prices-tech__card-price">Региональные значения для площадки строительства</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Ветровые нагрузки</span>
-              <span class="prices-tech__card-price">Расчет воздействия ветра на конструкцию</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Сейсмика</span>
-              <span class="prices-tech__card-price">Учет сейсмических условий региона</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Нормативная база</span>
-              <span class="prices-tech__card-price">Применимые стандарты и требования</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Склады</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Склады</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Склады</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Склады</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="false"
               aria-controls="prices-tech-manufacturer">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Технология “SMART TECHNOLOGY CHOICE” (StC)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-manufacturer">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body" id="prices-tech-manufacturer">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>Подбор технологических решений с учетом параметров здания и требований проекта.</p>
                 </div>
-                
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Назначение здания</span>
-              <span class="prices-tech__card-price">Решения под задачи будущего объекта</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Технологический процесс</span>
-              <span class="prices-tech__card-price">Учет оборудования и рабочих зон</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Условия эксплуатации</span>
-              <span class="prices-tech__card-price">Требования к температуре и среде</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Параметры объекта</span>
-              <span class="prices-tech__card-price">Габариты, пролеты и высота здания</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Ангары</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Логистические центры</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Торговые центры</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Офисные здания</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="false"
               aria-controls="prices-tech-benefits">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Технология “SMART METAL CALCULATION” (SmC)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-benefits">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body" id="prices-tech-benefits">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>Расчет металлоемкости каркаса на основе параметров здания и действующих нагрузок.</p>
                 </div>
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Расчет каркаса</span>
-              <span class="prices-tech__card-price">Определение нагрузок и усилий в элементах</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Подбор профилей</span>
-              <span class="prices-tech__card-price">Сечения под расчетные требования</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Металлоемкость</span>
-              <span class="prices-tech__card-price">Точная оценка расхода стали</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Оптимизация</span>
-              <span class="prices-tech__card-price">Баланс прочности и массы конструкции</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Холодильные склады</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Зернохранилища</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Овощехранилища</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Животноводческие фермы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="false"
               aria-controls="prices-tech-benefits2">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Технология “SMART INSTANT VISUALIZATION” (Siv)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-benefits2">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body" id="prices-tech-benefits2">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>Визуализация проектных решений для наглядной оценки будущего здания.</p>
                 </div>
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Объемная модель</span>
-              <span class="prices-tech__card-price">Наглядное представление будущего здания</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Геометрия</span>
-              <span class="prices-tech__card-price">Проверка размеров и компоновки</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Конструктивные узлы</span>
-              <span class="prices-tech__card-price">Визуальная оценка соединений</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Варианты проекта</span>
-              <span class="prices-tech__card-price">Сравнение решений до реализации</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Спортивные комплексы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Ледовые арены</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Выставочные павильоны</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Крытые рынки</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="false"
               aria-controls="prices-tech-benefits3">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Технология “SMART DOCUMENT GENERATION” (SDG)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-benefits3">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body" id="prices-tech-benefits3">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>Формирование проектной документации на основе расчетных данных.</p>
                 </div>
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Рабочие чертежи</span>
-              <span class="prices-tech__card-price">Документация для изготовления и монтажа</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Спецификации</span>
-              <span class="prices-tech__card-price">Состав элементов и материалов</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Расчетные данные</span>
-              <span class="prices-tech__card-price">Параметры, использованные в проекте</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Комплект проекта</span>
-              <span class="prices-tech__card-price">Структурированные материалы для работы</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Автосервисы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Автомойки</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Гаражные комплексы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Ремонтные базы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="false"
               aria-controls="prices-tech-benefits4">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Концепция “SMART TECHNO DESIGN” (StD)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-benefits4">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body" id="prices-tech-benefits4">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>Комплексный подход к разработке технологичного и экономически обоснованного проекта.</p>
                 </div>
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Архитектурная часть</span>
-              <span class="prices-tech__card-price">Функциональная и рациональная планировка</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Стальной каркас</span>
-              <span class="prices-tech__card-price">Конструктивная схема под задачи объекта</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Инженерные решения</span>
-              <span class="prices-tech__card-price">Учет требований к эксплуатации здания</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Экономика проекта</span>
-              <span class="prices-tech__card-price">Рациональное использование материалов</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Пищевые производства</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Фармацевтические заводы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Цеха металлообработки</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Деревообрабатывающие цеха</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="prices-tech__accordion-item">
-          <h3 class="prices-tech__accordion-heading">
+        <div class="cards-accordion__accordion-item">
+          <h3 class="cards-accordion__accordion-heading">
             <button
-              class="prices-tech__accordion-toggle"
+              class="cards-accordion__accordion-toggle accordion__btn"
               type="button"
               aria-expanded="false"
               aria-controls="prices-tech-benefits5">
-              <span class="prices-tech__accordion-icon" aria-hidden="true"></span>
+              <span class="accordion__toggle accordion__toggle--yellow" aria-hidden="true"></span>
               <span>Технология “INSPIRING SMART SOLUTION” (ISS)</span>
             </button>
           </h3>
-          <div class="prices-tech__accordion-body" id="prices-tech-benefits5">
-            <div class="prices-tech__accordion-panel">
-              <div class="prices-tech__accordion-content">
-                <div class="prices-tech__accordion-text">
+          <div class="accordion__body" id="prices-tech-benefits5">
+            <div class="accordion__inner">
+              <div class="cards-accordion__accordion-inner">
+                <div class="cards-accordion__accordion-text flex-col">
                   <p>Поиск рациональных решений для индивидуальных задач заказчика.</p>
                 </div>
-              
-                <div class="prices-tech__cards-slot">
-<div class="prices-tech__cards">
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Складское здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Задача заказчика</span>
-              <span class="prices-tech__card-price">Анализ исходных требований и ограничений</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Производственный корпус" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Техническая оценка</span>
-              <span class="prices-tech__card-price">Проверка реализуемости проекта</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Ангар или логистический комплекс" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Подбор решения</span>
-              <span class="prices-tech__card-price">Согласование технологии и конструкции</span>
-            </figcaption>
-          </figure>
-<figure class="prices-tech__card">
-            <img class="prices-tech__card-image" src="./static/images/calculator/building.png" alt="Сельскохозяйственное здание" />
-            <figcaption class="prices-tech__card-description">
-              <span class="prices-tech__card-title">Практический результат</span>
-              <span class="prices-tech__card-price">Решение с учетом целей проекта</span>
-            </figcaption>
-          </figure>
-</div>
-</div>
+                <div class="cards-accordion__list js-accordion-visual-item">
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Теплицы</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Птицефабрики</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Мастерские</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="cards-accordion__item flex-col-ac">
+                    <img class="cards-accordion__image" src="./static/images/calculator/building.png" alt="Здание" />
+                    <figcaption class="cards-accordion__descr flex-col-ac">
+                      <span class="cards-accordion__title">Магазины</span>
+                      <span class="cards-accordion__price">от 5 000 руб./кв.м.</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+
   </div>
 </section>
 

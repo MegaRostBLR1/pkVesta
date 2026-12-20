@@ -1,6 +1,4 @@
-function initLaserAccordions() {
-  const layouts = document.querySelectorAll(".laser-accordion__layout");
-
+function initLaserLightbox() {
   const lightboxOverlay = document.querySelector(".photo-lightbox-overlay");
   const lightboxImage = lightboxOverlay?.querySelector(".photo-lightbox__image");
   const lightboxCaption = lightboxOverlay?.querySelector(".photo-lightbox__caption");
@@ -82,71 +80,10 @@ function initLaserAccordions() {
     });
   }
 
-  layouts.forEach((layout) => {
-    if (layout.dataset.initialized === "true") return;
+  document.querySelectorAll(".laser-accordion__layout").forEach((layout) => {
+    if (layout.dataset.lightboxInitialized === "true") return;
 
-    const desktopImage = layout.querySelector(".laser-accordion__visual--desktop .laser-accordion__image");
-
-    const entries = Array.from(layout.querySelectorAll(".laser-accordion__item")).map((item) => ({
-      item,
-      toggle: item.querySelector(".laser-accordion__toggle"),
-      body: item.querySelector(".accordion__body"),
-      visual: item.querySelector(".laser-accordion__visual--tablet .laser-accordion__image"),
-    }));
-
-    if (!desktopImage || !entries.length || entries.some(({ toggle, body, visual }) => !toggle || !body || !visual)) {
-      return;
-    }
-
-    layout.dataset.initialized = "true";
-
-    const updateDesktopImage = (entry) => {
-      const sourceImage = entry.visual;
-
-      desktopImage.src = sourceImage.getAttribute("src");
-      desktopImage.alt = sourceImage.alt;
-
-      if (sourceImage.dataset.fullSrc) {
-        desktopImage.dataset.fullSrc = sourceImage.dataset.fullSrc;
-      } else {
-        delete desktopImage.dataset.fullSrc;
-      }
-
-      if (sourceImage.dataset.caption) {
-        desktopImage.dataset.caption = sourceImage.dataset.caption;
-      } else {
-        delete desktopImage.dataset.caption;
-      }
-    };
-
-    const initiallyExpanded = entries.find(({ toggle }) => toggle.getAttribute("aria-expanded") === "true");
-
-    const selectedEntry = initiallyExpanded || entries[0];
-
-    entries.forEach((entry) => {
-      const expanded = entry === initiallyExpanded;
-
-      entry.toggle.setAttribute("aria-expanded", String(expanded));
-      entry.body.classList.toggle("is-open", expanded);
-    });
-
-    updateDesktopImage(selectedEntry);
-
-    entries.forEach((entry) => {
-      entry.toggle.addEventListener("click", () => {
-        const shouldExpand = entry.toggle.getAttribute("aria-expanded") !== "true";
-
-        entries.forEach((otherEntry) => {
-          const expanded = shouldExpand && otherEntry === entry;
-
-          otherEntry.toggle.setAttribute("aria-expanded", String(expanded));
-
-          otherEntry.body.classList.toggle("is-open", expanded);
-        });
-
-        updateDesktopImage(entry);
-      });
-    });
+    layout.dataset.lightboxInitialized = "true";
 
     layout.addEventListener("click", (event) => {
       const target = event.target;
@@ -155,7 +92,7 @@ function initLaserAccordions() {
 
       if (!button || !layout.contains(button)) return;
 
-      const visual = button.closest(".laser-accordion__visual");
+      const visual = button.closest(".laser-accordion__item-visual");
       const image = visual?.querySelector(".laser-accordion__image");
 
       if (!image) return;
@@ -247,7 +184,23 @@ function initLaserTabs() {
 }
 
 function initLaser() {
-  initLaserAccordions();
+  const pageRoot = document.querySelector("#app-main");
+  const pageContent = pageRoot?.firstElementChild;
+  const pageController = new AbortController();
+  const { signal } = pageController;
+
+  if (pageRoot && pageContent && "MutationObserver" in window) {
+    const pageObserver = new MutationObserver(() => {
+      if (!pageContent.isConnected) {
+        pageController.abort();
+        pageObserver.disconnect();
+      }
+    });
+
+    pageObserver.observe(pageRoot, { childList: true });
+  }
+
+  initLaserLightbox();
   initLaserTabs();
 
   document.querySelectorAll(".laser-work-with-us").forEach((root) => {
@@ -360,7 +313,7 @@ function initLaser() {
     });
 
     cards.addEventListener("scroll", updateNavigation, { passive: true });
-    window.addEventListener("resize", updateNavigation);
+    window.addEventListener("resize", updateNavigation, { signal });
 
     updateNavigation();
   });
@@ -662,7 +615,7 @@ function initLaser() {
         }
       });
 
-      document.addEventListener("keydown", (event) => {
+      const handleDialogKeydown = (event) => {
         if (dialog.hidden) return;
 
         if (event.key === "Escape") {
@@ -687,7 +640,9 @@ function initLaser() {
           event.preventDefault();
           first?.focus();
         }
-      });
+      };
+
+      document.addEventListener("keydown", handleDialogKeydown, { signal });
     }
   }
 }

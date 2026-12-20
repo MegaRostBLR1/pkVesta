@@ -302,6 +302,16 @@ const PAGE_SHARED_MODULES = [
     selector: '.photo-gallery',
     js: './components/shared/photo-gallery.js',
     init: 'initPhotoGallery'
+  },
+  {
+    selector: '.accordion__btn',
+    js: './components/shared/accordion.js',
+    init: 'initAccordion'
+  },
+  {
+    selector: '.js-accordion-visual',
+    js: './components/shared/accordion-visual.js',
+    init: 'initAccordionVisual'
   }
 ];
 
