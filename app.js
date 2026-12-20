@@ -265,7 +265,6 @@ const PAGE_SHARED_MODULES = [
   },
   {
     selector: '.application',
-    css: './components/shared/application.css',
     js: './components/shared/application.js',
     init: 'initApplication'
   },
@@ -291,13 +290,11 @@ const PAGE_SHARED_MODULES = [
   },
   {
     selector: '.prices-tech',
-    css: './components/shared/prices-tech.css',
     js: './components/shared/prices-tech.js',
     init: 'initPricesTech'
   },
   {
     selector: '.documents-section',
-    css: './components/shared/documents-section.css',
     js: './components/shared/documents-section.js',
     init: 'initDocumentsSection'
   },
