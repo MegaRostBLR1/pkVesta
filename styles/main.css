@@ -8190,11 +8190,14 @@ body.mob-filter-open {
 .prices-table__dimensions {
   display: flex;
   align-items: center;
-  gap: 1.6667rem;
 }
 
 .prices-table__filter-group {
   gap: 50px;
+}
+
+.prices-table__dimensions {
+  gap: 1.6667rem;
 }
 
 .prices-table__fieldset {
@@ -8276,6 +8279,14 @@ body.mob-filter-open {
   width: 100%;
   overflow-x: auto;
   border-radius: 0.5556rem;
+}
+
+.prices-table__table-wrap[hidden] {
+  display: none !important;
+}
+
+.prices-table__table-panels {
+  width: 100%;
 }
 
 .prices-table__table {
@@ -8362,8 +8373,6 @@ body.mob-filter-open {
 .prices-table__mobile-table {
   display: none;
 }
-
-/* ===== Технологии ===== */
 
 /* ===== Медиа-запросы: от широких условий к узким ===== */
 
@@ -8457,14 +8466,6 @@ body.mob-filter-open {
 
   .prices-table .mob-filter-button {
     display: flex;
-  }
-
-  .prices-table .mob-filter-overlay:not([hidden]) {
-    display: flex;
-  }
-
-  body.prices-filters-open {
-    overflow: hidden;
   }
 
   .prices-table__mobile-summary {
@@ -11894,14 +11895,6 @@ body.mob-filter-open {
     font-size: 20px;
     line-height: 28px;
   }
-}
-
-.prices-table__table-panels {
-  width: 100%;
-}
-
-.prices-table__table-wrap[hidden] {
-  display: none !important;
 }
 
 /* Вкладка FAQ объединённой страницы зданий. */
