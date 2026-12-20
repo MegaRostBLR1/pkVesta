@@ -253,6 +253,12 @@ const NAVIGATION_ROUTES = {
 
 const PAGE_SHARED_MODULES = [
   {
+    selector: '[data-press-center-filters]',
+    js: './components/pages/press-center/press-center.js',
+    init: 'initPressCenterFilters'
+  },
+
+  {
     selector: '.completed-projects',
     js: './components/shared/completed-projects.js',
     init: 'initCompletedProjects'
@@ -281,6 +287,12 @@ const PAGE_SHARED_MODULES = [
     selector: '.prices-table',
     js: './components/shared/prices/prices.js',
     init: 'initPricesSection'
+  },
+  {
+    selector: '.prices-tech',
+    css: './components/shared/prices-tech.css',
+    js: './components/shared/prices-tech.js',
+    init: 'initPricesTech'
   },
   {
     selector: '.documents-section',
@@ -502,6 +514,7 @@ async function renderPage(pageName) {
   window.destroyBuildings?.();
   window.destroySteelBuildingProcess?.(main);
   window.destroyDocumentsSection?.(main);
+  window.destroyAbout?.();
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
