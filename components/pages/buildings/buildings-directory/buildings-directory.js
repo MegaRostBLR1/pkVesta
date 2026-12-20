@@ -17,20 +17,23 @@ function initBuildingsDirectory() {
   let visibleCount = getInitialVisibleCount();
 
   function renderCards() {
-    const matchingCards = cards.filter((card) => (
-        selectedCategory === 'all' || card.dataset.category === selectedCategory
-    ));
+    let matchingCount = 0;
 
     cards.forEach((card) => {
-      card.hidden = true;
-    });
+      const matchesCategory = (
+        selectedCategory === 'all' || card.dataset.category === selectedCategory
+      );
+      const isVisible = matchesCategory && matchingCount < visibleCount;
 
-    matchingCards.slice(0, visibleCount).forEach((card) => {
-      card.hidden = false;
+      if (matchesCategory) {
+        matchingCount += 1;
+      }
+
+      card.hidden = !isVisible;
     });
 
     if (showMoreButton) {
-      const hasMoreCards = matchingCards.length > visibleCount;
+      const hasMoreCards = matchingCount > visibleCount;
       showMoreButton.hidden = !hasMoreCards;
       showMoreButton.setAttribute('aria-expanded', String(!hasMoreCards));
     }
