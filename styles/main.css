@@ -8860,7 +8860,7 @@ body.mob-filter-open {
   }
 }
 
-@media screen and (min-width: 681px) and (max-width: 1100px) {
+@media screen and (max-width: 1100px) {
   .listing-header__categories {
     flex-wrap: nowrap;
     justify-content: flex-start;
