@@ -264,7 +264,9 @@ const PAGE_SHARED_MODULES = [
     init: 'initCompletedProjects'
   },
   {
-    selector: '.application',
+    selector: '[data-application]',
+    html: './components/shared/application.html',
+    css: './components/shared/application.css',
     js: './components/shared/application.js',
     init: 'initApplication'
   },
@@ -412,6 +414,23 @@ async function loadComponent(target, component) {
   await loadScript(component.js);
 }
 
+async function loadSharedModule(main, module) {
+  const { selector, html, css, js } = module;
+  const targets = Array.from(main.querySelectorAll(selector));
+
+  const [componentHtml] = await Promise.all([
+    html ? loadHtml(html) : Promise.resolve(null),
+    loadStylesheet(css),
+    loadScript(js)
+  ]);
+
+  if (componentHtml !== null) {
+    targets.forEach((target) => {
+      target.outerHTML = componentHtml;
+    });
+  }
+}
+
 function getBuildingsTabName() {
   const hash = window.location.hash || '';
   const route = hash
@@ -526,12 +545,7 @@ async function renderPage(pageName) {
 
     await Promise.all([
       loadScript(page.js),
-      ...sharedModules.map(({ css, js }) =>
-        Promise.all([
-          loadStylesheet(css),
-          loadScript(js)
-        ])
-      )
+      ...sharedModules.map((module) => loadSharedModule(main, module))
     ]);
 
     if (requestId !== renderRequestId) {
