@@ -15,9 +15,10 @@ function initBuildingsDirectory() {
   const batchSize = 3;
   let selectedCategory = 'all';
   let visibleCount = getInitialVisibleCount();
+  let matchingCount = 0;
 
   function renderCards() {
-    let matchingCount = 0;
+    matchingCount = 0;
 
     cards.forEach((card) => {
       const matchesCategory = (
@@ -64,10 +65,6 @@ function initBuildingsDirectory() {
 
   if (showMoreButton) {
     showMoreButton.addEventListener('click', () => {
-      const matchingCount = cards.filter((card) => (
-        selectedCategory === 'all' || card.dataset.category === selectedCategory
-      )).length;
-
       visibleCount = visibleCount >= matchingCount
         ? getInitialVisibleCount()
         : visibleCount + batchSize;
