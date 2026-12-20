@@ -15,23 +15,30 @@ function initBuildingsDirectory() {
   const batchSize = 3;
   let selectedCategory = 'all';
   let visibleCount = getInitialVisibleCount();
+  let matchingCount = 0;
 
   function renderCards() {
-    const matchingCards = cards.filter((card) => (
-        selectedCategory === 'all' || card.dataset.category === selectedCategory
-    ));
+    matchingCount = 0;
 
     cards.forEach((card) => {
-      card.hidden = true;
-    });
+      const matchesCategory = (
+        selectedCategory === 'all' || card.dataset.category === selectedCategory
+      );
+      const isVisible = matchesCategory && matchingCount < visibleCount;
 
-    matchingCards.slice(0, visibleCount).forEach((card) => {
-      card.hidden = false;
+      if (matchesCategory) {
+        matchingCount += 1;
+      }
+
+      card.hidden = !isVisible;
     });
 
     if (showMoreButton) {
-      const hasMoreCards = matchingCards.length > visibleCount;
-      showMoreButton.hidden = !hasMoreCards;
+      const hasMoreCards = matchingCount > visibleCount;
+      const canCollapse = matchingCount > getInitialVisibleCount();
+
+      showMoreButton.hidden = !canCollapse;
+      showMoreButton.textContent = hasMoreCards ? 'Показать еще' : 'Скрыть';
       showMoreButton.setAttribute('aria-expanded', String(!hasMoreCards));
     }
   }
@@ -58,7 +65,10 @@ function initBuildingsDirectory() {
 
   if (showMoreButton) {
     showMoreButton.addEventListener('click', () => {
-      visibleCount += batchSize;
+      visibleCount = visibleCount >= matchingCount
+        ? getInitialVisibleCount()
+        : visibleCount + batchSize;
+
       renderCards();
     });
   }
