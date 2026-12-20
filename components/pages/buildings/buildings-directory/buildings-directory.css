@@ -1,14 +1,15 @@
 /* Каталог зданий — карточки по макетам Figma 1857:29109, 1857:29304, 1857:29624 и 1857:29967. */
 .buildings-directory {
-  margin: 0 5px 5px;
+  margin: 0;
   padding: 0;
-  background: #FFFFFF;
-  border-bottom-right-radius: 30px;
-  border-bottom-left-radius: 30px;
 }
 
 .buildings-directory__content {
+  margin: 0 5px 5px;
   padding: 0 40px 40px;
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 30px;
+  background: #FFFFFF;
 }
 
 .buildings-directory__grid {
