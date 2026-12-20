@@ -8864,7 +8864,6 @@ body.mob-filter-open {
   .listing-header__categories {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    overflow: clip;
   }
 
   .listing-header__category {
