@@ -290,13 +290,11 @@ const PAGE_SHARED_MODULES = [
   },
   {
     selector: '.prices-tech',
-    css: './components/shared/prices-tech.css',
     js: './components/shared/prices-tech.js',
     init: 'initPricesTech'
   },
   {
     selector: '.documents-section',
-    css: './components/shared/documents-section.css',
     js: './components/shared/documents-section.js',
     init: 'initDocumentsSection'
   },
@@ -412,6 +410,7 @@ async function loadComponent(target, component) {
   await loadScript(component.js);
 }
 
+
 function getBuildingsTabName() {
   const hash = window.location.hash || '';
   const route = hash
@@ -518,11 +517,19 @@ async function renderPage(pageName) {
       return;
     }
 
-    main.innerHTML = html;
+    const pageTemplate = document.createElement('template');
+    pageTemplate.innerHTML = html;
 
     const sharedModules = PAGE_SHARED_MODULES.filter(({ selector }) =>
-      main.querySelector(selector)
+      pageTemplate.content.querySelector(selector)
     );
+
+
+    if (requestId !== renderRequestId) {
+      return;
+    }
+
+    main.innerHTML = pageTemplate.innerHTML;
 
     await Promise.all([
       loadScript(page.js),
