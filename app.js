@@ -414,14 +414,17 @@ async function loadComponent(target, component) {
   await loadScript(component.js);
 }
 
-async function loadSharedModule(main, module) {
-  const { selector, html, css, js } = module;
-  const targets = Array.from(main.querySelectorAll(selector));
+async function prepareSharedModule(template, module) {
+  const { selector, html, css } = module;
 
+  if (!html) {
+    return;
+  }
+
+  const targets = Array.from(template.content.querySelectorAll(selector));
   const [componentHtml] = await Promise.all([
-    html ? loadHtml(html) : Promise.resolve(null),
-    loadStylesheet(css),
-    loadScript(js)
+    loadHtml(html),
+    loadStylesheet(css)
   ]);
 
   if (componentHtml !== null) {
@@ -537,15 +540,31 @@ async function renderPage(pageName) {
       return;
     }
 
-    main.innerHTML = html;
+    const pageTemplate = document.createElement('template');
+    pageTemplate.innerHTML = html;
 
     const sharedModules = PAGE_SHARED_MODULES.filter(({ selector }) =>
-      main.querySelector(selector)
+      pageTemplate.content.querySelector(selector)
     );
+
+    await Promise.all(
+      sharedModules.map((module) => prepareSharedModule(pageTemplate, module))
+    );
+
+    if (requestId !== renderRequestId) {
+      return;
+    }
+
+    main.innerHTML = pageTemplate.innerHTML;
 
     await Promise.all([
       loadScript(page.js),
-      ...sharedModules.map((module) => loadSharedModule(main, module))
+      ...sharedModules.map(({ css, js }) =>
+        Promise.all([
+          loadStylesheet(css),
+          loadScript(js)
+        ])
+      )
     ]);
 
     if (requestId !== renderRequestId) {
