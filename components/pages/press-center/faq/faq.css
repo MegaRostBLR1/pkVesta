@@ -179,8 +179,7 @@
 
 .press-faq-content[hidden],
 .press-faq-group[hidden],
-.press-faq-item[hidden],
-.press-faq-item__answer[hidden] {
+.press-faq-item[hidden] {
   display: none;
 }
 
