@@ -3378,6 +3378,11 @@ body.mob-filter-open {
   outline-offset: 3px;
 }
 
+@media screen and (max-width: 1600px) {
+   .steel-building-process__card-title {
+    font-size: 26px;
+  }
+}
 @media screen and (max-width: 1500px) {
   .steel-building-process__panel {
     padding: 60px 30px;
@@ -8779,6 +8784,11 @@ body.mob-filter-open {
   display: block;
 }
 
+.comparison__table--differences .comparison__row-content--same,
+.comparison__table--differences .comparison__row.comparison__row--same {
+  display: none;
+}
+
 .row-content--without-title {
   justify-content: end;
 }
@@ -10686,7 +10696,9 @@ body.mob-filter-open {
   background: transparent;
   border: 1px solid #4d4d4d33;
 }
-
+.comparison__nav-arr--buildings.comparison__nav-arr:hover{
+background: #f5f5f5;
+}
 /* Адаптивные состояния заголовка и контейнера секции. */
 @media (max-width: 1100px) {
   .buildings-comparison__container {
