@@ -340,57 +340,6 @@
 }
 
 /* 1440 px */
-@media screen and (max-width: 1600px) {
-  .buildings-directory-seo__title {
-    font-size: 36px;
-    line-height: 44px;
-  }
-}
-
-/* 1024 px и промежуточные планшетные ширины */
-@media screen and (max-width: 1100px) {
-  .buildings-directory-seo {
-    margin: 0;
-    padding: 60px 40px;
-  }
-
-  .buildings-directory-seo__title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .buildings-directory-seo__text {
-    flex-direction: column;
-    gap: 24px;
-    font-size: 18px;
-  }
-
-  .buildings-directory-seo__text p {
-    width: 100%;
-  }
-}
-
-/* 360 px и мобильные ширины */
-@media screen and (max-width: 480px) {
-  .buildings-directory-seo {
-    padding: 20px 14px;
-  }
-
-  .buildings-directory-seo__content {
-    gap: 18px;
-  }
-
-  .buildings-directory-seo__title {
-    font-size: 18px;
-    line-height: 26px;
-  }
-
-  .buildings-directory-seo__text {
-    gap: 24px;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-}
 
 /* Особенности конструкции — Figma 1857:29281 / 29529 / 29906 / 30179. */
 .buildings-directory-features {
@@ -477,16 +426,43 @@
 }
 
 /* 1440 px */
+
 @media screen and (max-width: 1600px) {
-  .buildings-directory-features__title {
+.buildings-directory-seo__title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+.buildings-directory-features__title {
     font-size: 36px;
     line-height: 44px;
   }
 }
 
+/* 1024 px и промежуточные планшетные ширины */
 /* 1024 px */
 @media screen and (max-width: 1100px) {
-  .buildings-directory-features {
+.buildings-directory-seo {
+    margin: 0;
+    padding: 60px 40px;
+  }
+
+  .buildings-directory-seo__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .buildings-directory-seo__text {
+    flex-direction: column;
+    gap: 24px;
+    font-size: 18px;
+  }
+
+  .buildings-directory-seo__text p {
+    width: 100%;
+  }
+
+.buildings-directory-features {
     padding: 24px 40px;
   }
 
@@ -504,9 +480,29 @@
   }
 }
 
+/* 360 px и мобильные ширины */
 /* 360 px */
 @media screen and (max-width: 480px) {
-  .buildings-directory-features {
+.buildings-directory-seo {
+    padding: 20px 14px;
+  }
+
+  .buildings-directory-seo__content {
+    gap: 18px;
+  }
+
+  .buildings-directory-seo__title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .buildings-directory-seo__text {
+    gap: 24px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+.buildings-directory-features {
     margin: 0;
     padding: 24px 14px;
   }
