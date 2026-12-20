@@ -34,7 +34,10 @@ function initBuildingsDirectory() {
 
     if (showMoreButton) {
       const hasMoreCards = matchingCount > visibleCount;
-      showMoreButton.hidden = !hasMoreCards;
+      const canCollapse = matchingCount > getInitialVisibleCount();
+
+      showMoreButton.hidden = !canCollapse;
+      showMoreButton.textContent = hasMoreCards ? 'Показать еще' : 'Скрыть';
       showMoreButton.setAttribute('aria-expanded', String(!hasMoreCards));
     }
   }
@@ -61,7 +64,14 @@ function initBuildingsDirectory() {
 
   if (showMoreButton) {
     showMoreButton.addEventListener('click', () => {
-      visibleCount += batchSize;
+      const matchingCount = cards.filter((card) => (
+        selectedCategory === 'all' || card.dataset.category === selectedCategory
+      )).length;
+
+      visibleCount = visibleCount >= matchingCount
+        ? getInitialVisibleCount()
+        : visibleCount + batchSize;
+
       renderCards();
     });
   }
