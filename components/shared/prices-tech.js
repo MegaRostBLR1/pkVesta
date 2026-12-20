@@ -21,12 +21,32 @@
       title.style.height = "";
     });
 
-    const maxHeight = Math.max(
-      ...titles.map((title) => title.getBoundingClientRect().height)
-    );
+    const rows = new Map();
 
     titles.forEach((title) => {
-      title.style.height = `${maxHeight}px`;
+      const card = title.closest(".prices-tech__card");
+
+      if (!card) {
+        return;
+      }
+
+      const rowTop = card.offsetTop;
+
+      if (!rows.has(rowTop)) {
+        rows.set(rowTop, []);
+      }
+
+      rows.get(rowTop).push(title);
+    });
+
+    rows.forEach((rowTitles) => {
+      const maxHeight = Math.max(
+        ...rowTitles.map((title) => title.getBoundingClientRect().height)
+      );
+
+      rowTitles.forEach((title) => {
+        title.style.height = `${maxHeight}px`;
+      });
     });
   }
 
