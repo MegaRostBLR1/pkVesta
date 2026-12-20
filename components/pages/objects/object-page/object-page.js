@@ -21,7 +21,7 @@ function initObjectDetail() {
   }
 }
 
-function initObjectParameters() {
+function initObjectParameters(signal) {
   const root = document.querySelector('.object-parameters');
 
   if (!root || root.dataset.initialized === 'true') {
@@ -60,15 +60,17 @@ function initObjectParameters() {
     updateVisibility();
   });
 
-  compactQuery.addEventListener('change', () => {
+  const handleQueryChange = () => {
     expanded = false;
     updateVisibility();
-  });
+  };
+
+  compactQuery.addEventListener('change', handleQueryChange, { signal });
 
   updateVisibility();
 }
 
-function initObjectCharacteristics() {
+function initObjectCharacteristics(signal) {
   const root = document.querySelector('.object-characteristics');
 
   if (!root || root.dataset.initialized === 'true') {
@@ -111,10 +113,12 @@ function initObjectCharacteristics() {
   });
 
   grid.insertAdjacentElement('afterend', toggle);
-  mediaQuery.addEventListener('change', () => {
+  const handleQueryChange = () => {
     expanded = false;
     updateVisibility();
-  });
+  };
+
+  mediaQuery.addEventListener('change', handleQueryChange, { signal });
 
   updateVisibility();
 }
@@ -156,8 +160,24 @@ function setObjectPageSection(route) {
 }
 
 function initObjectPage(route) {
+  const root = document.querySelector('.object-detail-page');
+  const pageRoot = root?.closest('#app-main');
+  const pageController = new AbortController();
+  const { signal } = pageController;
+
+  if (pageRoot && 'MutationObserver' in window) {
+    const pageObserver = new MutationObserver(() => {
+      if (!root.isConnected) {
+        pageController.abort();
+        pageObserver.disconnect();
+      }
+    });
+
+    pageObserver.observe(pageRoot, { childList: true });
+  }
+
   initObjectDetail();
-  initObjectParameters();
-  initObjectCharacteristics();
+  initObjectParameters(signal);
+  initObjectCharacteristics(signal);
   setObjectPageSection(route);
 }
