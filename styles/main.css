@@ -10934,7 +10934,7 @@ body.mob-filter-open {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin: 0 30px 30px;
+  margin: 0 20px 30px 30px;
   overflow-y: auto;
   max-height: 320px;
   scrollbar-width: thin;
@@ -10976,6 +10976,7 @@ body.mob-filter-open {
 }
 
 .buildings-advantages__item-descr p {
+  padding-right: 10px;
   font-size: 18px;
   line-height: 28px;
   color: #ffffffcc;
@@ -11075,10 +11076,14 @@ body.mob-filter-open {
   }
 
   .buildings-advantages__item-descr {
-    padding: 0 20px;
+    padding: 20px;
     width: 0;
     min-width: 100%;
     margin: 0;
+  }
+
+  .buildings-advantages__item-descr p {
+    padding: 0;
   }
 
   .buildings-advantages__content .slider-controls {
