@@ -1,25 +1,29 @@
 /* Каталог зданий — карточки по макетам Figma 1857:29109, 1857:29304, 1857:29624 и 1857:29967. */
 .buildings-directory {
+  margin: 0;
+  padding: 0;
+}
+
+.buildings-directory__content {
   margin: 0 5px 5px;
   padding: 0 40px 40px;
-  background: #FFFFFF;
   border-bottom-right-radius: 30px;
   border-bottom-left-radius: 30px;
+  background: #FFFFFF;
 }
 
 .buildings-directory__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
   gap: 10px;
-  width: 100%;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 }
 
 .buildings-directory__card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 10px;
   min-width: 0;
   padding: 5px;
   border-radius: 10px;
@@ -35,17 +39,12 @@
 }
 
 .buildings-directory__card-content {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 10px;
+  display: contents;
 }
 
 .buildings-directory__card-title {
-  width: 100%;
-  margin: 0;
+  margin: 0 0 4px;
+  padding: 10px 10px 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 30px;
@@ -56,8 +55,8 @@
 }
 
 .buildings-directory__card-description {
-  width: 100%;
-  margin: 0;
+  margin: 0 0 4px;
+  padding: 0 10px;
   color: #4d4d4d;
   font-size: 22px;
   line-height: 30px;
@@ -65,14 +64,15 @@
 }
 
 .buildings-directory__card-divider {
-  flex: 0 0 1px;
-  width: 100%;
+  width: calc(100% - 20px);
   height: 1px;
+  margin: 0 10px 4px;
   background: rgb(77 77 77 / 20%);
 }
 
 .buildings-directory__price {
-  margin: 0;
+  margin: 0 0 4px;
+  padding: 0 10px 10px;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 28px;
@@ -85,7 +85,6 @@
 .buildings-directory__card-actions {
   display: flex;
   gap: 5px;
-  width: 100%;
 }
 
 .buildings-directory__details {
@@ -144,9 +143,9 @@
 
 .buildings-directory__show-more {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: center;
-  width: 100%;
   min-height: 86px;
   padding: 27px 36px;
   border: 0;
@@ -167,10 +166,8 @@
 }
 
 @media screen and (max-width: 1100px) {
-  .buildings-directory {
-    padding-right: 20px;
-    padding-bottom: 40px;
-    padding-left: 20px;
+  .buildings-directory__content {
+    padding: 0 20px 40px;
   }
 
   .buildings-directory__image {
@@ -214,7 +211,7 @@
 }
 
 @media screen and (max-width: 680px) {
-  .buildings-directory {
+  .buildings-directory__content {
     padding: 0 14px 20px;
   }
 
@@ -224,16 +221,34 @@
   }
 
   .buildings-directory__card {
+    display: flex;
+    grid-row: auto;
+    flex-direction: column;
     gap: 5px;
   }
 
   .buildings-directory__card-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
+    padding: 10px;
+  }
+
+  .buildings-directory__card-title,
+  .buildings-directory__card-description,
+  .buildings-directory__price {
+    padding: 0;
+    margin: 0;
+  }
+
+  .buildings-directory__card-divider {
+    width: 100%;
+    margin: 0;
   }
 
   .buildings-directory__show-more {
-    width: 332px;
-    max-width: 100%;
     min-height: 49px;
     padding: 12px 24px;
     font-size: 14px;
@@ -270,14 +285,11 @@
 .buildings-directory-seo__content {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 30px;
-  width: 100%;
   min-width: 0;
 }
 
 .buildings-directory-seo__title {
-  width: 100%;
   margin: 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -291,7 +303,6 @@
 
 .buildings-directory-seo__divider {
   flex: 0 0 1px;
-  width: 100%;
   height: 1px;
   background: rgb(77 77 77 / 20%);
 }
@@ -300,7 +311,6 @@
   display: flex;
   align-items: flex-start;
   gap: 24px;
-  width: 100%;
   min-width: 0;
   color: #5d5d5d;
   font-family: "Onest-Regular", sans-serif;
@@ -381,14 +391,11 @@
 .buildings-directory-features__content {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 30px;
-  width: 100%;
   min-width: 0;
 }
 
 .buildings-directory-features__title {
-  width: 100%;
   margin: 0;
   color: #4d4d4d;
   font-family: "Onest-SemiBold", sans-serif;
@@ -402,13 +409,11 @@
 
 .buildings-directory-features__divider {
   flex: 0 0 1px;
-  width: 100%;
   height: 1px;
   background: rgb(77 77 77 / 20%);
 }
 
 .buildings-directory-features__body {
-  width: 100%;
   min-width: 0;
   color: rgb(77 77 77 / 80%);
   font-family: "Onest-Regular", sans-serif;
@@ -422,14 +427,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 25px;
-  width: 100%;
   min-width: 0;
 }
 
 .buildings-directory-features__lead {
   display: flex;
   flex-direction: column;
-  gap: 0;
   width: 100%;
 }
 
@@ -448,11 +451,6 @@
   list-style: disc;
 }
 
-.buildings-directory-features__list li {
-  padding-left: 0;
-  line-height: 1.5;
-}
-
 /* 1440 px */
 @media screen and (max-width: 1600px) {
   .buildings-directory-features__title {
@@ -461,7 +459,7 @@
   }
 }
 
-/* 1024 px */
+/* 1024 px и промежуточные планшетные ширины */
 @media screen and (max-width: 1100px) {
   .buildings-directory-features {
     padding: 24px 40px;
@@ -481,7 +479,7 @@
   }
 }
 
-/* 360 px */
+/* 360 px и мобильные ширины */
 @media screen and (max-width: 480px) {
   .buildings-directory-features {
     margin: 0;
