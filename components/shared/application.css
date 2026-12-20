@@ -725,6 +725,15 @@
     line-height: 1.5556rem;
   }
 
+  .application-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .application-field,
+  .application-field--phone {
+    grid-column: 1 / -1;
+  }
+
   @media (max-width: 480px) {
   .application-tooltip {
     top: -2.3333rem;
