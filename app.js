@@ -299,9 +299,9 @@ const PAGE_SHARED_MODULES = [
     init: 'initAccordion'
   },
   {
-    selector: '.cards-accordion',
-    js: './components/shared/cards-accordion.js',
-    init: 'initCardsAccordion'
+    selector: '.js-accordion-visual',
+    js: './components/shared/accordion-visual.js',
+    init: 'initAccordionVisual'
   }
 ];
 

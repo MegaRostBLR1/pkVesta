@@ -1,7 +1,9 @@
 (() => {
   "use strict";
 
-  const ROOT_SELECTOR = ".cards-accordion";
+  const ROOT_SELECTOR = ".js-accordion-visual";
+  const TARGET_SELECTOR = ".js-accordion-visual-target";
+  const VISUAL_SELECTOR = ".js-accordion-visual-item";
   const initializedRoots = new WeakSet();
 
   function collectRoots(scope) {
@@ -14,6 +16,16 @@
     scope.querySelectorAll(ROOT_SELECTOR).forEach((root) => roots.add(root));
 
     return roots;
+  }
+
+  function getItem(button, body) {
+    let item = button.parentElement;
+
+    while (item && !item.contains(body)) {
+      item = item.parentElement;
+    }
+
+    return item;
   }
 
   function getTransitionTime(element) {
@@ -32,26 +44,27 @@
 
     initializedRoots.add(root);
 
-    const deskVisual = root.querySelector(".cards-accordion__visual");
-    const entries = Array.from(root.querySelectorAll(".cards-accordion__accordion-item"))
-      .map((item) => ({
-        item,
-        btn: item.querySelector(".accordion__btn"),
-        visual: item.querySelector(".accordion--tablet-visual"),
-      }))
-      .filter((entry) => entry.btn);
+    const target = root.querySelector(TARGET_SELECTOR);
+    const entries = Array.from(root.querySelectorAll(".accordion__btn"))
+      .map((btn) => {
+        const body = document.getElementById(btn.getAttribute("aria-controls"));
+        const item = body ? getItem(btn, body) : null;
+
+        return { btn, item, visual: item?.querySelector(VISUAL_SELECTOR) || null };
+      })
+      .filter((entry) => entry.item);
 
     entries.forEach((entry) => {
       if (!entry.visual) {
         return;
       }
 
-      entry.placeholder = document.createComment("cards-accordion-visual");
+      entry.placeholder = document.createComment("accordion-visual");
       entry.visual.after(entry.placeholder);
     });
 
     const isOpen = (entry) => entry.btn.getAttribute("aria-expanded") === "true";
-    const hasDeskLayout = () => Boolean(deskVisual) && getComputedStyle(deskVisual).display !== "none";
+    const hasDeskLayout = () => Boolean(target) && getComputedStyle(target).display !== "none";
 
     let lastOpened = entries.find(isOpen) || entries[0] || null;
     let shown = null;
@@ -59,9 +72,9 @@
     let resizeFrame = 0;
 
     const placeVisuals = () => {
-      const target = hasDeskLayout() && lastOpened?.visual ? lastOpened : null;
+      const next = hasDeskLayout() && lastOpened?.visual ? lastOpened : null;
 
-      if (target === shown) {
+      if (next === shown) {
         return;
       }
 
@@ -69,11 +82,11 @@
         shown.placeholder.before(shown.visual);
       }
 
-      if (target) {
-        deskVisual.append(target.visual);
+      if (next) {
+        target.append(next.visual);
       }
 
-      shown = target;
+      shown = next;
     };
 
     const scrollToItem = (entry) => {
@@ -105,7 +118,7 @@
 
       if (hasDeskLayout()) {
         placeVisuals();
-      } else if (deskVisual) {
+      } else if (target) {
         scrollToItem(entry);
       }
     });
@@ -124,7 +137,7 @@
     placeVisuals();
   }
 
-  function initCardsAccordion(scope = document) {
+  function initAccordionVisual(scope = document) {
     if (!scope?.querySelectorAll) {
       return;
     }
@@ -132,5 +145,5 @@
     collectRoots(scope).forEach(initializeInstance);
   }
 
-  window.initCardsAccordion = initCardsAccordion;
+  window.initAccordionVisual = initAccordionVisual;
 })();
