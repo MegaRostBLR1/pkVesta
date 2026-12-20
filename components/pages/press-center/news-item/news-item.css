@@ -286,29 +286,6 @@
   object-fit: cover;
 }
 
-.news-gallery__zoom {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 4%);
-  box-shadow: inset 0 0 60px rgb(255 255 255 / 3%), inset 0 2px 4px rgb(255 255 255 / 9%);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-}
-
-.news-gallery__zoom img {
-  height: 100%;
-  object-fit: contain;
-}
-
-.news-gallery__zoom:focus-visible {
-  outline: 2px solid #324c88;
-  outline-offset: 3px;
-}
-
 .news-gallery__item--slider {
   display: flex;
   flex-direction: column;
@@ -383,10 +360,6 @@
 
   .news-gallery__grid {
     gap: 10px;
-  }
-
-  .news-gallery__zoom {
-    right: 19px;
   }
 }
 

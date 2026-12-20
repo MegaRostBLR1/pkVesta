@@ -1088,72 +1088,43 @@ body.mob-filter-open {
 /* ОБЩИЕ СТИЛИ ДЛЯ ПОПАПА УВЕЛИЧЕНИЯ */
 
 .modal-overlay.photo-lightbox-overlay {
+  padding: 24px;
+  overflow-y: auto;
   background-color: rgba(0, 0, 0, 0.8);
 }
 
 .photo-lightbox {
   max-width: 100%;
-  max-height: 90dvh;
   margin: auto;
+  padding: 20px;
   border-radius: 1.1111rem;
-  overflow-y: auto;
-}
-
-.photo-lightbox::-webkit-scrollbar {
-  width: 6px;
-}
-
-.photo-lightbox::-webkit-scrollbar-thumb {
-  background: #c5c9d3;
-  border-radius: 3px;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .photo-lightbox {
-    scrollbar-width: thin;
-    scrollbar-color: #c5c9d3 transparent;
-  }
+  background-color: #f7f8fa;
 }
 
 .photo-lightbox__controls {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .photo-lightbox__close {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  color: #ffffff;
-  font-size: 20px;
-  font-family: "Onest-Medium", sans-serif;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.photo-lightbox__close svg {
-  flex: none;
   width: 36px;
   height: 36px;
-}
-
-.photo-lightbox__image {
-  display: block;
-  width: auto;
-  max-width: 84vw;
-  max-height: calc(90dvh - 113px);
-  border-radius: 10px;
-}
-
-.photo-lightbox__caption {
-  margin-top: 30px;
+  overflow: hidden;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 20px;
   font-weight: 500;
-  font-size: 22px;
-  line-height: 150%;
-  text-transform: uppercase;
-  text-align: center;
-  color: #ffffff;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.photo-lightbox__close:hover {
+  color: #324c88;
 }
 
 .photo-lightbox__close:focus-visible {
@@ -1161,33 +1132,88 @@ body.mob-filter-open {
   outline-offset: 0.2222rem;
 }
 
+.photo-lightbox__close svg {
+  flex: none;
+  order: -1;
+  width: 36px;
+  height: 36px;
+}
+
+.photo-lightbox figure {
+  width: min-content;
+  margin: 0 auto;
+}
+
+.photo-lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 88px);
+  max-height: calc(100vh - 220px);
+  border-radius: 10px;
+}
+
+.photo-lightbox__caption {
+  margin-top: 16px;
+  color: #4d4d4d;
+  font-family: "Onest-Medium", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 @media screen and (max-width: 680px) {
-  .photo-lightbox-overlay {
-    padding: 10px;
+  .modal-overlay.photo-lightbox-overlay {
+    padding: 72px 10px;
+    background-color: rgba(0, 0, 0, 0.9);
   }
 
   .photo-lightbox {
-    max-width: 100%;
     padding: 0;
+    border-radius: 0;
     background-color: transparent;
   }
 
-  .photo-lightbox__image {
-    max-width: 100%;
-    border-radius: 30px;
+  .photo-lightbox__controls {
+    position: fixed;
+    top: 16px;
+    right: 10px;
+    margin: 0;
   }
 
   .photo-lightbox__close {
+    gap: 8px;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    color: #ffffff;
     font-size: 16px;
   }
 
+  .photo-lightbox__close:hover {
+    color: #ffffff;
+  }
+
+  .photo-lightbox__close:focus-visible {
+    outline-color: #ffffff;
+  }
+
   .photo-lightbox__close svg {
+    order: 0;
     width: 24px;
     height: 24px;
   }
 
+  .photo-lightbox__image {
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 222px);
+  }
+
   .photo-lightbox__caption {
-    margin-top: 20px;
+    margin-top: 16px;
+    color: #ffffff;
     font-size: 16px;
   }
 }
@@ -3378,6 +3404,11 @@ body.mob-filter-open {
   outline-offset: 3px;
 }
 
+@media screen and (max-width: 1600px) {
+   .steel-building-process__card-title {
+    font-size: 26px;
+  }
+}
 @media screen and (max-width: 1500px) {
   .steel-building-process__panel {
     padding: 60px 30px;
@@ -8779,6 +8810,11 @@ body.mob-filter-open {
   display: block;
 }
 
+.comparison__table--differences .comparison__row-content--same,
+.comparison__table--differences .comparison__row.comparison__row--same {
+  display: none;
+}
+
 .row-content--without-title {
   justify-content: end;
 }
@@ -10686,7 +10722,9 @@ body.mob-filter-open {
   background: transparent;
   border: 1px solid #4d4d4d33;
 }
-
+.comparison__nav-arr--buildings.comparison__nav-arr:hover{
+background: #f5f5f5;
+}
 /* Адаптивные состояния заголовка и контейнера секции. */
 @media (max-width: 1100px) {
   .buildings-comparison__container {
@@ -10934,7 +10972,7 @@ body.mob-filter-open {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin: 0 30px 30px;
+  margin: 0 20px 30px 30px;
   overflow-y: auto;
   max-height: 320px;
   scrollbar-width: thin;
@@ -10976,6 +11014,7 @@ body.mob-filter-open {
 }
 
 .buildings-advantages__item-descr p {
+  padding-right: 10px;
   font-size: 18px;
   line-height: 28px;
   color: #ffffffcc;
@@ -11075,10 +11114,14 @@ body.mob-filter-open {
   }
 
   .buildings-advantages__item-descr {
-    padding: 0 20px;
+    padding: 20px;
     width: 0;
     min-width: 100%;
     margin: 0;
+  }
+
+  .buildings-advantages__item-descr p {
+    padding: 0;
   }
 
   .buildings-advantages__content .slider-controls {
@@ -11345,54 +11388,6 @@ body.mob-filter-open {
   .photo-gallery__zoom {
     right: 19px;
   }
-}
-
-.photo-gallery__lightbox {
-  position: fixed;
-  width: min(90vw, 1400px);
-  max-width: 90vw;
-  max-height: 90vh;
-  padding: 0;
-  overflow: visible;
-  border: 0;
-  background: transparent;
-}
-
-.photo-gallery__lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.88);
-}
-
-.photo-gallery__lightbox-image {
-  display: block;
-  max-width: 90vw;
-  max-height: 90vh;
-  margin: 0 auto;
-  object-fit: contain;
-}
-
-.photo-gallery__lightbox-controls {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-}
-
-.photo-gallery__lightbox-close {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: #ffffff;
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.photo-gallery__lightbox-close:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
 }
 
 /* Секция «Процесс производства». */

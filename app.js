@@ -312,6 +312,16 @@ const PAGE_SHARED_MODULES = [
     selector: '.js-accordion-visual',
     js: './components/shared/accordion-visual.js',
     init: 'initAccordionVisual'
+  },
+    {
+    selector: '.js-comparison',
+    js: './components/shared/comparison.js',
+    init: 'initComparison'
+  },
+  {
+    selector: '.zoom-button',
+    js: './components/shared/lightbox.js',
+    init: 'initLightbox'
   }
 ];
 
