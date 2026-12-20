@@ -317,6 +317,11 @@ const PAGE_SHARED_MODULES = [
     selector: '.js-comparison',
     js: './components/shared/comparison.js',
     init: 'initComparison'
+  },
+  {
+    selector: '.zoom-button',
+    js: './components/shared/lightbox.js',
+    init: 'initLightbox'
   }
 ];
 
