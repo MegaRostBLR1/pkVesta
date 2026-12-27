@@ -593,12 +593,6 @@ async function renderPage(pageName) {
 }
 
 function initNavigationRouting() {
-  const calculatorLink = document.querySelector('.app-header .header-bottom__action-calculation');
-
-  if (calculatorLink) {
-    calculatorLink.href = '#/calculator';
-  }
-
   const navigationLinks = document.querySelectorAll(
     '.app-header a.nav-link, .app-header a.nav-list__nested-list-link'
   );
