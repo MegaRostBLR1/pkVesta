@@ -274,6 +274,102 @@ function initHomeNewsSlider(signal) {
   updateSlider();
 }
 
+function initCompletedProjectsSlider(signal) {
+  const section = document.querySelector(".completed-projects");
+  const featuredCard = section?.querySelector(".completed-projects__featured");
+  const viewport = featuredCard?.querySelector(".project-card__featured-viewport");
+  const track = viewport?.querySelector(".project-card__featured-track");
+  const controls = featuredCard?.querySelector(".slider-controls");
+  const pagination = controls?.querySelector(".slider-controls__pagination");
+  const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
+  const nextButton = controls?.querySelector(".slider-controls__arrow--next");
+
+  if (!section || !viewport || !track || !pagination || !previousButton || !nextButton || track.dataset.initialized === "true") {
+    return;
+  }
+
+  const slides = Array.from(track.querySelectorAll(":scope > .project-card__featured-slide"));
+
+  if (slides.length < 2) {
+    return;
+  }
+
+  track.dataset.initialized = "true";
+
+  if (!viewport.id) {
+    viewport.id = "completed-projects__featured-viewport";
+  }
+
+  let activeIndex = 0;
+  const paginationDots = slides.map((slide, index) => {
+    const dot = document.createElement("button");
+
+    dot.className = "slider-controls__dot";
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Показать проект " + (index + 1) + ": " + slide.getAttribute("aria-label"));
+    dot.setAttribute("aria-controls", viewport.id);
+    dot.addEventListener("click", () => setActiveIndex(index), { signal });
+
+    return dot;
+  });
+
+  pagination.replaceChildren(...paginationDots);
+  previousButton.setAttribute("aria-controls", viewport.id);
+  nextButton.setAttribute("aria-controls", viewport.id);
+
+  const updateSlider = () => {
+    if (!section.isConnected) {
+      return;
+    }
+
+    const activeSlide = slides[activeIndex];
+    const offset = activeSlide.offsetLeft - slides[0].offsetLeft;
+
+    track.style.transform = "translate3d(-" + offset + "px, 0, 0)";
+    previousButton.disabled = activeIndex === 0;
+    nextButton.disabled = activeIndex === slides.length - 1;
+
+    slides.forEach((slide, index) => {
+      const isActive = index === activeIndex;
+
+      slide.setAttribute("aria-hidden", String(!isActive));
+      slide.inert = !isActive;
+    });
+
+    paginationDots.forEach((dot, index) => {
+      const isActive = index === activeIndex;
+
+      dot.classList.toggle("slider-controls__dot--active", isActive);
+
+      if (isActive) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+
+    pagination.setAttribute("aria-label", "Проекты. Активный слайд " + (activeIndex + 1) + " из " + slides.length);
+  };
+
+  const setActiveIndex = (index) => {
+    activeIndex = Math.min(Math.max(index, 0), slides.length - 1);
+    updateSlider();
+  };
+
+  previousButton.addEventListener("click", () => setActiveIndex(activeIndex - 1), { signal });
+  nextButton.addEventListener("click", () => setActiveIndex(activeIndex + 1), { signal });
+
+  if ("ResizeObserver" in window) {
+    const resizeObserver = new ResizeObserver(updateSlider);
+    resizeObserver.observe(viewport);
+    signal?.addEventListener("abort", () => resizeObserver.disconnect(), { once: true });
+  } else {
+    window.addEventListener("resize", updateSlider, { passive: true, signal });
+  }
+
+  updateSlider();
+}
+
 function initHomeIndustries(signal) {
   const section = document.querySelector(".home-industries");
   const tabList = section?.querySelector('[role="tablist"]');
@@ -365,5 +461,6 @@ function initHome() {
 
   initHomeHeroSlider(hero);
   initHomeIndustries(signal);
+  initCompletedProjectsSlider(signal);
   initHomeNewsSlider(signal);
 }
