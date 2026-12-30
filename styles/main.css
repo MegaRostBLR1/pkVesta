@@ -3708,6 +3708,10 @@ body.mob-filter-open {
   color: #5d5d5d;
 }
 
+.home-industries__nav-list > .home-industries__nav-item {
+  cursor: pointer;
+}
+
 .home-industries__nav-item::after {
   flex: 0 0 4px;
   width: 4px;
