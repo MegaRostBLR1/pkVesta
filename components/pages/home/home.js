@@ -339,7 +339,6 @@ function initCompletedProjectsSlider(signal) {
       return;
     }
 
-    const activeSlide = slides[activeIndex];
     const offset = activeIndex * viewport.clientWidth;
     const backgroundOffset = activeIndex * background.clientWidth;
 
