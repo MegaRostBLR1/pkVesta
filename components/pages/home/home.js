@@ -324,7 +324,7 @@ function initCompletedProjectsSlider(signal) {
     }
 
     const activeSlide = slides[activeIndex];
-    const offset = activeSlide.offsetLeft - slides[0].offsetLeft;
+    const offset = activeIndex * viewport.clientWidth;
     const backgroundImage = activeSlide.dataset.background;
 
     if (background && backgroundImage) {
