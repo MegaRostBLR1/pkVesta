@@ -278,6 +278,7 @@ function initCompletedProjectsSlider(signal) {
   const section = document.querySelector(".completed-projects");
   const featuredCard = section?.querySelector(".completed-projects__featured");
   const background = featuredCard?.querySelector(".project-card__background");
+  const backgroundTrack = background?.querySelector(".project-card__background-track");
   const viewport = featuredCard?.querySelector(".project-card__featured-viewport");
   const track = viewport?.querySelector(".project-card__featured-track");
   const controls = featuredCard?.querySelector(".slider-controls");
@@ -285,7 +286,7 @@ function initCompletedProjectsSlider(signal) {
   const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
   const nextButton = controls?.querySelector(".slider-controls__arrow--next");
 
-  if (!section || !viewport || !track || !pagination || !previousButton || !nextButton || track.dataset.initialized === "true") {
+  if (!section || !background || !backgroundTrack || !viewport || !track || !pagination || !previousButton || !nextButton || track.dataset.initialized === "true") {
     return;
   }
 
@@ -295,6 +296,21 @@ function initCompletedProjectsSlider(signal) {
     return;
   }
 
+  const backgroundSlides = slides.map((slide) => {
+    const backgroundSlide = document.createElement("div");
+    const backgroundImage = slide.dataset.background;
+
+    backgroundSlide.className = "project-card__background-slide";
+    backgroundSlide.setAttribute("aria-hidden", "true");
+
+    if (backgroundImage) {
+      backgroundSlide.style.backgroundImage = 'url("' + backgroundImage + '")';
+    }
+
+    return backgroundSlide;
+  });
+
+  backgroundTrack.replaceChildren(...backgroundSlides);
   track.dataset.initialized = "true";
 
   if (!viewport.id) {
@@ -325,13 +341,10 @@ function initCompletedProjectsSlider(signal) {
 
     const activeSlide = slides[activeIndex];
     const offset = activeIndex * viewport.clientWidth;
-    const backgroundImage = activeSlide.dataset.background;
-
-    if (background && backgroundImage) {
-      background.style.backgroundImage = 'url("' + backgroundImage + '")';
-    }
+    const backgroundOffset = activeIndex * background.clientWidth;
 
     track.style.transform = "translate3d(-" + offset + "px, 0, 0)";
+    backgroundTrack.style.transform = "translate3d(-" + backgroundOffset + "px, 0, 0)";
     previousButton.disabled = activeIndex === 0;
     nextButton.disabled = activeIndex === slides.length - 1;
 
@@ -368,6 +381,7 @@ function initCompletedProjectsSlider(signal) {
   if ("ResizeObserver" in window) {
     const resizeObserver = new ResizeObserver(updateSlider);
     resizeObserver.observe(viewport);
+    resizeObserver.observe(background);
     signal?.addEventListener("abort", () => resizeObserver.disconnect(), { once: true });
   } else {
     window.addEventListener("resize", updateSlider, { passive: true, signal });
