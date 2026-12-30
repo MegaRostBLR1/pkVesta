@@ -192,53 +192,192 @@
     <header class="home-industries__header">
       <h2 class="home-industries__eyebrow" id="home-industries__title">Каталог отраслей</h2>
       <nav class="home-industries__nav" aria-label="Категории отраслей">
-        <ul class="home-industries__nav-list">
-          <li class="home-industries__nav-item is-active" aria-current="page">Сельское хозяйство</li>
-          <li class="home-industries__nav-item">Промышленные</li>
-          <li class="home-industries__nav-item">Коммерческие</li>
-          <li class="home-industries__nav-item home-industries__nav-item--before-tablet-hidden">Техника</li>
-          <li class="home-industries__nav-item home-industries__nav-item--tablet-hidden">Спортивные здания</li>
+        <ul class="home-industries__nav-list" role="tablist" aria-label="Отрасли">
+          <li class="home-industries__nav-item is-active" role="tab" id="home-industries__tab-agriculture" aria-controls="home-industries__panel-agriculture" aria-selected="true" tabindex="0">Сельское хозяйство</li>
+          <li class="home-industries__nav-item" role="tab" id="home-industries__tab-industrial" aria-controls="home-industries__panel-industrial" aria-selected="false" tabindex="-1">Промышленные</li>
+          <li class="home-industries__nav-item" role="tab" id="home-industries__tab-commercial" aria-controls="home-industries__panel-commercial" aria-selected="false" tabindex="-1">Коммерческие</li>
+          <li class="home-industries__nav-item home-industries__nav-item--before-tablet-hidden" role="tab" id="home-industries__tab-equipment" aria-controls="home-industries__panel-equipment" aria-selected="false" tabindex="-1">Техника</li>
+          <li class="home-industries__nav-item home-industries__nav-item--tablet-hidden" role="tab" id="home-industries__tab-sport" aria-controls="home-industries__panel-sport" aria-selected="false" tabindex="-1">Спортивные здания</li>
         </ul>
         <span class="home-industries__nav-divider" aria-hidden="true"></span>
         <a class="home-industries__catalog-link" href="#/buildings-directory">Весь каталог</a>
       </nav>
     </header>
     <div class="home-industries__divider" aria-hidden="true"></div>
-    <div class="home-industries__content">
+    <div class="home-industries__content" id="home-industries__panel-agriculture" role="tabpanel" aria-labelledby="home-industries__tab-agriculture" tabindex="0">
       <div class="home-industries__details">
         <div class="home-industries__intro">
           <h3 class="home-industries__title">Сельское хозяйство</h3>
           <p class="home-industries__description">
-            Быстровозводимые технологии строительства сельскохозяйственных зданий помогают сократить срок окупаемости и
-            организовать бизнес максимально рентабельно
+            Быстровозводимые технологии строительства сельскохозяйственных зданий помогают сократить срок окупаемости и организовать бизнес максимально рентабельно
           </p>
         </div>
         <div class="home-industries__types">
           <h4 class="home-industries__types-title">Типы зданий</h4>
           <ul class="home-industries__tags" aria-label="Типы зданий в сельском хозяйстве">
-            <li class="home-industries__tag">Ангар</li>
-            <li class="home-industries__tag">Ферма</li>
-            <li class="home-industries__tag">Ферма</li>
-            <li class="home-industries__tag">Ферма</li>
-            <li class="home-industries__tag">Ферма</li>
-            <li class="home-industries__tag">Ферма</li>
-            <li class="home-industries__tag">Ферма</li>
-            <li class="home-industries__tag">Ферма</li>
+            <li class="home-industries__tag">Ангары</li>
+            <li class="home-industries__tag">Зернохранилища</li>
+            <li class="home-industries__tag">Овощехранилища</li>
+            <li class="home-industries__tag">Фермы</li>
+            <li class="home-industries__tag">Птицефабрики</li>
+            <li class="home-industries__tag">Животноводческие комплексы</li>
+            <li class="home-industries__tag">Склады кормов</li>
+            <li class="home-industries__tag">Молочные фермы</li>
             <li class="home-industries__tag home-industries__tag--more">и др.</li>
           </ul>
         </div>
         <a class="home-industries__button" href="#/objects">Перейти в отрасль</a>
       </div>
-      <div class="home-industries__visual" aria-label="Примеры сельскохозяйственных зданий">
+      <div class="home-industries__visual" aria-label="Примеры зданий для сельского хозяйства">
         <img
           class="home-industries__image home-industries__image--small"
           src="./static/images/home/industries-small-img.png"
-          alt="Современное сельскохозяйственное здание"
+          alt="Пример сельскохозяйственного здания"
           loading="lazy" />
         <img
           class="home-industries__image home-industries__image--large"
           src="./static/images/home/industries-big-img.png"
-          alt="Ангар для сельскохозяйственного производства"
+          alt="Пример ангара для сельскохозяйственного производства"
+          loading="lazy" />
+      </div>
+    </div>
+    <div class="home-industries__content" id="home-industries__panel-industrial" role="tabpanel" aria-labelledby="home-industries__tab-industrial" tabindex="0" hidden>
+      <div class="home-industries__details">
+        <div class="home-industries__intro">
+          <h3 class="home-industries__title">Промышленные здания</h3>
+          <p class="home-industries__description">
+            Промышленные здания из металлоконструкций позволяют организовать производственные процессы, разместить оборудование и эффективно использовать производственные площади
+          </p>
+        </div>
+        <div class="home-industries__types">
+          <h4 class="home-industries__types-title">Типы зданий</h4>
+          <ul class="home-industries__tags" aria-label="Типы промышленных зданий">
+            <li class="home-industries__tag">Производственные цеха</li>
+            <li class="home-industries__tag">Заводы</li>
+            <li class="home-industries__tag">Сборочные корпуса</li>
+            <li class="home-industries__tag">Ремонтные мастерские</li>
+            <li class="home-industries__tag">Складские комплексы</li>
+            <li class="home-industries__tag">Логистические терминалы</li>
+            <li class="home-industries__tag home-industries__tag--more">и др.</li>
+          </ul>
+        </div>
+        <a class="home-industries__button" href="#/objects">Перейти в отрасль</a>
+      </div>
+      <div class="home-industries__visual" aria-label="Примеры промышленных зданий">
+        <img
+          class="home-industries__image home-industries__image--small"
+          src="./static/images/home/industries-small-img.png"
+          alt="Пример промышленного здания"
+          loading="lazy" />
+        <img
+          class="home-industries__image home-industries__image--large"
+          src="./static/images/home/industries-big-img.png"
+          alt="Пример здания для промышленного производства"
+          loading="lazy" />
+      </div>
+    </div>
+    <div class="home-industries__content" id="home-industries__panel-commercial" role="tabpanel" aria-labelledby="home-industries__tab-commercial" tabindex="0" hidden>
+      <div class="home-industries__details">
+        <div class="home-industries__intro">
+          <h3 class="home-industries__title">Коммерческие здания</h3>
+          <p class="home-industries__description">
+            Быстровозводимые коммерческие здания помогают создавать функциональные пространства для торговли, обслуживания клиентов, размещения офисов и развития бизнеса
+          </p>
+        </div>
+        <div class="home-industries__types">
+          <h4 class="home-industries__types-title">Типы зданий</h4>
+          <ul class="home-industries__tags" aria-label="Типы коммерческих зданий">
+            <li class="home-industries__tag">Торговые центры</li>
+            <li class="home-industries__tag">Магазины</li>
+            <li class="home-industries__tag">Автосалоны</li>
+            <li class="home-industries__tag">Выставочные павильоны</li>
+            <li class="home-industries__tag">Офисные здания</li>
+            <li class="home-industries__tag">Сервисные центры</li>
+            <li class="home-industries__tag home-industries__tag--more">и др.</li>
+          </ul>
+        </div>
+        <a class="home-industries__button" href="#/objects">Перейти в отрасль</a>
+      </div>
+      <div class="home-industries__visual" aria-label="Примеры коммерческих зданий">
+        <img
+          class="home-industries__image home-industries__image--small"
+          src="./static/images/home/industries-small-img.png"
+          alt="Пример коммерческого здания"
+          loading="lazy" />
+        <img
+          class="home-industries__image home-industries__image--large"
+          src="./static/images/home/industries-big-img.png"
+          alt="Пример здания для коммерческого использования"
+          loading="lazy" />
+      </div>
+    </div>
+    <div class="home-industries__content" id="home-industries__panel-equipment" role="tabpanel" aria-labelledby="home-industries__tab-equipment" tabindex="0" hidden>
+      <div class="home-industries__details">
+        <div class="home-industries__intro">
+          <h3 class="home-industries__title">Здания для техники</h3>
+          <p class="home-industries__description">
+            Специализированные здания и навесы защищают технику от внешних воздействий, обеспечивают удобное хранение, обслуживание и ремонт машин и оборудования
+          </p>
+        </div>
+        <div class="home-industries__types">
+          <h4 class="home-industries__types-title">Типы зданий</h4>
+          <ul class="home-industries__tags" aria-label="Типы зданий для техники">
+            <li class="home-industries__tag">Ангары для техники</li>
+            <li class="home-industries__tag">Гаражные комплексы</li>
+            <li class="home-industries__tag">Ремонтные боксы</li>
+            <li class="home-industries__tag">Машинно-тракторные станции</li>
+            <li class="home-industries__tag">Навесы</li>
+            <li class="home-industries__tag">Стоянки</li>
+            <li class="home-industries__tag home-industries__tag--more">и др.</li>
+          </ul>
+        </div>
+        <a class="home-industries__button" href="#/objects">Перейти в отрасль</a>
+      </div>
+      <div class="home-industries__visual" aria-label="Примеры зданий для техники">
+        <img
+          class="home-industries__image home-industries__image--small"
+          src="./static/images/home/industries-small-img.png"
+          alt="Пример здания для хранения техники"
+          loading="lazy" />
+        <img
+          class="home-industries__image home-industries__image--large"
+          src="./static/images/home/industries-big-img.png"
+          alt="Пример ангара для техники"
+          loading="lazy" />
+      </div>
+    </div>
+    <div class="home-industries__content" id="home-industries__panel-sport" role="tabpanel" aria-labelledby="home-industries__tab-sport" tabindex="0" hidden>
+      <div class="home-industries__details">
+        <div class="home-industries__intro">
+          <h3 class="home-industries__title">Спортивные здания</h3>
+          <p class="home-industries__description">
+            Быстровозводимые спортивные здания позволяют создавать крытые пространства для тренировок и соревнований, обеспечивая комфортные условия для занятий спортом в течение всего года
+          </p>
+        </div>
+        <div class="home-industries__types">
+          <h4 class="home-industries__types-title">Типы зданий</h4>
+          <ul class="home-industries__tags" aria-label="Типы спортивных зданий">
+            <li class="home-industries__tag">Спортивные залы</li>
+            <li class="home-industries__tag">Крытые арены</li>
+            <li class="home-industries__tag">Теннисные корты</li>
+            <li class="home-industries__tag">Бассейны</li>
+            <li class="home-industries__tag">Ледовые площадки</li>
+            <li class="home-industries__tag">ФОК</li>
+            <li class="home-industries__tag home-industries__tag--more">и др.</li>
+          </ul>
+        </div>
+        <a class="home-industries__button" href="#/objects">Перейти в отрасль</a>
+      </div>
+      <div class="home-industries__visual" aria-label="Примеры спортивных зданий">
+        <img
+          class="home-industries__image home-industries__image--small"
+          src="./static/images/home/industries-small-img.png"
+          alt="Пример спортивного здания"
+          loading="lazy" />
+        <img
+          class="home-industries__image home-industries__image--large"
+          src="./static/images/home/industries-big-img.png"
+          alt="Пример здания для спортивных занятий"
           loading="lazy" />
       </div>
     </div>
