@@ -274,6 +274,68 @@ function initHomeNewsSlider(signal) {
   updateSlider();
 }
 
+function initHomeIndustries(signal) {
+  const section = document.querySelector(".home-industries");
+  const tabList = section?.querySelector('[role="tablist"]');
+  const tabs = Array.from(tabList?.querySelectorAll('[role="tab"]') ?? []);
+  const panels = Array.from(section?.querySelectorAll('[role="tabpanel"]') ?? []);
+
+  if (!section || tabs.length === 0 || tabs.length !== panels.length || tabList.dataset.initialized === "true") {
+    return;
+  }
+
+  const panelById = new Map(panels.map((panel) => [panel.id, panel]));
+  const tabPanels = tabs.map((tab) => panelById.get(tab.getAttribute("aria-controls")));
+
+  if (tabPanels.some((panel) => !panel)) {
+    return;
+  }
+
+  tabList.dataset.initialized = "true";
+
+  const setActiveTab = (activeTab) => {
+    tabs.forEach((tab) => {
+      const isActive = tab === activeTab;
+      const panel = panelById.get(tab.getAttribute("aria-controls"));
+
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+      panel.hidden = !isActive;
+    });
+  };
+
+  const initialTab = tabs.find((tab) => tab.classList.contains("is-active")) ?? tabs[0];
+  setActiveTab(initialTab);
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      setActiveTab(tab);
+    }, { signal });
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+
+      if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      nextTab.focus();
+      setActiveTab(nextTab);
+    }, { signal });
+  });
+}
+
 function initHome() {
   const hero = document.querySelector(".home-hero");
 
@@ -298,5 +360,6 @@ function initHome() {
   }
 
   initHomeHeroSlider(hero);
+  initHomeIndustries(signal);
   initHomeNewsSlider(signal);
 }
