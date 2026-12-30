@@ -9,6 +9,25 @@ function initBuildingsDirectory() {
 
   const filters = Array.from(root.querySelectorAll('[data-filter]'));
   const cards = Array.from(root.querySelectorAll('[data-category]'));
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a, button')) {
+        return;
+      }
+
+      window.location.hash = '#/buildings';
+    });
+
+    card.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.target !== card) {
+        return;
+      }
+
+      event.preventDefault();
+      window.location.hash = '#/buildings';
+    });
+  });
   const showMoreButton = root.querySelector('.buildings-directory__show-more');
   const verticalGrid = window.matchMedia('(max-width: 680px)');
   const getInitialVisibleCount = () => (verticalGrid.matches ? 3 : 6);
