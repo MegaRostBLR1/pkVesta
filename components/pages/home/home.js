@@ -274,6 +274,187 @@ function initHomeNewsSlider(signal) {
   updateSlider();
 }
 
+function initCompletedProjectsSlider(signal) {
+  const section = document.querySelector(".completed-projects");
+  const featuredCard = section?.querySelector(".completed-projects__featured");
+  const background = featuredCard?.querySelector(".project-card__background");
+  const backgroundTrack = background?.querySelector(".project-card__background-track");
+  const viewport = featuredCard?.querySelector(".project-card__featured-viewport");
+  const track = viewport?.querySelector(".project-card__featured-track");
+  const controls = featuredCard?.querySelector(".slider-controls");
+  const pagination = controls?.querySelector(".slider-controls__pagination");
+  const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
+  const nextButton = controls?.querySelector(".slider-controls__arrow--next");
+
+  if (!section || !background || !backgroundTrack || !viewport || !track || !pagination || !previousButton || !nextButton || track.dataset.initialized === "true") {
+    return;
+  }
+
+  const slides = Array.from(track.querySelectorAll(":scope > .project-card__featured-slide"));
+
+  if (slides.length === 0) {
+    return;
+  }
+
+  const backgroundSlides = slides.map((slide) => {
+    const backgroundSlide = document.createElement("div");
+    const backgroundImage = slide.dataset.background;
+
+    backgroundSlide.className = "project-card__background-slide";
+    backgroundSlide.setAttribute("aria-hidden", "true");
+
+    if (backgroundImage) {
+      backgroundSlide.style.backgroundImage = 'url("' + backgroundImage + '")';
+    }
+
+    return backgroundSlide;
+  });
+
+  backgroundTrack.replaceChildren(...backgroundSlides);
+  track.dataset.initialized = "true";
+
+  if (!viewport.id) {
+    viewport.id = "completed-projects__featured-viewport";
+  }
+
+  let activeIndex = 0;
+  const paginationDots = slides.map((slide, index) => {
+    const dot = document.createElement("button");
+
+    dot.className = "slider-controls__dot";
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Показать проект " + (index + 1) + ": " + slide.getAttribute("aria-label"));
+    dot.setAttribute("aria-controls", viewport.id);
+    dot.addEventListener("click", () => setActiveIndex(index), { signal });
+
+    return dot;
+  });
+
+  pagination.replaceChildren(...paginationDots);
+  previousButton.setAttribute("aria-controls", viewport.id);
+  nextButton.setAttribute("aria-controls", viewport.id);
+
+  const updateSlider = () => {
+    if (!section.isConnected) {
+      return;
+    }
+
+    const offset = activeIndex * viewport.clientWidth;
+    const backgroundOffset = activeIndex * background.clientWidth;
+
+    track.style.transform = "translate3d(-" + offset + "px, 0, 0)";
+    backgroundTrack.style.transform = "translate3d(-" + backgroundOffset + "px, 0, 0)";
+    previousButton.disabled = activeIndex === 0;
+    nextButton.disabled = activeIndex === slides.length - 1;
+
+    slides.forEach((slide, index) => {
+      const isActive = index === activeIndex;
+
+      slide.setAttribute("aria-hidden", String(!isActive));
+      slide.inert = !isActive;
+    });
+
+    paginationDots.forEach((dot, index) => {
+      const isActive = index === activeIndex;
+
+      dot.classList.toggle("slider-controls__dot--active", isActive);
+
+      if (isActive) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+
+    pagination.setAttribute("aria-label", "Проекты. Активный слайд " + (activeIndex + 1) + " из " + slides.length);
+  };
+
+  const setActiveIndex = (index) => {
+    activeIndex = Math.min(Math.max(index, 0), slides.length - 1);
+    updateSlider();
+  };
+
+  previousButton.addEventListener("click", () => setActiveIndex(activeIndex - 1), { signal });
+  nextButton.addEventListener("click", () => setActiveIndex(activeIndex + 1), { signal });
+
+  if ("ResizeObserver" in window) {
+    const resizeObserver = new ResizeObserver(updateSlider);
+    resizeObserver.observe(viewport);
+    resizeObserver.observe(background);
+    signal?.addEventListener("abort", () => resizeObserver.disconnect(), { once: true });
+  } else {
+    window.addEventListener("resize", updateSlider, { passive: true, signal });
+  }
+
+  updateSlider();
+}
+
+function initHomeIndustries(signal) {
+  const section = document.querySelector(".home-industries");
+  const tabList = section?.querySelector('[role="tablist"]');
+  const tabs = Array.from(tabList?.querySelectorAll('[role="tab"]') ?? []);
+  const panels = Array.from(section?.querySelectorAll('[role="tabpanel"]') ?? []);
+
+  if (!section || tabs.length === 0 || tabs.length !== panels.length || tabList.dataset.initialized === "true") {
+    return;
+  }
+
+  const panelById = new Map(panels.map((panel) => [panel.id, panel]));
+  const tabPanels = tabs.map((tab) => panelById.get(tab.getAttribute("aria-controls")));
+
+  if (tabPanels.some((panel) => !panel)) {
+    return;
+  }
+
+  tabList.dataset.initialized = "true";
+
+  const setActiveTab = (activeTab) => {
+    tabs.forEach((tab) => {
+      const isActive = tab === activeTab;
+      const panel = panelById.get(tab.getAttribute("aria-controls"));
+
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+      panel.hidden = !isActive;
+    });
+  };
+
+  const initialTab = tabs.find((tab) => tab.classList.contains("is-active")) ?? tabs[0];
+  setActiveTab(initialTab);
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      setActiveTab(tab);
+    }, { signal });
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+
+      if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setActiveTab(tab);
+        return;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      nextTab.focus();
+      setActiveTab(nextTab);
+    }, { signal });
+  });
+}
+
 function initHome() {
   const hero = document.querySelector(".home-hero");
 
@@ -298,5 +479,7 @@ function initHome() {
   }
 
   initHomeHeroSlider(hero);
+  initHomeIndustries(signal);
+  initCompletedProjectsSlider(signal);
   initHomeNewsSlider(signal);
 }

@@ -9,6 +9,7 @@ function initBuildingsDirectory() {
 
   const filters = Array.from(root.querySelectorAll('[data-filter]'));
   const cards = Array.from(root.querySelectorAll('[data-category]'));
+
   const showMoreButton = root.querySelector('.buildings-directory__show-more');
   const verticalGrid = window.matchMedia('(max-width: 680px)');
   const getInitialVisibleCount = () => (verticalGrid.matches ? 3 : 6);

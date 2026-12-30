@@ -179,7 +179,7 @@ button {
 }
 
 .main-btn:hover {
-  background: #586c9e;
+  background: #28427e;
 }
 
 .main-btn:active {
@@ -198,8 +198,7 @@ button {
 }
 
 .secondary-btn:hover {
-  color: #5b707b;
-  background: #fff500;
+  background: #f5eb0a;
 }
 
 .secondary-btn:active {
@@ -219,8 +218,7 @@ button {
 }
 
 .tertiary-btn:hover {
-  color: #5a70a0;
-  background: #ffffff;
+  background: #e1e5ef;
 }
 
 .tertiary-btn:active {
@@ -730,6 +728,10 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-card__featured-track {
+    transition: none;
+  }
+
   .accordion__body,
   .accordion__body.is-open,
   .accordion__toggle::after {
@@ -1614,6 +1616,27 @@ body.mob-filter-open {
   background-size: cover;
 }
 
+.completed-projects__featured > .project-card__background {
+  overflow: hidden;
+  background-image: none;
+}
+
+.project-card__background-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.project-card__background-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 /* У каждой компактной карточки проекта — собственное изображение. */
 .completed-projects__cards > .project-card--compact:nth-child(1) .project-card__background {
   background-image: url("../static/images/bildings/bilding.jpg");
@@ -1673,6 +1696,35 @@ body.mob-filter-open {
   justify-content: space-between;
   gap: 24px;
   width: 100%;
+  min-height: 0;
+}
+
+
+.project-card__featured-viewport {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.project-card__featured-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.project-card__featured-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
 }
 
@@ -2162,6 +2214,10 @@ body.mob-filter-open {
     font-size: 32px;
   }
 
+  .project-card__featured-slide {
+    gap: 18px;
+  }
+
   .project-card__metadata--featured {
     gap: 8px;
   }
@@ -2258,6 +2314,10 @@ body.mob-filter-open {
   }
 
   .project-card__featured-content {
+    gap: 4px;
+  }
+
+  .project-card__featured-slide {
     gap: 4px;
   }
 
@@ -3702,6 +3762,16 @@ body.mob-filter-open {
   line-height: 1.6;
   text-transform: uppercase;
   white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.home-industries__nav-item:hover {
+  color: #5d5d5d;
+}
+
+.home-industries__nav-list > .home-industries__nav-item {
+  cursor: pointer;
 }
 
 .home-industries__nav-item::after {
@@ -3753,6 +3823,10 @@ body.mob-filter-open {
   width: 100%;
   height: 1px;
   background: rgb(77 77 77 / 20%);
+}
+
+.home-industries__content[hidden] {
+  display: none;
 }
 
 .home-industries__content {
@@ -9959,7 +10033,7 @@ body.mob-filter-open {
 }
 
 .buildings-description__more:hover {
-  background: #324c88cc;
+  background: #28427e;
 }
 
 .buildings-description__details-text {
@@ -13934,7 +14008,7 @@ background: #f5f5f5;
 }
 
 .fast-buildings-comfort__button:hover {
-  background: #586c9e;
+  background: #28427e;
 }
 
 .fast-buildings-comfort__button:focus-visible {
@@ -16395,7 +16469,7 @@ background: #f5f5f5;
 }
 
 .application-button:hover {
-  background: #586c9e;
+  background: #28427e;
 }
 
 .application-button:active {
@@ -16483,7 +16557,7 @@ background: #f5f5f5;
 }
 
 .application-upload-button:hover {
-  background-color: #324c8814;
+  background-color: #e1e5ef;
 }
 
 .application-upload-button:focus-visible,
