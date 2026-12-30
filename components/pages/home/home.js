@@ -280,7 +280,7 @@ function initCompletedProjectsSlider(signal) {
   const background = featuredCard?.querySelector(".project-card__background");
   const viewport = featuredCard?.querySelector(".project-card__featured-viewport");
   const track = viewport?.querySelector(".project-card__featured-track");
-  const controls = featuredCard?.querySelector(".slider-controls");
+  const controls = section?.querySelector(".slider-controls--dark");
   const pagination = controls?.querySelector(".slider-controls__pagination");
   const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
   const nextButton = controls?.querySelector(".slider-controls__arrow--next");
@@ -291,7 +291,7 @@ function initCompletedProjectsSlider(signal) {
 
   const slides = Array.from(track.querySelectorAll(":scope > .project-card__featured-slide"));
 
-  if (slides.length < 2) {
+  if (slides.length === 0) {
     return;
   }
 
