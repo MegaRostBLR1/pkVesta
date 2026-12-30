@@ -324,6 +324,10 @@ function initHomeIndustries(signal) {
         nextIndex = 0;
       } else if (event.key === "End") {
         nextIndex = tabs.length - 1;
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setActiveTab(tab);
+        return;
       } else {
         return;
       }
