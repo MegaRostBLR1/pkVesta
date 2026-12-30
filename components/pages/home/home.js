@@ -277,6 +277,7 @@ function initHomeNewsSlider(signal) {
 function initCompletedProjectsSlider(signal) {
   const section = document.querySelector(".completed-projects");
   const featuredCard = section?.querySelector(".completed-projects__featured");
+  const background = featuredCard?.querySelector(".project-card__background");
   const viewport = featuredCard?.querySelector(".project-card__featured-viewport");
   const track = viewport?.querySelector(".project-card__featured-track");
   const controls = featuredCard?.querySelector(".slider-controls");
@@ -324,6 +325,11 @@ function initCompletedProjectsSlider(signal) {
 
     const activeSlide = slides[activeIndex];
     const offset = activeSlide.offsetLeft - slides[0].offsetLeft;
+    const backgroundImage = activeSlide.dataset.background;
+
+    if (background && backgroundImage) {
+      background.style.backgroundImage = 'url("' + backgroundImage + '")';
+    }
 
     track.style.transform = "translate3d(-" + offset + "px, 0, 0)";
     previousButton.disabled = activeIndex === 0;
