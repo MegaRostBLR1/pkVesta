@@ -244,6 +244,99 @@ function initHomeNewsSlider(signal) {
     updateSlider();
   };
 
+  let activePointerId = null;
+  let pointerStartX = 0;
+  let pointerStartY = 0;
+  let pointerStartLink = null;
+  let hasCapturedPointer = false;
+  let suppressClickTarget = null;
+  let suppressClickTimeout = null;
+
+  const resetPointer = () => {
+    activePointerId = null;
+    pointerStartLink = null;
+    hasCapturedPointer = false;
+  };
+
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || !event.isPrimary || activePointerId !== null) {
+      return;
+    }
+
+    if (event.target.closest("button, input, select, textarea, [contenteditable='true'], [role='button']")) {
+      return;
+    }
+
+    activePointerId = event.pointerId;
+    pointerStartX = event.clientX;
+    pointerStartY = event.clientY;
+    pointerStartLink = event.target.closest("a");
+  }, { signal });
+
+  viewport.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== activePointerId || hasCapturedPointer) {
+      return;
+    }
+
+    const deltaX = event.clientX - pointerStartX;
+    const deltaY = event.clientY - pointerStartY;
+
+    if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      viewport.setPointerCapture(event.pointerId);
+      hasCapturedPointer = true;
+    }
+  }, { signal });
+
+  viewport.addEventListener("pointerup", (event) => {
+    if (event.pointerId !== activePointerId) {
+      return;
+    }
+
+    const deltaX = event.clientX - pointerStartX;
+    const deltaY = event.clientY - pointerStartY;
+    const isHorizontalSwipe = Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
+    const direction = deltaX < 0 ? 1 : -1;
+    const lastIndex = Math.max(0, cards.length - getVisibleCards());
+    const nextIndex = activeIndex + direction;
+    const shouldReleasePointer = hasCapturedPointer;
+
+    if (isHorizontalSwipe && nextIndex >= 0 && nextIndex <= lastIndex) {
+      if (pointerStartLink) {
+        suppressClickTarget = pointerStartLink;
+        window.clearTimeout(suppressClickTimeout);
+        suppressClickTimeout = window.setTimeout(() => {
+          suppressClickTarget = null;
+        }, 0);
+      }
+
+      setActiveIndex(nextIndex);
+    }
+
+    resetPointer();
+
+    if (shouldReleasePointer && viewport.hasPointerCapture(event.pointerId)) {
+      viewport.releasePointerCapture(event.pointerId);
+    }
+  }, { signal });
+
+  viewport.addEventListener("pointercancel", resetPointer, { signal });
+  viewport.addEventListener("lostpointercapture", resetPointer, { signal });
+
+  viewport.addEventListener("click", (event) => {
+    if (!suppressClickTarget || event.target.closest("a") !== suppressClickTarget) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClickTarget = null;
+    window.clearTimeout(suppressClickTimeout);
+  }, { capture: true, signal });
+
+  signal?.addEventListener("abort", () => {
+    window.clearTimeout(suppressClickTimeout);
+  }, { once: true });
+
   previousButton.setAttribute("aria-controls", viewport.id);
   nextButton.setAttribute("aria-controls", viewport.id);
 
