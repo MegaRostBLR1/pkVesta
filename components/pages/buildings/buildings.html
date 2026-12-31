@@ -3527,15 +3527,16 @@
 
     <div class="completed-projects__layout">
       <article class="completed-projects__featured project-card project-card--featured">
-        <div class="project-card__background" aria-hidden="true"></div>
+        <div class="project-card__background" aria-hidden="true">
+          <div class="project-card__background-track"></div>
+        </div>
         <div class="project-card__featured-content">
-          <div class="project-card__top">
+          <div class="project-card__featured-viewport" role="region" aria-roledescription="карусель" aria-label="Основной проект" aria-live="polite" tabindex="0">
+            <div class="project-card__featured-track">
+              <div class="project-card__featured-slide" role="group" aria-roledescription="слайд" aria-label="Склад" data-background="./static/images/home/featured.png">
+                <div class="project-card__top">
             <h3 class="project-card__title project-card__title--featured">Склад</h3>
-            <div class="project-card__pagination" aria-label="Слайд 1 из 3">
-              <span class="is-active"></span>
-              <span></span>
-              <span></span>
-            </div>
+            
             <ul class="project-card__metadata project-card__metadata--featured" aria-label="Информация о проекте">
               <li class="project-card__tag">
                 <span class="project-card__tag-icon" aria-hidden="true">
@@ -3614,10 +3615,8 @@
               </li>
             </ul>
           </div>
-
-          <div class="project-card__divider" aria-hidden="true"></div>
-
-          <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
+                <div class="project-card__divider" aria-hidden="true"></div>
+                <button class="video-trigger video-trigger--project" type="button" aria-label="Смотреть видео проекта">
             <span class="video-trigger__play" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
                 <path d="m9 6 10 6-10 6V6Z" />
@@ -3625,31 +3624,16 @@
             </span>
             <span class="video-trigger__label">Смотреть видео</span>
           </button>
-
-          <nav class="slider-controls" aria-label="Навигация по слайдам">
-            <button
-              class="slider-controls__arrow slider-controls__arrow--prev"
-              type="button"
-              aria-label="Предыдущий слайд"
-              disabled>
-              <svg viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M24 8 12 20l12 12"></path>
-              </svg>
-            </button>
-            <div class="slider-controls__pagination" aria-label="Слайд 1 из 4">
-              <span class="slider-controls__dot slider-controls__dot--active" aria-hidden="true"></span>
-              <span class="slider-controls__dot" aria-hidden="true"></span>
-              <span class="slider-controls__dot" aria-hidden="true"></span>
-              <span class="slider-controls__dot" aria-hidden="true"></span>
+              </div>
             </div>
-            <button
-              class="slider-controls__arrow slider-controls__arrow--next"
-              type="button"
-              aria-label="Следующий слайд"
-              disabled>
-              <svg viewBox="0 0 40 40" aria-hidden="true">
-                <path d="m16 8 12 12-12 12"></path>
-              </svg>
+          </div>
+          <nav class="slider-controls" aria-label="Навигация по слайдам">
+            <button class="slider-controls__arrow slider-controls__arrow--prev" type="button" aria-label="Предыдущий слайд" disabled>
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M24 8 12 20l12 12"></path></svg>
+            </button>
+            <div class="slider-controls__pagination" role="group" aria-label="Навигация по слайдам"></div>
+            <button class="slider-controls__arrow slider-controls__arrow--next" type="button" aria-label="Следующий слайд">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m16 8 12 12-12 12"></path></svg>
             </button>
           </nav>
         </div>

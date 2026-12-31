@@ -1701,6 +1701,7 @@ body.mob-filter-open {
 
 
 .project-card__featured-viewport {
+  touch-action: pan-y;
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
