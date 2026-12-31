@@ -3,6 +3,9 @@ window.initMainModal = function() {
   const closeBtn = document.getElementById('mainModalCloseBtn');
   const openBtn = document.getElementById('openMainModalBtn');
   const form = document.getElementById('mainModalForm');
+  const dialog = overlay?.querySelector('.main-modal');
+  const nameInput = overlay?.querySelector('#mainModalName');
+  const modalAccessibility = window.modalAccessibility;
   const phoneWrapper = overlay?.querySelector('.main-modal__phone-wrapper');
   const countryTrigger = phoneWrapper?.querySelector('.main-modal__country-trigger');
   const countryPopup = phoneWrapper?.querySelector('.main-modal__country-popup');
@@ -58,20 +61,31 @@ window.initMainModal = function() {
     closeCountryPopup();
   };
 
-  const openModal = () => {
-    overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
+  let previousBodyOverflow = '';
+
+  const closeModal = ({ restoreFocus = true } = {}) => {
+    closeCountryPopup({ restoreFocus: false });
+    modalAccessibility?.close(dialog, { restoreFocus, fallback: openBtn });
+    overlay.classList.remove('active');
+    document.body.style.overflow = previousBodyOverflow;
   };
 
-  const closeModal = () => {
-    closeCountryPopup({ restoreFocus: false });
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
+  const openModal = (trigger = document.activeElement) => {
+    if (overlay.classList.contains('active')) return;
+    previousBodyOverflow = document.body.style.overflow;
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    modalAccessibility?.open(dialog, {
+      opener: trigger,
+      initialFocus: nameInput,
+      fallback: openBtn,
+      onEscape: closeModal
+    });
   };
 
   window.openModal = openModal;
 
-  openBtn.addEventListener('click', openModal);
+  openBtn.addEventListener('click', () => openModal(openBtn));
   closeBtn?.addEventListener('click', closeModal);
 
   overlay.addEventListener('click', (event) => {
@@ -129,12 +143,6 @@ window.initMainModal = function() {
 
     event.preventDefault();
     countryOptions[nextIndex].focus();
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && overlay.classList.contains('active')) {
-      closeModal();
-    }
   });
 
   form?.addEventListener('submit', (event) => {

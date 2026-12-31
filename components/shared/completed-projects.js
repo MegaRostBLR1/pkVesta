@@ -145,6 +145,30 @@
       pagination.replaceChildren(...paginationDots);
     };
 
+    const updateCardsAccessibility = () => {
+      const viewportRect = viewport.getBoundingClientRect();
+      const hasViewportSize = viewportRect.width > 0 && viewportRect.height > 0;
+      const visibleStates = cards.map((card, index) => {
+        if (!hasViewportSize) return index >= activePage * cardsPerPage && index < (activePage + 1) * cardsPerPage;
+        const cardRect = card.getBoundingClientRect();
+        return cardRect.right > viewportRect.left && cardRect.left < viewportRect.right
+          && cardRect.bottom > viewportRect.top && cardRect.top < viewportRect.bottom;
+      });
+      const focusedHiddenCard = cards.findIndex((card, index) =>
+        !visibleStates[index] && card.contains(document.activeElement)
+      );
+      if (focusedHiddenCard !== -1) {
+        const focusTarget = [nextButton, previousButton, ...paginationDots, viewport]
+          .find((element) => element && !element.disabled && element.getClientRects().length > 0);
+        focusTarget?.focus({ preventScroll: true });
+      }
+      cards.forEach((card, index) => {
+        const isHidden = !visibleStates[index];
+        card.inert = isHidden;
+        card.setAttribute("aria-hidden", String(isHidden));
+      });
+    };
+
     const updateSlider = () => {
       if (!section.isConnected || signal.aborted) {
         return;
@@ -191,6 +215,7 @@
       });
 
       pagination.setAttribute("aria-label", "Группа " + (activePage + 1) + " из " + pageCount);
+      updateCardsAccessibility();
     };
 
     previousButton.setAttribute("aria-controls", viewportId);

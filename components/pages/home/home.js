@@ -186,6 +186,30 @@ function initHomeNewsSlider(signal) {
     return Number.isInteger(parsedValue) && parsedValue > 0 ? parsedValue : 1;
   };
 
+  const updateCardsAccessibility = () => {
+    const viewportRect = viewport.getBoundingClientRect();
+    const hasViewportSize = viewportRect.width > 0 && viewportRect.height > 0;
+    const visibleStates = cards.map((card, index) => {
+      if (!hasViewportSize) return index >= activeIndex && index < activeIndex + getVisibleCards();
+      const cardRect = card.getBoundingClientRect();
+      return cardRect.right > viewportRect.left && cardRect.left < viewportRect.right
+        && cardRect.bottom > viewportRect.top && cardRect.top < viewportRect.bottom;
+    });
+    const focusedHiddenCard = cards.findIndex((card, index) =>
+      !visibleStates[index] && card.contains(document.activeElement)
+    );
+    if (focusedHiddenCard !== -1) {
+      const focusTarget = [nextButton, previousButton, ...paginationDots]
+        .find((element) => element && !element.disabled && element.getClientRects().length > 0);
+      focusTarget?.focus({ preventScroll: true });
+    }
+    cards.forEach((card, index) => {
+      const isHidden = !visibleStates[index];
+      card.inert = isHidden;
+      card.setAttribute("aria-hidden", String(isHidden));
+    });
+  };
+
   const renderPagination = (dotCount) => {
     paginationDots = Array.from({ length: dotCount }, (_, index) => {
       const dot = document.createElement("button");
@@ -194,7 +218,7 @@ function initHomeNewsSlider(signal) {
       dot.type = "button";
       dot.setAttribute("aria-label", "Показать новости начиная с карточки " + (index + 1));
       dot.setAttribute("aria-controls", viewport.id);
-      dot.addEventListener("click", () => setActiveIndex(index));
+      dot.addEventListener("click", () => setActiveIndex(index), { signal });
 
       return dot;
     });
@@ -237,6 +261,7 @@ function initHomeNewsSlider(signal) {
     });
 
     pagination.setAttribute("aria-label", "Новости. Активная карточка " + (activeIndex + 1) + " из " + cards.length);
+    updateCardsAccessibility();
   };
 
   const setActiveIndex = (index) => {
@@ -374,19 +399,8 @@ function initHomeNewsSlider(signal) {
   previousButton.setAttribute("aria-controls", viewport.id);
   nextButton.setAttribute("aria-controls", viewport.id);
 
-  previousButton.addEventListener("click", () => setActiveIndex(activeIndex - 1));
-  nextButton.addEventListener("click", () => setActiveIndex(activeIndex + 1));
-
-  viewport.addEventListener("keydown", (event) => {
-    if (event.target !== viewport) {
-      return;
-    }
-
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      setActiveIndex(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
-    }
-  });
+  previousButton.addEventListener("click", () => setActiveIndex(activeIndex - 1), { signal });
+  nextButton.addEventListener("click", () => setActiveIndex(activeIndex + 1), { signal });
 
   if ("ResizeObserver" in window) {
     const newsResizeObserver = new ResizeObserver(updateSlider);
@@ -396,7 +410,9 @@ function initHomeNewsSlider(signal) {
     window.addEventListener("resize", updateSlider, { passive: true, signal });
   }
 
-  document.fonts?.ready.then(updateSlider);
+  document.fonts?.ready.then(() => {
+    if (!signal?.aborted) updateSlider();
+  });
 
   updateSlider();
 }
@@ -473,6 +489,13 @@ function initCompletedProjectsSlider(signal) {
     backgroundTrack.style.transform = "translate3d(-" + backgroundOffset + "px, 0, 0)";
     previousButton.disabled = activeIndex === 0;
     nextButton.disabled = activeIndex === slides.length - 1;
+
+    const focusedSlideIndex = slides.findIndex((slide) => slide.contains(document.activeElement));
+    if (focusedSlideIndex !== -1 && focusedSlideIndex !== activeIndex) {
+      const focusTarget = activeIndex > focusedSlideIndex ? nextButton : previousButton;
+      (focusTarget.disabled ? (focusTarget === nextButton ? previousButton : nextButton) : focusTarget)
+        .focus({ preventScroll: true });
+    }
 
     slides.forEach((slide, index) => {
       const isActive = index === activeIndex;
