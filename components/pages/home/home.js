@@ -318,17 +318,15 @@ function initHomeNewsSlider(signal) {
 
     if (touch) {
       touchCurrentX = touch.clientX;
-      touchCurrentY = touch.clientY;
     }
 
     const deltaX = touchCurrentX - touchStartX;
-    const deltaY = touchCurrentY - touchStartY;
     const wasHorizontalDrag = gestureAxis === "horizontal";
     const swipeThreshold = Math.max(48, viewport.clientWidth * 0.18);
     const direction = deltaX < 0 ? 1 : -1;
     const nextIndex = activeIndex + direction;
 
-    track.classList.remove("is-dragging");
+    track.style.removeProperty("transition");
 
     if (wasHorizontalDrag) {
       if (touchStartLink && Math.abs(deltaX) > 8) {
@@ -351,7 +349,7 @@ function initHomeNewsSlider(signal) {
 
   viewport.addEventListener("touchstart", (event) => {
     if (activeTouchId !== null || event.touches.length !== 1) {
-      track.classList.remove("is-dragging");
+      track.style.removeProperty("transition");
       resetTouch();
       updateSlider();
       return;
@@ -395,7 +393,7 @@ function initHomeNewsSlider(signal) {
     if (!gestureAxis && (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8)) {
       if (Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
         gestureAxis = "horizontal";
-        track.classList.add("is-dragging");
+        track.style.transition = "none";
       } else if (Math.abs(deltaY) > Math.abs(deltaX) * 1.2) {
         gestureAxis = "vertical";
       }
@@ -416,7 +414,7 @@ function initHomeNewsSlider(signal) {
 
   document.addEventListener("touchcancel", () => {
     if (gestureAxis === "horizontal") {
-      track.classList.remove("is-dragging");
+      track.style.removeProperty("transition");
       updateSlider();
     }
 
