@@ -248,12 +248,14 @@ function initHomeNewsSlider(signal) {
   let pointerStartX = 0;
   let pointerStartY = 0;
   let pointerStartLink = null;
+  let hasCapturedPointer = false;
   let suppressClickTarget = null;
   let suppressClickTimeout = null;
 
   const resetPointer = () => {
     activePointerId = null;
     pointerStartLink = null;
+    hasCapturedPointer = false;
   };
 
   viewport.addEventListener("pointerdown", (event) => {
@@ -269,8 +271,20 @@ function initHomeNewsSlider(signal) {
     pointerStartX = event.clientX;
     pointerStartY = event.clientY;
     pointerStartLink = event.target.closest("a");
+  }, { signal });
 
-    viewport.setPointerCapture(event.pointerId);
+  viewport.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== activePointerId || hasCapturedPointer) {
+      return;
+    }
+
+    const deltaX = event.clientX - pointerStartX;
+    const deltaY = event.clientY - pointerStartY;
+
+    if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      viewport.setPointerCapture(event.pointerId);
+      hasCapturedPointer = true;
+    }
   }, { signal });
 
   viewport.addEventListener("pointerup", (event) => {
@@ -284,6 +298,7 @@ function initHomeNewsSlider(signal) {
     const direction = deltaX < 0 ? 1 : -1;
     const lastIndex = Math.max(0, cards.length - getVisibleCards());
     const nextIndex = activeIndex + direction;
+    const shouldReleasePointer = hasCapturedPointer;
 
     if (isHorizontalSwipe && nextIndex >= 0 && nextIndex <= lastIndex) {
       if (pointerStartLink) {
@@ -299,7 +314,7 @@ function initHomeNewsSlider(signal) {
 
     resetPointer();
 
-    if (viewport.hasPointerCapture(event.pointerId)) {
+    if (shouldReleasePointer && viewport.hasPointerCapture(event.pointerId)) {
       viewport.releasePointerCapture(event.pointerId);
     }
   }, { signal });
