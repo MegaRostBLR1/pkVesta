@@ -303,6 +303,7 @@ function initHomeNewsSlider(signal) {
     }
 
     track.style.transform = "translate3d(" + translateX + "px, 0, 0)";
+    updateCardsAccessibility();
   };
 
   const finishTouch = (event) => {
