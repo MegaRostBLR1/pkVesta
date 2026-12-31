@@ -6202,6 +6202,7 @@ body.mob-filter-open {
   --home-news-visible-cards: 3;
   width: 100%;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .home-news__grid {
