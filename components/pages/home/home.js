@@ -244,86 +244,120 @@ function initHomeNewsSlider(signal) {
     updateSlider();
   };
 
-  let activePointerId = null;
-  let pointerStartX = 0;
-  let pointerStartY = 0;
-  let pointerStartLink = null;
-  let hasCapturedPointer = false;
+  let activeTouchId = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchCurrentX = 0;
+  let touchCurrentY = 0;
+  let touchStartLink = null;
+  let isHorizontalGesture = false;
   let suppressClickTarget = null;
   let suppressClickTimeout = null;
 
-  const resetPointer = () => {
-    activePointerId = null;
-    pointerStartLink = null;
-    hasCapturedPointer = false;
+  const resetTouch = () => {
+    activeTouchId = null;
+    touchStartLink = null;
+    isHorizontalGesture = false;
   };
 
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.pointerType !== "touch" || !event.isPrimary || activePointerId !== null) {
+  const getTrackedTouch = (touchList) => {
+    return Array.from(touchList).find((touch) => touch.identifier === activeTouchId);
+  };
+
+  viewport.addEventListener("touchstart", (event) => {
+    if (activeTouchId !== null || event.touches.length !== 1) {
+      resetTouch();
       return;
     }
 
-    if (event.target.closest("button, input, select, textarea, [contenteditable='true'], [role='button']")) {
+    const target = event.target instanceof Element ? event.target : event.target.parentElement;
+
+    if (!target || target.closest("button, input, select, textarea, [contenteditable='true'], [role='button']")) {
       return;
     }
 
-    activePointerId = event.pointerId;
-    pointerStartX = event.clientX;
-    pointerStartY = event.clientY;
-    pointerStartLink = event.target.closest("a");
-  }, { signal });
+    const touch = event.changedTouches[0];
 
-  viewport.addEventListener("pointermove", (event) => {
-    if (event.pointerId !== activePointerId || hasCapturedPointer) {
+    activeTouchId = touch.identifier;
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchCurrentX = touch.clientX;
+    touchCurrentY = touch.clientY;
+    touchStartLink = target.closest("a");
+  }, { passive: true, signal });
+
+  document.addEventListener("touchmove", (event) => {
+    if (activeTouchId === null) {
       return;
     }
 
-    const deltaX = event.clientX - pointerStartX;
-    const deltaY = event.clientY - pointerStartY;
+    const touch = getTrackedTouch(event.changedTouches);
 
-    if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-      viewport.setPointerCapture(event.pointerId);
-      hasCapturedPointer = true;
-    }
-  }, { signal });
-
-  viewport.addEventListener("pointerup", (event) => {
-    if (event.pointerId !== activePointerId) {
+    if (!touch) {
       return;
     }
 
-    const deltaX = event.clientX - pointerStartX;
-    const deltaY = event.clientY - pointerStartY;
-    const isHorizontalSwipe = Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
+    touchCurrentX = touch.clientX;
+    touchCurrentY = touch.clientY;
+
+    const deltaX = touchCurrentX - touchStartX;
+    const deltaY = touchCurrentY - touchStartY;
+
+    if (Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      isHorizontalGesture = true;
+
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+    } else if (Math.abs(deltaY) > 8 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2) {
+      isHorizontalGesture = false;
+    }
+  }, { passive: false, signal });
+
+  document.addEventListener("touchend", (event) => {
+    if (activeTouchId === null) {
+      return;
+    }
+
+    const touch = getTrackedTouch(event.changedTouches);
+
+    if (!touch) {
+      return;
+    }
+
+    touchCurrentX = touch.clientX;
+    touchCurrentY = touch.clientY;
+
+    const deltaX = touchCurrentX - touchStartX;
+    const deltaY = touchCurrentY - touchStartY;
+    const isHorizontalSwipe = isHorizontalGesture
+      && Math.abs(deltaX) >= 48
+      && Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
     const direction = deltaX < 0 ? 1 : -1;
     const lastIndex = Math.max(0, cards.length - getVisibleCards());
     const nextIndex = activeIndex + direction;
-    const shouldReleasePointer = hasCapturedPointer;
 
     if (isHorizontalSwipe && nextIndex >= 0 && nextIndex <= lastIndex) {
-      if (pointerStartLink) {
-        suppressClickTarget = pointerStartLink;
+      if (touchStartLink) {
+        suppressClickTarget = touchStartLink;
         window.clearTimeout(suppressClickTimeout);
         suppressClickTimeout = window.setTimeout(() => {
           suppressClickTarget = null;
-        }, 0);
+        }, 500);
       }
 
       setActiveIndex(nextIndex);
     }
 
-    resetPointer();
+    resetTouch();
+  }, { passive: true, signal });
 
-    if (shouldReleasePointer && viewport.hasPointerCapture(event.pointerId)) {
-      viewport.releasePointerCapture(event.pointerId);
-    }
-  }, { signal });
-
-  viewport.addEventListener("pointercancel", resetPointer, { signal });
-  viewport.addEventListener("lostpointercapture", resetPointer, { signal });
+  document.addEventListener("touchcancel", resetTouch, { passive: true, signal });
 
   viewport.addEventListener("click", (event) => {
-    if (!suppressClickTarget || event.target.closest("a") !== suppressClickTarget) {
+    const target = event.target instanceof Element ? event.target : event.target.parentElement;
+
+    if (!suppressClickTarget || target?.closest("a") !== suppressClickTarget) {
       return;
     }
 
