@@ -274,24 +274,86 @@ function initHomeNewsSlider(signal) {
   let touchStartY = 0;
   let touchCurrentX = 0;
   let touchCurrentY = 0;
+  let touchStartOffset = 0;
   let touchStartLink = null;
-  let isHorizontalGesture = false;
+  let gestureAxis = null;
   let suppressClickTarget = null;
   let suppressClickTimeout = null;
 
   const resetTouch = () => {
     activeTouchId = null;
     touchStartLink = null;
-    isHorizontalGesture = false;
+    gestureAxis = null;
   };
 
   const getTrackedTouch = (touchList) => {
     return Array.from(touchList).find((touch) => touch.identifier === activeTouchId);
   };
 
+  const getMaxIndex = () => Math.max(0, cards.length - getVisibleCards());
+
+  const renderDragPosition = (deltaX) => {
+    const maxOffset = cards[getMaxIndex()].offsetLeft - cards[0].offsetLeft;
+    let translateX = -touchStartOffset + deltaX;
+
+    if (translateX > 0) {
+      translateX *= 0.25;
+    } else if (translateX < -maxOffset) {
+      translateX = -maxOffset + (translateX + maxOffset) * 0.25;
+    }
+
+    track.style.transform = "translate3d(" + translateX + "px, 0, 0)";
+  };
+
+  const finishTouch = (event) => {
+    if (activeTouchId === null) {
+      return;
+    }
+
+    const touch = event ? getTrackedTouch(event.changedTouches) : null;
+
+    if (event && !touch) {
+      return;
+    }
+
+    if (touch) {
+      touchCurrentX = touch.clientX;
+      touchCurrentY = touch.clientY;
+    }
+
+    const deltaX = touchCurrentX - touchStartX;
+    const deltaY = touchCurrentY - touchStartY;
+    const wasHorizontalDrag = gestureAxis === "horizontal";
+    const swipeThreshold = Math.max(48, viewport.clientWidth * 0.18);
+    const direction = deltaX < 0 ? 1 : -1;
+    const nextIndex = activeIndex + direction;
+
+    track.classList.remove("is-dragging");
+
+    if (wasHorizontalDrag) {
+      if (touchStartLink && Math.abs(deltaX) > 8) {
+        suppressClickTarget = touchStartLink;
+        window.clearTimeout(suppressClickTimeout);
+        suppressClickTimeout = window.setTimeout(() => {
+          suppressClickTarget = null;
+        }, 500);
+      }
+
+      if (Math.abs(deltaX) >= swipeThreshold && nextIndex >= 0 && nextIndex <= getMaxIndex()) {
+        setActiveIndex(nextIndex);
+      } else {
+        updateSlider();
+      }
+    }
+
+    resetTouch();
+  };
+
   viewport.addEventListener("touchstart", (event) => {
     if (activeTouchId !== null || event.touches.length !== 1) {
+      track.classList.remove("is-dragging");
       resetTouch();
+      updateSlider();
       return;
     }
 
@@ -308,7 +370,9 @@ function initHomeNewsSlider(signal) {
     touchStartY = touch.clientY;
     touchCurrentX = touch.clientX;
     touchCurrentY = touch.clientY;
+    touchStartOffset = cards[activeIndex].offsetLeft - cards[0].offsetLeft;
     touchStartLink = target.closest("a");
+    gestureAxis = null;
   }, { passive: true, signal });
 
   document.addEventListener("touchmove", (event) => {
@@ -328,56 +392,36 @@ function initHomeNewsSlider(signal) {
     const deltaX = touchCurrentX - touchStartX;
     const deltaY = touchCurrentY - touchStartY;
 
-    if (Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-      isHorizontalGesture = true;
-
-      if (event.cancelable) {
-        event.preventDefault();
+    if (!gestureAxis && (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8)) {
+      if (Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+        gestureAxis = "horizontal";
+        track.classList.add("is-dragging");
+      } else if (Math.abs(deltaY) > Math.abs(deltaX) * 1.2) {
+        gestureAxis = "vertical";
       }
-    } else if (Math.abs(deltaY) > 8 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2) {
-      isHorizontalGesture = false;
     }
+
+    if (gestureAxis !== "horizontal") {
+      return;
+    }
+
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+
+    renderDragPosition(deltaX);
   }, { passive: false, signal });
 
-  document.addEventListener("touchend", (event) => {
-    if (activeTouchId === null) {
-      return;
-    }
+  document.addEventListener("touchend", finishTouch, { passive: true, signal });
 
-    const touch = getTrackedTouch(event.changedTouches);
-
-    if (!touch) {
-      return;
-    }
-
-    touchCurrentX = touch.clientX;
-    touchCurrentY = touch.clientY;
-
-    const deltaX = touchCurrentX - touchStartX;
-    const deltaY = touchCurrentY - touchStartY;
-    const isHorizontalSwipe = isHorizontalGesture
-      && Math.abs(deltaX) >= 48
-      && Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
-    const direction = deltaX < 0 ? 1 : -1;
-    const lastIndex = Math.max(0, cards.length - getVisibleCards());
-    const nextIndex = activeIndex + direction;
-
-    if (isHorizontalSwipe && nextIndex >= 0 && nextIndex <= lastIndex) {
-      if (touchStartLink) {
-        suppressClickTarget = touchStartLink;
-        window.clearTimeout(suppressClickTimeout);
-        suppressClickTimeout = window.setTimeout(() => {
-          suppressClickTarget = null;
-        }, 500);
-      }
-
-      setActiveIndex(nextIndex);
+  document.addEventListener("touchcancel", () => {
+    if (gestureAxis === "horizontal") {
+      track.classList.remove("is-dragging");
+      updateSlider();
     }
 
     resetTouch();
   }, { passive: true, signal });
-
-  document.addEventListener("touchcancel", resetTouch, { passive: true, signal });
 
   viewport.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : event.target.parentElement;
