@@ -57,8 +57,11 @@ function initAboutTimelineMilestones(signal) {
         return;
     }
 
-    const previousButton = document.querySelector('.about-timeline__arrow--previous');
-    const nextButton = document.querySelector('.about-timeline__arrow--next');
+    const stories = Array.from(
+        document.querySelectorAll('.about-timeline__story')
+    );
+    const previousButtons = document.querySelectorAll('.about-timeline__arrow--previous');
+    const nextButtons = document.querySelectorAll('.about-timeline__arrow--next');
 
     let activeMilestoneIndex = milestones.findIndex((milestone) =>
         milestone.classList.contains('is-active')
@@ -86,13 +89,17 @@ function initAboutTimelineMilestones(signal) {
             markerButton?.setAttribute('aria-pressed', String(isActive));
         });
 
-        if (previousButton) {
-            previousButton.disabled = activeMilestoneIndex === 0;
-        }
+        stories.forEach((story, index) => {
+            story.hidden = index !== activeMilestoneIndex;
+        });
 
-        if (nextButton) {
-            nextButton.disabled = activeMilestoneIndex === milestones.length - 1;
-        }
+        previousButtons.forEach((button) => {
+            button.disabled = activeMilestoneIndex === 0;
+        });
+
+        nextButtons.forEach((button) => {
+            button.disabled = activeMilestoneIndex === milestones.length - 1;
+        });
 
         if (!scrollIntoView) {
             return;
@@ -123,13 +130,17 @@ function initAboutTimelineMilestones(signal) {
         }, { signal });
     });
 
-    previousButton?.addEventListener('click', () => {
-        setActiveMilestone(activeMilestoneIndex - 1, true);
-    }, { signal });
+    previousButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            setActiveMilestone(activeMilestoneIndex - 1, true);
+        }, { signal });
+    });
 
-    nextButton?.addEventListener('click', () => {
-        setActiveMilestone(activeMilestoneIndex + 1, true);
-    }, { signal });
+    nextButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            setActiveMilestone(activeMilestoneIndex + 1, true);
+        }, { signal });
+    });
 
     setActiveMilestone(activeMilestoneIndex);
 }
