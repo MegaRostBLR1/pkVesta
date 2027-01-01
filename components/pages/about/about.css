@@ -909,6 +909,10 @@
     width: 100%;
 }
 
+.about-timeline__story[hidden] {
+    display: none;
+}
+
 .about-timeline__story-content {
     display: flex;
     flex: 1 1 0;
