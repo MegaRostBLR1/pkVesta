@@ -401,7 +401,7 @@
           <div class="project-card__background-track"></div>
         </div>
         <div class="project-card__featured-content">
-          <div class="project-card__featured-viewport" aria-live="polite">
+          <div class="project-card__featured-viewport" role="region" aria-roledescription="карусель" aria-label="Основной проект" aria-live="polite" tabindex="0">
             <div class="project-card__featured-track">
           <div class="project-card__featured-slide" role="group" aria-roledescription="слайд" aria-label="Склад" data-background="./static/images/home/featured.png">
           <div class="project-card__top">
@@ -2236,8 +2236,9 @@
     <div
       class="home-news__viewport"
       id="home-news__viewport"
-      tabindex="0"
-      aria-label="Новости. Используйте стрелки клавиатуры для просмотра карточек">
+      role="region"
+      aria-roledescription="карусель"
+      aria-labelledby="home-news__title">
       <div class="home-news__grid">
         <article class="home-news__card">
           <a class="home-news__image-link" href="#/news" aria-label="Читать новость о выставке UzBUILD">

@@ -1,10 +1,10 @@
 <button class="main-modal-btn" id="openMainModalBtn" aria-label="Задать вопрос">?</button>
 
 <div class="modal-overlay" id="mainModalOverlay">
-  <div class="main-modal" role="dialog" aria-modal="true">
+  <div class="main-modal" role="dialog" aria-modal="true" aria-labelledby="mainModalTitle">
     <div class="main-modal__header">
       <div class="main-modal__header-top">
-        <span class="main-modal__title">Задать вопрос или заказать расчет</span>
+        <span class="main-modal__title" id="mainModalTitle">Задать вопрос или заказать расчет</span>
         <button type="button" class="main-modal__close" id="mainModalCloseBtn" aria-label="Закрыть">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -18,6 +18,7 @@
 
     <form class="main-modal__form" id="mainModalForm" action="#" method="post" enctype="multipart/form-data">
       <div class="main-modal__form-group">
+        <label class="main-modal__visually-hidden" for="mainModalName">Контактное лицо</label>
         <input
           type="text"
           class="main-modal__input"
@@ -25,6 +26,7 @@
           name="name"
           placeholder="Контактное лицо*"
           required />
+        <label class="main-modal__visually-hidden" for="mainModalEmail">Email</label>
         <input
           type="email"
           class="main-modal__input main-modal__form-group--half"
@@ -95,6 +97,7 @@
               <button class="main-modal__country-back-button" type="button">Назад</button>
             </div>
           </div>
+          <label class="main-modal__visually-hidden" for="mainModalPhone">Телефон</label>
           <input
             type="tel"
             class="main-modal__input main-modal__input--phone"

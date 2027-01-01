@@ -1560,9 +1560,10 @@ body.mob-filter-open {
   text-transform: uppercase;
 }
 
-.completed-projects__all-link {
+.completed-projects__all-link,
+.home-industries__catalog-link,
+.home-news__all-link {
   flex: 0 0 auto;
-  padding-left: 18px;
   color: #324c88;
   font-family: "Onest-SemiBold", sans-serif;
   font-size: 18px;
@@ -1572,13 +1573,25 @@ body.mob-filter-open {
   white-space: nowrap;
 }
 
-.completed-projects__all-link:hover {
+.completed-projects__all-link:hover,
+.home-industries__catalog-link:hover,
+.home-news__all-link:hover {
   color: #28427e;
 }
 
-.completed-projects__all-link:focus-visible {
+.completed-projects__all-link:focus-visible,
+.home-industries__catalog-link:focus-visible,
+.home-news__all-link:focus-visible {
   outline: 2px solid #324c88;
-  outline-offset: 4px;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 1100px) {
+  .completed-projects__all-link,
+  .home-industries__catalog-link,
+  .home-news__all-link {
+    font-size: 16px;
+  }
 }
 
 .completed-projects__divider {
@@ -1701,6 +1714,7 @@ body.mob-filter-open {
 
 
 .project-card__featured-viewport {
+  touch-action: pan-y;
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
@@ -2077,10 +2091,6 @@ body.mob-filter-open {
     line-height: 38px;
   }
 
-  .completed-projects__all-link {
-    font-size: 16px;
-  }
-
   .completed-projects__layout {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -2194,12 +2204,6 @@ body.mob-filter-open {
     font-size: 24px;
   }
 
-  .completed-projects__all-link {
-    padding-left: 0;
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
   .project-card--featured {
     min-height: 560px;
     padding: 24px 12px;
@@ -2299,9 +2303,6 @@ body.mob-filter-open {
 
   .completed-projects__all-link {
     align-self: center;
-    padding: 0;
-    font-size: 16px;
-    line-height: 26px;
   }
 
   .completed-projects__layout {
@@ -3803,20 +3804,7 @@ body.mob-filter-open {
   margin: auto;
 }
 
-.home-industries__catalog-link {
-  flex: 0 0 auto;
-  color: #324c88;
-  font-family: "Onest-SemiBold", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.6;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
 
-.home-industries__catalog-link:hover {
-  color: #28427e;
-}
 
 .home-industries__divider {
   flex: 0 0 1px;
@@ -3973,7 +3961,6 @@ body.mob-filter-open {
   align-self: stretch;
 }
 
-.home-industries__catalog-link:focus-visible,
 .home-industries__button:focus-visible {
   outline: 2px solid #324c88;
   outline-offset: 3px;
@@ -6177,20 +6164,7 @@ body.mob-filter-open {
   text-transform: uppercase;
 }
 
-.home-news__all-link {
-  flex: 0 0 auto;
-  padding: 0 0 0 18px;
-  color: #324c88;
-  font-family: "Onest-Medium", sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
 
-.home-news__all-link:hover {
-  color: #243b70;
-}
 
 .home-news__divider {
   width: 100%;
@@ -6404,11 +6378,6 @@ body.mob-filter-open {
     font-size: 22px;
   }
 
-  .home-news__all-link {
-    padding-left: 0;
-    font-size: 12px;
-  }
-
   .home-news__image-link {
     aspect-ratio: 1.35;
   }
@@ -6451,12 +6420,6 @@ body.mob-filter-open {
     font-size: 30px;
     line-height: 38px;
     text-align: center;
-  }
-
-  .home-news__all-link {
-    padding: 0;
-    font-size: 18px;
-    line-height: 1.6;
   }
 
   .home-news__grid {
