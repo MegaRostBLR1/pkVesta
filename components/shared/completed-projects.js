@@ -77,6 +77,114 @@
     });
   }
 
+  function initFeaturedProjectsSlider(section, signal) {
+    const featuredCard = section.querySelector(".completed-projects__featured");
+    const background = featuredCard?.querySelector(".project-card__background");
+    const backgroundTrack = background?.querySelector(".project-card__background-track");
+    const viewport = featuredCard?.querySelector(".project-card__featured-viewport");
+    const track = viewport?.querySelector(".project-card__featured-track");
+    const controls = featuredCard?.querySelector(".slider-controls");
+    const pagination = controls?.querySelector(".slider-controls__pagination");
+    const previousButton = controls?.querySelector(".slider-controls__arrow--prev");
+    const nextButton = controls?.querySelector(".slider-controls__arrow--next");
+
+    if (!background || !backgroundTrack || !viewport || !track || !pagination || !previousButton || !nextButton) return;
+
+    const slides = Array.from(track.querySelectorAll(":scope > .project-card__featured-slide"));
+    if (slides.length === 0) return;
+
+    const viewportId = ensureUniqueId(viewport, "completed-projects__featured-viewport");
+    const backgroundSlides = slides.map((slide) => {
+      const backgroundSlide = document.createElement("div");
+      const backgroundImage = slide.dataset.background;
+      backgroundSlide.className = "project-card__background-slide";
+      backgroundSlide.setAttribute("aria-hidden", "true");
+      if (backgroundImage) backgroundSlide.style.backgroundImage = 'url("' + backgroundImage + '")';
+      return backgroundSlide;
+    });
+    backgroundTrack.replaceChildren(...backgroundSlides);
+
+    let activeIndex = 0;
+    const paginationDots = slides.map((slide, index) => {
+      const dot = document.createElement("button");
+      dot.className = "slider-controls__dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Показать проект " + (index + 1) + ": " + slide.getAttribute("aria-label"));
+      dot.setAttribute("aria-controls", viewportId);
+      dot.addEventListener("click", () => setActiveIndex(index), { signal });
+      return dot;
+    });
+    pagination.replaceChildren(...paginationDots);
+    previousButton.setAttribute("aria-controls", viewportId);
+    nextButton.setAttribute("aria-controls", viewportId);
+
+    const updateSlider = () => {
+      if (!section.isConnected || signal.aborted) return;
+      const offset = activeIndex * viewport.clientWidth;
+      const backgroundOffset = activeIndex * background.clientWidth;
+      track.style.transform = "translate3d(-" + offset + "px, 0, 0)";
+      backgroundTrack.style.transform = "translate3d(-" + backgroundOffset + "px, 0, 0)";
+      previousButton.disabled = activeIndex === 0;
+      nextButton.disabled = activeIndex === slides.length - 1;
+
+      const focusedSlideIndex = slides.findIndex((slide) => slide.contains(document.activeElement));
+      if (focusedSlideIndex !== -1 && focusedSlideIndex !== activeIndex) {
+        const focusTarget = activeIndex > focusedSlideIndex ? nextButton : previousButton;
+        (focusTarget.disabled ? (focusTarget === nextButton ? previousButton : nextButton) : focusTarget)
+          .focus({ preventScroll: true });
+      }
+      slides.forEach((slide, index) => {
+        const isActive = index === activeIndex;
+        slide.setAttribute("aria-hidden", String(!isActive));
+        slide.inert = !isActive;
+      });
+      paginationDots.forEach((dot, index) => {
+        const isActive = index === activeIndex;
+        dot.classList.toggle("slider-controls__dot--active", isActive);
+        if (isActive) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      pagination.setAttribute("aria-label", "Проекты. Активный слайд " + (activeIndex + 1) + " из " + slides.length);
+    };
+    const setActiveIndex = (index) => {
+      activeIndex = Math.min(Math.max(index, 0), slides.length - 1);
+      updateSlider();
+    };
+
+    let touchStartX = null;
+    previousButton.addEventListener("click", () => setActiveIndex(activeIndex - 1), { signal });
+    nextButton.addEventListener("click", () => setActiveIndex(activeIndex + 1), { signal });
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" || event.isPrimary === false) return;
+      touchStartX = event.clientX;
+    }, { signal, passive: true });
+    viewport.addEventListener("pointerup", (event) => {
+      if (touchStartX === null) return;
+      const swipeDistance = touchStartX - event.clientX;
+      touchStartX = null;
+      if (Math.abs(swipeDistance) >= 50) setActiveIndex(activeIndex + (swipeDistance > 0 ? 1 : -1));
+    }, { signal, passive: true });
+    viewport.addEventListener("pointercancel", () => { touchStartX = null; }, { signal });
+    viewport.addEventListener("keydown", (event) => {
+      if (event.target !== viewport) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        setActiveIndex(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    }, { signal });
+
+    if ("ResizeObserver" in window) {
+      const resizeObserver = new ResizeObserver(updateSlider);
+      resizeObserver.observe(viewport);
+      resizeObserver.observe(background);
+      signal.addEventListener("abort", () => resizeObserver.disconnect(), { once: true });
+    } else {
+      window.addEventListener("resize", updateSlider, { passive: true, signal });
+    }
+    document.fonts?.ready.then(() => { if (!signal.aborted) updateSlider(); });
+    updateSlider();
+  }
+
   function initCompletedProjectsInstance(section) {
     if (instances.has(section)) {
       return;
@@ -108,6 +216,8 @@
     const viewportId = ensureUniqueId(viewport, "completed-projects__cards-viewport");
     const controller = new AbortController();
     const signal = controller.signal;
+
+    initFeaturedProjectsSlider(section, signal);
 
     let cardsPerPage = 0;
     let activePage = 0;
@@ -143,6 +253,30 @@
       });
 
       pagination.replaceChildren(...paginationDots);
+    };
+
+    const updateCardsAccessibility = () => {
+      const viewportRect = viewport.getBoundingClientRect();
+      const hasViewportSize = viewportRect.width > 0 && viewportRect.height > 0;
+      const visibleStates = cards.map((card, index) => {
+        if (!hasViewportSize) return index >= activePage * cardsPerPage && index < (activePage + 1) * cardsPerPage;
+        const cardRect = card.getBoundingClientRect();
+        return cardRect.right > viewportRect.left && cardRect.left < viewportRect.right
+          && cardRect.bottom > viewportRect.top && cardRect.top < viewportRect.bottom;
+      });
+      const focusedHiddenCard = cards.findIndex((card, index) =>
+        !visibleStates[index] && card.contains(document.activeElement)
+      );
+      if (focusedHiddenCard !== -1) {
+        const focusTarget = [nextButton, previousButton, ...paginationDots, viewport]
+          .find((element) => element && !element.disabled && element.getClientRects().length > 0);
+        focusTarget?.focus({ preventScroll: true });
+      }
+      cards.forEach((card, index) => {
+        const isHidden = !visibleStates[index];
+        card.inert = isHidden;
+        card.setAttribute("aria-hidden", String(isHidden));
+      });
     };
 
     const updateSlider = () => {
@@ -191,6 +325,7 @@
       });
 
       pagination.setAttribute("aria-label", "Группа " + (activePage + 1) + " из " + pageCount);
+      updateCardsAccessibility();
     };
 
     previousButton.setAttribute("aria-controls", viewportId);

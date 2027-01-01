@@ -298,10 +298,19 @@
   padding: 21px 24px;
   border-radius: 10px;
   background: #ffffff1a;
+  transition: background-color 0.1s ease;
   font-size: 16px;
   font-weight: 600;
   line-height: 20px;
   text-transform: uppercase;
+}
+
+.footer__subscribe-btn:hover {
+  background: #28427e;
+}
+
+.footer__subscribe-btn:active {
+  background: #28427d;
 }
 
 .footer__subscribe-agreement {
@@ -513,6 +522,11 @@
 
   .footer__bottom-main {
     flex: 1 1 100%;
+  }
+
+  .footer-accordion__nav-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .footer__badge {

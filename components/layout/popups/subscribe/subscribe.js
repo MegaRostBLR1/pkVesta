@@ -9,22 +9,30 @@
     const closeButton = popup.querySelector('[data-subscribe-close]');
     const backButton = popup.querySelector('[data-subscribe-back]');
     const message = popup.querySelector('[data-subscribe-message]');
+    const modalAccessibility = window.modalAccessibility;
     let opener = null;
 
-    function closePopup() {
+    function closePopup({ restoreFocus = true } = {}) {
+      modalAccessibility?.close(popup, { restoreFocus, fallback: opener });
       popup.hidden = true;
-      opener?.focus();
     }
 
     document.addEventListener('click', (event) => {
-      const trigger = event.target.closest('.footer__subscribe-btn');
+      const trigger = event.target instanceof Element
+        ? event.target.closest('.footer__subscribe-btn')
+        : null;
 
       if (!trigger) return;
 
       event.preventDefault();
       opener = trigger;
       popup.hidden = false;
-      popup.querySelector('#subscribe-email')?.focus();
+      modalAccessibility?.open(popup, {
+        opener,
+        initialFocus: popup.querySelector('#subscribe-email'),
+        fallback: opener,
+        onEscape: closePopup
+      });
     });
 
     closeButton?.addEventListener('click', closePopup);
@@ -32,10 +40,6 @@
 
     popup.addEventListener('click', (event) => {
       if (event.target === popup) closePopup();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !popup.hidden) closePopup();
     });
 
     form?.addEventListener('submit', (event) => {

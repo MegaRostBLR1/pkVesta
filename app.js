@@ -524,6 +524,7 @@ async function renderPage(pageName) {
   window.destroySteelBuildingProcess?.(main);
   window.destroyDocumentsSection?.(main);
   window.destroyAbout?.();
+  window.destroyAccordionVisual?.(main);
   currentPageName = null;
   main.innerHTML = '<p class="loading">Загрузка страницы…</p>';
 
