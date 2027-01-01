@@ -1,6 +1,6 @@
 .about-hero {
     padding: 64px 8px;
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 20px 20px;
     background: #fff;
 }
 
@@ -848,7 +848,7 @@
 
 /* Figma: About timeline, desktop frame 1920 px (1857:126762). */
 .about-timeline {
-    padding: 5px;
+    margin: 0 5px 5px;
     background: #F5F8F7;
 }
 
@@ -1343,14 +1343,15 @@
 
 /* Figma: «Лица компании», desktop 1920 px (1857:126830). */
 .about-team {
-    padding: 10px;
+    margin: 0 5px 5px;
+    border-radius: 20px;
     background: #F5F8F7;
 }
 
 .about-team__panel {
     width: 100%;
     padding: 60px 40px;
-    border-radius: 10px;
+    border-radius: 20px;
     background: #FFFFFF;
 }
 

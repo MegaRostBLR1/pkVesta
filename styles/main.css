@@ -5181,8 +5181,7 @@ body.mob-filter-open {
 
 /* Преимущества завода */
 .company-advantages:not(.calculator-popularity) {
-  width: calc(100% - 10px);
-  margin: 0 5px;
+  margin: 0 5px 5px;
   border-radius: 20px;
   background: #fff;
   color: #5d5d5d;
@@ -15432,7 +15431,7 @@ background: #f5f5f5;
 /* ===== Секция технологических решений ===== */
 
 .prices-tech {
-  padding: 0 0.5556rem 0.5556rem;
+  margin: 0 5px 5px;
   background: #f5f8f7;
   color: #4d4d4d;
   font-family: "Onest-Regular", sans-serif;
